@@ -14326,6 +14326,39 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12c-x3-3-pack",
+  "name": "TL-C12C X3 (3 pack)",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12c-x3/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "rpm": 1550,
+   "cfm": 66.17,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-pro-4-120mm-pwm",
+  "name": "Silent Wings Pro 4 120mm PWM",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL098",
+  "makerUrl": "https://www.bequiet.com/en-row/products/silent-wings-pro-4-120mm-pwm",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 3000,
+   "cfm": 83.9,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
   "category": "mon",
   "slug": "mon-msi-mag-274qrf-qd-e2",
   "name": "MAG 274QRF QD E2",
