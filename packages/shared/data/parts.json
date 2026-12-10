@@ -14208,6 +14208,42 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-asus-prime-radeon-rx-9070-oc",
+  "name": "Prime Radeon RX 9070 OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "PRIME-RX9070-O16G",
+  "makerUrl": "https://www.asus.com/in/motherboards-components/graphics-cards/prime/prime-rx9070-o16g/techspec/",
+  "specs": {
+   "l": 312,
+   "tdp": 220,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-tuf-gaming-radeon-rx-9060-xt-16gb-oc",
+  "name": "TUF Gaming Radeon RX 9060 XT 16GB OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "TUF-RX9060XT-O16G-GAMING",
+  "makerUrl": "https://www.asus.com/be-fr/motherboards-components/graphics-cards/tuf-gaming/tuf-rx9060xt-o16g-gaming/techspec/",
+  "specs": {
+   "l": 304,
+   "tdp": 160,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 550
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
