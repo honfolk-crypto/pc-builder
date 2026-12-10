@@ -11,6 +11,7 @@
     "seed": "tsx src/seed.ts",
     "ingest": "tsx src/ingest/cli.ts",
     "prices": "tsx src/prices.ts",
+    "images": "tsx src/images.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "dev:memory": "tsx src/dev-memory.ts"

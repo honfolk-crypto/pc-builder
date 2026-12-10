@@ -33,11 +33,12 @@ export async function seedDatabase(db: Db) {
   await db.transaction(async (tx) => {
     for (const p of parts) {
       await tx.query(
-        `insert into parts (category, slug, name, brand, type, specs, sample_price_cents)
-         values ($1,$2,$3,$4,$5,$6,$7)
+        `insert into parts (category, slug, name, brand, type, mpn, specs, sample_price_cents, image, maker_url)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
          on conflict (slug) do update set name = excluded.name, brand = excluded.brand, type = excluded.type,
-           specs = excluded.specs, sample_price_cents = excluded.sample_price_cents`,
-        [p.category, p.slug, p.name, p.brand, p.type, JSON.stringify(p.specs), p.samplePriceCents],
+           mpn = coalesce(excluded.mpn, parts.mpn), specs = excluded.specs, sample_price_cents = excluded.sample_price_cents,
+           image = coalesce(excluded.image, parts.image), maker_url = coalesce(excluded.maker_url, parts.maker_url)`,
+        [p.category, p.slug, p.name, p.brand, p.type, p.mpn ?? null, JSON.stringify(p.specs), p.samplePriceCents, p.image ?? null, p.makerUrl ?? null],
       );
     }
     for (const r of RETAILERS) {

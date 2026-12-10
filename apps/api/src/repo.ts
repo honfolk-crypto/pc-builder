@@ -14,6 +14,8 @@ export function rowToPart(r: any): Part {
     mpn: r.mpn,
     specs: r.specs,
     samplePriceCents: r.sample_price_cents,
+    image: r.image ?? null,
+    makerUrl: r.maker_url ?? null,
   };
 }
 

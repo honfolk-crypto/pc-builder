@@ -1,5 +1,6 @@
-import { CATEGORIES, fanCount, fanTotalCents, formatPrice, radiatorOptions, type Category, type CoolSpecs, type CaseSpecs, type Part, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, fanCount, fanTotalCents, formatPrice, radiatorOptions, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine } from '../format';
+import { PartImage } from './PartImage';
 import { caseOf, typed, type BuilderState } from '../store';
 
 interface Props {
@@ -30,9 +31,12 @@ export function PartsTable({ state, problems, onChoose, onRemove, onRadPos, onEd
               <td className="cat">{label}</td>
               <td>
                 {p ? (
-                  <>
+                  <div className="psel">
+                  <PartImage key={p.slug} part={p} />
+                  <div>
                     <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
                     <div className="hint">{specLine(p)}</div>
+                    <PartLinks part={p} />
                     {mine.map((m) => <div key={m.message} className="chk bad">{m.message}</div>)}
                     {key === 'cool' && cool?.type === 'AIO' && c && radOptions.length > 0 && (
                       <>
@@ -45,7 +49,8 @@ export function PartsTable({ state, problems, onChoose, onRemove, onRadPos, onEd
                       </>
                     )}
                     {key === 'cool' && cool?.type === 'AIO' && !c && <div className="hint">Choose a case to pick a radiator position.</div>}
-                  </>
+                  </div>
+                  </div>
                 ) : (
                   <button className="pri" onClick={() => onChoose(key)}>+ Choose {label}</button>
                 )}
@@ -82,3 +87,24 @@ export function PartsTable({ state, problems, onChoose, onRemove, onRadPos, onEd
   );
 }
 
+
+/** "Buy at <store>" for the cheapest offer that has a link, and the maker's page. */
+function PartLinks({ part }: { part: PartDto }) {
+  const store = part.best?.url && /^https:\/\//.test(part.best.url) ? part.best : null;
+  const maker = part.makerUrl && /^https:\/\//.test(part.makerUrl) ? part.makerUrl : null;
+  if (!store && !maker) return null;
+  return (
+    <div className="plinks">
+      {store && (
+        <a className="buy" href={store.url!} target="_blank" rel="noopener noreferrer sponsored">
+          Buy at {store.retailer} ↗
+        </a>
+      )}
+      {maker && (
+        <a href={maker} target="_blank" rel="noopener noreferrer">
+          Maker's page ↗
+        </a>
+      )}
+    </div>
+  );
+}

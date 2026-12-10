@@ -2,6 +2,7 @@ import { CATEGORIES, checkCompat, type Category, type PartDto } from '@pcbuilder
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
+import { PartImage } from './PartImage';
 import { toResolved, type Parts } from '../store';
 
 type Sort = 'price' | 'priceDesc' | 'name';
@@ -98,6 +99,7 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
               <tbody>
                 {rows.map(({ p, problem }) => (
                   <tr key={p.slug}>
+                    <td className="im"><PartImage part={p} size={44} /></td>
                     <td>
                       <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
                       <div className="hint">{specLine(p)}</div>
