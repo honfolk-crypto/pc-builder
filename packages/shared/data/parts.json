@@ -17587,5 +17587,60 @@
    "panel": "IPS",
    "curve": 0
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-24gs60f-b",
+  "name": "UltraGear 24GS60F-B",
+  "brand": "LG",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/us/monitors/lg-24gs60f-b-gaming-monitor",
+  "specs": {
+   "in": 24,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-275qf-e20",
+  "name": "MAG 275QF E20",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-275QF-E20/Specification",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 200,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-rog-strix-xg27acmg",
+  "name": "ROG Strix XG27ACMG",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/uk/monitors/27-to-31-5-inches/rog-strix-xg27acmg/spec",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 270,
+   "panel": "IPS"
+  }
  }
 ]
