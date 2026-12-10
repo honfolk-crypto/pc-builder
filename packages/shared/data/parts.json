@@ -9783,6 +9783,111 @@
   }
  },
  {
+  "category": "stor",
+  "slug": "stor-samsung-9100-pro-1tb",
+  "name": "9100 Pro 1TB",
+  "brand": "Samsung",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "MZ-VAP1T0",
+  "makerUrl": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-9100-pro-4tb",
+  "name": "9100 Pro 4TB",
+  "brand": "Samsung",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "MZ-VAP4T0",
+  "makerUrl": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-black-sn8100-1tb",
+  "name": "Black SN8100 1TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS100T1X0M",
+  "makerUrl": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn8100-nvme-ssd.pdf",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-black-sn8100-4tb",
+  "name": "Black SN8100 4TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS400T1X0M",
+  "makerUrl": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn8100-nvme-ssd.pdf",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-t710-1tb",
+  "name": "T710 1TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT1000T710SSD8",
+  "makerUrl": "https://www.crucial.com/ssd/t710/ct1000t710ssd8",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-t710-2tb",
+  "name": "T710 2TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT2000T710SSD8",
+  "makerUrl": "https://www.crucial.com/ssd/t710/ct2000t710ssd8",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-t710-4tb",
+  "name": "T710 4TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT4000T710SSD8",
+  "makerUrl": "https://www.crucial.com/ssd/t710/ct4000t710ssd8",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
   "category": "psu",
   "slug": "psu-seasonic-focus-gx-750",
   "name": "Focus GX-750",
