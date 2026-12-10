@@ -11,6 +11,7 @@ import {
   type Problem,
   type PsuSpecs,
   type RamSpecs,
+  type StorSpecs,
 } from './types';
 
 export interface ResolvedBuild {
@@ -21,6 +22,8 @@ export interface ResolvedBuild {
   ram?: Part<RamSpecs> | null;
   gpu?: Part<GpuSpecs> | null;
   stor?: Part | null;
+  /** Extra drives beyond the main one. */
+  extraStor?: Part<StorSpecs>[] | null;
   psu?: Part<PsuSpecs> | null;
   /** Chosen radiator position (zone id). Ignored if the case cannot mount the radiator there. */
   radPos?: string | null;
@@ -96,6 +99,11 @@ export function coolerFitsSocket(cooler: Part<CoolSpecs>, socket: string): boole
 }
 
 /** Everything that stops these parts working together. */
+/** The main drive plus any extra drives. */
+export function allDrives(b: ResolvedBuild): Part<StorSpecs>[] {
+  return [b.stor as Part<StorSpecs> | null | undefined, ...(b.extraStor ?? [])].filter((d): d is Part<StorSpecs> => !!d);
+}
+
 export function checkCompat(b: ResolvedBuild): Problem[] {
   const out: Problem[] = [];
   const bad = (categories: Category[], message: string) => out.push({ categories, message });
@@ -130,6 +138,10 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   if (M && R && R.specs.k > M.specs.ram) bad(['mobo', 'ram'], `Board has only ${M.specs.ram} memory slots`);
   if (L && U && L.specs.tdp != null && L.specs.tdp < U.specs.tdp) bad(['cool', 'cpu'], `Cooler is rated ${L.specs.tdp} W, CPU is ${U.specs.tdp} W`);
   if (L && U && !coolerFitsSocket(L, U.specs.sk)) bad(['cool', 'cpu'], `Cooler does not list support for ${U.specs.sk} (it lists ${L.specs.sk!.join(', ')})`);
+  if (M && M.specs.m2 != null) {
+    const m2 = allDrives(b).filter((d) => d.specs.m === 1).length;
+    if (m2 > M.specs.m2) bad(['mobo', 'stor'], `The build has ${m2} M.2 drives but this board has ${M.specs.m2} M.2 slot${M.specs.m2 === 1 ? '' : 's'}`);
+  }
   if (W) {
     const need = estimatedWattage(b);
     if (W.specs.w < need) bad(['psu', 'cpu', 'gpu'], `PSU may be too small (about ${need} W needed)`);

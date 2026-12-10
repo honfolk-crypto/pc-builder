@@ -185,13 +185,17 @@ export function compareBySpec(s: SpecSort, a: PartDto, b: PartDto): number {
 }
 
 /** The build as a Markdown table for forums and chats, like PCPartPicker's "Markup" export. */
-export function buildMarkdown(name: string, parts: Partial<Record<Category, PartDto | null>>, opts: { watts?: number | null; link?: string | null } = {}): string {
+export function buildMarkdown(name: string, parts: Partial<Record<Category, PartDto | null>>, opts: { extra?: PartDto[]; watts?: number | null; link?: string | null } = {}): string {
   const esc = (s: string) => s.replace(/\|/g, '\\|');
   const lines = [`**${esc(name)}**`, '', '| Type | Part | Price |', '| :-- | :-- | --: |'];
   let total = 0, priced = 0, rows = 0;
+  const rowsIn: [string, PartDto][] = [];
   for (const { key, label } of CATEGORIES) {
     const p = parts[key];
-    if (!p) continue;
+    if (p) rowsIn.push([label, p]);
+    if (key === 'stor') for (const d of opts.extra ?? []) rowsIn.push([label, d]);
+  }
+  for (const [label, p] of rowsIn) {
     const price = priceOf(p);
     rows++;
     if (price) { total += price.cents; priced++; }

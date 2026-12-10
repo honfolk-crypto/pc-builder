@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { CATEGORIES, fanCount, fanTotalCents, formatPrice, radiatorOptions, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine } from '../format';
 import { PartImage } from './PartImage';
@@ -8,11 +9,13 @@ interface Props {
   problems: Problem[];
   onChoose: (c: Category) => void;
   onRemove: (c: Category) => void;
+  onAddDrive: () => void;
+  onRemoveDrive: (index: number) => void;
   onRadPos: (id: string) => void;
   onEditFans: () => void;
 }
 
-export function PartsTable({ state, problems, onChoose, onRemove, onRadPos, onEditFans }: Props) {
+export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onEditFans }: Props) {
   const c = caseOf(state);
   const cool = typed<CoolSpecs>(state.parts.cool);
   const radOptions = radiatorOptions(c, cool);
@@ -27,7 +30,8 @@ export function PartsTable({ state, problems, onChoose, onRemove, onRadPos, onEd
           const p = state.parts[key];
           const mine = problems.filter((x) => x.categories.includes(key));
           return (
-            <tr key={key}>
+            <Fragment key={key}>
+            <tr>
               <td className="cat">{label}</td>
               <td>
                 {p ? (
@@ -65,6 +69,30 @@ export function PartsTable({ state, problems, onChoose, onRemove, onRadPos, onEd
                 )}
               </td>
             </tr>
+            {key === 'stor' && state.extra.map((d, i) => (
+              <tr key={`${d.slug}-${i}`}>
+                <td className="cat hint">Extra drive</td>
+                <td>
+                  <div className="psel">
+                    <PartImage part={d} />
+                    <div>
+                      <b>{d.name}</b> <span className="hint">{d.brand}</span>
+                      <div className="hint">{specLine(d)}</div>
+                      <PartLinks part={d} />
+                    </div>
+                  </div>
+                </td>
+                <td className="pr">{priceText(d) || <div className="hint">no price yet</div>}</td>
+                <td className="ac"><button onClick={() => onRemoveDrive(i)} title="Remove" aria-label={`Remove extra drive ${d.name}`}>✕</button></td>
+              </tr>
+            ))}
+            {key === 'stor' && p && state.extra.length < 7 && (
+              <tr>
+                <td />
+                <td colSpan={3}><button onClick={onAddDrive}>+ Add another drive</button></td>
+              </tr>
+            )}
+            </Fragment>
           );
         })}
         <tr>

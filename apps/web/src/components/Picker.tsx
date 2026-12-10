@@ -14,13 +14,17 @@ type Sort = 'price' | 'priceDesc' | 'name' | `spec:${number}`;
 interface Props {
   cat: Category;
   parts: Parts;
+  /** Extra drives already in the build. */
+  extra: PartDto[];
+  /** Picking an additional drive rather than replacing the main part. */
+  extraDrive?: boolean;
   radPos: string | null;
   onPick: (p: PartDto) => void;
   onClose: () => void;
 }
 
 /** Modal list of every part in a category, with search, filters and a compatible-only switch. */
-export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
+export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose }: Props) {
   const label = CATEGORIES.find((c) => c.key === cat)!.label;
   const [items, setItems] = useState<PartDto[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -64,7 +68,8 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
     const needle = q.trim().toLowerCase();
     const list = (items ?? []).map((p) => {
       // Would this part clash with what is already chosen? Only problems that involve this slot count.
-      const problem = checkCompat(toResolved({ ...parts, [cat]: p }, radPos)).find((x) => x.categories.includes(cat));
+      const build = extraDrive ? toResolved(parts, radPos, [...extra, p]) : toResolved({ ...parts, [cat]: p }, radPos, extra);
+      const problem = checkCompat(build).find((x) => x.categories.includes(cat));
       return { p, problem: problem?.message ?? null };
     });
     const out = list.filter(
@@ -79,13 +84,13 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
       specSort ? compareBySpec(specSort, a.p, b.p) : sortBy === 'name' ? `${a.p.brand}${a.p.name}`.localeCompare(`${b.p.brand}${b.p.name}`) : sortBy === 'priceDesc' ? price(b.p, 0) - price(a.p, 0) : price(a.p, 1e12) - price(b.p, 1e12),
     );
     return out;
-  }, [items, q, brand, picked, sortBy, specSort, okOnly, parts, radPos, cat]);
+  }, [items, q, brand, picked, sortBy, specSort, okOnly, parts, extra, extraDrive, radPos, cat]);
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="box" role="dialog" aria-label={`Choose ${label}`}>
         <div className="mh">
-          <h2 style={{ margin: 0 }}>Choose {label}</h2>
+          <h2 style={{ margin: 0 }}>{extraDrive ? 'Add another drive' : `Choose ${label}`}</h2>
           <button onClick={onClose}>Close</button>
         </div>
         <div className="filters">
@@ -148,7 +153,7 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
                       {priceText(p)}
                       {p.best && <div className="hint">{p.best.retailer}</div>}
                     </td>
-                    <td className="ac"><button className="pri" onClick={() => onPick(p)}>{parts[cat]?.slug === p.slug ? 'Selected' : 'Add'}</button></td>
+                    <td className="ac"><button className="pri" onClick={() => onPick(p)}>{!extraDrive && parts[cat]?.slug === p.slug ? 'Selected' : 'Add'}</button></td>
                   </tr>
                 ))}
                 {rows.length === 0 && <tr><td className="hint">No parts match. Try clearing a filter or unticking "Compatible only".</td></tr>}
