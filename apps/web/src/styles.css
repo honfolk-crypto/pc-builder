@@ -76,3 +76,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 td.im{width:1%;padding-right:0}
 .plinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px;font-size:13px}
 .plinks a.buy{font-weight:600}
+.cmp{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;max-height:45vh}
+.cmp table{width:100%}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:5px 8px;font-size:13.5px}
+.cmp thead th{font-weight:600}.cmp tbody th{color:var(--muted);font-weight:500;white-space:nowrap}
+.cmp tr.diff td{font-weight:600}.cmp .row{display:flex;gap:6px;margin-top:4px}.cmp .row button{padding:3px 8px;font-size:12.5px}
+td.ck{width:28px}
