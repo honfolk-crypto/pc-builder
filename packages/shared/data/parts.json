@@ -7806,6 +7806,117 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-thermalright-assassin-x-120-refined-se",
+  "name": "Assassin X 120 Refined SE",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermalright.com/product/assassin-x-120-refined-se/",
+  "specs": {
+   "h": 148,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-140",
+  "name": "Peerless Assassin 140",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermalright.com/product/peerless-assassin-140/",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-notte-360-black",
+  "name": "Frozen Notte 360 Black",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermalright.com/product/frozen-notte-360-black/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-light-loop-360mm",
+  "name": "Light Loop 360mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW022",
+  "makerUrl": "https://www.bequiet.com/en-us/products/light-loop-360mm",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-silent-loop-3-360mm",
+  "name": "Silent Loop 3 360mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "BW025",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-loop-3-360mm",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-plus-240",
+  "name": "Kraken Plus 240",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KN240-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-plus-240",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
