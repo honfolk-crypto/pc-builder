@@ -154,18 +154,22 @@ export function renderScene(s: SceneInput): string {
     h += `<circle cx="${sx}" cy="${sy}" r="30" fill="#2a3042" stroke="#9aa"/><circle cx="${sx}" cy="${sy}" r="9" fill="#556"/>`;
   }
 
-  // GPU
+  // GPU, seen edge-on as it sits in the case: a long, flat shroud with a backplate on top and fins below.
+  // Makers don't all publish thickness, so it is drawn at a typical size: about 2.5 slots, or 3 slots for long cards.
+  const gt = G && G.specs.l >= 300 ? 60 : 50;
   if (G) {
     const over = G.specs.l > lim;
-    const n = G.specs.l >= 300 ? 3 : 2;
-    h += `<rect x="${gx}" y="${gy}" width="${G.specs.l}" height="120" rx="8" fill="${G.specs.c}" fill-opacity="${itx ? 0.55 : 1}" stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}" ${itx ? 'stroke-dasharray="6 4"' : ''}/>`;
-    for (let i = 0; i < n; i++) {
-      const fx = gx + (G.specs.l * (i + 0.5)) / n;
-      h += `<circle cx="${fx}" cy="${gy + 60}" r="42" fill="#0b0d12" stroke="#778"/><circle class="rgbr" cx="${fx}" cy="${gy + 60}" r="9" fill="#ff2d95"/>`;
-    }
-    h += `<text x="${gx + 8}" y="${gy + 14}" fill="#aab" font-size="11">GPU ${G.specs.l} mm${itx ? ' (separate compartment)' : ''}</text>`;
+    const L2 = G.specs.l;
+    const op = itx ? 0.55 : 1;
+    h += `<g opacity="${op}">`;
+    h += `<rect x="${gx}" y="${gy}" width="${L2}" height="5" rx="2" fill="#2b303c"/>`;
+    h += `<rect x="${gx}" y="${gy + 5}" width="${L2}" height="${gt - 5}" rx="6" fill="${G.specs.c}" stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}" ${itx ? 'stroke-dasharray="6 4"' : ''}/>`;
+    for (let x = gx + 14; x < gx + L2 - 10; x += 9) h += `<line x1="${x}" y1="${gy + gt - 16}" x2="${x}" y2="${gy + gt - 4}" stroke="#0007"/>`;
+    h += `<rect class="rgbr" x="${gx + L2 * 0.55}" y="${gy + 12}" width="${L2 * 0.38}" height="4" rx="2" fill="#ff2d95"/>`;
+    h += `</g>`;
+    h += `<text x="${gx + 8}" y="${gy + 22}" fill="#aab" font-size="11">GPU ${L2} mm${itx ? ' (separate compartment)' : ''}</text>`;
   }
-  h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${gx + lim}" y1="${gy - 12}" x2="${gx + lim}" y2="${gy + 132}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${gx + lim - 4}" y="${gy - 16}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
+  h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${gx + lim}" y1="${gy - 12}" x2="${gx + lim}" y2="${gy + gt + 12}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${gx + lim - 4}" y="${gy - 16}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
 
   // AIO pump block and hoses
   if (b && L && L.type === 'AIO') {
