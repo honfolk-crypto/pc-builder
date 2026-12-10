@@ -12166,6 +12166,78 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5060-windforce-oc-8g",
+  "name": "GeForce RTX 5060 WINDFORCE OC 8G",
+  "brand": "Gigabyte",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "GV-N5060WF2OC-8GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5060WF2OC-8GD/sp",
+  "specs": {
+   "l": 199,
+   "tdp": 145,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5060-oc-low-profile-8g",
+  "name": "GeForce RTX 5060 OC Low Profile 8G",
+  "brand": "Gigabyte",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "GV-N5060OC-8GL",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5060OC-8GL/sp",
+  "specs": {
+   "l": 182,
+   "tdp": 145,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g",
+  "name": "Radeon RX 9060 XT GAMING OC 16G",
+  "brand": "Gigabyte",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "GV-R9060XTGAMING-OC-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-R9060XTGAMING-OC-16GD/sp",
+  "specs": {
+   "l": 281,
+   "tdp": 160,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 450
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-radeon-rx-9070-gaming-oc-16g",
+  "name": "Radeon RX 9070 GAMING OC 16G",
+  "brand": "Gigabyte",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "GV-R9070GAMING-OC-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-R9070GAMING-OC-16GD/sp",
+  "specs": {
+   "l": 288,
+   "tdp": 220,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
