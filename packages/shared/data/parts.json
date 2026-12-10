@@ -14722,5 +14722,77 @@
    "panel": "Mini-LED",
    "curve": 0
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-gigabyte-gs27qa",
+  "name": "GS27QA",
+  "brand": "Gigabyte",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Monitor/GS27QA/sp",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-gigabyte-mo27q28g",
+  "name": "MO27Q28G",
+  "brand": "Gigabyte",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Monitor/MO27Q28G/sp",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 280,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-rog-strix-oled-xg27acdng",
+  "name": "ROG Strix OLED XG27ACDNG",
+  "brand": "ASUS",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-oled-xg27acdng/spec/",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 360,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-tuf-gaming-vg27aql5a",
+  "name": "TUF Gaming VG27AQL5A",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aql5a/techspec/",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 210,
+   "panel": "IPS"
+  }
  }
 ]
