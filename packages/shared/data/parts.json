@@ -12049,6 +12049,44 @@
   }
  },
  {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-12900",
+  "name": "Core i9-12900",
+  "brand": "Intel",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134597/intel-core-i912900-processor-30m-cache-up-to-5-10-ghz/specifications.html",
+  "specs": {
+   "tdp": 202,
+   "sk": "LGA1700",
+   "cores": 16,
+   "threads": 24,
+   "base": 2.4,
+   "boost": 5.1,
+   "l3": 30,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-12900f",
+  "name": "Core i9-12900F",
+  "brand": "Intel",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134598/intel-core-i912900f-processor-30m-cache-up-to-5-10-ghz/specifications.html",
+  "specs": {
+   "tdp": 202,
+   "sk": "LGA1700",
+   "cores": 16,
+   "threads": 24,
+   "base": 2.4,
+   "boost": 5.1,
+   "l3": 30,
+   "igpu": 0
+  }
+ },
+ {
   "category": "cool",
   "slug": "cool-noctua-nh-l9a-am5",
   "name": "NH-L9a-AM5",
