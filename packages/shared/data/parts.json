@@ -6212,6 +6212,134 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-noctua-nh-u12a",
+  "name": "NH-U12A",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nh-u12a/specification",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-l12s",
+  "name": "NH-L12S",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nh-l12s/specification",
+  "specs": {
+   "h": 86,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-u9s",
+  "name": "NH-U9S",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nh-u9s/specification",
+  "specs": {
+   "h": 125,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak500",
+  "name": "AK500",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK500-High-Performance-CPU-Cooler/2022/16040.shtml",
+  "specs": {
+   "h": 158,
+   "tdp": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak500-digital",
+  "name": "AK500 Digital",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK500-DIGITAL-CPU-Cooler-With-Status-Display-1851-1700-AM5/2023/17236.shtml",
+  "specs": {
+   "h": 160,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-420",
+  "name": "Liquid Freezer III 420",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00137A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-420/ACFRE00137A",
+  "specs": {
+   "r": 420,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-pro-420-a-rgb",
+  "name": "Liquid Freezer III Pro 420 A-RGB",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00185A",
+  "makerUrl": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-420-A-RGB/ACFRE00185A",
+  "specs": {
+   "r": 420,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
@@ -8422,6 +8550,54 @@
   }
  },
  {
+  "category": "psu",
+  "slug": "psu-corsair-rm850x-2024",
+  "name": "RM850x (2024)",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "CP-9020270-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020270-na/rmx-series-rm850x-fully-modular-power-supply-cp-9020270-na",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 160,
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-rm1000x-2024",
+  "name": "RM1000x (2024)",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "CP-9020271-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020271-na/rmx-series-rm1000x-fully-modular-power-supply-cp-9020271-na",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 160,
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-rm850x-shift",
+  "name": "RM850x Shift",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "CP-9020299-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020299-na/rm850x-shift-fully-modular-atx-power-supply-cp-9020299-na",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 160,
+   "mod": "Full"
+  }
+ },
+ {
   "category": "mon",
   "slug": "mon-msi-mag-274qrf-qd-e2",
   "name": "MAG 274QRF QD E2",
@@ -8851,6 +9027,44 @@
    ],
    "hz": 160,
    "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-255xf",
+  "name": "MAG 255XF",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-255XF/Specification",
+  "specs": {
+   "in": 24.5,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 300,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mpg-271qrx-qd-oled",
+  "name": "MPG 271QRX QD-OLED",
+  "brand": "MSI",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MPG-271QRX-QD-OLED/Specification",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 360,
+   "panel": "OLED",
    "curve": 0
   }
  }
