@@ -17102,6 +17102,77 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-7900-gre",
+  "name": "Pulse Radeon RX 7900 GRE",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
+  "specs": {
+   "l": 320,
+   "tdp": 268,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7900 GRE",
+   "vram": 16,
+   "psu": 700
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-nitro-radeon-rx-7700-xt",
+  "name": "Nitro+ Radeon RX 7700 XT",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11335-02-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
+  "specs": {
+   "l": 320,
+   "tdp": 252,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7700 XT",
+   "vram": 12,
+   "psu": 700
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x",
+  "name": "Nitro+ Radeon RX 7900 XT Vapor-X",
+  "brand": "Sapphire",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "11323-01-40G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
+  "specs": {
+   "l": 320,
+   "tdp": 368,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7900 XT",
+   "vram": 20,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-nitro-radeon-rx-7900-gre",
+  "name": "Nitro+ Radeon RX 7900 GRE",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11325-02-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
+  "specs": {
+   "l": 320,
+   "tdp": 295,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7900 GRE",
+   "vram": 16,
+   "psu": 700
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
