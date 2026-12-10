@@ -8761,9 +8761,12 @@
   "type": "Air",
   "samplePriceCents": 7900,
   "mpn": "NH-L9a-AM5",
+  "makerUrl": "https://noctua.at/en/nh-l9a-am5/specification",
   "specs": {
    "h": 37,
-   "tdp": 65
+   "sk": [
+    "AM5"
+   ]
   }
  },
  {
@@ -8804,9 +8807,15 @@
   "brand": "Thermalright",
   "type": "Air",
   "samplePriceCents": 5900,
+  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-120-se/",
   "specs": {
    "h": 155,
-   "tdp": 220
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
   }
  },
  {
@@ -8816,9 +8825,17 @@
   "brand": "DeepCool",
   "type": "Air",
   "samplePriceCents": 10900,
+  "mpn": "R-AK620-BKNNMT-G",
+  "makerUrl": "https://deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1851-1700-AM5/2024/13067.shtml",
   "specs": {
    "h": 160,
-   "tdp": 260
+   "tdp": 260,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
   }
  },
  {
@@ -8829,9 +8846,15 @@
   "type": "Air",
   "samplePriceCents": 24900,
   "mpn": "NH-D15 G2",
+  "makerUrl": "https://noctua.at/en/nh-d15-g2/specification",
   "specs": {
    "h": 168,
-   "tdp": 260
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
   }
  },
  {
@@ -8842,9 +8865,15 @@
   "type": "AIO",
   "samplePriceCents": 13900,
   "mpn": "ACFRE00134A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-240/ACFRE00134A",
   "specs": {
    "r": 240,
-   "tdp": 250
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
   }
  },
  {
@@ -8855,9 +8884,15 @@
   "type": "AIO",
   "samplePriceCents": 15900,
   "mpn": "ACFRE00135A",
+  "makerUrl": "https://www.arctic.de/en/Liquid-Freezer-III-280",
   "specs": {
    "r": 280,
-   "tdp": 270
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
   }
  },
  {
@@ -8868,9 +8903,15 @@
   "type": "AIO",
   "samplePriceCents": 17900,
   "mpn": "ACFRE00136A",
+  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-360/ACFRE00136A",
   "specs": {
    "r": 360,
-   "tdp": 300
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
   }
  },
  {
@@ -8881,9 +8922,15 @@
   "type": "AIO",
   "samplePriceCents": 32900,
   "mpn": "RL-KN360-B1",
+  "makerUrl": "https://nzxt.com/product/kraken-360",
   "specs": {
    "r": 360,
-   "tdp": 300
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
   }
  },
  {
