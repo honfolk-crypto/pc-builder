@@ -15545,6 +15545,60 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-asus-prime-radeon-rx-9070-evo-oc",
+  "name": "Prime Radeon RX 9070 EVO OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "PRIME-RX9070-O16G-EVO",
+  "makerUrl": "https://www.asus.com/de/motherboards-components/graphics-cards/prime/prime-rx9070-o16g-evo/techspec/",
+  "specs": {
+   "l": 304,
+   "tdp": 220,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-eagle-sff-16g",
+  "name": "GeForce RTX 5070 Ti EAGLE SFF 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-N507TEAGLE-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N507TEAGLE-16GD/sp",
+  "specs": {
+   "l": 304,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-gaming-16g",
+  "name": "GeForce RTX 5070 Ti GAMING 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-N507TGAMING-16GD",
+  "makerUrl": "https://www.gigabyte.com/in/Graphics-Card/GV-N507TGAMING-16GD/sp",
+  "specs": {
+   "l": 342,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
