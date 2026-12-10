@@ -6732,6 +6732,7 @@
   "type": "6-core",
   "samplePriceCents": 15900,
   "mpn": "100-100000927BOX",
+  "makerUrl": "https://www.amd.com/content/dam/amd/en/documents/products/processors/ryzen/5000/amd-ryzen-5000-datasheet.pdf",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -6869,6 +6870,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/content/dam/amd/en/documents/products/processors/ryzen/5000/amd-ryzen-5000-datasheet.pdf",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -6906,6 +6908,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600xt.html",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -6978,6 +6981,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/content/dam/amd/en/documents/products/processors/ryzen/5000/amd-ryzen-5000-datasheet.pdf",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -7431,6 +7435,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
   "specs": {
    "tdp": 120,
    "sk": "AM5",
