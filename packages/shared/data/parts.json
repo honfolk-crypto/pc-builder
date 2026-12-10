@@ -6797,6 +6797,168 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-fractal-design-define-7-xl",
+  "name": "Define 7 XL",
+  "brand": "Fractal Design",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-DEF7X-01",
+  "makerUrl": "https://assets.fractal-design.com/files/uxzbxy2o/production/5132765576dd5fff6c58e2e7fe06d7ff98f78ef7.pdf",
+  "specs": {
+   "D": 604,
+   "W": 240,
+   "H": 566,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 524,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 577,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 534,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420,
+      480
+     ],
+     "opts": {
+      "120": 4,
+      "140": 3
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 448,
+     "w": 474,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × Dynamic X2 GP-14 140 mm (2 front, 1 rear)",
+   "notes": [
+    "Height includes the feet (548 mm without).",
+    "The 524 mm GPU limit is for the open layout with a front fan; with the storage layout it is 359 mm.",
+    "Also takes EE-ATX, SSI-CEB and SSI-EEB boards."
+   ],
+   "src": [
+    "Fractal Design product sheet",
+    "https://assets.fractal-design.com/files/uxzbxy2o/production/5132765576dd5fff6c58e2e7fe06d7ff98f78ef7.pdf"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",

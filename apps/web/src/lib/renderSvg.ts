@@ -86,12 +86,14 @@ export function renderScene(s: SceneInput): string {
   const { mobo: M, cpu: U, cool: L, ram: R, gpu: G, stor: ST, psu: W } = s;
   const D = C.D;
   const H = C.H;
-  const tx = Math.round((580 - D) / 2);
-  const ty = Math.round((580 - H) / 2);
+  // Drawn at 1 unit per mm. Big cases (and the airflow arrows and labels around them) are shrunk to fit the 580 box.
+  const k = Math.min(1, 564 / (D + 40), 564 / (H + 48));
+  const tx = Math.round((580 - D * k) / 2);
+  const ty = Math.round((580 - (H + 44) * k) / 2 + 4 * k);
   const rp = s.radPos;
   const lim = gpuLimit(cp, L, rp);
   const itx = C.lay === 'itx';
-  let h = `<g transform="translate(${tx},${ty})" font-family="system-ui,sans-serif">`;
+  let h = `<g transform="translate(${tx},${ty})${k < 1 ? ` scale(${k.toFixed(4)})` : ''}" font-family="system-ui,sans-serif">`;
   h += `<rect x="-4" y="-4" width="${D + 8}" height="${H + 8}" rx="16" fill="var(--shell)"/><rect x="4" y="4" width="${D - 8}" height="${H - 8}" rx="10" fill="var(--glass)"/>`;
 
   // PSU bay and PSU
