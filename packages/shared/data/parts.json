@@ -10771,5 +10771,79 @@
    "panel": "OLED",
    "curve": 0
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-27gs75q-b",
+  "name": "UltraGear 27GS75Q-B",
+  "brand": "LG",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/us/monitors/lg-27gs75q-b-gaming-monitor",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-tuf-gaming-vg249q3a",
+  "name": "TUF Gaming VG249Q3A",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/us/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg249q3a/techspec/",
+  "specs": {
+   "in": 23.8,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-samsung-odyssey-g5-g50d-27",
+  "name": "Odyssey G5 G50D 27\"",
+  "brand": "Samsung",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.samsung.com/us/monitors/gaming/odyssey-g5-g50d-27-inch-180hz-ips-qhd-ls27dg500enxza/",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-aoc-q27g3xmn",
+  "name": "Q27G3XMN",
+  "brand": "AOC",
+  "type": "Mini-LED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "Mini-LED",
+   "curve": 0
+  }
  }
 ]
