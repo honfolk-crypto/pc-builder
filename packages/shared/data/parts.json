@@ -5589,12 +5589,15 @@
   "type": "ATX",
   "samplePriceCents": 29900,
   "mpn": "911-7D75-001",
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification",
   "specs": {
    "ff": "ATX",
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 4,
-   "chipset": "B650"
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
   }
  },
  {
@@ -5605,12 +5608,15 @@
   "type": "ATX",
   "samplePriceCents": 28900,
   "mpn": "B650 AORUS ELITE AX",
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp",
   "specs": {
    "ff": "ATX",
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 4,
-   "chipset": "B650"
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
   }
  },
  {
@@ -5620,12 +5626,15 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": 74900,
+  "makerUrl": "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x870e-e-gaming-wifi/spec/",
   "specs": {
    "ff": "ATX",
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 4,
-   "chipset": "X870E"
+   "chipset": "X870E",
+   "m2": 5,
+   "wifi": 1
   }
  },
  {
@@ -5635,12 +5644,15 @@
   "brand": "MSI",
   "type": "E-ATX",
   "samplePriceCents": 179900,
+  "makerUrl": "https://www.msi.com/Motherboard/MEG-X870E-GODLIKE/Specification",
   "specs": {
    "ff": "EATX",
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 4,
-   "chipset": "X870E"
+   "chipset": "X870E",
+   "m2": 5,
+   "wifi": 1
   }
  },
  {
@@ -5650,12 +5662,15 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": 26900,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650m-plus-wifi/",
   "specs": {
    "ff": "mATX",
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 4,
-   "chipset": "B650"
+   "chipset": "B650",
+   "m2": 2,
+   "wifi": 1
   }
  },
  {
@@ -5666,12 +5681,15 @@
   "type": "Mini-ITX",
   "samplePriceCents": 49900,
   "mpn": "90MB1BI0-M0AAY0",
+  "makerUrl": "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b650e-i-gaming-wifi-model/spec/",
   "specs": {
    "ff": "ITX",
    "sk": "AM5",
    "mem": "DDR5",
    "ram": 2,
-   "chipset": "B650E"
+   "chipset": "B650E",
+   "m2": 2,
+   "wifi": 1
   }
  },
  {
@@ -5681,12 +5699,15 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": 21900,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B550-TOMAHAWK/Specification",
   "specs": {
    "ff": "ATX",
    "sk": "AM4",
    "mem": "DDR4",
    "ram": 4,
-   "chipset": "B550"
+   "chipset": "B550",
+   "m2": 2,
+   "wifi": 0
   }
  },
  {
@@ -5697,12 +5718,15 @@
   "type": "mATX",
   "samplePriceCents": 15900,
   "mpn": "B760M DS3H DDR4",
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-1x/sp",
   "specs": {
    "ff": "mATX",
    "sk": "LGA1700",
    "mem": "DDR4",
    "ram": 4,
-   "chipset": "B760"
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 0
   }
  },
  {
@@ -5712,12 +5736,15 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": 34900,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-Z790-A-WIFI/Specification",
   "specs": {
    "ff": "ATX",
    "sk": "LGA1700",
    "mem": "DDR5",
    "ram": 4,
-   "chipset": "Z790"
+   "chipset": "Z790",
+   "m2": 4,
+   "wifi": 1
   }
  },
  {
@@ -5727,12 +5754,15 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": 49900,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI/Specification",
   "specs": {
    "ff": "ATX",
    "sk": "LGA1851",
    "mem": "DDR5",
    "ram": 4,
-   "chipset": "Z890"
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
   }
  },
  {
@@ -5742,12 +5772,15 @@
   "brand": "ASUS",
   "type": "Mini-ITX",
   "samplePriceCents": 69900,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-i-gaming-wifi/spec/",
   "specs": {
    "ff": "ITX",
    "sk": "LGA1851",
    "mem": "DDR5",
    "ram": 2,
-   "chipset": "Z890"
+   "chipset": "Z890",
+   "m2": 2,
+   "wifi": 1
   }
  },
  {
