@@ -1,11 +1,12 @@
 import { CATEGORIES, checkCompat, type Category, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { FACETS, facetOrder, priceOf, priceText, specLine } from '../format';
+import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
 import { PartImage } from './PartImage';
 import { toResolved, type Parts } from '../store';
 
-type Sort = 'price' | 'priceDesc' | 'name';
+/** 'spec:N' sorts by SORTS[cat][N]. */
+type Sort = 'price' | 'priceDesc' | 'name' | `spec:${number}`;
 
 interface Props {
   cat: Category;
@@ -23,9 +24,14 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
   const [q, setQ] = useState('');
   const [brand, setBrand] = useState('');
   const [picked, setPicked] = useState<Record<string, string>>({});
-  const [sort, setSort] = useState<Sort>(cat === 'case' ? 'name' : 'price');
+  const [sort, setSort] = useState<Sort | null>(null);
   const [okOnly, setOkOnly] = useState(true);
   const search = useRef<HTMLInputElement>(null);
+
+  const anyPriced = useMemo(() => (items ?? []).some((p) => priceOf(p)), [items]);
+  // Until the user picks, sort by price when prices exist, otherwise by name.
+  const sortBy: Sort = sort ?? (cat !== 'case' && anyPriced ? 'price' : 'name');
+  const specSort = sortBy.startsWith('spec:') ? SORTS[cat][Number(sortBy.slice(5))] : null;
 
   useEffect(() => {
     getCategory(cat).then(setItems, (e) => setError(e instanceof Error ? e.message : 'Could not load parts'));
@@ -62,10 +68,10 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
     );
     const price = (p: PartDto, none: number) => priceOf(p)?.cents ?? none;
     out.sort((a, b) =>
-      sort === 'name' ? `${a.p.brand}${a.p.name}`.localeCompare(`${b.p.brand}${b.p.name}`) : sort === 'priceDesc' ? price(b.p, 0) - price(a.p, 0) : price(a.p, 1e12) - price(b.p, 1e12),
+      specSort ? compareBySpec(specSort, a.p, b.p) : sortBy === 'name' ? `${a.p.brand}${a.p.name}`.localeCompare(`${b.p.brand}${b.p.name}`) : sortBy === 'priceDesc' ? price(b.p, 0) - price(a.p, 0) : price(a.p, 1e12) - price(b.p, 1e12),
     );
     return out;
-  }, [items, q, brand, picked, sort, okOnly, parts, radPos, cat]);
+  }, [items, q, brand, picked, sortBy, specSort, okOnly, parts, radPos, cat]);
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -88,10 +94,11 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
               {f.values.map((v) => <option key={v}>{v}</option>)}
             </select>
           ))}
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
-            <option value="price">Price: low to high</option>
-            <option value="priceDesc">Price: high to low</option>
+          <select value={sortBy} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
             <option value="name">Name</option>
+            {anyPriced && <option value="price">Price: low to high</option>}
+            {anyPriced && <option value="priceDesc">Price: high to low</option>}
+            {SORTS[cat].map((s, i) => <option key={s.label} value={`spec:${i}`}>{s.label}</option>)}
           </select>
           <label><input type="checkbox" checked={okOnly} onChange={(e) => setOkOnly(e.target.checked)} /> Compatible only</label>
           {items && <span className="hint">{rows.length === items.length ? `${items.length} parts` : `${rows.length} of ${items.length} parts`}</span>}

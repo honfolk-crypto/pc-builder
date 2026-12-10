@@ -120,3 +120,66 @@ export function facetOrder(a: string, b: string): number {
   if (!Number.isNaN(x) && !Number.isNaN(y) && x !== y) return x - y;
   return a.localeCompare(b, undefined, { numeric: true });
 }
+
+/** Spec-based sort options for the picker. Parts missing the value go last. */
+export interface SpecSort {
+  label: string;
+  get: (p: PartDto) => number | undefined;
+  /** true = biggest first. */
+  desc?: boolean;
+}
+
+const capGb = (p: PartDto) => {
+  const m = /(\d+(?:\.\d+)?)\s*(TB|GB)/i.exec(sp(p).cap ?? '');
+  return m ? Number(m[1]) * (m[2].toUpperCase() === 'TB' ? 1000 : 1) : undefined;
+};
+
+export const SORTS: Record<Category, SpecSort[]> = {
+  case: [
+    { label: 'Longest graphics card', get: (p) => sp(p).gp, desc: true },
+    { label: 'Tallest cooler', get: (p) => sp(p).cc, desc: true },
+    { label: 'Smallest (volume)', get: (p) => (sp(p).D && sp(p).W && sp(p).H ? sp(p).D * sp(p).W * sp(p).H : undefined) },
+  ],
+  mobo: [
+    { label: 'Most M.2 slots', get: (p) => sp(p).m2, desc: true },
+    { label: 'Most RAM slots', get: (p) => sp(p).ram, desc: true },
+  ],
+  cpu: [
+    { label: 'Most cores', get: (p) => sp(p).cores, desc: true },
+    { label: 'Highest boost clock', get: (p) => sp(p).boost, desc: true },
+    { label: 'Lowest power', get: (p) => sp(p).tdp },
+  ],
+  cool: [
+    { label: 'Highest heat rating', get: (p) => sp(p).tdp, desc: true },
+    { label: 'Shortest (air coolers)', get: (p) => sp(p).h },
+  ],
+  ram: [
+    { label: 'Most capacity', get: (p) => sp(p).gb, desc: true },
+    { label: 'Fastest', get: (p) => sp(p).speed, desc: true },
+    { label: 'Lowest CAS latency', get: (p) => sp(p).cas },
+  ],
+  gpu: [
+    { label: 'Most video memory', get: (p) => sp(p).vram, desc: true },
+    { label: 'Shortest', get: (p) => sp(p).l },
+    { label: 'Lowest power', get: (p) => sp(p).tdp },
+  ],
+  stor: [{ label: 'Most capacity', get: capGb, desc: true }],
+  psu: [
+    { label: 'Highest wattage', get: (p) => sp(p).w, desc: true },
+    { label: 'Shortest', get: (p) => sp(p).len },
+  ],
+  mon: [
+    { label: 'Largest screen', get: (p) => sp(p).in, desc: true },
+    { label: 'Highest refresh rate', get: (p) => sp(p).hz, desc: true },
+    { label: 'Highest resolution', get: (p) => (sp(p).res ? sp(p).res[0] * sp(p).res[1] : undefined), desc: true },
+  ],
+};
+
+/** Compare two parts by a spec sort: missing values last, ties broken by name. */
+export function compareBySpec(s: SpecSort, a: PartDto, b: PartDto): number {
+  const x = s.get(a), y = s.get(b);
+  if (x == null && y == null) return `${a.brand}${a.name}`.localeCompare(`${b.brand}${b.name}`);
+  if (x == null) return 1;
+  if (y == null) return -1;
+  return (s.desc ? y - x : x - y) || `${a.brand}${a.name}`.localeCompare(`${b.brand}${b.name}`);
+}
