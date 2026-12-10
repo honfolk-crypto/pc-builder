@@ -7978,6 +7978,78 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b650-gaming-x-ax-v2",
+  "name": "B650 Gaming X AX V2",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B650-GAMING-X-AX-V2-rev-13/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b850m-ds3h",
+  "name": "B850M DS3H",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B850M-DS3H-rev-12/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 2,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-a620m-gaming-x",
+  "name": "A620M Gaming X",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/A620M-GAMING-X-rev-10/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "A620",
+   "m2": 1,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b650m-aorus-elite-ax",
+  "name": "B650M Aorus Elite AX",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/us/Motherboard/B650M-AORUS-ELITE-AX-rev-12/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
