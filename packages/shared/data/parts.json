@@ -9598,6 +9598,7 @@
   "brand": "Thermalright",
   "type": "Air",
   "samplePriceCents": 6500,
+  "makerUrl": "https://thermalright.com/product/phantom-spirit-120-se/",
   "specs": {
    "h": 154,
    "sk": [
@@ -9606,8 +9607,7 @@
     "LGA1700",
     "LGA1851"
    ]
-  },
-  "makerUrl": "https://thermalright.com/product/phantom-spirit-120-se/"
+  }
  },
  {
   "category": "cool",
@@ -10534,6 +10534,7 @@
   "type": "DDR4",
   "samplePriceCents": 5900,
   "mpn": "KF432C16BBK2/16",
+  "makerUrl": "https://www.kingston.com/dataSheets/KF432C16BBK2_16.pdf",
   "specs": {
    "gb": 16,
    "k": 2,
@@ -11363,6 +11364,25 @@
    "mem": "DDR5",
    "speed": 6400,
    "cas": 32
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-64gb-2-32gb-ddr4-3200-cl16",
+  "name": "Fury Beast 64GB (2×32GB) DDR4-3200 CL16",
+  "brand": "Kingston",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "KF432C16BBK2/64",
+  "makerUrl": "https://www.kingston.com/dataSheets/KF432C16BBK2_64.pdf",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3200,
+   "cas": 16
   }
  },
  {
@@ -13397,6 +13417,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "SHPP41-2000GM",
+  "makerUrl": "https://ssd.skhynix.com/platinum_p41",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -13875,6 +13896,20 @@
   "makerUrl": "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/",
   "specs": {
    "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-sk-hynix-platinum-p41-1tb",
+  "name": "Platinum P41 1TB",
+  "brand": "SK hynix",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "makerUrl": "https://ssd.skhynix.com/platinum_p41",
+  "specs": {
+   "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
   }
