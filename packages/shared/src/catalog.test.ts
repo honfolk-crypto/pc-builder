@@ -78,6 +78,11 @@ function problems(p: Part<any>): string[] {
       need(s.cfm === undefined || num(s.cfm, 1, 300), 'cfm');
       need(s.led === undefined || ['ARGB', 'RGB'].includes(s.led), 'led');
       break;
+    case 'os':
+      need(['Windows', 'Linux'].includes(s.fam), 'fam');
+      need(typeof s.ed === 'string' && s.ed.length > 0, 'ed (edition)');
+      need(s.media === undefined || (Array.isArray(s.media) && s.media.every((m: unknown) => typeof m === 'string')), 'media');
+      break;
     case 'mon':
       need(num(s.in, 10, 100), 'in (size)');
       need(Array.isArray(s.res) && s.res.length === 2 && num(s.res[0], 320, 16000) && num(s.res[1], 200, 9000), 'res');

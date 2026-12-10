@@ -1,4 +1,4 @@
-export type Category = 'case' | 'mobo' | 'cpu' | 'cool' | 'ram' | 'gpu' | 'stor' | 'psu' | 'fan' | 'mon';
+export type Category = 'case' | 'mobo' | 'cpu' | 'cool' | 'ram' | 'gpu' | 'stor' | 'psu' | 'fan' | 'os' | 'mon';
 
 export const CATEGORIES: { key: Category; label: string }[] = [
   { key: 'case', label: 'Case' },
@@ -10,6 +10,7 @@ export const CATEGORIES: { key: Category; label: string }[] = [
   { key: 'stor', label: 'Storage' },
   { key: 'psu', label: 'Power Supply' },
   { key: 'fan', label: 'Case Fans' },
+  { key: 'os', label: 'Operating System' },
   { key: 'mon', label: 'Monitor' },
 ];
 
@@ -178,6 +179,16 @@ export interface FanSpecs {
   led?: 'ARGB' | 'RGB';
   /** How it connects, e.g. "4-pin PWM". */
   conn?: string;
+}
+
+/** Operating systems don't affect compatibility; these fields are for display and filtering. */
+export interface OsSpecs {
+  /** "Windows" or "Linux". */
+  fam: 'Windows' | 'Linux';
+  /** Edition, e.g. "Home", "Pro" or "Desktop LTS". */
+  ed: string;
+  /** How it is sold, e.g. ["Download", "USB"]. */
+  media?: string[];
 }
 
 /** Monitors don't affect compatibility; these fields are for display and filtering. */

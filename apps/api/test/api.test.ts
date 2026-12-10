@@ -88,6 +88,15 @@ describe('compatibility', () => {
     expect(res.problems).toEqual([]);
   });
 
+  it('lists operating systems, which never cause problems', async () => {
+    const list = json(await app.inject({ method: 'GET', url: '/api/parts?category=os' }));
+    const items = list.items ?? list;
+    expect(items.map((p: any) => p.category)).toContain('os');
+    expect(items.every((p: any) => p.category === 'os')).toBe(true);
+    const res = json(await check({ case: 'case-lian-li-lancool-216', os: 'os-microsoft-windows-11-home' }));
+    expect(res.problems).toEqual([]);
+  });
+
   it('accepts a good build and reports the radiator position', async () => {
     const res = await check({
       case: 'case-lian-li-lancool-216',
