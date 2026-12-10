@@ -4,6 +4,7 @@ import type { Part } from '@pcbuilder/shared';
 import { createPgDb, type Db } from './db';
 import { loadDotEnv } from './env';
 import { runMigrations } from './migrate';
+import { importPrices, readPriceCsv } from './prices';
 
 const dataDir = fileURLToPath(new URL('../../../packages/shared/data/', import.meta.url));
 const readJson = <T>(name: string): T => JSON.parse(readFileSync(dataDir + name, 'utf8')) as T;
@@ -23,16 +24,11 @@ export const RETAILERS: { name: string; website: string | null }[] = [
   { name: 'Technology Centre', website: null },
 ];
 
-interface SeedOffers {
-  partSlug: string;
-  asOf: string;
-  offers: { retailer: string; priceCents: number; stock: 'in' | 'out' | 'unknown'; shippingCents: number | null; url: string | null; note: string | null }[];
-}
-
-/** Insert or update the parts catalogue, retailers and the verified starter prices. Safe to run repeatedly. */
+/** Insert or update the parts catalogue, retailers and the prices in prices.csv. Safe to run repeatedly. */
 export async function seedDatabase(db: Db) {
   const parts = readJson<Part[]>('parts.json');
-  const offers = readJson<SeedOffers[]>('seed-offers.json');
+  const prices = readPriceCsv();
+  if (prices.errors.length) throw new Error('prices.csv has problems:\n' + prices.errors.join('\n'));
 
   await db.transaction(async (tx) => {
     for (const p of parts) {
@@ -51,22 +47,10 @@ export async function seedDatabase(db: Db) {
         r.website,
       ]);
     }
-    for (const group of offers) {
-      const part = (await tx.query<{ id: number }>('select id from parts where slug = $1', [group.partSlug]))[0];
-      if (!part) throw new Error(`Seed offers reference unknown part ${group.partSlug}`);
-      for (const o of group.offers) {
-        const retailer = (await tx.query<{ id: number }>('select id from retailers where slug = $1', [slugify(o.retailer)]))[0];
-        if (!retailer) throw new Error(`Seed offers reference unknown retailer ${o.retailer}`);
-        // Do not overwrite a price a feed has already refreshed.
-        await tx.query(
-          `insert into offers (part_id, retailer_id, price_cents, shipping_cents, stock, url, note, checked_at)
-           values ($1,$2,$3,$4,$5,$6,$7,$8) on conflict (part_id, retailer_id) do nothing`,
-          [part.id, retailer.id, o.priceCents, o.shippingCents, o.stock, o.url, o.note, group.asOf],
-        );
-      }
-    }
   });
-  return { parts: parts.length, retailers: RETAILERS.length, offerGroups: offers.length };
+  // Spreadsheet prices never overwrite a price that a feed or a later import already set.
+  await importPrices(db, prices.rows, { overwrite: false });
+  return { parts: parts.length, retailers: RETAILERS.length, prices: prices.rows.length };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

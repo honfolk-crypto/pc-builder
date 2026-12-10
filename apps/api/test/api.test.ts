@@ -67,25 +67,25 @@ describe('compatibility', () => {
   const check = (parts: Record<string, string | null>, radPos?: string) => app.inject({ method: 'POST', url: '/api/compat/check', payload: { parts, radPos } });
 
   it('flags a cooler that is too tall for the North', async () => {
-    const res = await check({ case: 'case-fractal-design-north', cool: 'cool-xl-dual-tower-air-cooler-175-mm' });
+    const res = await check({ case: 'case-fractal-design-north', cool: 'cool-noctua-nh-d15-g2' });
     expect(res.statusCode).toBe(200);
-    expect(json(res).problems[0].message).toMatch(/175 mm tall.*145 mm/);
+    expect(json(res).problems[0].message).toMatch(/168 mm tall.*145 mm/);
   });
 
   it('accepts a good build and reports the radiator position', async () => {
     const res = await check({
       case: 'case-lian-li-lancool-216',
-      mobo: 'mobo-atx-board-socket-a-ddr5',
-      cpu: 'cpu-8-core-105-w-socket-a',
-      cool: 'cool-360-mm-aio-liquid-cooler',
-      gpu: 'gpu-high-end-3-slot-gpu-320-mm',
+      mobo: 'mobo-msi-mag-b650-tomahawk-wifi',
+      cpu: 'cpu-amd-ryzen-7-7800x3d',
+      cool: 'cool-arctic-liquid-freezer-iii-360',
+      gpu: 'gpu-sapphire-pulse-radeon-rx-9070-xt',
     });
     expect(json(res)).toMatchObject({ problems: [], radiatorPosition: 'front' });
   });
 
   it('rejects unknown parts and parts in the wrong slot', async () => {
     expect((await check({ case: 'case-nope' })).statusCode).toBe(400);
-    expect((await check({ case: 'cpu-8-core-105-w-socket-a' })).statusCode).toBe(400);
+    expect((await check({ case: 'cpu-amd-ryzen-7-7800x3d' })).statusCode).toBe(400);
   });
 });
 
@@ -93,7 +93,7 @@ describe('accounts and saved builds', () => {
   const build = (extra: object = {}) => ({
     name: 'My build',
     data: {
-      parts: { case: 'case-lian-li-lancool-216', mobo: 'mobo-atx-board-socket-a-ddr5' },
+      parts: { case: 'case-lian-li-lancool-216', mobo: 'mobo-msi-mag-b650-tomahawk-wifi' },
       radPos: null,
       fans: { front: { size: 120, dir: 'in', slots: [{ on: true, color: 'Black', rgb: 'none', glow: '#00e5ff' }] } },
       ...extra,

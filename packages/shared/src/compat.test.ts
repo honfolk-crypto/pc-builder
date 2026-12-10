@@ -9,26 +9,21 @@ const by = (slug: string) => {
   if (!p) throw new Error('missing part ' + slug);
   return p;
 };
-const named = (cat: string, name: string) => {
-  const p = parts.find((x) => x.category === cat && x.name === name);
-  if (!p) throw new Error('missing part ' + name);
-  return p;
-};
 
 const lancool = by('case-lian-li-lancool-216');
 const north = by('case-fractal-design-north');
 const nr200p = by('case-cooler-master-nr200p');
 const o11 = by('case-lian-li-o11-dynamic-evo');
-const atx = named('mobo', 'ATX board · Socket A · DDR5');
-const itx = named('mobo', 'Mini-ITX board · Socket A · DDR5');
-const cpu = named('cpu', '8-core · 105 W · Socket A');
-const gpu320 = named('gpu', 'High-end 3-slot GPU · 320 mm');
-const aio360 = named('cool', '360 mm AIO liquid cooler');
-const aio240 = named('cool', '240 mm AIO liquid cooler');
-const air175 = named('cool', 'XL dual-tower air cooler · 175 mm');
-const psuAtx = named('psu', '850W ATX · 160 mm');
-const psuSfx = named('psu', '750W SFX · 100 mm');
-const ram = named('ram', '32GB (2×16) · DDR5 · white RGB');
+const atx = by('mobo-msi-mag-b650-tomahawk-wifi');
+const itx = by('mobo-asus-rog-strix-b650e-i-gaming-wifi');
+const cpu = by('cpu-amd-ryzen-7-7800x3d');
+const gpu320 = by('gpu-sapphire-pulse-radeon-rx-9070-xt');
+const aio360 = by('cool-arctic-liquid-freezer-iii-360');
+const aio240 = by('cool-arctic-liquid-freezer-iii-240');
+const air168 = by('cool-noctua-nh-d15-g2');
+const psuAtx = by('psu-corsair-rm850e');
+const psuSfx = by('psu-corsair-sf750');
+const ram = by('ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6000-white');
 
 describe('checkCompat', () => {
   it('accepts a sensible build', () => {
@@ -40,8 +35,8 @@ describe('checkCompat', () => {
     expect(checkCompat({ case: nr200p, mobo: itx })).toEqual([]);
   });
   it('flags a cooler taller than the case allows', () => {
-    const p = checkCompat({ case: north, cool: air175 });
-    expect(p[0]?.message).toMatch(/175 mm tall.*145 mm/);
+    const p = checkCompat({ case: north, cool: air168 });
+    expect(p[0]?.message).toMatch(/168 mm tall.*145 mm/);
   });
   it('lowers the GPU limit with a 360 mm front radiator in the North', () => {
     const b = { case: north, mobo: atx, cpu, cool: aio360, gpu: gpu320 };
@@ -59,9 +54,9 @@ describe('checkCompat', () => {
     expect(checkCompat({ case: lancool, psu: psuSfx }).filter((x) => x.categories.includes('case'))).toEqual([]);
   });
   it('checks socket and memory type', () => {
-    const socketB = named('cpu', '6-core · 125 W · Socket B');
-    expect(checkCompat({ mobo: atx, cpu: socketB })[0]?.message).toMatch(/Socket B.*Socket A/);
-    const ddr4 = named('ram', '32GB (2×16) · DDR4');
+    const intel = by('cpu-intel-core-i5-14400f');
+    expect(checkCompat({ mobo: atx, cpu: intel })[0]?.message).toMatch(/LGA1700.*AM5/);
+    const ddr4 = by('ram-corsair-vengeance-lpx-32gb-2-16gb-ddr4-3200');
     expect(checkCompat({ mobo: atx, ram: ddr4 })[0]?.message).toMatch(/DDR4.*DDR5/);
   });
 });

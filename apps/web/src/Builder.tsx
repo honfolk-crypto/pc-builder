@@ -16,6 +16,17 @@ import { initialState, reducer, toBuildData, toResolved, type Parts } from './st
 
 type Dialog = null | { kind: 'pick'; cat: Category } | { kind: 'auth' } | { kind: 'builds' };
 
+/** Parts used by "Load sample build": a typical mid-range gaming PC. */
+const SAMPLE_BUILD: Partial<Record<Category, string>> = {
+  mobo: 'mobo-msi-mag-b650-tomahawk-wifi',
+  cpu: 'cpu-amd-ryzen-7-7800x3d',
+  cool: 'cool-arctic-liquid-freezer-iii-360',
+  ram: 'ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl30',
+  gpu: 'gpu-sapphire-pulse-radeon-rx-9070-xt',
+  stor: 'stor-samsung-990-pro-2tb',
+  psu: 'psu-corsair-rm850e',
+};
+
 export function Builder() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -71,7 +82,10 @@ export function Builder() {
     parts.case = want.find((p) => p.slug === 'case-lian-li-lancool-216') ?? want[0] ?? null;
     for (const cat of ['mobo', 'cpu', 'cool', 'ram', 'gpu', 'stor', 'psu'] as Category[]) {
       const all = await getCategory(cat);
-      parts[cat] = all.find((p) => !checkCompat(toResolved({ ...parts, [cat]: p }, null)).some((x) => x.categories.includes(cat))) ?? null;
+      const fits = (p: PartDto) => !checkCompat(toResolved({ ...parts, [cat]: p }, null)).some((x) => x.categories.includes(cat));
+      // Prefer a typical mid-range pick; fall back to the first part that fits if it is missing.
+      const preferred = all.find((p) => p.slug === SAMPLE_BUILD[cat]);
+      parts[cat] = (preferred && fits(preferred) ? preferred : all.find(fits)) ?? null;
     }
     dispatch({ type: 'load', parts, radPos: null });
     setSaved(null);

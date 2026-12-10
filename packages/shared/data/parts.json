@@ -1116,241 +1116,381 @@
  },
  {
   "category": "mobo",
-  "slug": "mobo-e-atx-board-socket-a-ddr5",
-  "name": "E-ATX board · Socket A · DDR5",
-  "brand": "Generic",
+  "slug": "mobo-msi-mag-b650-tomahawk-wifi",
+  "name": "MAG B650 Tomahawk WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": 29900,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b650-aorus-elite-ax",
+  "name": "B650 Aorus Elite AX",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": 28900,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-x870e-e-gaming-wifi",
+  "name": "ROG Strix X870E-E Gaming WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": 74900,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-meg-x870e-godlike",
+  "name": "MEG X870E Godlike",
+  "brand": "MSI",
   "type": "E-ATX",
-  "samplePriceCents": 52000,
+  "samplePriceCents": 179900,
   "specs": {
    "ff": "EATX",
-   "sk": "Socket A",
-   "mem": "DDR5",
-   "ram": 8
-  }
- },
- {
-  "category": "mobo",
-  "slug": "mobo-atx-board-socket-a-ddr5",
-  "name": "ATX board · Socket A · DDR5",
-  "brand": "Generic",
-  "type": "ATX",
-  "samplePriceCents": 20000,
-  "specs": {
-   "ff": "ATX",
-   "sk": "Socket A",
+   "sk": "AM5",
    "mem": "DDR5",
    "ram": 4
   }
  },
  {
   "category": "mobo",
-  "slug": "mobo-atx-board-socket-b-ddr4",
-  "name": "ATX board · Socket B · DDR4",
-  "brand": "Generic",
-  "type": "ATX",
-  "samplePriceCents": 15000,
-  "specs": {
-   "ff": "ATX",
-   "sk": "Socket B",
-   "mem": "DDR4",
-   "ram": 4
-  }
- },
- {
-  "category": "mobo",
-  "slug": "mobo-matx-board-socket-a-ddr5",
-  "name": "mATX board · Socket A · DDR5",
-  "brand": "Generic",
+  "slug": "mobo-asus-tuf-gaming-b650m-plus-wifi",
+  "name": "TUF Gaming B650M-Plus WiFi",
+  "brand": "ASUS",
   "type": "mATX",
-  "samplePriceCents": 12000,
+  "samplePriceCents": 26900,
   "specs": {
    "ff": "mATX",
-   "sk": "Socket A",
+   "sk": "AM5",
    "mem": "DDR5",
    "ram": 4
   }
  },
  {
   "category": "mobo",
-  "slug": "mobo-matx-board-socket-b-ddr4",
-  "name": "mATX board · Socket B · DDR4",
-  "brand": "Generic",
-  "type": "mATX",
-  "samplePriceCents": 9500,
-  "specs": {
-   "ff": "mATX",
-   "sk": "Socket B",
-   "mem": "DDR4",
-   "ram": 4
-  }
- },
- {
-  "category": "mobo",
-  "slug": "mobo-mini-itx-board-socket-a-ddr5",
-  "name": "Mini-ITX board · Socket A · DDR5",
-  "brand": "Generic",
+  "slug": "mobo-asus-rog-strix-b650e-i-gaming-wifi",
+  "name": "ROG Strix B650E-I Gaming WiFi",
+  "brand": "ASUS",
   "type": "Mini-ITX",
-  "samplePriceCents": 16000,
+  "samplePriceCents": 49900,
   "specs": {
    "ff": "ITX",
-   "sk": "Socket A",
+   "sk": "AM5",
    "mem": "DDR5",
    "ram": 2
   }
  },
  {
   "category": "mobo",
-  "slug": "mobo-mini-itx-board-socket-b-ddr4",
-  "name": "Mini-ITX board · Socket B · DDR4",
-  "brand": "Generic",
+  "slug": "mobo-msi-mag-b550-tomahawk",
+  "name": "MAG B550 Tomahawk",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": 21900,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b760m-ds3h-ddr4",
+  "name": "B760M DS3H DDR4",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": 15900,
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR4",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-z790-a-wifi",
+  "name": "PRO Z790-A WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": 34900,
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-z890-tomahawk-wifi",
+  "name": "MAG Z890 Tomahawk WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": 49900,
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-z890-i-gaming-wifi",
+  "name": "ROG Strix Z890-I Gaming WiFi",
+  "brand": "ASUS",
   "type": "Mini-ITX",
-  "samplePriceCents": 13000,
+  "samplePriceCents": 69900,
   "specs": {
    "ff": "ITX",
-   "sk": "Socket B",
-   "mem": "DDR4",
+   "sk": "LGA1851",
+   "mem": "DDR5",
    "ram": 2
   }
  },
  {
   "category": "cpu",
-  "slug": "cpu-6-core-65-w-socket-a",
-  "name": "6-core · 65 W · Socket A",
-  "brand": "Generic",
+  "slug": "cpu-amd-ryzen-5-7600",
+  "name": "Ryzen 5 7600",
+  "brand": "AMD",
   "type": "6-core",
-  "samplePriceCents": 15000,
+  "samplePriceCents": 28900,
   "specs": {
    "tdp": 65,
-   "sk": "Socket A"
+   "sk": "AM5"
   }
  },
  {
   "category": "cpu",
-  "slug": "cpu-8-core-105-w-socket-a",
-  "name": "8-core · 105 W · Socket A",
-  "brand": "Generic",
-  "type": "8-core",
-  "samplePriceCents": 26000,
+  "slug": "cpu-amd-ryzen-5-9600x",
+  "name": "Ryzen 5 9600X",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": 34900,
   "specs": {
-   "tdp": 105,
-   "sk": "Socket A"
+   "tdp": 65,
+   "sk": "AM5"
   }
  },
  {
   "category": "cpu",
-  "slug": "cpu-16-core-170-w-socket-a",
-  "name": "16-core · 170 W · Socket A",
-  "brand": "Generic",
+  "slug": "cpu-amd-ryzen-7-7800x3d",
+  "name": "Ryzen 7 7800X3D",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": 59900,
+  "specs": {
+   "tdp": 120,
+   "sk": "AM5"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-9800x3d",
+  "name": "Ryzen 7 9800X3D",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": 79900,
+  "specs": {
+   "tdp": 120,
+   "sk": "AM5"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-9950x",
+  "name": "Ryzen 9 9950X",
+  "brand": "AMD",
   "type": "16-core",
-  "samplePriceCents": 52000,
+  "samplePriceCents": 99900,
   "specs": {
    "tdp": 170,
-   "sk": "Socket A"
+   "sk": "AM5"
   }
  },
  {
   "category": "cpu",
-  "slug": "cpu-6-core-125-w-socket-b",
-  "name": "6-core · 125 W · Socket B",
-  "brand": "Generic",
+  "slug": "cpu-amd-ryzen-5-5600",
+  "name": "Ryzen 5 5600",
+  "brand": "AMD",
   "type": "6-core",
-  "samplePriceCents": 18000,
+  "samplePriceCents": 15900,
   "specs": {
-   "tdp": 125,
-   "sk": "Socket B"
+   "tdp": 65,
+   "sk": "AM4"
   }
  },
  {
   "category": "cpu",
-  "slug": "cpu-16-core-250-w-socket-b",
-  "name": "16-core · 250 W · Socket B",
-  "brand": "Generic",
-  "type": "16-core",
-  "samplePriceCents": 56000,
+  "slug": "cpu-amd-ryzen-7-5700x3d",
+  "name": "Ryzen 7 5700X3D",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": 32900,
+  "specs": {
+   "tdp": 105,
+   "sk": "AM4"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-14400f",
+  "name": "Core i5-14400F",
+  "brand": "Intel",
+  "type": "10-core",
+  "samplePriceCents": 26900,
+  "specs": {
+   "tdp": 148,
+   "sk": "LGA1700"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i7-14700k",
+  "name": "Core i7-14700K",
+  "brand": "Intel",
+  "type": "20-core",
+  "samplePriceCents": 59900,
+  "specs": {
+   "tdp": 253,
+   "sk": "LGA1700"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-5-245k",
+  "name": "Core Ultra 5 245K",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": 44900,
+  "specs": {
+   "tdp": 159,
+   "sk": "LGA1851"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-7-265k",
+  "name": "Core Ultra 7 265K",
+  "brand": "Intel",
+  "type": "20-core",
+  "samplePriceCents": 59900,
   "specs": {
    "tdp": 250,
-   "sk": "Socket B"
+   "sk": "LGA1851"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-9-285k",
+  "name": "Core Ultra 9 285K",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": 89900,
+  "specs": {
+   "tdp": 250,
+   "sk": "LGA1851"
   }
  },
  {
   "category": "cool",
-  "slug": "cool-low-profile-air-cooler-47-mm",
-  "name": "Low-profile air cooler · 47 mm",
-  "brand": "Generic",
+  "slug": "cool-noctua-nh-l9a-am5",
+  "name": "NH-L9a-AM5",
+  "brand": "Noctua",
   "type": "Air",
-  "samplePriceCents": 2500,
+  "samplePriceCents": 7900,
   "specs": {
-   "h": 47,
+   "h": 37,
    "tdp": 65
   }
  },
  {
   "category": "cool",
-  "slug": "cool-compact-tower-air-cooler-130-mm",
-  "name": "Compact tower air cooler · 130 mm",
-  "brand": "Generic",
+  "slug": "cool-be-quiet-pure-rock-2",
+  "name": "Pure Rock 2",
+  "brand": "be quiet!",
   "type": "Air",
-  "samplePriceCents": 4500,
-  "specs": {
-   "h": 130,
-   "tdp": 150
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-mid-tower-air-cooler-155-mm",
-  "name": "Mid tower air cooler · 155 mm",
-  "brand": "Generic",
-  "type": "Air",
-  "samplePriceCents": 7000,
+  "samplePriceCents": 6900,
   "specs": {
    "h": 155,
-   "tdp": 200
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-dual-tower-air-cooler-165-mm",
-  "name": "Dual-tower air cooler · 165 mm",
-  "brand": "Generic",
-  "type": "Air",
-  "samplePriceCents": 10000,
-  "specs": {
-   "h": 165,
-   "tdp": 250
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-xl-dual-tower-air-cooler-175-mm",
-  "name": "XL dual-tower air cooler · 175 mm",
-  "brand": "Generic",
-  "type": "Air",
-  "samplePriceCents": 11000,
-  "specs": {
-   "h": 175,
-   "tdp": 250
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-120-mm-aio-liquid-cooler",
-  "name": "120 mm AIO liquid cooler",
-  "brand": "Generic",
-  "type": "AIO",
-  "samplePriceCents": 8000,
-  "specs": {
-   "r": 120,
    "tdp": 150
   }
  },
  {
   "category": "cool",
-  "slug": "cool-240-mm-aio-liquid-cooler",
-  "name": "240 mm AIO liquid cooler",
-  "brand": "Generic",
+  "slug": "cool-thermalright-phantom-spirit-120-se",
+  "name": "Phantom Spirit 120 SE",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": 6500,
+  "specs": {
+   "h": 154,
+   "tdp": 220
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-120-se",
+  "name": "Peerless Assassin 120 SE",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": 5900,
+  "specs": {
+   "h": 155,
+   "tdp": 220
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak620",
+  "name": "AK620",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": 10900,
+  "specs": {
+   "h": 160,
+   "tdp": 260
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-d15-g2",
+  "name": "NH-D15 G2",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": 24900,
+  "specs": {
+   "h": 168,
+   "tdp": 260
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-240",
+  "name": "Liquid Freezer III 240",
+  "brand": "Arctic",
   "type": "AIO",
-  "samplePriceCents": 11000,
+  "samplePriceCents": 13900,
   "specs": {
    "r": 240,
    "tdp": 250
@@ -1358,11 +1498,11 @@
  },
  {
   "category": "cool",
-  "slug": "cool-280-mm-aio-liquid-cooler",
-  "name": "280 mm AIO liquid cooler",
-  "brand": "Generic",
+  "slug": "cool-arctic-liquid-freezer-iii-280",
+  "name": "Liquid Freezer III 280",
+  "brand": "Arctic",
   "type": "AIO",
-  "samplePriceCents": 13000,
+  "samplePriceCents": 15900,
   "specs": {
    "r": 280,
    "tdp": 270
@@ -1370,11 +1510,23 @@
  },
  {
   "category": "cool",
-  "slug": "cool-360-mm-aio-liquid-cooler",
-  "name": "360 mm AIO liquid cooler",
-  "brand": "Generic",
+  "slug": "cool-arctic-liquid-freezer-iii-360",
+  "name": "Liquid Freezer III 360",
+  "brand": "Arctic",
   "type": "AIO",
-  "samplePriceCents": 15000,
+  "samplePriceCents": 17900,
+  "specs": {
+   "r": 360,
+   "tdp": 300
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-360",
+  "name": "Kraken 360",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": 32900,
   "specs": {
    "r": 360,
    "tdp": 300
@@ -1382,26 +1534,86 @@
  },
  {
   "category": "ram",
-  "slug": "ram-16gb-2-8-ddr5",
-  "name": "16GB (2×8) · DDR5",
-  "brand": "Generic",
-  "type": "DDR5",
-  "samplePriceCents": 4500,
+  "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
+  "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
+  "brand": "Kingston",
+  "type": "DDR4",
+  "samplePriceCents": 5900,
   "specs": {
    "gb": 16,
    "k": 2,
-   "c": "#23262e",
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4"
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-lpx-32gb-2-16gb-ddr4-3200",
+  "name": "Vengeance LPX 32GB (2×16GB) DDR4-3200",
+  "brand": "Corsair",
+  "type": "DDR4",
+  "samplePriceCents": 9900,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4"
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Vengeance 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": 15900,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
    "rgb": 0,
    "mem": "DDR5"
   }
  },
  {
   "category": "ram",
-  "slug": "ram-32gb-2-16-ddr5-white-rgb",
-  "name": "32GB (2×16) · DDR5 · white RGB",
-  "brand": "Generic",
+  "slug": "ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Flare X5 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "G.Skill",
   "type": "DDR5",
-  "samplePriceCents": 9500,
+  "samplePriceCents": 15500,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5"
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Trident Z5 RGB 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": 18900,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5"
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6000-white",
+  "name": "Vengeance RGB 32GB (2×16GB) DDR5-6000 White",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": 19900,
   "specs": {
    "gb": 32,
    "k": 2,
@@ -1412,134 +1624,117 @@
  },
  {
   "category": "ram",
-  "slug": "ram-64gb-4-16-ddr5-rgb",
-  "name": "64GB (4×16) · DDR5 · RGB",
-  "brand": "Generic",
+  "slug": "ram-kingston-fury-beast-64gb-2-32gb-ddr5-6000",
+  "name": "Fury Beast 64GB (2×32GB) DDR5-6000",
+  "brand": "Kingston",
   "type": "DDR5",
-  "samplePriceCents": 19000,
-  "specs": {
-   "gb": 64,
-   "k": 4,
-   "c": "#23262e",
-   "rgb": 1,
-   "mem": "DDR5"
-  }
- },
- {
-  "category": "ram",
-  "slug": "ram-32gb-2-16-ddr4",
-  "name": "32GB (2×16) · DDR4",
-  "brand": "Generic",
-  "type": "DDR4",
-  "samplePriceCents": 6000,
-  "specs": {
-   "gb": 32,
-   "k": 2,
-   "c": "#aab0bd",
-   "rgb": 0,
-   "mem": "DDR4"
-  }
- },
- {
-  "category": "ram",
-  "slug": "ram-64gb-2-32-ddr5",
-  "name": "64GB (2×32) · DDR5",
-  "brand": "Generic",
-  "type": "DDR5",
-  "samplePriceCents": 18000,
+  "samplePriceCents": 29900,
   "specs": {
    "gb": 64,
    "k": 2,
-   "c": "#23262e",
+   "c": "#1b1d22",
    "rgb": 0,
    "mem": "DDR5"
   }
  },
  {
   "category": "gpu",
-  "slug": "gpu-compact-2-slot-gpu-200-mm",
-  "name": "Compact 2-slot GPU · 200 mm",
-  "brand": "Generic",
-  "type": "Entry",
-  "samplePriceCents": 25000,
-  "specs": {
-   "l": 200,
-   "tdp": 120,
-   "c": "#2b2f3a"
-  }
- },
- {
-  "category": "gpu",
-  "slug": "gpu-mid-range-2-5-slot-gpu-280-mm",
-  "name": "Mid-range 2.5-slot GPU · 280 mm",
-  "brand": "Generic",
+  "slug": "gpu-msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus",
+  "name": "GeForce RTX 5060 Ti 16G Ventus 2X OC Plus",
+  "brand": "MSI",
   "type": "Mid",
-  "samplePriceCents": 45000,
+  "samplePriceCents": 74900,
   "specs": {
-   "l": 280,
-   "tdp": 200,
+   "l": 227,
+   "tdp": 180,
    "c": "#2b2f3a"
   }
  },
  {
   "category": "gpu",
-  "slug": "gpu-high-end-3-slot-gpu-320-mm",
-  "name": "High-end 3-slot GPU · 320 mm",
-  "brand": "Generic",
-  "type": "High",
-  "samplePriceCents": 70000,
+  "slug": "gpu-nvidia-geforce-rtx-5070-founders-edition",
+  "name": "GeForce RTX 5070 Founders Edition",
+  "brand": "NVIDIA",
+  "type": "Mid",
+  "samplePriceCents": 94900,
   "specs": {
-   "l": 320,
+   "l": 242,
+   "tdp": 250,
+   "c": "#3a3d45"
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-tuf-gaming-geforce-rtx-5070-ti",
+  "name": "TUF Gaming GeForce RTX 5070 Ti",
+  "brand": "ASUS",
+  "type": "High",
+  "samplePriceCents": 139900,
+  "specs": {
+   "l": 329,
    "tdp": 300,
    "c": "#2b2f3a"
   }
  },
  {
   "category": "gpu",
-  "slug": "gpu-high-end-3-slot-gpu-white-350-mm",
-  "name": "High-end 3-slot GPU, white · 350 mm",
-  "brand": "Generic",
+  "slug": "gpu-sapphire-pulse-radeon-rx-9070-xt",
+  "name": "Pulse Radeon RX 9070 XT",
+  "brand": "Sapphire",
   "type": "High",
-  "samplePriceCents": 90000,
+  "samplePriceCents": 119900,
   "specs": {
-   "l": 350,
-   "tdp": 320,
-   "c": "#e5e8ef"
+   "l": 320,
+   "tdp": 304,
+   "c": "#1d1f26"
   }
  },
  {
   "category": "gpu",
-  "slug": "gpu-flagship-3-5-slot-gpu-380-mm",
-  "name": "Flagship 3.5-slot GPU · 380 mm",
-  "brand": "Generic",
-  "type": "Flagship",
-  "samplePriceCents": 160000,
+  "slug": "gpu-nvidia-geforce-rtx-5080-founders-edition",
+  "name": "GeForce RTX 5080 Founders Edition",
+  "brand": "NVIDIA",
+  "type": "High",
+  "samplePriceCents": 189900,
   "specs": {
-   "l": 380,
-   "tdp": 450,
-   "c": "#171a22"
+   "l": 304,
+   "tdp": 360,
+   "c": "#3a3d45"
   }
  },
  {
   "category": "gpu",
-  "slug": "gpu-oversized-flagship-gpu-410-mm",
-  "name": "Oversized flagship GPU · 410 mm",
-  "brand": "Generic",
+  "slug": "gpu-nvidia-geforce-rtx-5090-founders-edition",
+  "name": "GeForce RTX 5090 Founders Edition",
+  "brand": "NVIDIA",
   "type": "Flagship",
-  "samplePriceCents": 190000,
+  "samplePriceCents": 403900,
   "specs": {
-   "l": 410,
-   "tdp": 450,
+   "l": 304,
+   "tdp": 575,
+   "c": "#3a3d45"
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-rog-astral-geforce-rtx-5090",
+  "name": "ROG Astral GeForce RTX 5090",
+  "brand": "ASUS",
+  "type": "Flagship",
+  "samplePriceCents": 549900,
+  "specs": {
+   "l": 358,
+   "tdp": 600,
    "c": "#171a22"
   }
  },
  {
   "category": "stor",
-  "slug": "stor-1tb-nvme-m-2",
-  "name": "1TB NVMe M.2",
-  "brand": "Generic",
+  "slug": "stor-samsung-990-evo-plus-1tb",
+  "name": "990 EVO Plus 1TB",
+  "brand": "Samsung",
   "type": "NVMe",
-  "samplePriceCents": 7000,
+  "samplePriceCents": 12900,
   "specs": {
    "cap": "1TB",
    "m": 1
@@ -1547,11 +1742,23 @@
  },
  {
   "category": "stor",
-  "slug": "stor-2tb-nvme-m-2",
-  "name": "2TB NVMe M.2",
-  "brand": "Generic",
+  "slug": "stor-wd-black-sn850x-1tb",
+  "name": "Black SN850X 1TB",
+  "brand": "WD",
   "type": "NVMe",
-  "samplePriceCents": 13000,
+  "samplePriceCents": 13900,
+  "specs": {
+   "cap": "1TB",
+   "m": 1
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-990-pro-2tb",
+  "name": "990 Pro 2TB",
+  "brand": "Samsung",
+  "type": "NVMe",
+  "samplePriceCents": 27900,
   "specs": {
    "cap": "2TB",
    "m": 1
@@ -1559,11 +1766,23 @@
  },
  {
   "category": "stor",
-  "slug": "stor-1tb-sata-ssd",
-  "name": "1TB SATA SSD",
-  "brand": "Generic",
+  "slug": "stor-crucial-p3-plus-2tb",
+  "name": "P3 Plus 2TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": 17900,
+  "specs": {
+   "cap": "2TB",
+   "m": 1
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-870-evo-1tb",
+  "name": "870 EVO 1TB",
+  "brand": "Samsung",
   "type": "SATA SSD",
-  "samplePriceCents": 6500,
+  "samplePriceCents": 13900,
   "specs": {
    "cap": "1TB",
    "m": 0
@@ -1571,11 +1790,11 @@
  },
  {
   "category": "stor",
-  "slug": "stor-4tb-hdd",
-  "name": "4TB HDD",
-  "brand": "Generic",
+  "slug": "stor-seagate-barracuda-4tb",
+  "name": "BarraCuda 4TB",
+  "brand": "Seagate",
   "type": "HDD",
-  "samplePriceCents": 9000,
+  "samplePriceCents": 13900,
   "specs": {
    "cap": "4TB",
    "m": 0
@@ -1583,76 +1802,63 @@
  },
  {
   "category": "psu",
-  "slug": "psu-550w-atx-140-mm",
-  "name": "550W ATX · 140 mm",
-  "brand": "Generic",
+  "slug": "psu-seasonic-focus-gx-750",
+  "name": "Focus GX-750",
+  "brand": "Seasonic",
   "type": "ATX",
-  "samplePriceCents": 6000,
+  "samplePriceCents": 16900,
   "specs": {
    "ff": "ATX",
-   "w": 550,
+   "w": 750,
    "len": 140
   }
  },
  {
   "category": "psu",
-  "slug": "psu-750w-atx-160-mm",
-  "name": "750W ATX · 160 mm",
-  "brand": "Generic",
+  "slug": "psu-corsair-rm850e",
+  "name": "RM850e",
+  "brand": "Corsair",
   "type": "ATX",
-  "samplePriceCents": 10000,
-  "specs": {
-   "ff": "ATX",
-   "w": 750,
-   "len": 160
-  }
- },
- {
-  "category": "psu",
-  "slug": "psu-850w-atx-160-mm",
-  "name": "850W ATX · 160 mm",
-  "brand": "Generic",
-  "type": "ATX",
-  "samplePriceCents": 13000,
+  "samplePriceCents": 16900,
   "specs": {
    "ff": "ATX",
    "w": 850,
-   "len": 160
+   "len": 140
   }
  },
  {
   "category": "psu",
-  "slug": "psu-1000w-atx-180-mm",
-  "name": "1000W ATX · 180 mm",
-  "brand": "Generic",
+  "slug": "psu-seasonic-focus-gx-850",
+  "name": "Focus GX-850",
+  "brand": "Seasonic",
   "type": "ATX",
-  "samplePriceCents": 18000,
+  "samplePriceCents": 19900,
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 140
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-seasonic-focus-gx-1000",
+  "name": "Focus GX-1000",
+  "brand": "Seasonic",
+  "type": "ATX",
+  "samplePriceCents": 26900,
   "specs": {
    "ff": "ATX",
    "w": 1000,
-   "len": 180
+   "len": 140
   }
  },
  {
   "category": "psu",
-  "slug": "psu-1200w-atx-220-mm",
-  "name": "1200W ATX · 220 mm",
-  "brand": "Generic",
-  "type": "ATX",
-  "samplePriceCents": 25000,
-  "specs": {
-   "ff": "ATX",
-   "w": 1200,
-   "len": 220
-  }
- },
- {
-  "category": "psu",
-  "slug": "psu-750w-sfx-100-mm",
-  "name": "750W SFX · 100 mm",
-  "brand": "Generic",
+  "slug": "psu-corsair-sf750",
+  "name": "SF750",
+  "brand": "Corsair",
   "type": "SFX",
-  "samplePriceCents": 13000,
+  "samplePriceCents": 26900,
   "specs": {
    "ff": "SFX",
    "w": 750,
@@ -1661,15 +1867,15 @@
  },
  {
   "category": "psu",
-  "slug": "psu-850w-sfx-l-125-mm",
-  "name": "850W SFX-L · 125 mm",
-  "brand": "Generic",
-  "type": "SFX-L",
-  "samplePriceCents": 17000,
+  "slug": "psu-lian-li-sp850",
+  "name": "SP850",
+  "brand": "Lian Li",
+  "type": "SFX",
+  "samplePriceCents": 22900,
   "specs": {
-   "ff": "SFX-L",
+   "ff": "SFX",
    "w": 850,
-   "len": 125
+   "len": 100
   }
  }
 ]
