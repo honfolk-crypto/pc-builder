@@ -14611,6 +14611,111 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a12x15-pwm",
+  "name": "NF-A12x15 PWM",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nf-a12x15-pwm/specifications",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 15,
+   "rpm": 1850,
+   "cfm": 55.44,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a15-pwm",
+  "name": "NF-A15 PWM",
+  "brand": "Noctua",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nf-a15-pwm/specifications",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "rpm": 1200,
+   "cfm": 67.98,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-max",
+  "name": "P12 Max",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00280A",
+  "makerUrl": "https://www.arctic.de/media/3e/53/14/1715586303/Spec_Sheet_P12_Max_Black+White_EN.pdf",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 3300,
+   "cfm": 81.04,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-max-5-pack",
+  "name": "P12 Max (5 pack)",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00289A",
+  "makerUrl": "https://www.arctic.de/media/3e/53/14/1715586303/Spec_Sheet_P12_Max_Black+White_EN.pdf",
+  "specs": {
+   "size": 120,
+   "n": 5,
+   "t": 25,
+   "rpm": 3300,
+   "cfm": 81.04,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-140mm-pwm-high-speed",
+  "name": "Pure Wings 3 140mm PWM high-speed",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL109",
+  "makerUrl": "https://www.bequiet.com/en-eur/products/pure-wings-3-140mm-pwm-high-speed",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "rpm": 1800,
+   "cfm": 72.2,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-inf-120-3-pack",
+  "name": "UNI FAN SL-INF 120 (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-SLIN120-3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-infinity/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 61.3,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (included)"
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",
