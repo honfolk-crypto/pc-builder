@@ -12604,6 +12604,63 @@
   }
  },
  {
+  "category": "ram",
+  "slug": "ram-corsair-dominator-platinum-rgb-64gb-2-32gb-ddr5-6400-cl32",
+  "name": "Dominator Platinum RGB 64GB (2×32GB) DDR5-6400 CL32",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CMT64GX5M2B6400C32",
+  "makerUrl": "https://www.corsair.com/eu/en/p/memory/cmt64gx5m2b6400c32/dominator-platinum-rgb-64gb-2x32gb-ddr5-dram-6400mhz-c32-memory-kit-black-cmt64gx5m2b6400c32",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6400,
+   "cas": 32
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6000-cl28-white",
+  "name": "Trident Z5 RGB 32GB (2×16GB) DDR5-6000 CL28 White",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J2836G16GX2-TZ5RW",
+  "makerUrl": "https://www.gskill.com/specification/165/374/1735194360/F5-6000J2836G16GX2-TZ5RW-Specification",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#e6e8ee",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 28
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-ripjaws-m5-rgb-32gb-2-16gb-ddr5-6000-cl28-white",
+  "name": "Ripjaws M5 RGB 32GB (2×16GB) DDR5-6000 CL28 White",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J2836G16GX2-RM5RW",
+  "makerUrl": "https://www.gskill.com/product/165/421/1735193644/F5-6000J2836G16GX2-RM5RW",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#e6e8ee",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 28
+  }
+ },
+ {
   "category": "gpu",
   "slug": "gpu-msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus",
   "name": "GeForce RTX 5060 Ti 16G Ventus 2X OC Plus",
