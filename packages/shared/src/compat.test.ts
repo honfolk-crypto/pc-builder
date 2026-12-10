@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyRadiatorFans, buildFanState, buildNotes, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
+import { applyRadiatorFans, buildFanState, buildNotes, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -133,5 +133,11 @@ describe('BIOS update notes', () => {
   it('estimates power draw from the CPU and video card', () => {
     expect(estimatedWattage({ cpu, gpu: gpu320 })).toBe(120 + 304 + 120);
     expect(estimatedWattage({})).toBe(120);
+  });
+});
+
+describe('radiator fan sizes', () => {
+  it('uses 140 mm fans for 140, 280 and 420 mm radiators', () => {
+    expect([120, 140, 240, 280, 360, 420].map((r) => [radBase(r), radFans(r)])).toEqual([[120, 1], [140, 1], [120, 2], [140, 2], [120, 3], [140, 3]]);
   });
 });

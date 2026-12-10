@@ -111,7 +111,7 @@ describe('ingestRetailer', () => {
       payload: { retailer: 'umart', retailerSku: 'UM-200', partSlug: 'case-nzxt-h5-flow-2024' },
     });
     expect(res.statusCode).toBe(200);
-    const best = JSON.parse((await app.inject('/api/parts?category=case&q=h5')).body).items[0].best;
+    const best = JSON.parse((await app.inject('/api/parts?category=case&q=h5%20flow')).body).items[0].best;
     expect(best).toMatchObject({ priceCents: 12000, retailer: 'Umart' });
     const left = JSON.parse((await app.inject({ url: '/api/admin/unmatched', headers: { 'x-admin-key': ADMIN_KEY } })).body).unmatched;
     expect(left).toHaveLength(0);

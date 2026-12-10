@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Db } from '../src/db';
@@ -14,6 +15,7 @@ afterAll(async () => {
 });
 
 const json = (res: { body: string }) => JSON.parse(res.body);
+const catalogue: { category: string }[] = JSON.parse(readFileSync(new URL('../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
 const admin = { 'x-admin-key': ADMIN_KEY };
 
 describe('parts and prices', () => {
@@ -23,16 +25,16 @@ describe('parts and prices', () => {
     expect(json(res)).toEqual({ ok: true });
   });
 
-  it('lists the eight seeded cases', async () => {
+  it('lists every seeded case', async () => {
     const res = await app.inject('/api/parts?category=case');
     const body = json(res);
     expect(res.statusCode).toBe(200);
-    expect(body.total).toBe(8);
+    expect(body.total).toBe(catalogue.filter((p) => p.category === 'case').length);
     expect(body.items.map((p: any) => p.brand)).toContain('Fractal Design');
   });
 
   it('shows the lowest in-stock offer as the best price', async () => {
-    const body = json(await app.inject('/api/parts?category=case&q=lancool'));
+    const body = json(await app.inject('/api/parts?category=case&q=lancool%20216'));
     expect(body.items).toHaveLength(1);
     expect(body.items[0].best).toMatchObject({ priceCents: 14900, retailer: 'Mwave' });
     expect(body.items[0].offerCount).toBe(6);
@@ -187,7 +189,7 @@ describe('admin price import', () => {
     expect(res.statusCode).toBe(200);
     expect(json(res)).toMatchObject({ created: 1, updated: 0, unknownParts: ['case-not-a-part'] });
 
-    const best = json(await app.inject('/api/parts?category=case&q=lancool')).items[0].best;
+    const best = json(await app.inject('/api/parts?category=case&q=lancool%20216')).items[0].best;
     expect(best).toMatchObject({ priceCents: 13900, retailer: 'Umart' });
 
     await app.inject({ method: 'POST', url: '/api/admin/import', headers: admin, payload: { retailer: 'umart', offers: [{ partSlug: 'case-lian-li-lancool-216', priceCents: 14400, stock: 'in' }] } });
@@ -197,7 +199,7 @@ describe('admin price import', () => {
 
   it('ignores a cheaper offer that is out of stock when picking the best price', async () => {
     await app.inject({ method: 'POST', url: '/api/admin/import', headers: admin, payload: { retailer: 'centrecom', offers: [{ partSlug: 'case-lian-li-lancool-216', priceCents: 9900, stock: 'out' }] } });
-    const best = json(await app.inject('/api/parts?category=case&q=lancool')).items[0].best;
+    const best = json(await app.inject('/api/parts?category=case&q=lancool%20216')).items[0].best;
     expect(best.priceCents).toBeGreaterThan(9900);
   });
 });
