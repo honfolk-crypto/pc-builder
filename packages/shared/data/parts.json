@@ -10302,6 +10302,7 @@
   "type": "DDR4",
   "samplePriceCents": 9900,
   "mpn": "CMK32GX4M2E3200C16",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmk32gx4m2e3200c16/vengeance-lpx-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk32gx4m2e3200c16",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10320,6 +10321,7 @@
   "type": "DDR5",
   "samplePriceCents": 15900,
   "mpn": "CMK32GX5M2B6000C30",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmk32gx5m2b6000c30/vengeance-32gb-2x16gb-ddr5-dram-6000mt-s-c30-memory-kit-black-cmk32gx5m2b6000c30",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10374,6 +10376,7 @@
   "type": "DDR5",
   "samplePriceCents": 19900,
   "mpn": "CMH32GX5M2B6000Z30W",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000z30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl30-amd-expo-intel-xmp-memory-kit-white-cmh32gx5m2b6000z30w",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10429,6 +10432,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "CMK64GX5M2B6000C30",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmk64gx5m2b6000c30/vengeance-64gb-2x32gb-ddr5-dram-6000mt-s-cl30-memory-kit-black-cmk64gx5m2b6000c30",
   "specs": {
    "gb": 64,
    "k": 2,
@@ -10447,6 +10451,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "CMK96GX5M2B6000C30",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmk96gx5m2b6000c30/vengeance-96gb-2x48gb-ddr5-dram-6000mt-s-cl30-memory-kit-black-cmk96gx5m2b6000c30",
   "specs": {
    "gb": 96,
    "k": 2,
@@ -10465,6 +10470,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "CMH32GX5M2B6000C30",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-c30-memory-kit-black-cmh32gx5m2b6000c30",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10483,6 +10489,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "CMH64GX5M2B6000C30",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmh64gx5m2b6000c30/vengeance-rgb-64gb-2x32gb-ddr5-dram-6000mt-s-cl30-memory-kit-black-cmh64gx5m2b6000c30",
   "specs": {
    "gb": 64,
    "k": 2,
@@ -10501,6 +10508,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "CMP32GX5M2B6000C30",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmp32gx5m2b6000c30/dominator-titanium-rgb-2x16gb-ddr5-dram-6000mt-s-cl30-intel-xmp-memory-kit-cmp32gx5m2b6000c30",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10750,6 +10758,7 @@
   "type": "DDR4",
   "samplePriceCents": null,
   "mpn": "CMK64GX4M2E3200C16",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmk64gx4m2e3200c16/vengeancea-lpx-64gb-2-x-32gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk64gx4m2e3200c16",
   "specs": {
    "gb": 64,
    "k": 2,
@@ -10768,6 +10777,7 @@
   "type": "DDR4",
   "samplePriceCents": null,
   "mpn": "CMW32GX4M2D3600C18",
+  "makerUrl": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2d3600c18/vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3600mhz-c18-memory-kit-a-black-cmw32gx4m2d3600c18",
   "specs": {
    "gb": 32,
    "k": 2,
