@@ -14062,6 +14062,58 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-noctua-nh-d15s-chromax-black",
+  "name": "NH-D15S chromax.black",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-D15S chromax.black",
+  "makerUrl": "https://www.noctua.at/en/products/nh-d15s-chromax-black/specifications",
+  "specs": {
+   "h": 160,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-l9a-am5-chromax-black",
+  "name": "NH-L9a-AM5 chromax.black",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-L9a-AM5 chromax.black",
+  "makerUrl": "https://www.noctua.at/en/products/nh-l9a-am5-chromax-black/specifications",
+  "specs": {
+   "h": 37,
+   "sk": [
+    "AM5"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-l9i-17xx-chromax-black",
+  "name": "NH-L9i-17xx chromax.black",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-L9i-17xx chromax.black",
+  "makerUrl": "https://www.noctua.at/en/products/nh-l9i-17xx-chromax-black/specifications",
+  "specs": {
+   "h": 37,
+   "sk": [
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
