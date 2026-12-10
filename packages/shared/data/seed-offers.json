@@ -1,0 +1,58 @@
+[
+ {
+  "partSlug": "case-lian-li-lancool-216",
+  "asOf": "2026-12-08",
+  "source": "BuyWisely listing (8 Dec 2026) and the PCCaseGear page",
+  "compareUrl": "https://buywisely.com.au/product/lian-li-lancool-216-mid-tower-case-black",
+  "offers": [
+   {
+    "retailer": "Mwave",
+    "priceCents": 14900,
+    "stock": "unknown",
+    "shippingCents": 1095,
+    "url": null,
+    "note": null
+   },
+   {
+    "retailer": "PCByte AU",
+    "priceCents": 14900,
+    "stock": "unknown",
+    "shippingCents": null,
+    "url": null,
+    "note": null
+   },
+   {
+    "retailer": "Scorptec",
+    "priceCents": 15900,
+    "stock": "unknown",
+    "shippingCents": 3300,
+    "url": null,
+    "note": null
+   },
+   {
+    "retailer": "MegaBuy",
+    "priceCents": 15937,
+    "stock": "unknown",
+    "shippingCents": null,
+    "url": null,
+    "note": null
+   },
+   {
+    "retailer": "Technology Centre",
+    "priceCents": 17800,
+    "stock": "unknown",
+    "shippingCents": 3000,
+    "url": null,
+    "note": null
+   },
+   {
+    "retailer": "PCCaseGear",
+    "priceCents": 17900,
+    "stock": "out",
+    "shippingCents": null,
+    "url": "https://www.pccasegear.com/products/59778/lian-li-lancool-216-case-black",
+    "note": "listed as discontinued"
+   }
+  ]
+ }
+]

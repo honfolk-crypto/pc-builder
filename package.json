@@ -1,0 +1,25 @@
+{
+  "name": "pcbuilder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w @pcbuilder/api",
+    "dev:worker": "npm run worker -w @pcbuilder/api",
+    "dev:web": "npm run dev -w @pcbuilder/web",
+    "migrate": "npm run migrate -w @pcbuilder/api",
+    "seed": "npm run seed -w @pcbuilder/api",
+    "ingest": "npm run ingest -w @pcbuilder/api",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build -w @pcbuilder/web",
+    "dev:memory": "npm run dev:memory -w @pcbuilder/api"
+  }
+}

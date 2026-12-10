@@ -1,0 +1,242 @@
+import type { FastifyInstance } from 'fastify';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { Db } from '../src/db';
+import { ADMIN_KEY, createTestApp, sessionCookie } from './helpers';
+
+let app: FastifyInstance;
+let db: Db;
+beforeAll(async () => {
+  ({ app, db } = await createTestApp());
+}, 60_000);
+afterAll(async () => {
+  await app.close();
+  await db.close();
+});
+
+const json = (res: { body: string }) => JSON.parse(res.body);
+const admin = { 'x-admin-key': ADMIN_KEY };
+
+describe('parts and prices', () => {
+  it('reports health', async () => {
+    const res = await app.inject('/api/health');
+    expect(res.statusCode).toBe(200);
+    expect(json(res)).toEqual({ ok: true });
+  });
+
+  it('lists the eight seeded cases', async () => {
+    const res = await app.inject('/api/parts?category=case');
+    const body = json(res);
+    expect(res.statusCode).toBe(200);
+    expect(body.total).toBe(8);
+    expect(body.items.map((p: any) => p.brand)).toContain('Fractal Design');
+  });
+
+  it('shows the lowest in-stock offer as the best price', async () => {
+    const body = json(await app.inject('/api/parts?category=case&q=lancool'));
+    expect(body.items).toHaveLength(1);
+    expect(body.items[0].best).toMatchObject({ priceCents: 14900, retailer: 'Mwave' });
+    expect(body.items[0].offerCount).toBe(6);
+  });
+
+  it('leaves parts without offers priced as null', async () => {
+    const body = json(await app.inject('/api/parts?category=case&q=north'));
+    expect(body.items[0].best).toBeNull();
+  });
+
+  it('returns a part with offers, out-of-stock last', async () => {
+    const body = json(await app.inject('/api/parts/case-lian-li-lancool-216'));
+    const offers = body.offers;
+    expect(offers[0]).toMatchObject({ retailer: 'Mwave', priceCents: 14900 });
+    expect(offers[offers.length - 1]).toMatchObject({ retailer: 'PCCaseGear', stock: 'out' });
+  });
+
+  it('404s for unknown parts and rejects bad input', async () => {
+    expect((await app.inject('/api/parts/nope')).statusCode).toBe(404);
+    expect((await app.inject('/api/parts?category=toaster')).statusCode).toBe(400);
+  });
+
+  it('lists retailers including ones without data yet', async () => {
+    const body = json(await app.inject('/api/retailers'));
+    const names = body.retailers.map((r: any) => r.name);
+    expect(names).toEqual(expect.arrayContaining(['Mwave', 'Scorptec', 'Umart', 'Centrecom', 'Amazon AU']));
+    expect(body.retailers.find((r: any) => r.name === 'Umart').offerCount).toBe(0);
+  });
+});
+
+describe('compatibility', () => {
+  const check = (parts: Record<string, string | null>, radPos?: string) => app.inject({ method: 'POST', url: '/api/compat/check', payload: { parts, radPos } });
+
+  it('flags a cooler that is too tall for the North', async () => {
+    const res = await check({ case: 'case-fractal-design-north', cool: 'cool-xl-dual-tower-air-cooler-175-mm' });
+    expect(res.statusCode).toBe(200);
+    expect(json(res).problems[0].message).toMatch(/175 mm tall.*145 mm/);
+  });
+
+  it('accepts a good build and reports the radiator position', async () => {
+    const res = await check({
+      case: 'case-lian-li-lancool-216',
+      mobo: 'mobo-atx-board-socket-a-ddr5',
+      cpu: 'cpu-8-core-105-w-socket-a',
+      cool: 'cool-360-mm-aio-liquid-cooler',
+      gpu: 'gpu-high-end-3-slot-gpu-320-mm',
+    });
+    expect(json(res)).toMatchObject({ problems: [], radiatorPosition: 'front' });
+  });
+
+  it('rejects unknown parts and parts in the wrong slot', async () => {
+    expect((await check({ case: 'case-nope' })).statusCode).toBe(400);
+    expect((await check({ case: 'cpu-8-core-105-w-socket-a' })).statusCode).toBe(400);
+  });
+});
+
+describe('accounts and saved builds', () => {
+  const build = (extra: object = {}) => ({
+    name: 'My build',
+    data: {
+      parts: { case: 'case-lian-li-lancool-216', mobo: 'mobo-atx-board-socket-a-ddr5' },
+      radPos: null,
+      fans: { front: { size: 120, dir: 'in', slots: [{ on: true, color: 'Black', rgb: 'none', glow: '#00e5ff' }] } },
+      ...extra,
+    },
+  });
+
+  it('registers, reads the session, logs out and logs back in', async () => {
+    const reg = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'Alice@Example.com', password: 'correct horse' } });
+    expect(reg.statusCode).toBe(201);
+    const cookie = sessionCookie(reg);
+    const me = await app.inject({ url: '/api/auth/me', headers: { cookie } });
+    expect(json(me).user).toMatchObject({ email: 'alice@example.com' });
+
+    expect((await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'alice@example.com', password: 'another one' } })).statusCode).toBe(409);
+    expect((await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'alice@example.com', password: 'wrong password' } })).statusCode).toBe(401);
+    expect((await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'alice@example.com', password: 'correct horse' } })).statusCode).toBe(200);
+    expect(json(await app.inject('/api/auth/me')).user).toBeNull();
+  });
+
+  it('rejects weak passwords', async () => {
+    const res = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'bob@example.com', password: 'short' } });
+    expect(res.statusCode).toBe(400);
+  });
+
+  it('saves a build anonymously and serves it by link', async () => {
+    const saved = await app.inject({ method: 'POST', url: '/api/builds', payload: build() });
+    expect(saved.statusCode).toBe(201);
+    const { slug } = json(saved);
+    const got = json(await app.inject(`/api/builds/${slug}`));
+    expect(got).toMatchObject({ name: 'My build', owned: false });
+    expect(got.data.parts.case).toBe('case-lian-li-lancool-216');
+  });
+
+  it('rejects builds with unknown parts or malformed fans', async () => {
+    const bad = build();
+    (bad.data.parts as any).gpu = 'gpu-does-not-exist';
+    expect((await app.inject({ method: 'POST', url: '/api/builds', payload: bad })).statusCode).toBe(400);
+    const badFans = build({ fans: { front: { size: 120, dir: 'sideways', slots: [] } } });
+    expect((await app.inject({ method: 'POST', url: '/api/builds', payload: badFans })).statusCode).toBe(400);
+  });
+
+  it('lets only the owner edit, list and delete a build', async () => {
+    const a = await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'alice@example.com', password: 'correct horse' } });
+    const alice = sessionCookie(a);
+    const created = await app.inject({ method: 'POST', url: '/api/builds', payload: build(), headers: { cookie: alice } });
+    const { slug } = json(created);
+
+    const mine = json(await app.inject({ url: '/api/me/builds', headers: { cookie: alice } }));
+    expect(mine.builds.map((b: any) => b.slug)).toContain(slug);
+
+    const updated = await app.inject({ method: 'PUT', url: `/api/builds/${slug}`, payload: { ...build(), name: 'Renamed' }, headers: { cookie: alice } });
+    expect(json(updated)).toMatchObject({ name: 'Renamed', owned: true });
+
+    const bobReg = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'bob@example.com', password: 'bobs password' } });
+    const bob = sessionCookie(bobReg);
+    expect((await app.inject({ method: 'PUT', url: `/api/builds/${slug}`, payload: build(), headers: { cookie: bob } })).statusCode).toBe(404);
+    expect((await app.inject({ method: 'DELETE', url: `/api/builds/${slug}`, headers: { cookie: bob } })).statusCode).toBe(404);
+    expect((await app.inject({ method: 'PUT', url: `/api/builds/${slug}`, payload: build() })).statusCode).toBe(401);
+
+    expect((await app.inject({ method: 'DELETE', url: `/api/builds/${slug}`, headers: { cookie: alice } })).statusCode).toBe(200);
+    expect((await app.inject(`/api/builds/${slug}`)).statusCode).toBe(404);
+  });
+});
+
+describe('admin price import', () => {
+  it('requires the admin key', async () => {
+    const res = await app.inject({ method: 'POST', url: '/api/admin/import', payload: { retailer: 'umart', offers: [] } });
+    expect(res.statusCode).toBe(401);
+    const wrong = await app.inject({ method: 'POST', url: '/api/admin/import', payload: { retailer: 'umart', offers: [] }, headers: { 'x-admin-key': 'nope-nope-nope' } });
+    expect(wrong.statusCode).toBe(401);
+  });
+
+  it('imports prices, updates the best price and records history', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/admin/import',
+      headers: admin,
+      payload: {
+        retailer: 'umart',
+        offers: [
+          { partSlug: 'case-lian-li-lancool-216', priceCents: 13900, stock: 'in', shippingCents: 2000, url: 'https://www.umart.com.au/example' },
+          { partSlug: 'case-not-a-part', priceCents: 100 },
+        ],
+      },
+    });
+    expect(res.statusCode).toBe(200);
+    expect(json(res)).toMatchObject({ created: 1, updated: 0, unknownParts: ['case-not-a-part'] });
+
+    const best = json(await app.inject('/api/parts?category=case&q=lancool')).items[0].best;
+    expect(best).toMatchObject({ priceCents: 13900, retailer: 'Umart' });
+
+    await app.inject({ method: 'POST', url: '/api/admin/import', headers: admin, payload: { retailer: 'umart', offers: [{ partSlug: 'case-lian-li-lancool-216', priceCents: 14400, stock: 'in' }] } });
+    const history = json(await app.inject('/api/parts/case-lian-li-lancool-216/history')).history.filter((h: any) => h.retailerSlug === 'umart');
+    expect(history.map((h: any) => h.priceCents)).toEqual([13900, 14400]);
+  });
+
+  it('ignores a cheaper offer that is out of stock when picking the best price', async () => {
+    await app.inject({ method: 'POST', url: '/api/admin/import', headers: admin, payload: { retailer: 'centrecom', offers: [{ partSlug: 'case-lian-li-lancool-216', priceCents: 9900, stock: 'out' }] } });
+    const best = json(await app.inject('/api/parts?category=case&q=lancool')).items[0].best;
+    expect(best.priceCents).toBeGreaterThan(9900);
+  });
+});
+
+describe('admin part management', () => {
+  const gpu = { category: 'gpu', name: 'Test GPU 12 GB', brand: 'Acme', mpn: 'ACME-GPU-12', samplePriceCents: 79900, specs: { l: 305, tdp: 220, c: '#223' } };
+
+  it('requires the admin key', async () => {
+    expect((await app.inject({ method: 'PUT', url: '/api/admin/parts/gpu-test', payload: gpu })).statusCode).toBe(401);
+  });
+
+  it('adds a part, makes it appear in the catalogue, then updates it', async () => {
+    const res = await app.inject({ method: 'PUT', url: '/api/admin/parts/gpu-acme-test-12gb', headers: admin, payload: gpu });
+    expect(json(res)).toEqual({ ok: true, created: true });
+    const found = json(await app.inject('/api/parts?category=gpu&q=acme')).items;
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ mpn: 'ACME-GPU-12', samplePriceCents: 79900 });
+    const again = await app.inject({ method: 'PUT', url: '/api/admin/parts/gpu-acme-test-12gb', headers: admin, payload: { ...gpu, samplePriceCents: 69900 } });
+    expect(json(again).created).toBe(false);
+  });
+
+  it('rejects specs that would break the compatibility checker', async () => {
+    const bad = await app.inject({ method: 'PUT', url: '/api/admin/parts/gpu-bad', headers: admin, payload: { ...gpu, specs: { l: 'long' } } });
+    expect(bad.statusCode).toBe(400);
+    const cooler = await app.inject({ method: 'PUT', url: '/api/admin/parts/cool-bad', headers: admin, payload: { category: 'cool', name: 'X', brand: 'Y', type: 'Air', specs: { h: 160, r: 240, tdp: 200 } } });
+    expect(cooler.statusCode).toBe(400);
+    const wrongType = await app.inject({ method: 'PUT', url: '/api/admin/parts/cool-notype', headers: admin, payload: { category: 'cool', name: 'X', brand: 'Y', specs: { h: 160, tdp: 200 } } });
+    expect(wrongType.statusCode).toBe(400);
+  });
+
+  it('does not let a slug change category', async () => {
+    const res = await app.inject({ method: 'PUT', url: '/api/admin/parts/gpu-acme-test-12gb', headers: admin, payload: { category: 'cpu', name: 'X', brand: 'Y', specs: { tdp: 65, sk: 'AM5' } } });
+    expect(res.statusCode).toBe(400);
+  });
+
+  it('sets an MPN with PATCH', async () => {
+    expect((await app.inject({ method: 'PATCH', url: '/api/admin/parts/case-hyte-y60', headers: admin, payload: { mpn: 'CS-Y60-BW' } })).statusCode).toBe(200);
+    expect((await app.inject({ method: 'PATCH', url: '/api/admin/parts/nope', headers: admin, payload: { mpn: 'X' } })).statusCode).toBe(404);
+    expect(json(await app.inject('/api/parts/case-hyte-y60')).part.mpn).toBe('CS-Y60-BW');
+  });
+
+  it('accepts a seeded case spec as valid input (round trip)', async () => {
+    const { part } = json(await app.inject('/api/parts/case-fractal-design-north'));
+    const res = await app.inject({ method: 'PUT', url: '/api/admin/parts/case-fractal-design-north', headers: admin, payload: { category: 'case', name: part.name, brand: part.brand, type: part.type, specs: part.specs } });
+    expect(res.statusCode).toBe(200);
+  });
+});

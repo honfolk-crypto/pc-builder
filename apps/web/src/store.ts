@@ -1,0 +1,120 @@
+import {
+  applyRadiatorFans,
+  buildFanState,
+  CATEGORIES,
+  effectiveRadPos,
+  newSlot,
+  presetFanState,
+  setZoneSize,
+  type BuildData,
+  type CaseSpecs,
+  type CoolSpecs,
+  type Category,
+  type FanPreset,
+  type FanState,
+  type PartDto,
+  type Part,
+  type ResolvedBuild,
+} from '@pcbuilder/shared';
+
+export type Parts = Partial<Record<Category, PartDto | null>>;
+
+export interface BuilderState {
+  parts: Parts;
+  radPos: string | null;
+  fans: FanState;
+  sel: string | null;
+  spin: boolean;
+}
+
+export const initialState: BuilderState = { parts: {}, radPos: null, fans: {}, sel: null, spin: true };
+
+export type Action =
+  | { type: 'setPart'; cat: Category; part: PartDto | null }
+  | { type: 'setRadPos'; id: string }
+  | { type: 'setFans'; fans: FanState }
+  | { type: 'select'; id: string }
+  | { type: 'preset'; preset: FanPreset }
+  | { type: 'spin' }
+  | { type: 'load'; parts: Parts; radPos: string | null; fans?: BuildData['fans'] }
+  | { type: 'clear' };
+
+export const toResolved = (parts: Parts, radPos: string | null): ResolvedBuild => ({ ...(parts as Record<string, Part | null>), radPos }) as ResolvedBuild;
+/** View a stored part as one with typed specs. */
+export const typed = <S>(p: PartDto | null | undefined) => (p ?? null) as unknown as Part<S> | null;
+export const caseOf = (s: Pick<BuilderState, 'parts'>) => typed<CaseSpecs>(s.parts.case);
+
+function fixSelection(s: BuilderState): BuilderState {
+  const c = caseOf(s);
+  const ids = c ? c.specs.zones.map((z) => z.id) : [];
+  const [zid, si] = (s.sel ?? '').split(':');
+  const ok = zid && ids.includes(zid) && Number(si) < (s.fans[zid]?.slots.length ?? 0);
+  return { ...s, sel: ok ? s.sel : ids.length ? `${ids[0]}:0` : null };
+}
+
+/** Recompute the radiator position and radiator fans after parts changed. */
+function normalize(s: BuilderState): BuilderState {
+  const c = caseOf(s);
+  const rp = effectiveRadPos(toResolved(s.parts, s.radPos));
+  if (!c) return { ...s, radPos: rp, fans: {}, sel: null };
+  let fans = buildFanState(c.specs, s.fans);
+  fans = applyRadiatorFans(c.specs, fans, typed<CoolSpecs>(s.parts.cool), rp);
+  return fixSelection({ ...s, radPos: rp, fans });
+}
+
+export function reducer(s: BuilderState, a: Action): BuilderState {
+  switch (a.type) {
+    case 'setPart': {
+      const parts = { ...s.parts, [a.cat]: a.part };
+      let next: BuilderState = { ...s, parts };
+      if (a.cat === 'case') {
+        const c = typed<CaseSpecs>(a.part);
+        next = { ...next, fans: c ? presetFanState(c.specs, 'starter') : {}, sel: null };
+      }
+      return normalize(next);
+    }
+    case 'setRadPos':
+      return normalize({ ...s, radPos: a.id });
+    case 'setFans':
+      return { ...s, fans: a.fans };
+    case 'select':
+      return { ...s, sel: a.id };
+    case 'preset': {
+      const c = caseOf(s);
+      if (!c) return s;
+      return normalize({ ...s, fans: presetFanState(c.specs, a.preset) });
+    }
+    case 'spin':
+      return { ...s, spin: !s.spin };
+    case 'load': {
+      const c = typed<CaseSpecs>(a.parts.case);
+      let fans: FanState = c ? presetFanState(c.specs, 'starter') : {};
+      if (c && a.fans) {
+        // Keep the saved fan layout where it still matches this case's positions.
+        for (const z of c.specs.zones) {
+          const saved = a.fans[z.id];
+          if (!saved || !z.opts[String(saved.size)]) continue;
+          const n = z.opts[String(saved.size)]!;
+          fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()) } };
+        }
+      }
+      const next = { ...initialState, spin: s.spin, parts: a.parts, radPos: a.radPos, fans };
+      // A saved layout already includes radiator fans, so only fix selection and radiator position.
+      const rp = effectiveRadPos(toResolved(next.parts, next.radPos));
+      const out = fixSelection({ ...next, radPos: rp });
+      return a.fans ? out : normalize(out);
+    }
+    case 'clear':
+      return { ...initialState, spin: s.spin };
+  }
+}
+
+export function toBuildData(s: BuilderState): BuildData {
+  const parts: BuildData['parts'] = {};
+  for (const { key } of CATEGORIES) parts[key] = s.parts[key]?.slug ?? null;
+  const fans: BuildData['fans'] = {};
+  for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })) };
+  return { parts, radPos: s.radPos, fans };
+}
+
+export { setZoneSize };

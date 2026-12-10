@@ -1,0 +1,1675 @@
+[
+ {
+  "category": "case",
+  "slug": "case-lian-li-lancool-216",
+  "name": "Lancool 216",
+  "brand": "Lian Li",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "specs": {
+   "D": 481,
+   "W": 235,
+   "H": 492,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 392,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 58
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 454,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "160": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 411,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 374,
+     "w": 351,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 0,
+   "inc": "Varies by variant and not listed on the spec page used (RX variant: 2×160 mm front + 1×140 mm rear)",
+   "notes": [
+    "E-ATX fits up to 280 mm wide (flip the cable bar).",
+    "Up to 6 SSDs, or 4 SSDs plus 2 HDDs.",
+    "A 120 mm PCIe-slot fan mount also exists (not modelled)."
+   ],
+   "src": [
+    "Lian Li spec page",
+    "https://lian-li.com/product/lancool-216/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-nzxt-h5-flow-2024",
+  "name": "H5 Flow (2024)",
+  "brand": "NZXT",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "specs": {
+   "D": 430,
+   "W": 225,
+   "H": 465,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 403,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rn": {
+      "280": "NZXT: a 280 mm top radiator works with low-profile memory only"
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (on PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 347,
+     "w": 300,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "1× F120Q front + 1× F120Q rear (RGB variant: 1× F360 RGB front)",
+   "notes": [
+    "Top radiator plus fan thickness up to 55 mm.",
+    "Cable-management space 28.7 mm.",
+    "Not compatible with back-connect (BTF) motherboards."
+   ],
+   "src": [
+    "NZXT spec article",
+    "https://support.nzxt.com/hc/en-us/articles/40225168535451-H5-Flow-2024-Specs"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-4000d-airflow",
+  "name": "4000D Airflow",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "specs": {
+   "D": 453,
+   "W": 230,
+   "H": 466,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 426,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 383,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rn": {
+      "240": "Corsair: check memory clearance under a top radiator",
+      "280": "Corsair: a 280 mm top radiator needs low-profile (LPX) memory"
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× AirGuide 120 mm (front + rear) on the non-RGB variant; RGB variants ship with 3 fans",
+   "notes": [
+    "E-ATX is listed as 305×277 mm by retailer pages. Confirm on Corsair before relying on it.",
+    "Sources disagree on 140 mm fan support. Confirm before relying on it.",
+    "Roughly 25 mm of cable space behind the tray.",
+    "No bottom fan mount is listed."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011240-ww/icue-4000d-rgb-airflow-mid-tower-case-black-3x-af120-rgb-elite-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011240-ww"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-north",
+  "name": "North",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "specs": {
+   "D": 447,
+   "W": 215,
+   "H": 469,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 355,
+   "gpRad": {
+    "front:360": 300
+   },
+   "cc": 145,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 255,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 420,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 377,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "side",
+     "label": "Side panel (face-on)",
+     "ax": "fv",
+     "x": 257,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× Aspect 14 PWM (front)",
+   "notes": [
+    "GPU limit drops to 300 mm with a 360 mm front radiator.",
+    "The side-panel fan and radiator mount is drawn approximately."
+   ],
+   "src": [
+    "Fractal Design product page",
+    "https://www.fractal-design.com/products/cases/north/north/chalk-white/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-eclipse-g360a",
+  "name": "Eclipse G360A",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "specs": {
+   "D": 455,
+   "W": 200,
+   "H": 465,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 162,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 428,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 385,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120,
+     "rgb"
+    ]
+   ],
+   "sv": 1,
+   "inc": "3× 120 mm D-RGB (front)",
+   "notes": [
+    "E-ATX fits up to 280 mm wide.",
+    "No bottom or side fan or radiator mounts."
+   ],
+   "src": [
+    "TechPowerUp review (spec table)",
+    "https://techpowerup.com/review/phanteks-eclipse-g360a"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-o11-dynamic-evo",
+  "name": "O11 Dynamic EVO",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "specs": {
+   "D": 465,
+   "W": 285,
+   "H": 459,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 426,
+   "cc": 167,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray (two PSUs supported)"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 395,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 438,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 432,
+     "w": 395,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "bottom",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 0,
+   "inc": "Not listed on the spec page used",
+   "notes": [
+    "Top and bottom radiators: up to 87.5 mm total thickness.",
+    "Side radiator thickness depends on fan size (63 to 83 mm inside the chamber).",
+    "The side mount position is drawn approximately."
+   ],
+   "src": [
+    "Lian Li spec page",
+    "https://lian-li.com/product/o11-dynamic-evo/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-y60",
+  "name": "Y60",
+  "brand": "HYTE",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "specs": {
+   "D": 456,
+   "W": 285,
+   "H": 462,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 375,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 386,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 429,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 435,
+     "w": 386,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ],
+    [
+     "bottom",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "1× 120 mm rear + 2× 120 mm bottom (per TechPowerUp)",
+   "notes": [
+    "The front is panoramic glass, so there is no front fan or radiator mount.",
+    "The side mount position is drawn approximately."
+   ],
+   "src": [
+    "TechPowerUp review (spec table)",
+    "https://techpowerup.com/review/hyte-y60"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-nr200p",
+  "name": "NR200P",
+  "brand": "Cooler Master",
+  "type": "Compact ITX",
+  "samplePriceCents": null,
+  "specs": {
+   "D": 376,
+   "W": 185,
+   "H": 292,
+   "ff": [
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 153,
+   "psu": {
+    "t": [
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 130,
+    "pos": "front of the case"
+   },
+   "lay": "itx",
+   "bd": {
+    "x": 34,
+    "y": 24
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 306,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "left",
+     "label": "Left panel (face-on)",
+     "ax": "fh",
+     "x": 44,
+     "y": 44,
+     "from": "l",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "92": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 265,
+     "w": 306,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2
+     },
+     "rn": {
+      "120": "Cooler Master recommends bottom radiators only with single-slot water-cooled or vertically mounted GPUs",
+      "240": "Cooler Master recommends bottom radiators only with single-slot water-cooled or vertically mounted GPUs"
+     }
+    }
+   ],
+   "stock": [
+    [
+     "top",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2× 120 mm SickleFlow (top)",
+   "notes": [
+    "Mini-ITX and Mini-DTX only (up to 244×226 mm).",
+    "CPU cooler: 155 mm with the vented steel panel, 153 mm with glass, 76 mm with a vertical GPU.",
+    "GPU up to 330 mm long, 156 mm tall and 60 mm thick.",
+    "Left-panel radiators and fans do not work with a vertical GPU.",
+    "The layout is simplified: the GPU sits in its own compartment."
+   ],
+   "src": [
+    "Cooler Master product sheet",
+    "https://www.igorslab.de/wp-content/uploads/2022/02/Product-Sheet-MasterBox-NR200P-Color-Variants.pdf"
+   ]
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-e-atx-board-socket-a-ddr5",
+  "name": "E-ATX board · Socket A · DDR5",
+  "brand": "Generic",
+  "type": "E-ATX",
+  "samplePriceCents": 52000,
+  "specs": {
+   "ff": "EATX",
+   "sk": "Socket A",
+   "mem": "DDR5",
+   "ram": 8
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-atx-board-socket-a-ddr5",
+  "name": "ATX board · Socket A · DDR5",
+  "brand": "Generic",
+  "type": "ATX",
+  "samplePriceCents": 20000,
+  "specs": {
+   "ff": "ATX",
+   "sk": "Socket A",
+   "mem": "DDR5",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-atx-board-socket-b-ddr4",
+  "name": "ATX board · Socket B · DDR4",
+  "brand": "Generic",
+  "type": "ATX",
+  "samplePriceCents": 15000,
+  "specs": {
+   "ff": "ATX",
+   "sk": "Socket B",
+   "mem": "DDR4",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-matx-board-socket-a-ddr5",
+  "name": "mATX board · Socket A · DDR5",
+  "brand": "Generic",
+  "type": "mATX",
+  "samplePriceCents": 12000,
+  "specs": {
+   "ff": "mATX",
+   "sk": "Socket A",
+   "mem": "DDR5",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-matx-board-socket-b-ddr4",
+  "name": "mATX board · Socket B · DDR4",
+  "brand": "Generic",
+  "type": "mATX",
+  "samplePriceCents": 9500,
+  "specs": {
+   "ff": "mATX",
+   "sk": "Socket B",
+   "mem": "DDR4",
+   "ram": 4
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-mini-itx-board-socket-a-ddr5",
+  "name": "Mini-ITX board · Socket A · DDR5",
+  "brand": "Generic",
+  "type": "Mini-ITX",
+  "samplePriceCents": 16000,
+  "specs": {
+   "ff": "ITX",
+   "sk": "Socket A",
+   "mem": "DDR5",
+   "ram": 2
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-mini-itx-board-socket-b-ddr4",
+  "name": "Mini-ITX board · Socket B · DDR4",
+  "brand": "Generic",
+  "type": "Mini-ITX",
+  "samplePriceCents": 13000,
+  "specs": {
+   "ff": "ITX",
+   "sk": "Socket B",
+   "mem": "DDR4",
+   "ram": 2
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-6-core-65-w-socket-a",
+  "name": "6-core · 65 W · Socket A",
+  "brand": "Generic",
+  "type": "6-core",
+  "samplePriceCents": 15000,
+  "specs": {
+   "tdp": 65,
+   "sk": "Socket A"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-8-core-105-w-socket-a",
+  "name": "8-core · 105 W · Socket A",
+  "brand": "Generic",
+  "type": "8-core",
+  "samplePriceCents": 26000,
+  "specs": {
+   "tdp": 105,
+   "sk": "Socket A"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-16-core-170-w-socket-a",
+  "name": "16-core · 170 W · Socket A",
+  "brand": "Generic",
+  "type": "16-core",
+  "samplePriceCents": 52000,
+  "specs": {
+   "tdp": 170,
+   "sk": "Socket A"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-6-core-125-w-socket-b",
+  "name": "6-core · 125 W · Socket B",
+  "brand": "Generic",
+  "type": "6-core",
+  "samplePriceCents": 18000,
+  "specs": {
+   "tdp": 125,
+   "sk": "Socket B"
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-16-core-250-w-socket-b",
+  "name": "16-core · 250 W · Socket B",
+  "brand": "Generic",
+  "type": "16-core",
+  "samplePriceCents": 56000,
+  "specs": {
+   "tdp": 250,
+   "sk": "Socket B"
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-low-profile-air-cooler-47-mm",
+  "name": "Low-profile air cooler · 47 mm",
+  "brand": "Generic",
+  "type": "Air",
+  "samplePriceCents": 2500,
+  "specs": {
+   "h": 47,
+   "tdp": 65
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-compact-tower-air-cooler-130-mm",
+  "name": "Compact tower air cooler · 130 mm",
+  "brand": "Generic",
+  "type": "Air",
+  "samplePriceCents": 4500,
+  "specs": {
+   "h": 130,
+   "tdp": 150
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-mid-tower-air-cooler-155-mm",
+  "name": "Mid tower air cooler · 155 mm",
+  "brand": "Generic",
+  "type": "Air",
+  "samplePriceCents": 7000,
+  "specs": {
+   "h": 155,
+   "tdp": 200
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-dual-tower-air-cooler-165-mm",
+  "name": "Dual-tower air cooler · 165 mm",
+  "brand": "Generic",
+  "type": "Air",
+  "samplePriceCents": 10000,
+  "specs": {
+   "h": 165,
+   "tdp": 250
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-xl-dual-tower-air-cooler-175-mm",
+  "name": "XL dual-tower air cooler · 175 mm",
+  "brand": "Generic",
+  "type": "Air",
+  "samplePriceCents": 11000,
+  "specs": {
+   "h": 175,
+   "tdp": 250
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-120-mm-aio-liquid-cooler",
+  "name": "120 mm AIO liquid cooler",
+  "brand": "Generic",
+  "type": "AIO",
+  "samplePriceCents": 8000,
+  "specs": {
+   "r": 120,
+   "tdp": 150
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-240-mm-aio-liquid-cooler",
+  "name": "240 mm AIO liquid cooler",
+  "brand": "Generic",
+  "type": "AIO",
+  "samplePriceCents": 11000,
+  "specs": {
+   "r": 240,
+   "tdp": 250
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-280-mm-aio-liquid-cooler",
+  "name": "280 mm AIO liquid cooler",
+  "brand": "Generic",
+  "type": "AIO",
+  "samplePriceCents": 13000,
+  "specs": {
+   "r": 280,
+   "tdp": 270
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-360-mm-aio-liquid-cooler",
+  "name": "360 mm AIO liquid cooler",
+  "brand": "Generic",
+  "type": "AIO",
+  "samplePriceCents": 15000,
+  "specs": {
+   "r": 360,
+   "tdp": 300
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-16gb-2-8-ddr5",
+  "name": "16GB (2×8) · DDR5",
+  "brand": "Generic",
+  "type": "DDR5",
+  "samplePriceCents": 4500,
+  "specs": {
+   "gb": 16,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 0,
+   "mem": "DDR5"
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-32gb-2-16-ddr5-white-rgb",
+  "name": "32GB (2×16) · DDR5 · white RGB",
+  "brand": "Generic",
+  "type": "DDR5",
+  "samplePriceCents": 9500,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#e6e8ee",
+   "rgb": 1,
+   "mem": "DDR5"
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-64gb-4-16-ddr5-rgb",
+  "name": "64GB (4×16) · DDR5 · RGB",
+  "brand": "Generic",
+  "type": "DDR5",
+  "samplePriceCents": 19000,
+  "specs": {
+   "gb": 64,
+   "k": 4,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5"
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-32gb-2-16-ddr4",
+  "name": "32GB (2×16) · DDR4",
+  "brand": "Generic",
+  "type": "DDR4",
+  "samplePriceCents": 6000,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#aab0bd",
+   "rgb": 0,
+   "mem": "DDR4"
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-64gb-2-32-ddr5",
+  "name": "64GB (2×32) · DDR5",
+  "brand": "Generic",
+  "type": "DDR5",
+  "samplePriceCents": 18000,
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 0,
+   "mem": "DDR5"
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-compact-2-slot-gpu-200-mm",
+  "name": "Compact 2-slot GPU · 200 mm",
+  "brand": "Generic",
+  "type": "Entry",
+  "samplePriceCents": 25000,
+  "specs": {
+   "l": 200,
+   "tdp": 120,
+   "c": "#2b2f3a"
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-mid-range-2-5-slot-gpu-280-mm",
+  "name": "Mid-range 2.5-slot GPU · 280 mm",
+  "brand": "Generic",
+  "type": "Mid",
+  "samplePriceCents": 45000,
+  "specs": {
+   "l": 280,
+   "tdp": 200,
+   "c": "#2b2f3a"
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-high-end-3-slot-gpu-320-mm",
+  "name": "High-end 3-slot GPU · 320 mm",
+  "brand": "Generic",
+  "type": "High",
+  "samplePriceCents": 70000,
+  "specs": {
+   "l": 320,
+   "tdp": 300,
+   "c": "#2b2f3a"
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-high-end-3-slot-gpu-white-350-mm",
+  "name": "High-end 3-slot GPU, white · 350 mm",
+  "brand": "Generic",
+  "type": "High",
+  "samplePriceCents": 90000,
+  "specs": {
+   "l": 350,
+   "tdp": 320,
+   "c": "#e5e8ef"
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-flagship-3-5-slot-gpu-380-mm",
+  "name": "Flagship 3.5-slot GPU · 380 mm",
+  "brand": "Generic",
+  "type": "Flagship",
+  "samplePriceCents": 160000,
+  "specs": {
+   "l": 380,
+   "tdp": 450,
+   "c": "#171a22"
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-oversized-flagship-gpu-410-mm",
+  "name": "Oversized flagship GPU · 410 mm",
+  "brand": "Generic",
+  "type": "Flagship",
+  "samplePriceCents": 190000,
+  "specs": {
+   "l": 410,
+   "tdp": 450,
+   "c": "#171a22"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-1tb-nvme-m-2",
+  "name": "1TB NVMe M.2",
+  "brand": "Generic",
+  "type": "NVMe",
+  "samplePriceCents": 7000,
+  "specs": {
+   "cap": "1TB",
+   "m": 1
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-2tb-nvme-m-2",
+  "name": "2TB NVMe M.2",
+  "brand": "Generic",
+  "type": "NVMe",
+  "samplePriceCents": 13000,
+  "specs": {
+   "cap": "2TB",
+   "m": 1
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-1tb-sata-ssd",
+  "name": "1TB SATA SSD",
+  "brand": "Generic",
+  "type": "SATA SSD",
+  "samplePriceCents": 6500,
+  "specs": {
+   "cap": "1TB",
+   "m": 0
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-4tb-hdd",
+  "name": "4TB HDD",
+  "brand": "Generic",
+  "type": "HDD",
+  "samplePriceCents": 9000,
+  "specs": {
+   "cap": "4TB",
+   "m": 0
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-550w-atx-140-mm",
+  "name": "550W ATX · 140 mm",
+  "brand": "Generic",
+  "type": "ATX",
+  "samplePriceCents": 6000,
+  "specs": {
+   "ff": "ATX",
+   "w": 550,
+   "len": 140
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-750w-atx-160-mm",
+  "name": "750W ATX · 160 mm",
+  "brand": "Generic",
+  "type": "ATX",
+  "samplePriceCents": 10000,
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 160
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-850w-atx-160-mm",
+  "name": "850W ATX · 160 mm",
+  "brand": "Generic",
+  "type": "ATX",
+  "samplePriceCents": 13000,
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 160
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-1000w-atx-180-mm",
+  "name": "1000W ATX · 180 mm",
+  "brand": "Generic",
+  "type": "ATX",
+  "samplePriceCents": 18000,
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 180
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-1200w-atx-220-mm",
+  "name": "1200W ATX · 220 mm",
+  "brand": "Generic",
+  "type": "ATX",
+  "samplePriceCents": 25000,
+  "specs": {
+   "ff": "ATX",
+   "w": 1200,
+   "len": 220
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-750w-sfx-100-mm",
+  "name": "750W SFX · 100 mm",
+  "brand": "Generic",
+  "type": "SFX",
+  "samplePriceCents": 13000,
+  "specs": {
+   "ff": "SFX",
+   "w": 750,
+   "len": 100
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-850w-sfx-l-125-mm",
+  "name": "850W SFX-L · 125 mm",
+  "brand": "Generic",
+  "type": "SFX-L",
+  "samplePriceCents": 17000,
+  "specs": {
+   "ff": "SFX-L",
+   "w": 850,
+   "len": 125
+  }
+ }
+]

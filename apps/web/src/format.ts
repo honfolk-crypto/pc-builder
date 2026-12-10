@@ -1,0 +1,59 @@
+import { FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
+
+const ffList = (a: string[]) => a.map((f) => FORM_FACTOR_LABEL[f as keyof typeof FORM_FACTOR_LABEL] ?? f).join(', ');
+
+/** One-line spec summary shown under a part name. */
+export function specLine(p: PartDto): string {
+  const s = p.specs as any;
+  switch (p.category as Category) {
+    case 'case': {
+      const c = s as CaseSpecs;
+      return `${p.type} · ${c.D}×${c.W}×${c.H} mm · boards: ${ffList(c.ff)} · GPU ≤ ${c.gp} mm · cooler ≤ ${c.cc} mm`;
+    }
+    case 'mobo': {
+      const m = s as MoboSpecs;
+      return `${FORM_FACTOR_LABEL[m.ff]} · ${m.sk} · ${m.mem} · ${m.ram} slots`;
+    }
+    case 'cpu': {
+      const c = s as CpuSpecs;
+      return `${c.sk} · ${c.tdp} W`;
+    }
+    case 'cool': {
+      const c = s as CoolSpecs;
+      return c.r ? `${p.type} · ${c.r} mm radiator · up to ${c.tdp} W` : `${p.type} · ${c.h} mm tall · up to ${c.tdp} W`;
+    }
+    case 'ram': {
+      const r = s as RamSpecs;
+      return `${r.gb} GB (${r.k}×${r.gb / r.k} GB) · ${r.mem}`;
+    }
+    case 'gpu': {
+      const g = s as GpuSpecs;
+      return `${g.l} mm long · ${g.tdp} W`;
+    }
+    case 'stor': {
+      const t = s as StorSpecs;
+      return `${t.cap} · ${t.m ? 'M.2 NVMe' : 'SATA'}`;
+    }
+    case 'psu': {
+      const w = s as PsuSpecs;
+      return `${w.w} W · ${w.ff} · ${w.len} mm`;
+    }
+  }
+}
+
+export interface PriceInfo { cents: number; live: boolean; retailer?: string }
+/** Best retailer price if there is one, else the sample price. */
+export function priceOf(p: PartDto): PriceInfo | null {
+  if (p.best) return { cents: p.best.priceCents, live: true, retailer: p.best.retailer };
+  if (p.samplePriceCents != null) return { cents: p.samplePriceCents, live: false };
+  return null;
+}
+export function priceText(p: PartDto): string {
+  const x = priceOf(p);
+  if (!x) return '';
+  return x.live ? `${formatPrice(x.cents)}` : `~${formatPrice(x.cents)}`;
+}
+
+export function daysAgo(iso: string): number {
+  return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 864e5));
+}

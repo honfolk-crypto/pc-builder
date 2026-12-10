@@ -1,0 +1,144 @@
+export type Category = 'case' | 'mobo' | 'cpu' | 'cool' | 'ram' | 'gpu' | 'stor' | 'psu';
+
+export const CATEGORIES: { key: Category; label: string }[] = [
+  { key: 'case', label: 'Case' },
+  { key: 'mobo', label: 'Motherboard' },
+  { key: 'cpu', label: 'CPU' },
+  { key: 'cool', label: 'CPU Cooler' },
+  { key: 'ram', label: 'Memory' },
+  { key: 'gpu', label: 'Video Card' },
+  { key: 'stor', label: 'Storage' },
+  { key: 'psu', label: 'Power Supply' },
+];
+
+export type FormFactor = 'EATX' | 'ATX' | 'mATX' | 'ITX';
+export const FORM_FACTOR_LABEL: Record<FormFactor, string> = {
+  EATX: 'E-ATX',
+  ATX: 'ATX',
+  mATX: 'mATX',
+  ITX: 'Mini-ITX',
+};
+/** Board footprint in mm as drawn from the glass side: [depth, height]. */
+export const BOARD_SIZE: Record<FormFactor, [number, number]> = {
+  EATX: [277, 305],
+  ATX: [244, 305],
+  mATX: [244, 244],
+  ITX: [170, 170],
+};
+
+/**
+ * A fan or radiator mounting position. Coordinates are mm in the case's own frame:
+ * x runs from the rear (0) to the front (depth), y from the top (0) to the bottom (height).
+ * ax: 'v'/'h' = edge-on slab stack, 'fh'/'fv' = face-on row/column (side-panel mounts).
+ */
+export interface Zone {
+  id: string;
+  label: string;
+  ax: 'v' | 'h' | 'fh' | 'fv';
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  from: string;
+  /** Unit vector pointing into the case. */
+  inw: [number, number];
+  /** Default airflow direction. */
+  dir: 'in' | 'out';
+  /** Fan size (mm) to number of fans that fit, e.g. {"120": 3, "140": 2}. */
+  opts: Record<string, number>;
+  /** Radiator lengths (mm) this position supports. */
+  rad: number[];
+  /** Per radiator length warnings, e.g. memory clearance. */
+  rn?: Record<string, string>;
+}
+
+export interface CaseSpecs {
+  D: number;
+  W: number;
+  H: number;
+  ff: FormFactor[];
+  /** Max GPU length (mm). */
+  gp: number;
+  /** Lower GPU limits when a radiator is fitted: key "zoneId:radiatorLength". */
+  gpRad?: Record<string, number>;
+  /** Max CPU air cooler height (mm). */
+  cc: number;
+  psu: { t: string[]; len: number; sfx?: number; pos: string };
+  lay: 'std' | 'dual' | 'itx';
+  bd: { x: number; y: number };
+  zones: Zone[];
+  /** Starter fans: [zoneId, count, size, style?]. */
+  stock: [string, number, number, string?][];
+  /** 1 if the starter layout is the fans verified as included in the box. */
+  sv: 0 | 1;
+  inc: string;
+  notes: string[];
+  src: [string, string];
+}
+export interface MoboSpecs { ff: FormFactor; sk: string; mem: string; ram: number }
+export interface CpuSpecs { tdp: number; sk: string }
+/** Air coolers set h (height mm); AIOs set r (radiator length mm). Part.type is 'Air' or 'AIO'. */
+export interface CoolSpecs { h?: number; r?: number; tdp: number }
+export interface RamSpecs { gb: number; k: number; c: string; rgb: 0 | 1; mem: string }
+export interface GpuSpecs { l: number; tdp: number; c: string }
+export interface StorSpecs { cap: string; m: 0 | 1 }
+export interface PsuSpecs { ff: 'ATX' | 'SFX' | 'SFX-L'; w: number; len: number }
+
+export interface Part<S = Record<string, unknown>> {
+  id?: number;
+  slug: string;
+  category: Category;
+  name: string;
+  brand: string;
+  type: string | null;
+  mpn?: string | null;
+  specs: S;
+  samplePriceCents: number | null;
+}
+
+export type Stock = 'in' | 'out' | 'unknown';
+
+export interface Offer {
+  retailer: string;
+  retailerSlug?: string;
+  priceCents: number;
+  shippingCents: number | null;
+  stock: Stock;
+  url: string | null;
+  note: string | null;
+  checkedAt: string;
+}
+
+export interface Problem {
+  /** Categories involved, used to show the warning against the right rows. */
+  categories: Category[];
+  message: string;
+}
+
+export type BuildSelection = Partial<Record<Category, string | null>>;
+
+/** Cheapest in-stock offer for a part (stock "unknown" counts as available). */
+export interface BestOffer {
+  priceCents: number;
+  retailer: string;
+  retailerSlug: string;
+  url: string | null;
+  checkedAt: string;
+}
+
+/** A part as returned by the API, with its best price. */
+export interface PartDto extends Part {
+  best: BestOffer | null;
+  offerCount: number;
+}
+
+/** The fan layout stored with a saved build. */
+export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
+export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFanSlot[] }
+
+/** The document stored for a saved build. */
+export interface BuildData {
+  parts: Partial<Record<Category, string | null>>;
+  radPos: string | null;
+  fans: Record<string, SavedFanZone>;
+}

@@ -1,0 +1,105 @@
+# PC Part Builder
+
+A PCPartPicker-style website for Australia: pick parts, see whether they fit together, see a to-scale
+side view of the case with editable fans and radiators, and compare retailer prices.
+
+- **Web:** React + Vite (`apps/web`)
+- **API:** Fastify + PostgreSQL (`apps/api`), TypeScript run with `tsx`
+- **Shared:** compatibility rules and fan logic used by both sides (`packages/shared`)
+- **Worker:** refreshes prices from retailer feeds on a schedule (`apps/api/src/worker.ts`)
+
+## Try it in two minutes (no Docker, no database)
+
+```bash
+npm install
+npm run dev:memory      # API on :3001 with an in-memory database (data is lost on restart)
+npm run dev:web         # in a second terminal: http://localhost:5173
+```
+
+## Develop with a real Postgres
+
+```bash
+cp .env.example .env    # then edit the secrets
+docker compose up -d db
+npm run dev:api         # applies migrations and seeds the catalogue on first start
+npm run dev:worker      # optional: scheduled price ingestion
+npm run dev:web
+```
+
+`DATABASE_URL` in `.env` must point at the database (the example matches the compose `db` service on localhost:5432,
+which you would need to publish with a `ports:` entry in a local override).
+
+## Deploy on a VPS
+
+```bash
+cp .env.example .env    # set POSTGRES_PASSWORD, JWT_SECRET (32+ chars), ADMIN_API_KEY
+docker compose up -d --build
+```
+
+The site is served on `WEB_PORT` (default 8080). Put a TLS terminator in front (Caddy, nginx or Cloudflare) and then set
+`COOKIE_SECURE=true` in `.env` so login cookies are marked Secure. Only the `web` container is exposed; the API and
+database are reachable only inside the compose network. Back up the `pgdata` volume.
+
+> The Docker images were written but **not built in the environment this project was generated in** (no Docker daemon
+> was available). Run `docker compose build` once and fix anything environment-specific. The install step and the API
+> against real Postgres 16 were tested outside Docker.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev:memory` | API on an in-memory database, for trying things out |
+| `npm run dev:api` / `dev:worker` / `dev:web` | Run each part with reload |
+| `npm run migrate` / `seed` | Apply SQL migrations / load the starter catalogue (only fills an empty database) |
+| `npm run ingest -- <retailer-slug>` | Run a price feed once from the command line |
+| `npm test` | Shared and API tests (API tests use in-memory Postgres) |
+| `npm run typecheck` / `build` | Type-check every package / build the web app |
+
+## How it fits together
+
+```
+browser ── nginx (web) ──/api──► Fastify API ──► PostgreSQL
+                                     ▲
+                       worker (cron) ┘── retailer feeds (JSON/CSV) ─► offers + price_history
+```
+
+- **Parts** (`parts`): one row per product with category-specific `specs` JSON. Cases carry their fan and radiator
+  positions in millimetres (`zones`), which both the checker and the SVG preview use.
+- **Prices** (`offers`, `price_history`): one current offer per part and retailer, plus a history row whenever the price
+  or stock changes. The "best" price is the cheapest offer that is not out of stock. Money is stored in cents.
+- **Compatibility** (`packages/shared/src/compat.ts`): board size, GPU length (including radiator-dependent limits),
+  cooler height, radiator mounts, PSU size and length, CPU socket, memory type and slots, cooler and PSU wattage.
+- **Accounts and builds:** anyone can save a build and share `/b/<code>`; logging in lists builds under your account and
+  lets you edit and delete them. Sessions are a signed httpOnly cookie; passwords use scrypt.
+- **Admin API** (`/api/admin/*`, `x-admin-key` header): configure retailers, run or import prices, fix unmatched products,
+  add parts. See [docs/PRICE_FEEDS.md](docs/PRICE_FEEDS.md).
+
+## Adding parts
+
+```bash
+curl -X PUT http://localhost:3001/api/admin/parts/gpu-acme-12gb \
+  -H "x-admin-key: $ADMIN_API_KEY" -H "content-type: application/json" \
+  -d '{"category":"gpu","name":"Acme 12 GB","brand":"Acme","mpn":"ACME-12","samplePriceCents":79900,
+       "specs":{"l":305,"tdp":220,"c":"#223"}}'
+```
+
+Spec fields by category: `mobo {ff, sk, mem, ram}`, `cpu {tdp, sk}`, `cool {h | r, tdp}` (type `Air` or `AIO`),
+`ram {gb, k, c, rgb, mem}`, `gpu {l, tdp, c}`, `stor {cap, m}`, `psu {ff, w, len}`. Cases are larger; copy a seeded
+one from `GET /api/parts/<slug>` as a template. Specs are validated and rejected if they would break the checker.
+
+## What is real and what is placeholder
+
+- **Case data** (8 cases) came from manufacturer pages and reviews. Fan and radiator positions drawn inside each case are
+  schematic approximations. Check specs against the maker before relying on them.
+- **Prices:** only the Lian Li Lancool 216 has real retailer prices (checked 8 Dec 2026). Every other part uses a sample
+  price, shown with a `~` and the word "sample".
+- **Non-case parts are generic** (for example "ATX board · Socket A · DDR5"), not real products, and have no MPNs yet.
+- **Retailers** are created disabled with no feed. Nothing is scraped; see the price feeds guide.
+
+## Security notes
+
+- Use long random values for `JWT_SECRET` (the app requires 32+ characters), `ADMIN_API_KEY` and `POSTGRES_PASSWORD`.
+- Keep `/api/admin/*` private if you can (for example restrict it in your reverse proxy to your own IP).
+- Login and registration are rate limited per IP. Behind a proxy, make sure it sets `X-Forwarded-For`
+  (the bundled nginx config does).
+- The sample secrets in `.env.example` and the dev keys in `dev-memory.ts` are for local use only.

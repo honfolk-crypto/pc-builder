@@ -1,0 +1,121 @@
+import { CATEGORIES, checkCompat, type Category, type PartDto } from '@pcbuilder/shared';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { priceOf, priceText, specLine } from '../format';
+import { getCategory } from '../lib/catalog';
+import { toResolved, type Parts } from '../store';
+
+type Sort = 'price' | 'priceDesc' | 'name';
+
+interface Props {
+  cat: Category;
+  parts: Parts;
+  radPos: string | null;
+  onPick: (p: PartDto) => void;
+  onClose: () => void;
+}
+
+/** Modal list of every part in a category, with search, filters and a compatible-only switch. */
+export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
+  const label = CATEGORIES.find((c) => c.key === cat)!.label;
+  const [items, setItems] = useState<PartDto[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [q, setQ] = useState('');
+  const [brand, setBrand] = useState('');
+  const [type, setType] = useState('');
+  const [sort, setSort] = useState<Sort>(cat === 'case' ? 'name' : 'price');
+  const [okOnly, setOkOnly] = useState(true);
+  const search = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    getCategory(cat).then(setItems, (e) => setError(e instanceof Error ? e.message : 'Could not load parts'));
+    search.current?.focus();
+  }, [cat]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const brands = useMemo(() => [...new Set((items ?? []).map((p) => p.brand))].sort(), [items]);
+  const types = useMemo(() => [...new Set((items ?? []).map((p) => p.type).filter(Boolean) as string[])].sort(), [items]);
+
+  const rows = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const list = (items ?? []).map((p) => {
+      // Would this part clash with what is already chosen? Only problems that involve this slot count.
+      const problem = checkCompat(toResolved({ ...parts, [cat]: p }, radPos)).find((x) => x.categories.includes(cat));
+      return { p, problem: problem?.message ?? null };
+    });
+    const out = list.filter(
+      ({ p, problem }) =>
+        (!needle || `${p.name} ${p.brand} ${specLine(p)}`.toLowerCase().includes(needle)) &&
+        (!brand || p.brand === brand) &&
+        (!type || p.type === type) &&
+        (!okOnly || !problem),
+    );
+    const price = (p: PartDto, none: number) => priceOf(p)?.cents ?? none;
+    out.sort((a, b) =>
+      sort === 'name' ? `${a.p.brand}${a.p.name}`.localeCompare(`${b.p.brand}${b.p.name}`) : sort === 'priceDesc' ? price(b.p, 0) - price(a.p, 0) : price(a.p, 1e12) - price(b.p, 1e12),
+    );
+    return out;
+  }, [items, q, brand, type, sort, okOnly, parts, radPos, cat]);
+
+  return (
+    <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="box" role="dialog" aria-label={`Choose ${label}`}>
+        <div className="mh">
+          <h2 style={{ margin: 0 }}>Choose {label}</h2>
+          <button onClick={onClose}>Close</button>
+        </div>
+        <div className="filters">
+          <input ref={search} type="search" placeholder={`Search ${label.toLowerCase()}...`} value={q} onChange={(e) => setQ(e.target.value)} />
+          {brands.length > 1 && (
+            <select value={brand} onChange={(e) => setBrand(e.target.value)} aria-label="Brand">
+              <option value="">All brands</option>
+              {brands.map((b) => <option key={b}>{b}</option>)}
+            </select>
+          )}
+          {types.length > 1 && (
+            <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Type">
+              <option value="">All types</option>
+              {types.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          )}
+          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
+            <option value="price">Price: low to high</option>
+            <option value="priceDesc">Price: high to low</option>
+            <option value="name">Name</option>
+          </select>
+          <label><input type="checkbox" checked={okOnly} onChange={(e) => setOkOnly(e.target.checked)} /> Compatible only</label>
+        </div>
+        <div className="tw">
+          {error ? (
+            <div className="chk bad">{error}</div>
+          ) : !items ? (
+            <div className="hint">Loading…</div>
+          ) : (
+            <table>
+              <tbody>
+                {rows.map(({ p, problem }) => (
+                  <tr key={p.slug}>
+                    <td>
+                      <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
+                      <div className="hint">{specLine(p)}</div>
+                    </td>
+                    <td>{problem ? <span className="chk bad">{problem}</span> : <span className="chk ok">Compatible</span>}</td>
+                    <td className="pr">
+                      {priceText(p)}
+                      {p.best && <div className="hint">{p.best.retailer}</div>}
+                    </td>
+                    <td className="ac"><button className="pri" onClick={() => onPick(p)}>{parts[cat]?.slug === p.slug ? 'Selected' : 'Add'}</button></td>
+                  </tr>
+                ))}
+                {rows.length === 0 && <tr><td className="hint">No parts match. Try clearing a filter or unticking "Compatible only".</td></tr>}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

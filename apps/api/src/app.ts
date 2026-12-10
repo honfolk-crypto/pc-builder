@@ -1,0 +1,66 @@
+import cookie from '@fastify/cookie';
+import rateLimit from '@fastify/rate-limit';
+import Fastify, { type FastifyInstance } from 'fastify';
+import { ZodError } from 'zod';
+import { SESSION_COOKIE, verifySession } from './auth';
+import type { Db } from './db';
+import type { Env } from './env';
+import { HttpError } from './errors';
+import { adminRoutes } from './routes/admin';
+import { authRoutes } from './routes/auth';
+import { buildRoutes } from './routes/builds';
+import { compatRoutes } from './routes/compat';
+import { partRoutes } from './routes/parts';
+
+export interface AppDeps {
+  db: Db;
+  env: Env;
+}
+
+declare module 'fastify' {
+  interface FastifyRequest {
+    /** Logged-in user id from the session cookie, or null. */
+    userId: number | null;
+  }
+}
+
+export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
+  const { db, env } = deps;
+  const app = Fastify({
+    logger: env.NODE_ENV === 'test' ? false : { level: 'info' },
+    trustProxy: true,
+    bodyLimit: 5 * 1024 * 1024,
+  });
+
+  await app.register(cookie);
+  await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
+
+  app.decorateRequest('userId', null);
+  app.addHook('onRequest', async (req) => {
+    req.userId = await verifySession(req.cookies[SESSION_COOKIE], env.JWT_SECRET);
+  });
+
+  app.setErrorHandler((err, req, reply) => {
+    if (err instanceof ZodError) {
+      return reply.status(400).send({ error: 'invalid_request', issues: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })) });
+    }
+    if (err instanceof HttpError) return reply.status(err.status).send({ error: err.message });
+    const status = (err as { statusCode?: number }).statusCode;
+    if (status && status < 500) return reply.status(status).send({ error: (err as Error).message });
+    req.log.error(err);
+    return reply.status(500).send({ error: 'internal_error' });
+  });
+  app.setNotFoundHandler((_req, reply) => reply.status(404).send({ error: 'not_found' }));
+
+  app.get('/api/health', async () => {
+    await db.query('select 1');
+    return { ok: true };
+  });
+
+  await app.register(partRoutes, deps);
+  await app.register(compatRoutes, deps);
+  await app.register(authRoutes, deps);
+  await app.register(buildRoutes, deps);
+  await app.register(adminRoutes, deps);
+  return app;
+}
