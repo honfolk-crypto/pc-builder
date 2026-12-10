@@ -12772,6 +12772,62 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-240-rgb",
+  "name": "Kraken Elite 240 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR24E-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-240-elite-rgb",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-plus-240-rgb",
+  "name": "Kraken Plus 240 RGB",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KR240-B2",
+  "makerUrl": "https://nzxt.com/en-intl/products/kraken-plus-240-rgb",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lt520",
+  "name": "LT520",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LT520-BKAMNF-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT520-240mm-Liquid-CPU-Cooler-1700-AM5/2022/16271.shtml",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
