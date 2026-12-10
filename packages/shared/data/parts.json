@@ -9897,6 +9897,150 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5060-twin-edge-plus",
+  "name": "GAMING GeForce RTX 5060 Twin Edge Plus",
+  "brand": "ZOTAC",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50600E2-10M",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5060/Brochure/ZT-B50600E2-10M-brochure.pdf",
+  "specs": {
+   "l": 221,
+   "tdp": 145,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-amp",
+  "name": "GAMING GeForce RTX 5060 Ti 16GB AMP",
+  "brand": "ZOTAC",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50620F-10M",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5060Ti/Brochure/ZT-B50620F-10M-brochure.pdf",
+  "specs": {
+   "l": 221,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition",
+  "name": "GAMING GeForce RTX 5060 Ti 16GB Twin Edge OC White Edition",
+  "brand": "ZOTAC",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50620Q-10A",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5060Ti/Brochure/ZT-B50620Q-10A-brochure.pdf",
+  "specs": {
+   "l": 221,
+   "tdp": 180,
+   "c": "#e6e7ea",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16,
+   "psu": 600
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition",
+  "name": "GAMING GeForce RTX 5060 Ti 8GB Twin Edge OC White Edition",
+  "brand": "ZOTAC",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50610Q-10A",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5060Ti/Brochure/ZT-B50610Q-10A-brochure.pdf",
+  "specs": {
+   "l": 221,
+   "tdp": 180,
+   "c": "#e6e7ea",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 8,
+   "psu": 600
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5070-twin-edge-oc",
+  "name": "GAMING GeForce RTX 5070 Twin Edge OC",
+  "brand": "ZOTAC",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50700H-10A",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5070/Brochure/ZT-B50700H-10A-brochure.pdf",
+  "specs": {
+   "l": 242,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5070-solid-oc",
+  "name": "GAMING GeForce RTX 5070 SOLID OC",
+  "brand": "ZOTAC",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50700J-10A",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5070/Brochure/ZT-B50700J-10A-brochure.pdf",
+  "specs": {
+   "l": 305,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff",
+  "name": "GAMING GeForce RTX 5070 Ti SOLID SFF",
+  "brand": "ZOTAC",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50710D3-10P",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5070Ti/Brochure/ZT-B50710D3-10P-brochure.pdf",
+  "specs": {
+   "l": 305,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff-oc",
+  "name": "GAMING GeForce RTX 5070 Ti SOLID SFF OC",
+  "brand": "ZOTAC",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50710J3-10P",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5070Ti/Brochure/ZT-B50710J3-10P-brochure.pdf",
+  "specs": {
+   "l": 305,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
