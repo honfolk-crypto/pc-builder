@@ -18859,6 +18859,118 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-v2-120",
+  "name": "UNI FAN SL V2 120",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-SL120V2-1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 64.5,
+   "led": "ARGB",
+   "conn": "4-pin PWM + ARGB motherboard adaptor"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-v2-120-3-pack",
+  "name": "UNI FAN SL V2 120 (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-SL120V2-3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 64.5,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (included)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-lcd-120-3-pack",
+  "name": "UNI FAN TL LCD 120 (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12TLLCD3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl-lcd/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 1900,
+   "cfm": 62,
+   "led": "ARGB + LCD",
+   "conn": "UNI FAN controller (included)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-lcd-120",
+  "name": "UNI FAN TL LCD 120",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12TLLCD1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl-lcd/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 1900,
+   "cfm": 62,
+   "led": "ARGB + LCD",
+   "conn": "Lian Li UNI FAN controller (sold separately)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-p28-120",
+  "name": "UNI FAN P28 120",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-P28120-1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-p28/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 92,
+   "conn": "Adaptor cable to motherboard (no controller)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-p28-120-3-pack",
+  "name": "UNI FAN P28 120 (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-P28120-3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-p28/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 92,
+   "conn": "Fan speed controller (included)"
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",
