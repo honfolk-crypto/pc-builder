@@ -8614,7 +8614,8 @@
    "tdp": 180,
    "c": "#2b2f3a",
    "chip": "GeForce RTX 5060 Ti",
-   "vram": 16
+   "vram": 16,
+   "psu": 600
   }
  },
  {
@@ -8630,7 +8631,8 @@
    "tdp": 250,
    "c": "#3a3d45",
    "chip": "GeForce RTX 5070",
-   "vram": 12
+   "vram": 12,
+   "psu": 650
   }
  },
  {
@@ -8646,7 +8648,8 @@
    "tdp": 300,
    "c": "#2b2f3a",
    "chip": "GeForce RTX 5070 Ti",
-   "vram": 16
+   "vram": 16,
+   "psu": 850
   }
  },
  {
@@ -8663,7 +8666,8 @@
    "tdp": 304,
    "c": "#1d1f26",
    "chip": "Radeon RX 9070 XT",
-   "vram": 16
+   "vram": 16,
+   "psu": 750
   }
  },
  {
@@ -8673,12 +8677,14 @@
   "brand": "NVIDIA",
   "type": "High",
   "samplePriceCents": 189900,
+  "makerUrl": "https://www.nvidia.com/en-zz/geforce/graphics-cards/50-series/rtx-5080/",
   "specs": {
    "l": 304,
    "tdp": 360,
    "c": "#3a3d45",
    "chip": "GeForce RTX 5080",
-   "vram": 16
+   "vram": 16,
+   "psu": 850
   }
  },
  {
@@ -8688,12 +8694,14 @@
   "brand": "NVIDIA",
   "type": "Flagship",
   "samplePriceCents": 403900,
+  "makerUrl": "https://www.nvidia.com/en-zz/geforce/graphics-cards/50-series/rtx-5090/",
   "specs": {
    "l": 304,
    "tdp": 575,
    "c": "#3a3d45",
    "chip": "GeForce RTX 5090",
-   "vram": 32
+   "vram": 32,
+   "psu": 1000
   }
  },
  {
@@ -8709,7 +8717,8 @@
    "tdp": 600,
    "c": "#171a22",
    "chip": "GeForce RTX 5090",
-   "vram": 32
+   "vram": 32,
+   "psu": 1000
   }
  },
  {
@@ -10192,10 +10201,13 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 16900,
+  "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
    "w": 750,
-   "len": 140
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
   }
  },
  {
@@ -10206,10 +10218,12 @@
   "type": "ATX",
   "samplePriceCents": 16900,
   "mpn": "CP-9020293-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020293-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-white-na-cp-9020293-na",
   "specs": {
    "ff": "ATX",
    "w": 850,
-   "len": 140
+   "len": 140,
+   "mod": "Full"
   }
  },
  {
@@ -10219,10 +10233,13 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 19900,
+  "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
    "w": 850,
-   "len": 140
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
   }
  },
  {
@@ -10232,10 +10249,13 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 26900,
+  "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
    "w": 1000,
-   "len": 140
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
   }
  },
  {
@@ -10246,10 +10266,13 @@
   "type": "SFX",
   "samplePriceCents": 26900,
   "mpn": "CP-9020186-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020186-na/sf-series-sf750-750-watt-80-plus-platinum-certified-high-performance-sfx-psu-cp-9020186-na",
   "specs": {
    "ff": "SFX",
    "w": 750,
-   "len": 100
+   "len": 100,
+   "eff": "Platinum",
+   "mod": "Full"
   }
  },
  {
@@ -10259,10 +10282,13 @@
   "brand": "Lian Li",
   "type": "SFX",
   "samplePriceCents": 22900,
+  "makerUrl": "https://lian-li.com/product/sp850/",
   "specs": {
    "ff": "SFX",
    "w": 850,
-   "len": 100
+   "len": 100,
+   "eff": "Gold",
+   "mod": "Full"
   }
  },
  {
