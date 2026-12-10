@@ -12500,6 +12500,78 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-120",
+  "name": "Phantom Spirit 120",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-120/",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-pretor-130-digital-black",
+  "name": "Royal Pretor 130 Digital Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-pretor-130-digital-black/",
+  "specs": {
+   "h": 165,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-true-spirit-120",
+  "name": "TRUE Spirit 120",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/true-spirit-120/",
+  "specs": {
+   "h": 153,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-120-digital-snow",
+  "name": "Phantom Spirit 120 Digital Snow",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-120-digital-snow/",
+  "specs": {
+   "h": 160,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
