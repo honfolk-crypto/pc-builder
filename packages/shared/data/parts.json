@@ -10041,6 +10041,60 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-7800-xt",
+  "name": "Pulse Radeon RX 7800 XT",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11330-02-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6",
+  "specs": {
+   "l": 280,
+   "tdp": 266,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7800 XT",
+   "vram": 16,
+   "psu": 700
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-nitro-radeon-rx-7800-xt",
+  "name": "Nitro+ Radeon RX 7800 XT",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11330-01-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7800-xt-16g-gddr6",
+  "specs": {
+   "l": 320,
+   "tdp": 288,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7800 XT",
+   "vram": 16,
+   "psu": 700
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-7600",
+  "name": "Pulse Radeon RX 7600",
+  "brand": "Sapphire",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "11324-01-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7600-8g-gddr6",
+  "specs": {
+   "l": 240,
+   "tdp": 185,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7600",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
