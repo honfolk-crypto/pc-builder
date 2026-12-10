@@ -10806,6 +10806,38 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-asrock-intel-arc-b580-challenger-12gb-oc",
+  "name": "Intel Arc B580 Challenger 12GB OC",
+  "brand": "ASRock",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC/",
+  "specs": {
+   "l": 249,
+   "tdp": 190,
+   "c": "#2b2f3a",
+   "chip": "Arc B580",
+   "vram": 12
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asrock-intel-arc-b580-steel-legend-12gb-oc",
+  "name": "Intel Arc B580 Steel Legend 12GB OC",
+  "brand": "ASRock",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Steel%20Legend%2012GB%20OC/",
+  "specs": {
+   "l": 298,
+   "tdp": 190,
+   "c": "#2b2f3a",
+   "chip": "Arc B580",
+   "vram": 12
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
