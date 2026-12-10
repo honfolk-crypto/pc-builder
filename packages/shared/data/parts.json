@@ -16693,6 +16693,51 @@
   }
  },
  {
+  "category": "stor",
+  "slug": "stor-seagate-firecuda-530r-heatsink-1tb",
+  "name": "FireCuda 530R Heatsink 1TB",
+  "brand": "Seagate",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "ZP1000GM3A073",
+  "makerUrl": "https://seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530r-ssd-heatsink/firecuds-530r-ssd-heatsink-DS7-1-2403US-en_US.pdf",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-seagate-firecuda-530r-heatsink-2tb",
+  "name": "FireCuda 530R Heatsink 2TB",
+  "brand": "Seagate",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "ZP2000GM3A073",
+  "makerUrl": "https://seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530r-ssd-heatsink/firecuds-530r-ssd-heatsink-DS7-1-2403US-en_US.pdf",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-seagate-firecuda-530r-heatsink-4tb",
+  "name": "FireCuda 530R Heatsink 4TB",
+  "brand": "Seagate",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "ZP4000GM3A073",
+  "makerUrl": "https://seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530r-ssd-heatsink/firecuds-530r-ssd-heatsink-DS7-1-2403US-en_US.pdf",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
   "category": "psu",
   "slug": "psu-seasonic-focus-gx-750",
   "name": "Focus GX-750",
