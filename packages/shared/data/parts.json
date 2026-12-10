@@ -12682,6 +12682,42 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-pretor-130-ultra-black",
+  "name": "Royal Pretor 130 Ultra Black",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-pretor-130-ultra-black/",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-120-vision-evo",
+  "name": "Phantom Spirit 120 Vision EVO",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-120-vision-evo/",
+  "specs": {
+   "h": 160,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
@@ -13595,6 +13631,44 @@
    "mem": "DDR5",
    "speed": 6000,
    "cas": 28
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3600-cl17",
+  "name": "Fury Beast 16GB (2×8GB) DDR4-3600 CL17",
+  "brand": "Kingston",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "KF436C17BBK2/16",
+  "makerUrl": "https://www.kingston.com/dataSheets/KF436C17BBK2_16.pdf",
+  "specs": {
+   "gb": 16,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3600,
+   "cas": 17
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z5-rgb-64gb-2-32gb-ddr5-6000-cl30",
+  "name": "Trident Z5 RGB 64GB (2×32GB) DDR5-6000 CL30",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J3040G32GX2-TZ5RK",
+  "makerUrl": "https://www.gskill.com/specification/165/374/1649234977/F5-6000J3040G32GX2-TZ5RK-F5-6000J3040G32GA2-TZ5RK-Specification",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
   }
  },
  {
