@@ -6993,6 +6993,7 @@
   "type": "8-core",
   "samplePriceCents": 32900,
   "mpn": "100-100001503WOF",
+  "makerUrl": "https://www.amd.com/en/newsroom/press-releases/2024-1-8-amd-reveals-next-gen-desktop-processors-for-extrem.html",
   "specs": {
    "tdp": 105,
    "sk": "AM4",
@@ -7186,6 +7187,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/newsroom/press-releases/2024-1-8-amd-reveals-next-gen-desktop-processors-for-extrem.html",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -7204,6 +7206,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/newsroom/press-releases/2024-1-8-amd-reveals-next-gen-desktop-processors-for-extrem.html",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -13412,6 +13415,100 @@
    "hz": 160,
    "panel": "IPS",
    "curve": 1
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-benq-mobiuz-ex2510s",
+  "name": "MOBIUZ EX2510S",
+  "brand": "BenQ",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.benq.com/en-us/monitor/gaming/ex2510s-25-inch/specifications.html",
+  "specs": {
+   "in": 24.5,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 165,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-27gs60f-b",
+  "name": "UltraGear 27GS60F-B",
+  "brand": "LG",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/uk/monitors/gaming/27gs60f-b/",
+  "specs": {
+   "in": 27,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-samsung-odyssey-g5-g55c-32",
+  "name": "Odyssey G5 G55C 32\"",
+  "brand": "Samsung",
+  "type": "VA",
+  "samplePriceCents": null,
+  "mpn": "LS32CG552EEXXY",
+  "makerUrl": "https://www.samsung.com/au/monitors/gaming/odyssey-g5-g55c-32-inch-165hz-curved-qhd-ls32cg552eexxy",
+  "specs": {
+   "in": 32,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 165,
+   "panel": "VA",
+   "curve": 1
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-tuf-gaming-vg259q5a",
+  "name": "TUF Gaming VG259Q5A",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg259q5a/",
+  "specs": {
+   "in": 24.5,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 200,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-aoc-q27g40xmn",
+  "name": "Q27G40XMN",
+  "brand": "AOC",
+  "type": "Mini-LED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.aoc.com/au/gaming/monitors/q27g40xmn",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "Mini-LED",
+   "curve": 0
   }
  }
 ]
