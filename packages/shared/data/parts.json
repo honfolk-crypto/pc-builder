@@ -8823,7 +8823,6 @@
   "samplePriceCents": 6500,
   "specs": {
    "h": 154,
-   "tdp": 220,
    "sk": [
     "AM4",
     "AM5",
@@ -11932,6 +11931,7 @@
   "type": "HDD",
   "samplePriceCents": 13900,
   "mpn": "ST4000DM004",
+  "makerUrl": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
   "specs": {
    "cap": "4TB",
    "m": 0,
@@ -12339,6 +12339,7 @@
   "type": "HDD",
   "samplePriceCents": null,
   "mpn": "ST8000DM004",
+  "makerUrl": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
   "specs": {
    "cap": "8TB",
    "m": 0,
@@ -12353,6 +12354,7 @@
   "type": "HDD",
   "samplePriceCents": null,
   "mpn": "ST4000VN006",
+  "makerUrl": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf",
   "specs": {
    "cap": "4TB",
    "m": 0,
@@ -12367,6 +12369,7 @@
   "type": "HDD",
   "samplePriceCents": null,
   "mpn": "WD40EFPX",
+  "makerUrl": "https://www.westerndigital.com/products/internal-drives/wd-red-plus-sata-3-5-hdd?sku=WD40EFPX",
   "specs": {
    "cap": "4TB",
    "m": 0,
@@ -12610,6 +12613,21 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-seagate-ironwolf-8tb",
+  "name": "IronWolf 8TB",
+  "brand": "Seagate",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "ST8000VN004",
+  "makerUrl": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/ironwolf-12tb/ironwolf-16tb-DS1904-23-2509US-en_US.pdf",
+  "specs": {
+   "cap": "8TB",
+   "m": 0,
+   "if": "SATA"
   }
  },
  {
