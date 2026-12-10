@@ -12986,5 +12986,80 @@
    "panel": "OLED",
    "curve": 0
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-dell-alienware-aw2525hm",
+  "name": "Alienware AW2525HM",
+  "brand": "Dell",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.dell.com/en-us/shop/alienware-25-320hz-gaming-monitor-aw2525hm/apd/210-bryk/monitors-monitor-accessories",
+  "specs": {
+   "in": 24.5,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 320,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-rog-strix-oled-xg27ucdmg",
+  "name": "ROG Strix OLED XG27UCDMG",
+  "brand": "ASUS",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/de/monitors/27-to-31-5-inches/rog-strix-oled-xg27ucdmg/spec",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 240,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-aoc-27g4",
+  "name": "27G4",
+  "brand": "AOC",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.aoc.com/au/gaming/monitors/27g4",
+  "specs": {
+   "in": 27,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-34gn850p-b",
+  "name": "UltraGear 34GN850P-B",
+  "brand": "LG",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/uk/monitors/gaming/34gn850p-b/",
+  "specs": {
+   "in": 34,
+   "res": [
+    3440,
+    1440
+   ],
+   "hz": 160,
+   "panel": "IPS",
+   "curve": 1
+  }
  }
 ]
