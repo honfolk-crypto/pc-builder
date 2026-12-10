@@ -10212,6 +10212,63 @@
   }
  },
  {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-64gb-2-32gb-ddr5-5600-cl36",
+  "name": "Fury Beast 64GB (2×32GB) DDR5-5600 CL36",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF556C36BBEK2-64",
+  "makerUrl": "https://www.kingston.com/datasheets/KF556C36BBEK2-64.pdf",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 5600,
+   "cas": 36
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-32gb-2-16gb-ddr5-5200-cl40",
+  "name": "Fury Beast 32GB (2×16GB) DDR5-5200 CL40",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF552C40BBK2-32",
+  "makerUrl": "https://www.kingston.com/datasheets/KF552C40BBK2-32.pdf",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 5200,
+   "cas": 40
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-renegade-32gb-2-16gb-ddr5-6000-cl32",
+  "name": "Fury Renegade 32GB (2×16GB) DDR5-6000 CL32",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF560C32RSK2-32",
+  "makerUrl": "https://www.kingston.com/datasheets/KF560C32RSK2-32.pdf",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#9aa0a8",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 32
+  }
+ },
+ {
   "category": "gpu",
   "slug": "gpu-msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus",
   "name": "GeForce RTX 5060 Ti 16G Ventus 2X OC Plus",
