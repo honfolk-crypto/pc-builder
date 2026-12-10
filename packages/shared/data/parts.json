@@ -13166,6 +13166,80 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-noctua-nh-u12s",
+  "name": "NH-U12S",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-U12S",
+  "makerUrl": "https://www.noctua.at/en/products/nh-u12s/specifications",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-l9i-17xx",
+  "name": "NH-L9i-17xx",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-L9i-17xx",
+  "makerUrl": "https://www.noctua.at/en/products/nh-l9i-17xx/specifications",
+  "specs": {
+   "h": 37,
+   "sk": [
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-l12sx77",
+  "name": "NH-L12Sx77",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-L12Sx77",
+  "makerUrl": "https://www.noctua.at/en/products/nh-l12sx77/specifications",
+  "specs": {
+   "h": 93,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-c14s",
+  "name": "NH-C14S",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-C14S",
+  "makerUrl": "https://www.noctua.at/en/products/nh-c14s/specifications",
+  "specs": {
+   "h": 142,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
@@ -18602,6 +18676,78 @@
    "cfm": 63.6,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-p12-redux-1300-pwm",
+  "name": "NF-P12 redux-1300 PWM",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "NF-P12 redux-1300 PWM",
+  "makerUrl": "https://www.noctua.at/en/products/nf-p12-redux-1300-pwm/specifications",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1300,
+   "cfm": 54.33,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-p14s-redux-1200-pwm",
+  "name": "NF-P14s redux-1200 PWM",
+  "brand": "Noctua",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "NF-P14s redux-1200 PWM",
+  "makerUrl": "https://www.noctua.at/en/products/nf-p14s-redux-1200-pwm/specifications",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 64.92,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a12x25-pwm",
+  "name": "NF-A12x25 PWM",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "NF-A12x25 PWM",
+  "makerUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm/specifications",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 60.09,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a14x25-g2-pwm-sx2-pp-2-pack",
+  "name": "NF-A14x25 G2 PWM Sx2-PP (2 pack)",
+  "brand": "Noctua",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "NF-A14x25 G2 PWM Sx2-PP",
+  "makerUrl": "https://www.noctua.at/en/products/nf-a14x25-g2-pwm-sx2-pp/specifications",
+  "specs": {
+   "size": 140,
+   "n": 2,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 91.58,
+   "conn": "4-pin PWM"
   }
  },
  {
