@@ -54,15 +54,20 @@ function problems(p: Part<any>): string[] {
       need(num(s.gb, 4, 512) && num(s.k, 1, 8) && s.gb % s.k === 0, 'gb / k');
       need(flag(s.rgb), 'rgb');
       need(typeof s.c === 'string' && /^#[0-9a-f]{6}$/i.test(s.c), 'c (colour)');
+      need(optNum(s.speed, 1600, 12000) && optNum(s.cas, 10, 60), 'speed / cas');
       break;
     case 'gpu':
       need(num(s.l, 100, 400), 'l (length)');
       need(num(s.tdp, 20, 700), 'tdp');
       need(typeof s.c === 'string', 'c (colour)');
+      need(optNum(s.vram, 2, 64) && optNum(s.psu, 300, 2000), 'vram / psu');
+      need(s.psu === undefined || s.psu >= s.tdp, 'psu >= tdp');
       break;
     case 'stor':
       need(typeof s.cap === 'string' && /^\d+(\.\d+)?(GB|TB)$/.test(s.cap), 'cap');
       need(flag(s.m), 'm');
+      need(s.if === undefined || ['SATA', 'PCIe 3.0', 'PCIe 4.0', 'PCIe 5.0'].includes(s.if), 'if');
+      need(!s.m || s.if !== 'SATA', 'NVMe drive with SATA interface');
       break;
     case 'psu':
       need(['ATX', 'SFX', 'SFX-L'].includes(s.ff), 'ff');

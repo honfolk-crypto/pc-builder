@@ -28,15 +28,15 @@ export function specLine(p: PartDto): string {
     }
     case 'ram': {
       const r = s as RamSpecs;
-      return `${r.gb} GB (${r.k}×${r.gb / r.k} GB) · ${r.mem}`;
+      return [`${r.gb} GB (${r.k}×${r.gb / r.k} GB)`, r.speed ? `${r.mem}-${r.speed}` : r.mem, r.cas && `CL${r.cas}`, r.rgb ? 'RGB' : null].filter(Boolean).join(' · ');
     }
     case 'gpu': {
       const g = s as GpuSpecs;
-      return `${g.l} mm long · ${g.tdp} W`;
+      return [g.chip, g.vram && `${g.vram} GB`, `${g.l} mm long`, `${g.tdp} W`].filter(Boolean).join(' · ');
     }
     case 'stor': {
       const t = s as StorSpecs;
-      return `${t.cap} · ${t.m ? 'M.2 NVMe' : 'SATA'}`;
+      return [t.cap, p.type === 'HDD' ? 'Hard drive' : t.m ? 'M.2 NVMe' : '2.5" SATA SSD', t.m ? t.if : null].filter(Boolean).join(' · ');
     }
     case 'psu': {
       const w = s as PsuSpecs;
