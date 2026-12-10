@@ -15693,5 +15693,96 @@
    "hz": 210,
    "panel": "IPS"
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-27gs85q-b",
+  "name": "UltraGear 27GS85Q-B",
+  "brand": "LG",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://lg.com/au/monitors/ultragear-gaming/27gs85q-b",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-samsung-odyssey-oled-g6-g61sd-27",
+  "name": "Odyssey OLED G6 G61SD 27\"",
+  "brand": "Samsung",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "mpn": "LS27DG610SEXXY",
+  "makerUrl": "https://www.samsung.com/au/business/monitors/gaming/odyssey-oled-g6-g61sd-27-inch-240hz-qhd-ls27dg610sexxy",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-dell-27-plus-4k-usb-c-s2725qc",
+  "name": "27 Plus 4K USB-C S2725QC",
+  "brand": "Dell",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-4k-usb-c-monitor-s2725qc/apd/210-brnc/monitors-monitor-accessories",
+  "specs": {
+   "in": 27,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 120,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-rog-strix-xg27ucs",
+  "name": "ROG Strix XG27UCS",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/uk/monitors/27-to-31-5-inches/rog-strix-xg27ucs/spec",
+  "specs": {
+   "in": 27,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 160,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-272qp-qd-oled-x24",
+  "name": "MAG 272QP QD-OLED X24",
+  "brand": "MSI",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-272QP-QD-OLED-X24/Specification",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED"
+  }
  }
 ]
