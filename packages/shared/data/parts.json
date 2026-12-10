@@ -14893,6 +14893,78 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan",
+  "name": "GeForce RTX 5060 Ti 16GB ARGB Triple Fan",
+  "brand": "PNY",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "VCG5060T16TFXXPB1",
+  "makerUrl": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/rtx-5060-ti-16gb-triple-fan-argb-brochure.pdf",
+  "specs": {
+   "l": 300,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16,
+   "psu": 600
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5050-8gb-dual-fan",
+  "name": "GeForce RTX 5050 8GB Dual Fan",
+  "brand": "PNY",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "VCG50508DFXPB1",
+  "makerUrl": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/GeForce%20Graphics/English/RTX-5050-8GB-Dual-Fan-Brochure.pdf",
+  "specs": {
+   "l": 200,
+   "tdp": 130,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5050",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan",
+  "name": "GeForce RTX 5060 Ti 8GB OC Dual Fan",
+  "brand": "PNY",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "VCG5060T8DFXPB1-O",
+  "makerUrl": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/GeForce%20Graphics/English/RTX-5060-Ti-8GB-Dual-Fan-OC-Brochure.pdf",
+  "specs": {
+   "l": 245,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 8,
+   "psu": 600
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5060-8gb-single-fan",
+  "name": "GeForce RTX 5060 8GB Single Fan",
+  "brand": "PNY",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "VCG50608SFXPB1",
+  "makerUrl": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/GeForce%20Graphics/English/RTX-5060-8GB-Single-Fan-Brochure.pdf",
+  "specs": {
+   "l": 147,
+   "tdp": 145,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
