@@ -13679,6 +13679,40 @@
   }
  },
  {
+  "category": "psu",
+  "slug": "psu-nzxt-c1200-gold",
+  "name": "C1200 Gold",
+  "brand": "NZXT",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "PA-2G2BB-US",
+  "makerUrl": "https://nzxt.com/en-intl/products/c1200-gold-atx",
+  "specs": {
+   "ff": "ATX",
+   "w": 1200,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-nzxt-c750-gold-core",
+  "name": "C750 Gold Core",
+  "brand": "NZXT",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "PA-7G3BB-US",
+  "makerUrl": "https://nzxt.com/products/c750-gold-core",
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 150,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
   "category": "fan",
   "slug": "fan-noctua-nf-a12x25-g2-pwm",
   "name": "NF-A12x25 G2 PWM",
