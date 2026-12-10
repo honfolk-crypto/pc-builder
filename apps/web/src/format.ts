@@ -1,4 +1,4 @@
-import { FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
+import { CATEGORIES, FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
 
 const ffList = (a: string[]) => a.map((f) => FORM_FACTOR_LABEL[f as keyof typeof FORM_FACTOR_LABEL] ?? f).join(', ');
 
@@ -182,4 +182,23 @@ export function compareBySpec(s: SpecSort, a: PartDto, b: PartDto): number {
   if (x == null) return 1;
   if (y == null) return -1;
   return (s.desc ? y - x : x - y) || `${a.brand}${a.name}`.localeCompare(`${b.brand}${b.name}`);
+}
+
+/** The build as a Markdown table for forums and chats, like PCPartPicker's "Markup" export. */
+export function buildMarkdown(name: string, parts: Partial<Record<Category, PartDto | null>>, opts: { watts?: number | null; link?: string | null } = {}): string {
+  const esc = (s: string) => s.replace(/\|/g, '\\|');
+  const lines = [`**${esc(name)}**`, '', '| Type | Part | Price |', '| :-- | :-- | --: |'];
+  let total = 0, priced = 0, rows = 0;
+  for (const { key, label } of CATEGORIES) {
+    const p = parts[key];
+    if (!p) continue;
+    const price = priceOf(p);
+    rows++;
+    if (price) { total += price.cents; priced++; }
+    lines.push(`| ${label} | ${esc(`${p.brand === 'Generic' ? '' : `${p.brand} `}${p.name}`)} | ${price ? priceText(p) : '-'} |`);
+  }
+  if (priced) lines.push(`| **Total** | ${priced < rows ? '(parts with a price)' : ''} | **${formatPrice(total)}** |`);
+  if (opts.watts) lines.push('', `Estimated power draw: ${opts.watts} W`);
+  if (opts.link) lines.push('', opts.link);
+  return lines.join('\n');
 }

@@ -2,6 +2,7 @@ import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, type Category, t
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
+import { buildMarkdown } from './format';
 import { AuthDialog } from './components/AuthDialog';
 import { BuildsDialog } from './components/BuildsDialog';
 import { CaseDetails } from './components/CaseDetails';
@@ -117,6 +118,19 @@ export function Builder() {
     }
   };
 
+  const copyText = async () => {
+    const text = buildMarkdown(name, state.parts, {
+      watts: resolved.cpu || resolved.gpu ? estimatedWattage(resolved) : null,
+      link: saved ? `${window.location.origin}/b/${saved.slug}` : null,
+    });
+    try {
+      await navigator.clipboard.writeText(text);
+      setMessage({ text: 'Parts list copied as a Markdown table, ready to paste into a forum or chat.' });
+    } catch {
+      setMessage({ text: 'Could not reach the clipboard. Allow clipboard access and try again.', bad: true });
+    }
+  };
+
   const logout = async () => {
     await api.logout().catch(() => {});
     setUser(null);
@@ -136,6 +150,7 @@ export function Builder() {
           <input className="name" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
           <button className="pri" onClick={save}>{saved?.owned ? 'Update build' : 'Save build'}</button>
           {saved && <button onClick={copyLink}>Copy link</button>}
+          {partCount > 0 && <button onClick={copyText} title="Copy the parts list as a Markdown table">Copy as text</button>}
           <button onClick={sample}>Load sample build</button>
           <button onClick={() => { dispatch({ type: 'clear' }); setSaved(null); setName('My build'); navigate('/'); }}>Clear all</button>
           {user ? (
