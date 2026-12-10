@@ -17860,6 +17860,58 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-noctua-nf-f12-pwm-chromax-black-swap",
+  "name": "NF-F12 PWM chromax.black.swap",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nf-f12-pwm-chromax-black-swap/specification",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 54.97,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a12x15-pwm-chromax-black-swap",
+  "name": "NF-A12x15 PWM chromax.black.swap",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nf-a12x15-pwm-chromax-black-swap/specification",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 15,
+   "rpm": 1850,
+   "cfm": 55.44,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-140mm-pwm",
+  "name": "Pure Wings 3 140mm PWM",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL108",
+  "makerUrl": "https://www.bequiet.com/en/casefans/4609",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 57.4,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",
