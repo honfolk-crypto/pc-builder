@@ -1,5 +1,5 @@
 import { radBase, radFans } from './compat';
-import type { CaseSpecs, CoolSpecs, Part, Zone } from './types';
+import type { CaseSpecs, CoolSpecs, Part, TubeEnd, Zone } from './types';
 
 export type FanColor = 'Black' | 'White' | 'Red';
 export type FanRgb = 'none' | 'static' | 'rainbow';
@@ -109,6 +109,17 @@ export function slotRect(z: Zone, size: number, i: number): SlotRect {
   if (z.ax === 'fh') return { x: z.x + size * i, y: z.y, w: size, h: size };
   return { x: z.x, y: z.y + size * i, w: size, h: size };
 }
+
+/**
+ * Tube ends a radiator in this zone can use, recommended first. Upright radiators: tubes at the bottom, so the pump is
+ * never the highest point of the loop (trapped air collects at the top). Flat radiators: tubes at the rear, nearer the CPU.
+ */
+export function tubeEnds(z: Zone): TubeEnd[] {
+  return z.ax === 'v' || z.ax === 'fv' ? ['bottom', 'top'] : ['rear', 'front'];
+}
+
+/** The tube end actually used: the requested one if this zone allows it, else the recommended one. */
+export const effectiveTubeEnd = (z: Zone, t: TubeEnd | null | undefined): TubeEnd => (t && tubeEnds(z).includes(t) ? t : tubeEnds(z)[0]!);
 
 /** Rectangle (case mm) of a radiator of length len mounted in a zone. */
 export function radiatorRect(z: Zone, len: number, fanSize: number): SlotRect {

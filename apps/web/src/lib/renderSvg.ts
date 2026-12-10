@@ -5,6 +5,7 @@ import {
   FAN_COLORS,
   gpuLimit,
   radiatorRect,
+  effectiveTubeEnd,
   slotRect,
   type CaseSpecs,
   type CoolSpecs,
@@ -16,6 +17,7 @@ import {
   type PsuSpecs,
   type RamSpecs,
   type StorSpecs,
+  type TubeEnd,
   type Zone,
 } from '@pcbuilder/shared';
 
@@ -29,6 +31,7 @@ export interface SceneInput {
   stor: Part<StorSpecs> | null;
   psu: Part<PsuSpecs> | null;
   radPos: string | null;
+  radTubes?: TubeEnd | null;
   fans: FanState;
   selected: string | null;
   spin: boolean;
@@ -79,6 +82,50 @@ function faceFan(g: { x: number; y: number; w: number; h: number }, f: FanSlot, 
 }
 
 const EMPTY = `<rect x="70" y="70" width="440" height="440" rx="18" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6"/><text x="290" y="296" text-anchor="middle" fill="var(--muted)" font-size="18" font-family="system-ui,sans-serif">Choose a case to start</text>`;
+
+/**
+ * The two AIO tubes, from the radiator's end tank to the pump. They leave the tank into the case, then bend
+ * round to come into the side of the pump, as real tubes do.
+ */
+function hoses(z: Zone, r: { x: number; y: number; w: number; h: number }, end: TubeEnd, sx: number, sy: number): string {
+  let px: number;
+  let py: number;
+  let dx: number;
+  let dy: number;
+  if (z.ax === 'v') {
+    px = z.inw[0] < 0 ? r.x : r.x + r.w;
+    py = end === 'top' ? r.y + 7 : r.y + r.h - 7;
+    [dx, dy] = [Math.sign(z.inw[0]) || -1, 0];
+  } else if (z.ax === 'h') {
+    px = end === 'front' ? r.x + r.w - 7 : r.x + 7;
+    py = z.inw[1] > 0 ? r.y + r.h : r.y;
+    [dx, dy] = [0, Math.sign(z.inw[1]) || 1];
+  } else if (z.ax === 'fv') {
+    px = r.x + r.w / 2;
+    py = end === 'top' ? r.y + 7 : r.y + r.h - 7;
+    [dx, dy] = [Math.sign(sx - px) || -1, 0];
+  } else {
+    px = end === 'front' ? r.x + r.w - 7 : r.x + 7;
+    py = r.y + r.h / 2;
+    [dx, dy] = [0, Math.sign(sy - py) || 1];
+  }
+  const side = Math.sign(px - sx) || 1;
+  // Shorter bends when the radiator end is close to the pump, so the tubes don't loop back on themselves.
+  const arm = Math.max(20, Math.min(70, Math.hypot(px - sx, py - sy) * 0.35));
+  let out = '';
+  for (const o of [-6, 6]) {
+    // Spread the pair across the direction of travel.
+    const ox = dy !== 0 ? o : 0;
+    const oy = dx !== 0 ? o : 0;
+    const a = [px + ox, py + oy];
+    const c1 = [a[0]! + dx * arm, a[1]! + dy * arm];
+    const e = [sx + side * 22, sy + o];
+    const c2 = [e[0]! + side * arm, e[1]!];
+    const d = `M${a[0]},${a[1]} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${e[0]},${e[1]}`;
+    out += `<path d="${d}" fill="none" stroke="#07080b" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#2a2f3a" stroke-width="5" stroke-linecap="round"/>`;
+  }
+  return out;
+}
 
 /** Draw the side view of the case with the chosen parts and fans as an SVG fragment (viewBox 0 0 580 580). */
 export function renderScene(s: SceneInput): string {
@@ -152,6 +199,11 @@ export function renderScene(s: SceneInput): string {
           ? `<line x1="${rr.x + (rr.w * k) / 6}" y1="${rr.y + 3}" x2="${rr.x + (rr.w * k) / 6}" y2="${rr.y + rr.h - 3}" stroke="#5b6478" opacity=".5"/>`
           : `<line x1="${rr.x + 3}" y1="${rr.y + (rr.h * k) / 6}" x2="${rr.x + rr.w - 3}" y2="${rr.y + (rr.h * k) / 6}" stroke="#5b6478" opacity=".5"/>`;
       }
+      // End tanks at both ends of the radiator; the tubes leave from one of them.
+      const tk = 14;
+      h += long
+        ? `<rect x="${rr.x}" y="${rr.y}" width="${tk}" height="${rr.h}" rx="3" fill="#1b1f29" stroke="#0009"/><rect x="${rr.x + rr.w - tk}" y="${rr.y}" width="${tk}" height="${rr.h}" rx="3" fill="#1b1f29" stroke="#0009"/>`
+        : `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${tk}" rx="3" fill="#1b1f29" stroke="#0009"/><rect x="${rr.x}" y="${rr.y + rr.h - tk}" width="${rr.w}" height="${tk}" rx="3" fill="#1b1f29" stroke="#0009"/>`;
     }
   }
 
@@ -192,11 +244,7 @@ export function renderScene(s: SceneInput): string {
 
   // AIO pump block and hoses
   if (b && L && L.type === 'AIO') {
-    if (rr) {
-      const px = Math.max(rr.x, Math.min(rr.x + rr.w, sx));
-      const py = Math.max(rr.y, Math.min(rr.y + rr.h, sy));
-      h += `<path d="M${sx - 6},${sy} Q${(sx + px) / 2},${sy - 50} ${px},${py}" fill="none" stroke="#111" stroke-width="7"/><path d="M${sx + 6},${sy + 4} Q${(sx + px) / 2 + 10},${sy - 40} ${px + 8},${py + 8}" fill="none" stroke="#111" stroke-width="7"/>`;
-    }
+    if (rr && rz) h += hoses(rz, rr, effectiveTubeEnd(rz, s.radTubes), sx, sy);
     h += `<circle cx="${sx}" cy="${sy}" r="26" fill="#20242f" stroke="#9aa" stroke-width="2"/><circle class="rgbr" cx="${sx}" cy="${sy}" r="14" fill="#ff2d95" opacity=".85"/>`;
   }
 

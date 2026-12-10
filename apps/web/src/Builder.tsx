@@ -51,7 +51,7 @@ export function Builder() {
         const drives = b.data.extraStor?.length ? await getCategory('stor') : [];
         const extra = (b.data.extraStor ?? []).map((s) => drives.find((p) => p.slug === s)).filter((p): p is PartDto => !!p);
         if (!alive) return;
-        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, fans: b.data.fans });
+        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, fans: b.data.fans });
         setName(b.name);
         setSaved({ slug: b.slug, owned: b.owned });
       } catch (e) {
@@ -196,6 +196,7 @@ export function Builder() {
               onAddDrive={() => setDialog({ kind: 'pick', cat: 'stor', extraDrive: true })}
               onRemoveDrive={(index) => dispatch({ type: 'removeDrive', index })}
               onRadPos={(id) => dispatch({ type: 'setRadPos', id })}
+              onRadTubes={(end) => dispatch({ type: 'setRadTubes', end })}
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             />
           </div>

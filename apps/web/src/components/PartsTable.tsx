@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { CATEGORIES, fanCount, fanTotalCents, formatPrice, radiatorOptions, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, fanCount, fanTotalCents, formatPrice, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine } from '../format';
 import { PartImage } from './PartImage';
 import { caseOf, typed, type BuilderState } from '../store';
@@ -12,13 +12,16 @@ interface Props {
   onAddDrive: () => void;
   onRemoveDrive: (index: number) => void;
   onRadPos: (id: string) => void;
+  onRadTubes: (end: TubeEnd) => void;
   onEditFans: () => void;
 }
 
-export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onEditFans }: Props) {
+export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onEditFans }: Props) {
   const c = caseOf(state);
   const cool = typed<CoolSpecs>(state.parts.cool);
   const radOptions = radiatorOptions(c, cool);
+  const radZone = c && state.radPos ? c.specs.zones.find((z) => z.id === state.radPos) ?? null : null;
+  const tubes = radZone ? effectiveTubeEnd(radZone, state.radTubes) : null;
   const fans = fanCount(state.fans);
   return (
     <table>
@@ -50,6 +53,17 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                             <option key={id} value={id}>{(c as Part<CaseSpecs>).specs.zones.find((z) => z.id === id)!.label} · {cool.specs.r} mm</option>
                           ))}
                         </select>
+                        {radZone && tubes && (
+                          <>
+                            <label htmlFor="rt">Tubes at the</label>
+                            <select id="rt" value={tubes} onChange={(e) => onRadTubes(e.target.value as TubeEnd)}>
+                              {tubeEnds(radZone).map((t, i) => (
+                                <option key={t} value={t}>{t}{i === 0 ? ' (recommended)' : ''}</option>
+                              ))}
+                            </select>
+                            {tubes === 'top' && <div className="hint">Fine as long as the radiator's top is above the pump. Air collects at the highest point of the loop, so the pump mustn't be there.</div>}
+                          </>
+                        )}
                       </>
                     )}
                     {key === 'cool' && cool?.type === 'AIO' && !c && <div className="hint">Choose a case to pick a radiator position.</div>}

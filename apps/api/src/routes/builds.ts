@@ -17,6 +17,7 @@ export const buildDataSchema = z.object({
   parts: selectionSchema,
   extraStor: extraStorSchema.optional(),
   radPos: z.string().max(40).nullable(),
+  radTubes: z.enum(['top', 'bottom', 'front', 'rear']).nullable().optional(),
   fans: z.record(z.string().max(40), zoneState).refine((f) => Object.keys(f).length <= 12, 'Too many fan zones'),
 });
 

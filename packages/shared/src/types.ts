@@ -46,6 +46,9 @@ export const BOARD_SIZE: Record<FormFactor, [number, number]> = {
  * x runs from the rear (0) to the front (depth), y from the top (0) to the bottom (height).
  * ax: 'v'/'h' = edge-on slab stack, 'fh'/'fv' = face-on row/column (side-panel mounts).
  */
+/** The end of a radiator its tubes leave from: top or bottom on an upright radiator, front or rear on a flat one. */
+export type TubeEnd = 'top' | 'bottom' | 'front' | 'rear';
+
 export interface Zone {
   id: string;
   label: string;
@@ -282,5 +285,7 @@ export interface BuildData {
   /** Extra storage drives beyond parts.stor. Older saved builds don't have it. */
   extraStor?: string[];
   radPos: string | null;
+  /** Which end of the radiator the tubes come out of. Older saved builds don't have it. */
+  radTubes?: TubeEnd | null;
   fans: Record<string, SavedFanZone>;
 }
