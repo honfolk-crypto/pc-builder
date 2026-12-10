@@ -11157,6 +11157,82 @@
   }
  },
  {
+  "category": "ram",
+  "slug": "ram-g-skill-flare-x5-64gb-2-32gb-ddr5-6000-cl30",
+  "name": "Flare X5 64GB (2×32GB) DDR5-6000 CL30",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J3040G32GX2-FX5",
+  "makerUrl": "https://www.gskill.com/specification/165/396/1691400033/F5-6000J3040G32GX2-FX5-Specification",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl28",
+  "name": "Trident Z5 Neo RGB 32GB (2×16GB) DDR5-6000 CL28",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J2836G16GX2-TZ5NR",
+  "makerUrl": "https://www.gskill.com/specification/165/390/1743132866/F5-6000J2836G16GX2-TZ5NR-Specification",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 28
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z5-rgb-64gb-2-32gb-ddr5-6000-cl30-white",
+  "name": "Trident Z5 RGB 64GB (2×32GB) DDR5-6000 CL30 White",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J3040G32GX2-TZ5RW",
+  "makerUrl": "https://www.gskill.com/specification/165/374/1688607694/F5-6000J3040G32GX2-TZ5RW-Specification",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#e6e8ee",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6400-cl32",
+  "name": "Vengeance RGB 32GB (2×16GB) DDR5-6400 CL32",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CMH32GX5M2B6400C32",
+  "makerUrl": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400c32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mhz-c32-memory-kit-black",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6400,
+   "cas": 32
+  }
+ },
+ {
   "category": "gpu",
   "slug": "gpu-msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus",
   "name": "GeForce RTX 5060 Ti 16G Ventus 2X OC Plus",
