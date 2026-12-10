@@ -15945,6 +15945,51 @@
   }
  },
  {
+  "category": "stor",
+  "slug": "stor-seagate-barracuda-12tb",
+  "name": "BarraCuda 12TB",
+  "brand": "Seagate",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "ST12000DM003",
+  "makerUrl": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
+  "specs": {
+   "cap": "12TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-seagate-barracuda-16tb",
+  "name": "BarraCuda 16TB",
+  "brand": "Seagate",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "ST16000DM001",
+  "makerUrl": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
+  "specs": {
+   "cap": "16TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-seagate-barracuda-24tb",
+  "name": "BarraCuda 24TB",
+  "brand": "Seagate",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "ST24000DM001",
+  "makerUrl": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
+  "specs": {
+   "cap": "24TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
   "category": "psu",
   "slug": "psu-seasonic-focus-gx-750",
   "name": "Focus GX-750",
