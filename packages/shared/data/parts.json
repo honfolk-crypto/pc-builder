@@ -10691,6 +10691,79 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-arctic-freezer-36-a-rgb-white",
+  "name": "Freezer 36 A-RGB White",
+  "brand": "Arctic",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00125A",
+  "makerUrl": "https://arctic.de/Freezer-36-A-RGB-White/ACFRE00125A",
+  "specs": {
+   "h": 159,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-pretor-130",
+  "name": "Royal Pretor 130",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-pretor-130/",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-120-digital-evo",
+  "name": "Phantom Spirit 120 Digital EVO",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-120-digital-evo/",
+  "specs": {
+   "h": 160,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-u12a-chromax-black",
+  "name": "NH-U12A chromax.black",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nh-u12a-chromax-black/specifications",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
