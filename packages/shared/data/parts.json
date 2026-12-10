@@ -19253,6 +19253,57 @@
   }
  },
  {
+  "category": "psu",
+  "slug": "psu-lian-li-edge-platinum-v2-1000",
+  "name": "Edge Platinum V2 1000",
+  "brand": "Lian Li",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "EG1000P",
+  "makerUrl": "https://lian-li.com/product/edge-platinum/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 182,
+   "eff": "Platinum",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-lian-li-edge-platinum-v2-1200",
+  "name": "Edge Platinum V2 1200",
+  "brand": "Lian Li",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "EG1200P",
+  "makerUrl": "https://lian-li.com/product/edge-platinum/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1200,
+   "len": 182,
+   "eff": "Platinum",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-lian-li-edge-platinum-v2-1350",
+  "name": "Edge Platinum V2 1350",
+  "brand": "Lian Li",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "EG1350P",
+  "makerUrl": "https://lian-li.com/product/edge-platinum/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1350,
+   "len": 182,
+   "eff": "Platinum",
+   "mod": "Full"
+  }
+ },
+ {
   "category": "fan",
   "slug": "fan-noctua-nf-a12x25-g2-pwm",
   "name": "NF-A12x25 G2 PWM",
