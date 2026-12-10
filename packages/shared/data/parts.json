@@ -11685,5 +11685,116 @@
    "panel": "Mini-LED",
    "curve": 0
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-benq-mobiuz-ex2710q",
+  "name": "MOBIUZ EX2710Q",
+  "brand": "BenQ",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.benq.com/en-us/monitor/gaming/ex2710q/specifications.html",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 165,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-rog-strix-oled-xg27aqdmg",
+  "name": "ROG Strix OLED XG27AQDMG",
+  "brand": "ASUS",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-oled-xg27aqdmg/spec/",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-tuf-gaming-vg27aqm5a",
+  "name": "TUF Gaming VG27AQM5A",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqm5a/techspec",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 300,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-45gs96qb-b",
+  "name": "UltraGear 45GS96QB-B",
+  "brand": "LG",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/us/monitors/lg-45gs96qb-b-gaming-monitor",
+  "specs": {
+   "in": 45,
+   "res": [
+    3440,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 1
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-27gx790a-b",
+  "name": "UltraGear 27GX790A-B",
+  "brand": "LG",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://lg.com/ca_en/monitors/gaming/27gx790a-b",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 480,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-samsung-odyssey-oled-g8-g81sf-27",
+  "name": "Odyssey OLED G8 G81SF 27\"",
+  "brand": "Samsung",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "mpn": "LS27FG810SNXZA",
+  "makerUrl": "https://www.samsung.com/us/monitors/gaming/odyssey-oled-g8-g81sf-27-inch-240hz-oled-uhd-ls27fg810snxza/",
+  "specs": {
+   "in": 27,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 0
+  }
  }
 ]
