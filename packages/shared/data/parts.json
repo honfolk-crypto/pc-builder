@@ -19753,6 +19753,82 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-wireless-3-pack",
+  "name": "UNI FAN TL 120 Wireless (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12TL1W3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 90.1,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack",
+  "name": "UNI FAN TL120 LCD Wireless (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12TLLCD1W3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 1900,
+   "cfm": 62,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-wireless-120-3-pack",
+  "name": "UNI FAN SL Wireless 120 (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12SL1W3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 65.4,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack",
+  "name": "UNI FAN SL Wireless LCD 120 (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12SLLCD1W3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 1900,
+   "cfm": 58.08,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)"
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",
