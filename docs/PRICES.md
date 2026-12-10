@@ -1,0 +1,67 @@
+# Updating prices from a spreadsheet
+
+Store prices live in one file: [`packages/shared/data/prices.csv`](../packages/shared/data/prices.csv).
+You can open it in Excel, Google Sheets, Numbers or any text editor. Each row is one part at one store.
+
+| Column | What to write | Example |
+| --- | --- | --- |
+| `part` | The part's ID (see "Finding a part's ID" below) | `cpu-amd-ryzen-7-9800x3d` |
+| `retailer` | The store's name. A store that isn't on the site yet is added automatically | `Scorptec` |
+| `price` | Price in Australian dollars | `799.00` |
+| `shipping` | Delivery cost in dollars, or leave it empty if you don't know | `9.95` |
+| `stock` | `in`, `out`, or leave it empty if you don't know | `in` |
+| `checked` | The date you checked the price, as year-month-day | `2026-12-10` |
+| `url` | Link to the product on the store's site (optional) | `https://www.scorptec.com.au/...` |
+| `note` | Anything worth showing next to the price (optional) | `price match only` |
+
+Keep the first line (the column names) exactly as it is. If you use a spreadsheet app, save or export as **CSV**.
+
+## Seeing your changes
+
+- **Trying the site with `npm run dev:memory`:** stop it (Ctrl + C) and start it again. It reads the file every
+  time it starts.
+- **Running with a real database:** run `npm run prices`. It saves the prices and keeps a history of every change,
+  which the site uses for price history.
+
+## Checking the file for mistakes
+
+```bash
+npm run prices -- --check
+```
+
+This tells you which line has a problem and what's wrong, for example a misspelled part ID (it suggests the closest
+match), a price with letters in it, or the same part and store listed twice. Nothing is saved while there are mistakes.
+
+## Finding a part's ID
+
+```bash
+npm run prices -- --parts
+```
+
+This prints every part ID next to the product name. IDs are the brand and name in lower case with dashes, so the
+AMD Ryzen 7 9800X3D is `cpu-amd-ryzen-7-9800x3d`.
+
+## Good to know
+
+- The site shows the cheapest price that isn't out of stock. Parts with no row here show an estimated price marked
+  `~` and "sample".
+- Deleting a row from the file does not remove a price that is already in a real database. Set its stock to `out`
+  instead.
+- When a store gives you a product feed, it can update prices automatically instead. See
+  [PRICE_FEEDS.md](PRICE_FEEDS.md).
+
+## Adding a new product
+
+Products are in [`packages/shared/data/parts.json`](../packages/shared/data/parts.json). Copy an existing product of
+the same kind, change the name, brand, `slug` (its ID) and `specs`, then restart the site. The specs are what the
+compatibility checker uses, so take them from the maker's spec page:
+
+| Kind | Specs |
+| --- | --- |
+| Motherboard (`mobo`) | `ff` size (`EATX`, `ATX`, `mATX`, `ITX`), `sk` CPU socket (`AM5`, `AM4`, `LGA1700`, `LGA1851`), `mem` (`DDR4`/`DDR5`), `ram` memory slots |
+| CPU (`cpu`) | `sk` socket, `tdp` watts (for Intel, the maximum turbo power) |
+| CPU cooler (`cool`) | `h` height in mm for air coolers, or `r` radiator length in mm for liquid coolers, and `tdp` watts it can cool |
+| Memory (`ram`) | `gb` total, `k` number of sticks, `mem` type, `c` colour, `rgb` 1 or 0 |
+| Graphics card (`gpu`) | `l` length in mm, `tdp` board power in watts, `c` colour |
+| Storage (`stor`) | `cap` capacity, `m` 1 for an M.2 drive, 0 otherwise |
+| Power supply (`psu`) | `ff` (`ATX`, `SFX`, `SFX-L`), `w` watts, `len` length in mm |

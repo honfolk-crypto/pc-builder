@@ -16,6 +16,9 @@ npm run dev:memory      # API on :3001 with an in-memory database (data is lost 
 npm run dev:web         # in a second terminal: http://localhost:5173
 ```
 
+In GitHub Codespaces (or any time the site is opened from another machine), start the web app with
+`npm run dev:web -- --host` so the forwarded port can reach it.
+
 ## Develop with a real Postgres
 
 ```bash
@@ -52,6 +55,7 @@ database are reachable only inside the compose network. Back up the `pgdata` vol
 | `npm run dev:api` / `dev:worker` / `dev:web` | Run each part with reload |
 | `npm run migrate` / `seed` | Apply SQL migrations / load the starter catalogue (only fills an empty database) |
 | `npm run ingest -- <retailer-slug>` | Run a price feed once from the command line |
+| `npm run prices` | Save the prices in `packages/shared/data/prices.csv` to the database (`-- --check` only checks the file, `-- --parts` lists part IDs). See [docs/PRICES.md](docs/PRICES.md) |
 | `npm test` | Shared and API tests (API tests use in-memory Postgres) |
 | `npm run typecheck` / `build` | Type-check every package / build the web app |
 
@@ -65,7 +69,8 @@ browser ── nginx (web) ──/api──► Fastify API ──► PostgreSQL
 
 - **Parts** (`parts`): one row per product with category-specific `specs` JSON. Cases carry their fan and radiator
   positions in millimetres (`zones`), which both the checker and the SVG preview use.
-- **Prices** (`offers`, `price_history`): one current offer per part and retailer, plus a history row whenever the price
+- **Prices** (`offers`, `price_history`): typed into [`prices.csv`](packages/shared/data/prices.csv) (see
+  [docs/PRICES.md](docs/PRICES.md)) or loaded from retailer feeds; one current offer per part and retailer, plus a history row whenever the price
   or stock changes. The "best" price is the cheapest offer that is not out of stock. Money is stored in cents.
 - **Compatibility** (`packages/shared/src/compat.ts`): board size, GPU length (including radiator-dependent limits),
   cooler height, radiator mounts, PSU size and length, CPU socket, memory type and slots, cooler and PSU wattage.
@@ -91,9 +96,11 @@ one from `GET /api/parts/<slug>` as a template. Specs are validated and rejected
 
 - **Case data** (8 cases) came from manufacturer pages and reviews. Fan and radiator positions drawn inside each case are
   schematic approximations. Check specs against the maker before relying on them.
-- **Prices:** only the Lian Li Lancool 216 has real retailer prices (checked 8 Dec 2026). Every other part uses a sample
-  price, shown with a `~` and the word "sample".
-- **Non-case parts are generic** (for example "ATX board · Socket A · DDR5"), not real products, and have no MPNs yet.
+- **Other parts** (59) are real products. Sockets, memory types, sizes and lengths come from the makers' published
+  specs; graphics card lengths are for the exact model named, since other versions of the same chip differ. Cooler
+  wattage ratings are rough guides (makers rate them differently). No MPNs yet.
+- **Prices:** only the Lian Li Lancool 216 has real retailer prices (checked 8 Dec 2026). Every other part uses an
+  estimated sample price, shown with a `~` and the word "sample", until a row is added to `prices.csv` or a feed.
 - **Retailers** are created disabled with no feed. Nothing is scraped; see the price feeds guide.
 
 ## Security notes
