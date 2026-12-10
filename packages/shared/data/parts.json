@@ -9616,6 +9616,60 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b850m-ds3h-ice",
+  "name": "B850M DS3H ICE",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B850M-DS3H-ICE-rev-10/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 2,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b760m-gaming-x-ax",
+  "name": "B760M Gaming X AX",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B760M-GAMING-X-AX-rev-1x/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-b860m-plus-wifi",
+  "name": "TUF Gaming B860M-Plus WiFi",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/ph/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860m-plus-wifi/techspec/",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
