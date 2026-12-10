@@ -13,6 +13,7 @@ import {
   type FanPreset,
   type FanState,
   type PartDto,
+  type TubeEnd,
   type Part,
   type ResolvedBuild,
 } from '@pcbuilder/shared';
@@ -24,23 +25,26 @@ export interface BuilderState {
   /** Extra storage drives beyond parts.stor. */
   extra: PartDto[];
   radPos: string | null;
+  /** Requested radiator tube end; null means the recommended one for the position. */
+  radTubes: TubeEnd | null;
   fans: FanState;
   sel: string | null;
   spin: boolean;
 }
 
-export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, fans: {}, sel: null, spin: true };
+export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, radTubes: null, fans: {}, sel: null, spin: true };
 
 export type Action =
   | { type: 'setPart'; cat: Category; part: PartDto | null }
   | { type: 'addDrive'; part: PartDto }
   | { type: 'removeDrive'; index: number }
   | { type: 'setRadPos'; id: string }
+  | { type: 'setRadTubes'; end: TubeEnd }
   | { type: 'setFans'; fans: FanState }
   | { type: 'select'; id: string }
   | { type: 'preset'; preset: FanPreset }
   | { type: 'spin' }
-  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; fans?: BuildData['fans'] }
+  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; radTubes?: TubeEnd | null; fans?: BuildData['fans'] }
   | { type: 'clear' };
 
 export const toResolved = (parts: Parts, radPos: string | null, extra: PartDto[] = []): ResolvedBuild =>
@@ -83,7 +87,9 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
     case 'removeDrive':
       return { ...s, extra: s.extra.filter((_, i) => i !== a.index) };
     case 'setRadPos':
-      return normalize({ ...s, radPos: a.id });
+      return normalize({ ...s, radPos: a.id, radTubes: null });
+    case 'setRadTubes':
+      return { ...s, radTubes: a.end };
     case 'setFans':
       return { ...s, fans: a.fans };
     case 'select':
@@ -104,10 +110,10 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
           const saved = a.fans[z.id];
           if (!saved || !z.opts[String(saved.size)]) continue;
           const n = z.opts[String(saved.size)]!;
-          fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()) } };
+          fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()), ...(saved.shift !== undefined ? { shift: saved.shift } : {}) } };
         }
       }
-      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, fans };
+      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, fans };
       // A saved layout already includes radiator fans, so only fix selection and radiator position.
       const rp = effectiveRadPos(toResolved(next.parts, next.radPos));
       const out = fixSelection({ ...next, radPos: rp });
@@ -122,8 +128,8 @@ export function toBuildData(s: BuilderState): BuildData {
   const parts: BuildData['parts'] = {};
   for (const { key } of CATEGORIES) parts[key] = s.parts[key]?.slug ?? null;
   const fans: BuildData['fans'] = {};
-  for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })) };
-  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, fans };
+  for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })), ...(z.shift !== undefined ? { shift: z.shift } : {}) };
+  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), fans };
 }
 
 export { setZoneSize };

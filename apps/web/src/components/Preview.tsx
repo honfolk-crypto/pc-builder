@@ -27,11 +27,12 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
         stor: typed<StorSpecs>(p.stor),
         psu: typed<PsuSpecs>(p.psu),
         radPos: state.radPos,
+        radTubes: state.radTubes,
         fans: state.fans,
         selected: state.sel,
         spin: state.spin,
       }),
-    [c, p, state.radPos, state.fans, state.sel, state.spin],
+    [c, p, state.radPos, state.radTubes, state.fans, state.sel, state.spin],
   );
   const [showPrompt, setShowPrompt] = useState(false);
 

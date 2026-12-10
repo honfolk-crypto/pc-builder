@@ -11,12 +11,13 @@ const slot = z.object({
   rgb: z.enum(['none', 'static', 'rainbow']),
   glow: z.string().regex(/^#[0-9a-fA-F]{6}$/),
 });
-const zoneState = z.object({ size: z.number().int().min(40).max(250), dir: z.enum(['in', 'out']), slots: z.array(slot).max(12) });
+const zoneState = z.object({ size: z.number().int().min(40).max(250), dir: z.enum(['in', 'out']), slots: z.array(slot).max(12), shift: z.number().min(0).max(1).optional() });
 
 export const buildDataSchema = z.object({
   parts: selectionSchema,
   extraStor: extraStorSchema.optional(),
   radPos: z.string().max(40).nullable(),
+  radTubes: z.enum(['top', 'bottom', 'front', 'rear']).nullable().optional(),
   fans: z.record(z.string().max(40), zoneState).refine((f) => Object.keys(f).length <= 12, 'Too many fan zones'),
 });
 

@@ -1,8 +1,11 @@
 import {
   BOARD_SIZE,
+  SLOT1_MM,
+  SLOT_PITCH_MM,
   FAN_COLORS,
   gpuLimit,
   radiatorRect,
+  effectiveTubeEnd,
   slotRect,
   type CaseSpecs,
   type CoolSpecs,
@@ -14,6 +17,7 @@ import {
   type PsuSpecs,
   type RamSpecs,
   type StorSpecs,
+  type TubeEnd,
   type Zone,
 } from '@pcbuilder/shared';
 
@@ -27,6 +31,7 @@ export interface SceneInput {
   stor: Part<StorSpecs> | null;
   psu: Part<PsuSpecs> | null;
   radPos: string | null;
+  radTubes?: TubeEnd | null;
   fans: FanState;
   selected: string | null;
   spin: boolean;
@@ -78,6 +83,50 @@ function faceFan(g: { x: number; y: number; w: number; h: number }, f: FanSlot, 
 
 const EMPTY = `<rect x="70" y="70" width="440" height="440" rx="18" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6"/><text x="290" y="296" text-anchor="middle" fill="var(--muted)" font-size="18" font-family="system-ui,sans-serif">Choose a case to start</text>`;
 
+/**
+ * The two AIO tubes, from the radiator's end tank to the pump. They leave the tank into the case, then bend
+ * round to come into the side of the pump, as real tubes do.
+ */
+function hoses(z: Zone, r: { x: number; y: number; w: number; h: number }, end: TubeEnd, sx: number, sy: number): string {
+  let px: number;
+  let py: number;
+  let dx: number;
+  let dy: number;
+  if (z.ax === 'v') {
+    px = z.inw[0] < 0 ? r.x : r.x + r.w;
+    py = end === 'top' ? r.y + 7 : r.y + r.h - 7;
+    [dx, dy] = [Math.sign(z.inw[0]) || -1, 0];
+  } else if (z.ax === 'h') {
+    px = end === 'front' ? r.x + r.w - 7 : r.x + 7;
+    py = z.inw[1] > 0 ? r.y + r.h : r.y;
+    [dx, dy] = [0, Math.sign(z.inw[1]) || 1];
+  } else if (z.ax === 'fv') {
+    px = r.x + r.w / 2;
+    py = end === 'top' ? r.y + 7 : r.y + r.h - 7;
+    [dx, dy] = [Math.sign(sx - px) || -1, 0];
+  } else {
+    px = end === 'front' ? r.x + r.w - 7 : r.x + 7;
+    py = r.y + r.h / 2;
+    [dx, dy] = [0, Math.sign(sy - py) || 1];
+  }
+  const side = Math.sign(px - sx) || 1;
+  // Shorter bends when the radiator end is close to the pump, so the tubes don't loop back on themselves.
+  const arm = Math.max(20, Math.min(70, Math.hypot(px - sx, py - sy) * 0.35));
+  let out = '';
+  for (const o of [-6, 6]) {
+    // Spread the pair across the direction of travel.
+    const ox = dy !== 0 ? o : 0;
+    const oy = dx !== 0 ? o : 0;
+    const a = [px + ox, py + oy];
+    const c1 = [a[0]! + dx * arm, a[1]! + dy * arm];
+    const e = [sx + side * 22, sy + o];
+    const c2 = [e[0]! + side * arm, e[1]!];
+    const d = `M${a[0]},${a[1]} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${e[0]},${e[1]}`;
+    out += `<path d="${d}" fill="none" stroke="#07080b" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#2a2f3a" stroke-width="5" stroke-linecap="round"/>`;
+  }
+  return out;
+}
+
 /** Draw the side view of the case with the chosen parts and fans as an SVG fragment (viewBox 0 0 580 580). */
 export function renderScene(s: SceneInput): string {
   const cp = s.case;
@@ -108,7 +157,7 @@ export function renderScene(s: SceneInput): string {
   }
 
   // Motherboard, memory, storage, CPU
-  const gy = C.bd.y + (itx ? 100 : 92);
+  let gy = C.bd.y + (itx ? 100 : 92);
   const gx = C.bd.x - 4;
   let b: { x: number; y: number; w: number; h: number } | null = null;
   let sx = 0;
@@ -128,6 +177,12 @@ export function renderScene(s: SceneInput): string {
     }
     if (ST && ST.specs.m) h += `<rect x="${b.x + 12}" y="${b.y + b.h * 0.45}" width="62" height="14" rx="2" fill="#3b4663" stroke="#788"/>`;
     if (U) h += `<rect x="${sx - 14}" y="${sy - 14}" width="28" height="28" rx="3" fill="#7d8597"/>`;
+    // The card plugs into the board's first x16 slot. Its backplate sits just above the slot line and the cooler hangs below.
+    if (!itx) {
+      const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+      gy = Math.round(slotY - 6);
+      h += `<rect x="${b.x + 50}" y="${slotY - 3}" width="${Math.min(90, b.w * 0.37)}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
+    }
   }
 
   // Radiator
@@ -136,7 +191,7 @@ export function renderScene(s: SceneInput): string {
   if (L && L.type === 'AIO' && L.specs.r && rp && s.fans[rp]) {
     rz = C.zones.find((q) => q.id === rp) ?? null;
     if (rz) {
-      rr = radiatorRect(rz, L.specs.r, s.fans[rp]!.size);
+      rr = radiatorRect(rz, L.specs.r, s.fans[rp]!.size, s.fans[rp]!.slots.length, s.fans[rp]!.shift);
       h += `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${rr.h}" rx="4" fill="#262b38" stroke="#0009"/>`;
       const long = rr.w > rr.h;
       for (let k = 1; k < 6; k++) {
@@ -144,36 +199,52 @@ export function renderScene(s: SceneInput): string {
           ? `<line x1="${rr.x + (rr.w * k) / 6}" y1="${rr.y + 3}" x2="${rr.x + (rr.w * k) / 6}" y2="${rr.y + rr.h - 3}" stroke="#5b6478" opacity=".5"/>`
           : `<line x1="${rr.x + 3}" y1="${rr.y + (rr.h * k) / 6}" x2="${rr.x + rr.w - 3}" y2="${rr.y + (rr.h * k) / 6}" stroke="#5b6478" opacity=".5"/>`;
       }
+      // End tanks at both ends of the radiator; the tubes leave from one of them.
+      const tk = 14;
+      h += long
+        ? `<rect x="${rr.x}" y="${rr.y}" width="${tk}" height="${rr.h}" rx="3" fill="#1b1f29" stroke="#0009"/><rect x="${rr.x + rr.w - tk}" y="${rr.y}" width="${tk}" height="${rr.h}" rx="3" fill="#1b1f29" stroke="#0009"/>`
+        : `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${tk}" rx="3" fill="#1b1f29" stroke="#0009"/><rect x="${rr.x}" y="${rr.y + rr.h - tk}" width="${rr.w}" height="${tk}" rx="3" fill="#1b1f29" stroke="#0009"/>`;
     }
   }
 
-  // Air cooler
+  // Air cooler, as seen through the side panel. A tower cooler's heat pipes point at the viewer, so what shows is the side
+  // of the fin stack with the fan edge-on on the intake (front) side. Fin depth isn't in the catalogue, so a typical
+  // single tower is drawn (about 50 mm of fins plus a 25 mm fan). Low-profile coolers (70 mm or less) have the fan
+  // on top, facing the viewer, so they are drawn face-on.
   if (b && L && L.type === 'Air') {
-    h += `<rect x="${sx - 60}" y="${sy - 50}" width="120" height="100" rx="6" fill="#5b6478" stroke="#0007"/>`;
-    for (let i = 0; i < 7; i++) h += `<line x1="${sx - 52 + i * 17}" y1="${sy - 44}" x2="${sx - 52 + i * 17}" y2="${sy + 44}" stroke="#8a93a6" opacity=".55"/>`;
-    h += `<circle cx="${sx}" cy="${sy}" r="30" fill="#2a3042" stroke="#9aa"/><circle cx="${sx}" cy="${sy}" r="9" fill="#556"/>`;
+    if ((L.specs.h ?? 150) <= 70) {
+      h += `<rect x="${sx - 50}" y="${sy - 50}" width="100" height="100" rx="8" fill="#5b6478" stroke="#0007"/>`;
+      h += `<circle cx="${sx}" cy="${sy}" r="44" fill="#1d2130" stroke="#9aa"/><circle cx="${sx}" cy="${sy}" r="12" fill="#556"/>`;
+    } else {
+      const top = sy - 62;
+      const ht = 125;
+      h += `<rect x="${sx - 38}" y="${top}" width="50" height="${ht}" rx="3" fill="#5b6478" stroke="#0007"/>`;
+      for (let y = top + 6; y < top + ht - 3; y += 6) h += `<line x1="${sx - 36}" y1="${y}" x2="${sx + 10}" y2="${y}" stroke="#8a93a6" opacity=".55"/>`;
+      h += `<rect x="${sx + 13}" y="${top + 2}" width="25" height="${ht - 4}" rx="4" fill="#1d2130" stroke="#9aa"/>`;
+      h += `<rect x="${sx + 21}" y="${sy - 22}" width="9" height="44" rx="3" fill="#3a4050"/>`;
+    }
   }
 
-  // GPU
+  // GPU, seen edge-on as it sits in the case: a long, flat shroud with a backplate on top and fins below.
+  // Makers don't all publish thickness, so it is drawn at a typical size: about 2.5 slots, or 3 slots for long cards.
+  const gt = G && G.specs.l >= 300 ? 60 : 50;
   if (G) {
     const over = G.specs.l > lim;
-    const n = G.specs.l >= 300 ? 3 : 2;
-    h += `<rect x="${gx}" y="${gy}" width="${G.specs.l}" height="120" rx="8" fill="${G.specs.c}" fill-opacity="${itx ? 0.55 : 1}" stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}" ${itx ? 'stroke-dasharray="6 4"' : ''}/>`;
-    for (let i = 0; i < n; i++) {
-      const fx = gx + (G.specs.l * (i + 0.5)) / n;
-      h += `<circle cx="${fx}" cy="${gy + 60}" r="42" fill="#0b0d12" stroke="#778"/><circle class="rgbr" cx="${fx}" cy="${gy + 60}" r="9" fill="#ff2d95"/>`;
-    }
-    h += `<text x="${gx + 8}" y="${gy + 14}" fill="#aab" font-size="11">GPU ${G.specs.l} mm${itx ? ' (separate compartment)' : ''}</text>`;
+    const L2 = G.specs.l;
+    const op = itx ? 0.55 : 1;
+    h += `<g opacity="${op}">`;
+    h += `<rect x="${gx}" y="${gy}" width="${L2}" height="5" rx="2" fill="#2b303c"/>`;
+    h += `<rect x="${gx}" y="${gy + 5}" width="${L2}" height="${gt - 5}" rx="6" fill="${G.specs.c}" stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}" ${itx ? 'stroke-dasharray="6 4"' : ''}/>`;
+    for (let x = gx + 14; x < gx + L2 - 10; x += 9) h += `<line x1="${x}" y1="${gy + gt - 16}" x2="${x}" y2="${gy + gt - 4}" stroke="#0007"/>`;
+    h += `<rect class="rgbr" x="${gx + L2 * 0.55}" y="${gy + 12}" width="${L2 * 0.38}" height="4" rx="2" fill="#ff2d95"/>`;
+    h += `</g>`;
+    h += `<text x="${gx + 8}" y="${gy + 22}" fill="#aab" font-size="11">GPU ${L2} mm${itx ? ' (separate compartment)' : ''}</text>`;
   }
-  h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${gx + lim}" y1="${gy - 12}" x2="${gx + lim}" y2="${gy + 132}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${gx + lim - 4}" y="${gy - 16}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
+  h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${gx + lim}" y1="${gy - 12}" x2="${gx + lim}" y2="${gy + gt + 12}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${gx + lim - 4}" y="${gy - 16}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
 
   // AIO pump block and hoses
   if (b && L && L.type === 'AIO') {
-    if (rr) {
-      const px = Math.max(rr.x, Math.min(rr.x + rr.w, sx));
-      const py = Math.max(rr.y, Math.min(rr.y + rr.h, sy));
-      h += `<path d="M${sx - 6},${sy} Q${(sx + px) / 2},${sy - 50} ${px},${py}" fill="none" stroke="#111" stroke-width="7"/><path d="M${sx + 6},${sy + 4} Q${(sx + px) / 2 + 10},${sy - 40} ${px + 8},${py + 8}" fill="none" stroke="#111" stroke-width="7"/>`;
-    }
+    if (rr && rz) h += hoses(rz, rr, effectiveTubeEnd(rz, s.radTubes), sx, sy);
     h += `<circle cx="${sx}" cy="${sy}" r="26" fill="#20242f" stroke="#9aa" stroke-width="2"/><circle class="rgbr" cx="${sx}" cy="${sy}" r="14" fill="#ff2d95" opacity=".85"/>`;
   }
 
@@ -182,7 +253,7 @@ export function renderScene(s: SceneInput): string {
     const zs = s.fans[z.id];
     if (!zs) continue;
     zs.slots.forEach((f, i) => {
-      const g = slotRect(z, zs.size, i);
+      const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
       const id = `${z.id}:${i}`;
       const face = z.ax[0] === 'f';
       h += `<g class="slot" data-id="${id}" role="button" aria-label="${esc(z.label)} fan ${i + 1}, ${f.on ? 'installed' : 'empty'}">`;

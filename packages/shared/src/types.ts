@@ -25,6 +25,15 @@ export const FORM_FACTOR_LABEL: Record<FormFactor, string> = {
   ITX: 'Mini-ITX',
 };
 /** Board footprint in mm as drawn from the glass side: [depth, height]. */
+/**
+ * Expansion slots sit at fixed ATX positions 20.32 mm (0.8 in) apart. microATX keeps positions 1-4 and Mini-ITX keeps
+ * position 1, so a slot is at the same height on every board size. SLOT1_MM is the approximate distance from the
+ * board's top edge to the position-1 slot.
+ */
+export const SLOT_PITCH_MM = 20.32;
+export const SLOT1_MM = 165;
+export const MAX_SLOTS: Record<FormFactor, number> = { EATX: 7, ATX: 7, mATX: 4, ITX: 1 };
+
 export const BOARD_SIZE: Record<FormFactor, [number, number]> = {
   EATX: [277, 305],
   ATX: [244, 305],
@@ -37,6 +46,9 @@ export const BOARD_SIZE: Record<FormFactor, [number, number]> = {
  * x runs from the rear (0) to the front (depth), y from the top (0) to the bottom (height).
  * ax: 'v'/'h' = edge-on slab stack, 'fh'/'fv' = face-on row/column (side-panel mounts).
  */
+/** The end of a radiator its tubes leave from: top or bottom on an upright radiator, front or rear on a flat one. */
+export type TubeEnd = 'top' | 'bottom' | 'front' | 'rear';
+
 export interface Zone {
   id: string;
   label: string;
@@ -93,6 +105,11 @@ export interface MoboSpecs {
   m2?: number;
   /** 1 if Wi-Fi is built in. */
   wifi?: 0 | 1;
+  /**
+   * Which ATX expansion-slot position (1 = closest to the CPU) holds the first full-length x16 slot, read from the
+   * maker's board layout. Leave it out when not checked; the preview then assumes position 1.
+   */
+  pcie?: number;
 }
 /**
  * tdp: the power figure used for cooler and PSU checks. AMD: the rated TDP. Intel: Maximum Turbo Power (PL2),
@@ -260,7 +277,7 @@ export interface PartDto extends Part {
 
 /** The fan layout stored with a saved build. */
 export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
-export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFanSlot[] }
+export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFanSlot[]; shift?: number }
 
 /** The document stored for a saved build. */
 export interface BuildData {
@@ -268,5 +285,7 @@ export interface BuildData {
   /** Extra storage drives beyond parts.stor. Older saved builds don't have it. */
   extraStor?: string[];
   radPos: string | null;
+  /** Which end of the radiator the tubes come out of. Older saved builds don't have it. */
+  radTubes?: TubeEnd | null;
   fans: Record<string, SavedFanZone>;
 }
