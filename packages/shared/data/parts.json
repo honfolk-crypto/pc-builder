@@ -10731,6 +10731,168 @@
   }
  },
  {
+  "category": "psu",
+  "slug": "psu-corsair-rm650e",
+  "name": "RM650e",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "CP-9020302-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020302-na/rme-series-rm650e-fully-modular-low-noise-atx-power-supply-cp-9020302-na",
+  "specs": {
+   "ff": "ATX",
+   "w": 650,
+   "len": 140,
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-cx650",
+  "name": "CX650",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "CP-9020278-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020278-na/cx-series-cx650-650-watt-80-plus-bronze-atx-power-supply-cp-9020278-na",
+  "specs": {
+   "ff": "ATX",
+   "w": 650,
+   "len": 125,
+   "eff": "Bronze",
+   "mod": "None"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-msi-mag-a650bn-pcie5-iii",
+  "name": "MAG A650BN PCIE5 III",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Power-Supply/MAG-A650BN-PCIE5-III/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 650,
+   "len": 140,
+   "eff": "Bronze",
+   "mod": "None"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-thermaltake-smart-bx1-650w",
+  "name": "Smart BX1 650W",
+  "brand": "Thermaltake",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermaltake.com/smart-bx1-650w.html",
+  "specs": {
+   "ff": "ATX",
+   "w": 650,
+   "len": 140,
+   "eff": "Bronze"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-cooler-master-mwe-bronze-650-v3-230v",
+  "name": "MWE Bronze 650 V3 230V",
+  "brand": "Cooler Master",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "MPE-6501-ACABW-3B",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/mwe-bronze-650-v3-230v/",
+  "specs": {
+   "ff": "ATX",
+   "w": 650,
+   "len": 140,
+   "eff": "Bronze",
+   "mod": "None"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-cooler-master-mwe-gold-750-v3-atx-3-1",
+  "name": "MWE Gold 750 V3 ATX 3.1",
+  "brand": "Cooler Master",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/mwe-gold-750-v3-atx-3-1/",
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-cooler-master-v850-sfx-gold-atx-3-1",
+  "name": "V850 SFX Gold ATX 3.1",
+  "brand": "Cooler Master",
+  "type": "SFX",
+  "samplePriceCents": null,
+  "mpn": "MPY-8501-SFHAGV-3U1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/v850-sfx-gold/",
+  "specs": {
+   "ff": "SFX",
+   "w": 850,
+   "len": 100,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-msi-meg-ai1300p-pcie5",
+  "name": "MEG Ai1300P PCIE5",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Power-Supply/MEG-Ai1300P-PCIE5/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 1300,
+   "len": 160,
+   "eff": "Platinum",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-seasonic-vertex-gx-1000",
+  "name": "Vertex GX-1000",
+  "brand": "Seasonic",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://seasonic.com/vertex-gx",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-seasonic-vertex-gx-1200",
+  "name": "Vertex GX-1200",
+  "brand": "Seasonic",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://seasonic.com/vertex-gx",
+  "specs": {
+   "ff": "ATX",
+   "w": 1200,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
   "category": "mon",
   "slug": "mon-msi-mag-274qrf-qd-e2",
   "name": "MAG 274QRF QD E2",
