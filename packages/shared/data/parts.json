@@ -3843,8 +3843,15 @@
   "samplePriceCents": 6500,
   "specs": {
    "h": 154,
-   "tdp": 220
-  }
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  },
+  "makerUrl": "https://thermalright.com/product/phantom-spirit-120-se/"
  },
  {
   "category": "cool",
@@ -4136,6 +4143,119 @@
   "makerUrl": "https://www.corsair.com/ww/en/p/cpu-coolers/CW-9060093-WW/nautilus-360-rs-argb-liquid-cpu-cooler-cw-9060093-ww",
   "specs": {
    "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-lt720",
+  "name": "LT720",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LT720-BKAMNF-G-1",
+  "makerUrl": "https://deepcool.com/products/Cooling/cpuliquidcoolers/LT720-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/16286.shtml",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-le720",
+  "name": "LE720",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LE720-BKAMMN-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE720-360mm-Liquid-CPU-Cooler-1700-AM5/2023/16983.shtml",
+  "specs": {
+   "r": 360,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-nzxt-kraken-elite-360",
+  "name": "Kraken Elite 360",
+  "brand": "NZXT",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "RL-KN36E-B2",
+  "makerUrl": "https://nzxt.com/products/kraken-360-elite-aio?market=us",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-trinity-360",
+  "name": "Galahad II Trinity 360",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "GA2T36B",
+  "makerUrl": "https://lian-li.com/product/galahad-ii-trinity/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-trinity-240",
+  "name": "Galahad II Trinity 240",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "GA2T24B",
+  "makerUrl": "https://lian-li.com/product/galahad-ii-trinity/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-120-digital-white",
+  "name": "Peerless Assassin 120 Digital White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermalright.com/product/peerless-assassin-120-digital-white/",
+  "specs": {
+   "h": 162,
    "sk": [
     "AM4",
     "AM5",
@@ -5997,6 +6117,186 @@
    "len": 160,
    "eff": "Gold",
    "mod": "None"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-msi-mag-a750gl-pcie5",
+  "name": "MAG A750GL PCIE5",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Power-Supply/MAG-A750GL-PCIE5/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-msi-mpg-a1000g-pcie5",
+  "name": "MPG A1000G PCIE5",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Power-Supply/MPG-A1000G-PCIE5/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 150,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-cooler-master-mwe-gold-850-v3-atx-3-1",
+  "name": "MWE Gold 850 V3 ATX 3.1",
+  "brand": "Cooler Master",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.coolermaster.com/en-global/products/mwe-gold-850-v3-atx-3-1.html",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-sf850-platinum",
+  "name": "SF850 Platinum",
+  "brand": "Corsair",
+  "type": "SFX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
+  "specs": {
+   "ff": "SFX",
+   "w": 850,
+   "len": 100,
+   "eff": "Platinum",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-sf1000-platinum",
+  "name": "SF1000 Platinum",
+  "brand": "Corsair",
+  "type": "SFX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
+  "specs": {
+   "ff": "SFX",
+   "w": 1000,
+   "len": 100,
+   "eff": "Platinum",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-lian-li-edge-gold-750",
+  "name": "Edge Gold 750",
+  "brand": "Lian Li",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "EG0750G",
+  "makerUrl": "https://lian-li.com/product/edge-gold/",
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 182,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-lian-li-edge-gold-850",
+  "name": "Edge Gold 850",
+  "brand": "Lian Li",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "EG0850G",
+  "makerUrl": "https://lian-li.com/product/edge-gold/",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 182,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-lian-li-edge-gold-1000",
+  "name": "Edge Gold 1000",
+  "brand": "Lian Li",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "EG1000G",
+  "makerUrl": "https://lian-li.com/product/edge-gold/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 182,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-lian-li-edge-gold-1200",
+  "name": "Edge Gold 1200",
+  "brand": "Lian Li",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "EG1200G",
+  "makerUrl": "https://lian-li.com/product/edge-gold/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1200,
+   "len": 182,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-thermaltake-toughpower-gf-a3-850w",
+  "name": "Toughpower GF A3 850W",
+  "brand": "Thermaltake",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltake.com/toughpower-gf-a3-gold-850w-tt-premium-edition.html",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-nzxt-c850-gold",
+  "name": "C850 Gold",
+  "brand": "NZXT",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://nzxt.com/products/c850-gold-atx?market=us",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "Full"
   }
  },
  {
