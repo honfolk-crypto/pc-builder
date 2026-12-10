@@ -4338,6 +4338,255 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-deepcool-cc560-v2",
+  "name": "CC560 V2",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://deepcool.com/products/Cases/CC560-V2-Mid-Tower-Airflow-Case/2023/17782.shtml",
+  "specs": {
+   "D": 432,
+   "W": 215,
+   "H": 483,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 170,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 405,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 0,
+   "inc": "3 × 120 mm LED (front) and 1 × 120 mm LED (rear)",
+   "notes": [
+    "The PSU shroud also takes 2 × 120 mm fans."
+   ],
+   "src": [
+    "DeepCool product page",
+    "https://deepcool.com/products/Cases/CC560-V2-Mid-Tower-Airflow-Case/2023/17782.shtml"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-3500x-argb",
+  "name": "3500X ARGB",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011278-WW",
+  "makerUrl": "https://corsair.com/explorer/diy-builder/cases/3500x-mid-tower-case",
+  "specs": {
+   "D": 460,
+   "W": 240,
+   "H": 506,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 433,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 390,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × RS120 ARGB (side)",
+   "notes": [
+    "Fans and radiators mount on the side, not the front, which is glass.",
+    "The PSU shroud takes 2 × 120 mm fans and the floor 1 × 120 or 140 mm fan.",
+    "PSU length is from the Tom's Hardware review; Corsair does not list it."
+   ],
+   "src": [
+    "Corsair 3500X manual",
+    "https://corsair.com/explorer/diy-builder/cases/3500x-mid-tower-case"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
