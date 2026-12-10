@@ -12337,6 +12337,62 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-be-quiet-dark-rock-elite",
+  "name": "Dark Rock Elite",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK037",
+  "makerUrl": "https://www.bequiet.com/en-eur/products/dark-rock-elite",
+  "specs": {
+   "h": 168,
+   "tdp": 280,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-loop-3-360mm",
+  "name": "Pure Loop 3 360mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en-eu/products/pure-loop-3-360mm",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-loop-3-lx-360mm",
+  "name": "Pure Loop 3 LX 360mm",
+  "brand": "be quiet!",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en-eur/products/pure-loop-3-lx-360mm",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
