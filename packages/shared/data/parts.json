@@ -16605,6 +16605,57 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-noctua-nf-f12-pwm",
+  "name": "NF-F12 PWM",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nf-f12-pwm/specifications",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1500,
+   "cfm": 54.97,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-s12a-pwm-chromax-black-swap",
+  "name": "NF-S12A PWM chromax.black.swap",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nf-s12a-pwm-chromax-black-swap/specifications",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 63.27,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-f12-industrialppc-3000-pwm",
+  "name": "NF-F12 industrialPPC-3000 PWM",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nf-f12-industrialppc-3000-pwm/specifications",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 3000,
+   "cfm": 109.89,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",
