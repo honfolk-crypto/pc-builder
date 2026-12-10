@@ -70,6 +70,13 @@ function problems(p: Part<any>): string[] {
       need(s.if === undefined || ['SATA', 'PCIe 3.0', 'PCIe 4.0', 'PCIe 5.0'].includes(s.if), 'if');
       need(!s.m || s.if !== 'SATA', 'NVMe drive with SATA interface');
       break;
+    case 'mon':
+      need(num(s.in, 10, 100), 'in (size)');
+      need(Array.isArray(s.res) && s.res.length === 2 && num(s.res[0], 320, 16000) && num(s.res[1], 200, 9000), 'res');
+      need(num(s.hz, 24, 1000), 'hz');
+      need(['IPS', 'VA', 'TN', 'OLED', 'Mini-LED'].includes(s.panel), 'panel');
+      need(optFlag(s.curve), 'curve');
+      break;
     case 'psu':
       need(['ATX', 'SFX', 'SFX-L'].includes(s.ff), 'ff');
       need(num(s.w, 200, 2000), 'w');

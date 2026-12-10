@@ -5998,5 +5998,100 @@
    "eff": "Gold",
    "mod": "None"
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-274qrf-qd-e2",
+  "name": "MAG 274QRF QD E2",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-274QRF-QD-E2/Specification",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-271qpx-qd-oled-e2",
+  "name": "MAG 271QPX QD-OLED E2",
+  "brand": "MSI",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-271QPX-QD-OLED-E2/Specification",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mpg-321urx-qd-oled",
+  "name": "MPG 321URX QD-OLED",
+  "brand": "MSI",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MPG-321URX-QD-OLED/Specification",
+  "specs": {
+   "in": 31.5,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-275qf",
+  "name": "MAG 275QF",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-275QF/Specification",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-g244f-e2",
+  "name": "G244F E2",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/G244F-E2/Specification",
+  "specs": {
+   "in": 23.8,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
  }
 ]

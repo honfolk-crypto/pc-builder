@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { keysMatch } from '../auth';
 import type { AppDeps } from '../app';
 import { HttpError } from '../errors';
+import { categorySchema } from './parts';
 import { feedConfigSchema, type FeedRow } from '../ingest/feed';
 import { ingestRetailer, writeOffers } from '../ingest/run';
 
@@ -78,6 +79,10 @@ export const specSchemas = {
     ff: z.enum(['ATX', 'SFX', 'SFX-L']), w: num(100, 3000), len: num(50, 300),
     eff: z.enum(['White', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Titanium']).optional(), mod: z.enum(['Full', 'Semi', 'None']).optional(),
   }),
+  mon: z.object({
+    in: num(10, 100), res: z.tuple([z.number().int().min(320), z.number().int().min(200)]), hz: num(24, 1000),
+    panel: z.enum(['IPS', 'VA', 'TN', 'OLED', 'Mini-LED']), curve: flag.optional(),
+  }),
   case: z.object({
     D: num(100, 800), W: num(100, 800), H: num(100, 900),
     ff: z.array(ff).min(1),
@@ -95,7 +100,7 @@ export const specSchemas = {
 } as const;
 
 const partBody = z.object({
-  category: z.enum(['case', 'mobo', 'cpu', 'cool', 'ram', 'gpu', 'stor', 'psu']),
+  category: categorySchema,
   name: z.string().trim().min(1).max(120),
   brand: z.string().trim().min(1).max(60),
   type: z.string().trim().max(40).nullable().optional(),
