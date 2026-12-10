@@ -11462,6 +11462,80 @@
   }
  },
  {
+  "category": "stor",
+  "slug": "stor-crucial-p510-1tb",
+  "name": "P510 1TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT1000P510SSD8",
+  "makerUrl": "https://www.crucial.com/ssd/p510/ct1000p510ssd8",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-p510-2tb",
+  "name": "P510 2TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT2000P510SSD8",
+  "makerUrl": "https://www.crucial.com/ssd/p510/ct2000p510ssd8",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-black-sn7100-1tb",
+  "name": "Black SN7100 1TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS100T4X0E",
+  "makerUrl": "https://shop.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-black-sn7100-2tb",
+  "name": "Black SN7100 2TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "makerUrl": "https://shop.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-black-sn7100-4tb",
+  "name": "Black SN7100 4TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS400T4X0E",
+  "makerUrl": "https://shop.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
   "category": "psu",
   "slug": "psu-seasonic-focus-gx-750",
   "name": "Focus GX-750",
