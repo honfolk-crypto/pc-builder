@@ -8027,17 +8027,20 @@
  {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-64gb-2-32gb-ddr5-6000",
-  "name": "Fury Beast 64GB (2×32GB) DDR5-6000",
+  "name": "Fury Beast 64GB (2×32GB) DDR5-6000 CL30",
   "brand": "Kingston",
   "type": "DDR5",
   "samplePriceCents": 29900,
+  "mpn": "KF560C30BBEK2-64",
+  "makerUrl": "https://www.kingston.com/datasheets/KF560C30BBEK2-64.pdf",
   "specs": {
    "gb": 64,
    "k": 2,
    "c": "#1b1d22",
    "rgb": 0,
    "mem": "DDR5",
-   "speed": 6000
+   "speed": 6000,
+   "cas": 30
   }
  },
  {
@@ -8520,6 +8523,82 @@
    "mem": "DDR4",
    "speed": 3200,
    "cas": 16
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-32gb-2-16gb-ddr5-5600-cl36",
+  "name": "Fury Beast 32GB (2×16GB) DDR5-5600 CL36",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF556C36BBEK2-32",
+  "makerUrl": "https://www.kingston.com/datasheets/KF556C36BBEK2-32.pdf",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 5600,
+   "cas": 36
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-32gb-2-16gb-ddr5-6000-cl36",
+  "name": "Fury Beast 32GB (2×16GB) DDR5-6000 CL36",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF560C36BBEK2-32",
+  "makerUrl": "https://www.kingston.com/datasheets/KF560C36BBEK2-32.pdf",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 36
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-32gb-2-16gb-ddr5-6400-cl32",
+  "name": "Fury Beast 32GB (2×16GB) DDR5-6400 CL32",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF564C32BBEK2-32",
+  "makerUrl": "https://www.kingston.com/datasheets/KF564C32BBEK2-32.pdf",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6400,
+   "cas": 32
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-rgb-64gb-2-32gb-ddr5-6000-cl30",
+  "name": "Fury Beast RGB 64GB (2×32GB) DDR5-6000 CL30",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF560C30BBEAK2-64",
+  "makerUrl": "https://www.kingston.com/datasheets/KF560C30BBEAK2-64.pdf",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
   }
  },
  {
