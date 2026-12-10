@@ -99,7 +99,7 @@ one from `GET /api/parts/<slug>` as a template. Specs are validated and rejected
   schematic approximations. Check specs against the maker before relying on them.
 - **Other parts** (59) are real products. Sockets, memory types, sizes and lengths come from the makers' published
   specs; graphics card lengths are for the exact model named, since other versions of the same chip differ. Cooler
-  wattage ratings are rough guides (makers rate them differently). Only a few have MPNs so far.
+  wattage ratings are rough guides (makers rate them differently). 43 of the 67 parts have MPNs (maker part numbers), checked against maker or store listings.
 - **Pictures:** none yet. Parts show a drawn icon until a picture is added; see [docs/PICTURES.md](docs/PICTURES.md).
 - **Prices:** only the Lian Li Lancool 216 has real retailer prices (checked 8 Dec 2026). Every other part uses an
   estimated sample price, shown with a `~` and the word "sample", until a row is added to `prices.csv` or a feed.

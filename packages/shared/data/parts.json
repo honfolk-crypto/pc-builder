@@ -6,6 +6,7 @@
   "brand": "Lian Li",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "LAN216X",
   "makerUrl": "https://lian-li.com/product/lancool-216/",
   "specs": {
    "D": 481,
@@ -155,6 +156,7 @@
   "brand": "NZXT",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "CC-H52FB-01",
   "makerUrl": "https://support.nzxt.com/hc/en-us/articles/40225168535451-H5-Flow-2024-Specs",
   "specs": {
    "D": 430,
@@ -305,6 +307,7 @@
   "brand": "Corsair",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "CC-9011200-WW",
   "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011240-ww/icue-4000d-rgb-airflow-mid-tower-case-black-3x-af120-rgb-elite-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011240-ww",
   "specs": {
    "D": 453,
@@ -435,6 +438,7 @@
   "brand": "Fractal Design",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "FD-C-NOR1C-02",
   "makerUrl": "https://www.fractal-design.com/products/cases/north/north/chalk-white/",
   "specs": {
    "D": 447,
@@ -700,6 +704,7 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "O11DEX",
   "makerUrl": "https://lian-li.com/product/o11-dynamic-evo/",
   "specs": {
    "D": 465,
@@ -989,6 +994,7 @@
   "brand": "Cooler Master",
   "type": "Compact ITX",
   "samplePriceCents": null,
+  "mpn": "MCB-NR200P-KGNN-S00",
   "makerUrl": "https://www.igorslab.de/wp-content/uploads/2022/02/Product-Sheet-MasterBox-NR200P-Color-Variants.pdf",
   "specs": {
    "D": 376,
@@ -1129,6 +1135,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": 29900,
+  "mpn": "911-7D75-001",
   "specs": {
    "ff": "ATX",
    "sk": "AM5",
@@ -1143,6 +1150,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": 28900,
+  "mpn": "B650 AORUS ELITE AX",
   "specs": {
    "ff": "ATX",
    "sk": "AM5",
@@ -1199,6 +1207,7 @@
   "brand": "ASUS",
   "type": "Mini-ITX",
   "samplePriceCents": 49900,
+  "mpn": "90MB1BI0-M0AAY0",
   "specs": {
    "ff": "ITX",
    "sk": "AM5",
@@ -1227,6 +1236,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": 15900,
+  "mpn": "B760M DS3H DDR4",
   "specs": {
    "ff": "mATX",
    "sk": "LGA1700",
@@ -1283,6 +1293,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": 28900,
+  "mpn": "100-100001015BOX",
   "specs": {
    "tdp": 65,
    "sk": "AM5"
@@ -1295,6 +1306,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": 34900,
+  "mpn": "100-100001405WOF",
   "specs": {
    "tdp": 65,
    "sk": "AM5"
@@ -1307,6 +1319,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": 59900,
+  "mpn": "100-100000910WOF",
   "specs": {
    "tdp": 120,
    "sk": "AM5"
@@ -1333,6 +1346,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": 99900,
+  "mpn": "100-100001277WOF",
   "specs": {
    "tdp": 170,
    "sk": "AM5"
@@ -1345,6 +1359,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": 15900,
+  "mpn": "100-100000927BOX",
   "specs": {
    "tdp": 65,
    "sk": "AM4"
@@ -1357,6 +1372,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": 32900,
+  "mpn": "100-100001503WOF",
   "specs": {
    "tdp": 105,
    "sk": "AM4"
@@ -1369,6 +1385,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": 26900,
+  "mpn": "BX8071514400F",
   "specs": {
    "tdp": 148,
    "sk": "LGA1700"
@@ -1381,6 +1398,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": 59900,
+  "mpn": "BX8071514700K",
   "specs": {
    "tdp": 253,
    "sk": "LGA1700"
@@ -1393,6 +1411,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": 44900,
+  "mpn": "BX80768245K",
   "specs": {
    "tdp": 159,
    "sk": "LGA1851"
@@ -1405,6 +1424,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": 59900,
+  "mpn": "BX80768265K",
   "specs": {
    "tdp": 250,
    "sk": "LGA1851"
@@ -1417,6 +1437,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": 89900,
+  "mpn": "BX80768285K",
   "specs": {
    "tdp": 250,
    "sk": "LGA1851"
@@ -1429,6 +1450,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": 7900,
+  "mpn": "NH-L9a-AM5",
   "specs": {
    "h": 37,
    "tdp": 65
@@ -1489,6 +1511,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": 24900,
+  "mpn": "NH-D15 G2",
   "specs": {
    "h": 168,
    "tdp": 260
@@ -1501,6 +1524,7 @@
   "brand": "Arctic",
   "type": "AIO",
   "samplePriceCents": 13900,
+  "mpn": "ACFRE00134A",
   "specs": {
    "r": 240,
    "tdp": 250
@@ -1513,6 +1537,7 @@
   "brand": "Arctic",
   "type": "AIO",
   "samplePriceCents": 15900,
+  "mpn": "ACFRE00135A",
   "specs": {
    "r": 280,
    "tdp": 270
@@ -1525,6 +1550,7 @@
   "brand": "Arctic",
   "type": "AIO",
   "samplePriceCents": 17900,
+  "mpn": "ACFRE00136A",
   "specs": {
    "r": 360,
    "tdp": 300
@@ -1537,6 +1563,7 @@
   "brand": "NZXT",
   "type": "AIO",
   "samplePriceCents": 32900,
+  "mpn": "RL-KN360-B1",
   "specs": {
    "r": 360,
    "tdp": 300
@@ -1549,6 +1576,7 @@
   "brand": "Kingston",
   "type": "DDR4",
   "samplePriceCents": 5900,
+  "mpn": "KF432C16BBK2/16",
   "specs": {
    "gb": 16,
    "k": 2,
@@ -1564,6 +1592,7 @@
   "brand": "Corsair",
   "type": "DDR4",
   "samplePriceCents": 9900,
+  "mpn": "CMK32GX4M2E3200C16",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -1579,6 +1608,7 @@
   "brand": "Corsair",
   "type": "DDR5",
   "samplePriceCents": 15900,
+  "mpn": "CMK32GX5M2B6000C30",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -1594,6 +1624,7 @@
   "brand": "G.Skill",
   "type": "DDR5",
   "samplePriceCents": 15500,
+  "mpn": "F5-6000J3038F16GX2-FX5",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -1609,6 +1640,7 @@
   "brand": "G.Skill",
   "type": "DDR5",
   "samplePriceCents": 18900,
+  "mpn": "F5-6000J3036F16GX2-TZ5RK",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -1624,6 +1656,7 @@
   "brand": "Corsair",
   "type": "DDR5",
   "samplePriceCents": 19900,
+  "mpn": "CMH32GX5M2B6000Z30W",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -1696,6 +1729,7 @@
   "brand": "Sapphire",
   "type": "High",
   "samplePriceCents": 119900,
+  "mpn": "11348-03-20G",
   "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6",
   "specs": {
    "l": 320,
@@ -1750,6 +1784,7 @@
   "brand": "Samsung",
   "type": "NVMe",
   "samplePriceCents": 12900,
+  "mpn": "MZ-V9S1T0BW",
   "specs": {
    "cap": "1TB",
    "m": 1
@@ -1762,6 +1797,7 @@
   "brand": "WD",
   "type": "NVMe",
   "samplePriceCents": 13900,
+  "mpn": "WDS100T2X0E",
   "specs": {
    "cap": "1TB",
    "m": 1
@@ -1788,6 +1824,7 @@
   "brand": "Crucial",
   "type": "NVMe",
   "samplePriceCents": 17900,
+  "mpn": "CT2000P3PSSD8",
   "specs": {
    "cap": "2TB",
    "m": 1
@@ -1800,6 +1837,7 @@
   "brand": "Samsung",
   "type": "SATA SSD",
   "samplePriceCents": 13900,
+  "mpn": "MZ-77E1T0BW",
   "specs": {
    "cap": "1TB",
    "m": 0
@@ -1812,6 +1850,7 @@
   "brand": "Seagate",
   "type": "HDD",
   "samplePriceCents": 13900,
+  "mpn": "ST4000DM004",
   "specs": {
    "cap": "4TB",
    "m": 0
@@ -1877,6 +1916,7 @@
   "brand": "Corsair",
   "type": "SFX",
   "samplePriceCents": 26900,
+  "mpn": "CP-9020186-NA",
   "specs": {
    "ff": "SFX",
    "w": 750,
