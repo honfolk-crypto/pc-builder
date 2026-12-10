@@ -15203,6 +15203,36 @@
   }
  },
  {
+  "category": "stor",
+  "slug": "stor-wd-blue-1tb-7200-rpm",
+  "name": "Blue 1TB 7200 RPM",
+  "brand": "WD",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "WD10EZEX",
+  "makerUrl": "https://www.westerndigital.com/en-ie/products/internal-drives/wd-blue-desktop-sata-hdd?sku=WD40",
+  "specs": {
+   "cap": "1TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-blue-2tb-7200-rpm",
+  "name": "Blue 2TB 7200 RPM",
+  "brand": "WD",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "WD20EZBX",
+  "makerUrl": "https://www.westerndigital.com/en-ie/products/internal-drives/wd-blue-desktop-sata-hdd?sku=WD40",
+  "specs": {
+   "cap": "2TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
   "category": "psu",
   "slug": "psu-seasonic-focus-gx-750",
   "name": "Focus GX-750",
