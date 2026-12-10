@@ -10085,6 +10085,60 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-120-se-argb",
+  "name": "Peerless Assassin 120 SE ARGB",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-120-se-argb/",
+  "specs": {
+   "h": 155,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-aqua-elite-360-v3",
+  "name": "Aqua Elite 360 V3",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/aqua-elite-360-v3/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-warframe-360-black",
+  "name": "Frozen Warframe 360 Black",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-warframe-360-black/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
