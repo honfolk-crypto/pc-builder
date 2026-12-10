@@ -6387,6 +6387,129 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-fractal-design-focus-2",
+  "name": "Focus 2",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-FOC2A-07",
+  "makerUrl": "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/",
+  "specs": {
+   "D": 472,
+   "W": 215,
+   "H": 451,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 445,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 402,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × Aspect 14 140 mm (front)",
+   "notes": [
+    "Height includes the feet (437 mm without).",
+    "The 405 mm GPU limit is with a front fan fitted.",
+    "Fractal recommends a PSU of 175 mm or shorter for easier cable routing."
+   ],
+   "src": [
+    "Fractal Design product page",
+    "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
