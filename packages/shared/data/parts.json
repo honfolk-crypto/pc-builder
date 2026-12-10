@@ -4587,6 +4587,380 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-fractal-design-meshify-3-rgb",
+  "name": "Meshify 3 RGB",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-MES3A-06",
+  "makerUrl": "https://www.fractal-design.com/products/cases/meshify/meshify-3/black-rgb-tg-light-tint/",
+  "specs": {
+   "D": 433,
+   "W": 229,
+   "H": 507,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 349,
+   "cc": 173,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 406,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 363,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × Momentum 14 (front)",
+   "notes": [],
+   "src": [
+    "Fractal Design product page",
+    "https://www.fractal-design.com/products/cases/meshify/meshify-3/black-rgb-tg-light-tint/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-air-100-argb",
+  "name": "Air 100 ARGB",
+  "brand": "Montech",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.montechpc.com/air-100-ARGB",
+  "specs": {
+   "D": 405,
+   "W": 210,
+   "H": 425,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 330,
+   "cc": 161,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 160,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 378,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 335,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (front) and 1 × 120 mm ARGB (rear), with a lighting controller",
+   "notes": [
+    "The included fans are 3-pin DC, not PWM.",
+    "The PSU shroud also takes 2 × 120 mm fans."
+   ],
+   "src": [
+    "Montech product page",
+    "https://www.montechpc.com/air-100-ARGB"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-pure-base-501-airflow",
+  "name": "Pure Base 501 Airflow",
+  "brand": "be quiet!",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "BG074",
+  "makerUrl": "https://www.bequiet.com/en/case/5322",
+  "specs": {
+   "D": 450,
+   "W": 231,
+   "H": 463,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 368,
+   "cc": 178,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 423,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × Pure Wings 3 140 mm PWM (front) and 1 × Pure Wings 3 140 mm PWM (rear)",
+   "notes": [
+    "Height includes the feet (449 mm without)."
+   ],
+   "src": [
+    "be quiet! product page",
+    "https://www.bequiet.com/en/case/5322"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
