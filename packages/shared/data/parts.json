@@ -9047,6 +9047,63 @@
   }
  },
  {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i3-12100f",
+  "name": "Core i3-12100F",
+  "brand": "Intel",
+  "type": "4-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/132223/intel-core-i312100f-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+  "specs": {
+   "tdp": 89,
+   "sk": "LGA1700",
+   "cores": 4,
+   "threads": 8,
+   "base": 3.3,
+   "boost": 4.3,
+   "l3": 12,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-12400",
+  "name": "Core i5-12400",
+  "brand": "Intel",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+  "specs": {
+   "tdp": 117,
+   "sk": "LGA1700",
+   "cores": 6,
+   "threads": 12,
+   "base": 2.5,
+   "boost": 4.4,
+   "l3": 18,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i7-12700k",
+  "name": "Core i7-12700K",
+  "brand": "Intel",
+  "type": "12-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134594/intel-core-i712700k-processor-25m-cache-up-to-5-00-ghz/specifications.html",
+  "specs": {
+   "tdp": 190,
+   "sk": "LGA1700",
+   "cores": 12,
+   "threads": 20,
+   "base": 3.6,
+   "boost": 5.0,
+   "l3": 25,
+   "igpu": 1
+  }
+ },
+ {
   "category": "cool",
   "slug": "cool-noctua-nh-l9a-am5",
   "name": "NH-L9a-AM5",
