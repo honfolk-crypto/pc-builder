@@ -8974,6 +8974,60 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b850m-a-wifi",
+  "name": "Prime B850M-A WiFi",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/ch-de/motherboards-components/motherboards/prime/prime-b850m-a-wifi/techspec/",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-x870e-h-gaming-wifi7",
+  "name": "ROG Strix X870E-H Gaming WiFi7",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/ca-en/motherboards/rog-strix/rog-strix-x870e-h-gaming-wifi7/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870E",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b860-plus-wifi",
+  "name": "Prime B860-Plus WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/be-fr/motherboards-components/motherboards/prime/prime-b860-plus-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
