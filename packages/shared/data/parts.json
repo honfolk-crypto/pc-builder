@@ -7392,6 +7392,141 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-nzxt-h6-flow-rgb",
+  "name": "H6 Flow RGB",
+  "brand": "NZXT",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "makerUrl": "https://nzxt.com/en-intl/products/h6-flow-rgb",
+  "specs": {
+   "D": 415,
+   "W": 287,
+   "H": 435,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 365,
+   "cc": 163,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 388,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 345,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 408,
+     "w": 345,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × F120 RGB Core at the angled front",
+   "notes": [
+    "The three intake fans sit in the angled front-right corner.",
+    "NZXT lists top radiators up to 360 mm; front and bottom radiators are not listed."
+   ],
+   "src": [
+    "NZXT product page",
+    "https://nzxt.com/en-intl/products/h6-flow-rgb"
+   ]
+  },
+  "mpn": "CC-H61FB-R1"
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
