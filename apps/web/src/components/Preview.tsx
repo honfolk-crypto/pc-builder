@@ -42,7 +42,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
 
   const chosen = CATEGORIES.filter(({ key }) => p[key]);
   const all = [...chosen.map(({ key }) => p[key]!), ...state.extra];
-  const total = all.reduce((t, part) => t + (priceOf(part)?.cents ?? 0), 0) + fanTotalCents(state.fans);
+  const total = all.reduce((t, part) => t + (priceOf(part)?.cents ?? 0), 0) + (p.fan ? 0 : fanTotalCents(state.fans));
   const live = all.filter((part) => part.best).length;
 
   let intake = 0;

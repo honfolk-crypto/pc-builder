@@ -5,6 +5,7 @@ import {
   type Category,
   type CoolSpecs,
   type CpuSpecs,
+  type FanSpecs,
   type GpuSpecs,
   type MoboSpecs,
   type Part,
@@ -25,6 +26,7 @@ export interface ResolvedBuild {
   /** Extra drives beyond the main one. */
   extraStor?: Part<StorSpecs>[] | null;
   psu?: Part<PsuSpecs> | null;
+  fan?: Part<FanSpecs> | null;
   /** Chosen radiator position (zone id). Ignored if the case cannot mount the radiator there. */
   radPos?: string | null;
 }
@@ -98,12 +100,17 @@ export function coolerFitsSocket(cooler: Part<CoolSpecs>, socket: string): boole
   return sk.includes(socket) || (socket === 'LGA1851' && sk.includes('LGA1700'));
 }
 
-/** Everything that stops these parts working together. */
+/** How many fans of this size the case can hold across all its mounts. */
+export function caseFanSlots(c: Part<CaseSpecs>, size: number): number {
+  return c.specs.zones.reduce((n, z) => n + (z.opts[String(size)] ?? 0), 0);
+}
+
 /** The main drive plus any extra drives. */
 export function allDrives(b: ResolvedBuild): Part<StorSpecs>[] {
   return [b.stor as Part<StorSpecs> | null | undefined, ...(b.extraStor ?? [])].filter((d): d is Part<StorSpecs> => !!d);
 }
 
+/** Everything that stops these parts working together. */
 export function checkCompat(b: ResolvedBuild): Problem[] {
   const out: Problem[] = [];
   const bad = (categories: Category[], message: string) => out.push({ categories, message });
@@ -132,6 +139,12 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     } else if (W.specs.len > C.specs.psu.len) {
       bad(['case', 'psu'], `PSU is ${W.specs.len} mm long, this case allows ${C.specs.psu.len} mm`);
     }
+  }
+  if (C && b.fan) {
+    const F = b.fan.specs;
+    const slots = caseFanSlots(C, F.size);
+    if (slots === 0) bad(['case', 'fan'], `This case has no ${F.size} mm fan mounts`);
+    else if (F.n > slots) bad(['case', 'fan'], `This pack has ${F.n} fans but the case has room for ${slots} × ${F.size} mm`);
   }
   if (M && U && M.specs.sk !== U.specs.sk) bad(['mobo', 'cpu'], `CPU is ${U.specs.sk}, board is ${M.specs.sk}`);
   if (M && R && M.specs.mem !== R.specs.mem) bad(['mobo', 'ram'], `Memory is ${R.specs.mem}, board takes ${M.specs.mem}`);

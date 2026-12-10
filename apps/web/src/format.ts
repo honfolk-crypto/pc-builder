@@ -1,4 +1,4 @@
-import { CATEGORIES, FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
+import { CATEGORIES, FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type FanSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
 
 const ffList = (a: string[]) => a.map((f) => FORM_FACTOR_LABEL[f as keyof typeof FORM_FACTOR_LABEL] ?? f).join(', ');
 
@@ -37,6 +37,10 @@ export function specLine(p: PartDto): string {
     case 'stor': {
       const t = s as StorSpecs;
       return [t.cap, p.type === 'HDD' ? 'Hard drive' : t.m ? 'M.2 NVMe' : '2.5" SATA SSD', t.m ? t.if : null].filter(Boolean).join(' · ');
+    }
+    case 'fan': {
+      const f = s as FanSpecs;
+      return [f.n > 1 ? `${f.n} × ${f.size} mm` : `${f.size} mm`, f.t && f.t !== 25 && `${f.t} mm thick`, f.rpm && `up to ${f.rpm} rpm`, f.cfm && `${f.cfm} CFM`, f.led ?? 'no lighting'].filter(Boolean).join(' · ');
     }
     case 'mon': {
       const m = s as MonSpecs;
@@ -101,6 +105,11 @@ export const FACETS: Record<Category, Facet[]> = {
     { label: 'Size', get: (p) => sp(p).ff },
     { label: 'Wattage', get: (p) => `${sp(p).w} W` },
     { label: 'Efficiency', get: (p) => (sp(p).eff ? `80 Plus ${sp(p).eff}` : null) },
+  ],
+  fan: [
+    { label: 'Size', get: (p) => `${sp(p).size} mm` },
+    { label: 'Fans in box', get: (p) => String(sp(p).n) },
+    { label: 'Lighting', get: (p) => sp(p).led ?? 'None' },
   ],
   mon: [
     { label: 'Size', get: (p) => `${sp(p).in}"` },
@@ -167,6 +176,11 @@ export const SORTS: Record<Category, SpecSort[]> = {
   psu: [
     { label: 'Highest wattage', get: (p) => sp(p).w, desc: true },
     { label: 'Shortest', get: (p) => sp(p).len },
+  ],
+  fan: [
+    { label: 'Most airflow', get: (p) => sp(p).cfm, desc: true },
+    { label: 'Fastest', get: (p) => sp(p).rpm, desc: true },
+    { label: 'Most fans in box', get: (p) => sp(p).n, desc: true },
   ],
   mon: [
     { label: 'Largest screen', get: (p) => sp(p).in, desc: true },
@@ -276,6 +290,15 @@ export const COMPARE: Record<Category, CompareRow[]> = {
     { label: 'Depth', get: (p) => mm(sp(p).len) },
     { label: '80 Plus', get: (p) => sp(p).eff },
     { label: 'Modular', get: (p) => sp(p).mod },
+  ],
+  fan: [
+    { label: 'Size', get: (p) => mm(sp(p).size) },
+    { label: 'Fans in box', get: (p) => sp(p).n },
+    { label: 'Thickness', get: (p) => mm(sp(p).t ?? 25) },
+    { label: 'Top speed', get: (p) => (sp(p).rpm ? `${sp(p).rpm} rpm` : null) },
+    { label: 'Airflow', get: (p) => (sp(p).cfm ? `${sp(p).cfm} CFM` : null) },
+    { label: 'Lighting', get: (p) => sp(p).led ?? 'None' },
+    { label: 'Connector', get: (p) => sp(p).conn },
   ],
   mon: [
     { label: 'Size', get: (p) => `${sp(p).in}"` },

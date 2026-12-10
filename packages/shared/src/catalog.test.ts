@@ -70,6 +70,14 @@ function problems(p: Part<any>): string[] {
       need(s.if === undefined || ['SATA', 'PCIe 3.0', 'PCIe 4.0', 'PCIe 5.0'].includes(s.if), 'if');
       need(!s.m || s.if !== 'SATA', 'NVMe drive with SATA interface');
       break;
+    case 'fan':
+      need(Number.isInteger(s.size) && num(s.size, 40, 250), 'size');
+      need(Number.isInteger(s.n) && num(s.n, 1, 10), 'n (fans in box)');
+      need(s.t === undefined || num(s.t, 10, 40), 't');
+      need(s.rpm === undefined || num(s.rpm, 100, 6000), 'rpm');
+      need(s.cfm === undefined || num(s.cfm, 1, 300), 'cfm');
+      need(s.led === undefined || ['ARGB', 'RGB'].includes(s.led), 'led');
+      break;
     case 'mon':
       need(num(s.in, 10, 100), 'in (size)');
       need(Array.isArray(s.res) && s.res.length === 2 && num(s.res[0], 320, 16000) && num(s.res[1], 200, 9000), 'res');

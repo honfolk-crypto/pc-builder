@@ -79,6 +79,10 @@ export const specSchemas = {
     ff: z.enum(['ATX', 'SFX', 'SFX-L']), w: num(100, 3000), len: num(50, 300),
     eff: z.enum(['White', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Titanium']).optional(), mod: z.enum(['Full', 'Semi', 'None']).optional(),
   }),
+  fan: z.object({
+    size: z.number().int().min(40).max(250), n: z.number().int().min(1).max(10), t: num(10, 40).optional(),
+    rpm: num(100, 6000).optional(), cfm: num(1, 300).optional(), led: z.enum(['ARGB', 'RGB']).optional(), conn: z.string().max(60).optional(),
+  }),
   mon: z.object({
     in: num(10, 100), res: z.tuple([z.number().int().min(320), z.number().int().min(200)]), hz: num(24, 1000),
     panel: z.enum(['IPS', 'VA', 'TN', 'OLED', 'Mini-LED']), curve: flag.optional(),
