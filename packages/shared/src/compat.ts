@@ -26,8 +26,8 @@ export interface ResolvedBuild {
   radPos?: string | null;
 }
 
-/** Fan size a radiator of this length is built around. 140 and 280 mm radiators use 140 mm fans. */
-export const radBase = (len: number): 120 | 140 => (len === 140 || len === 280 ? 140 : 120);
+/** Fan size a radiator of this length is built around. 140, 280 and 420 mm radiators use 140 mm fans. */
+export const radBase = (len: number): 120 | 140 => (len === 140 || len === 280 || len === 420 ? 140 : 120);
 /** Number of fans on a radiator of this length. */
 export const radFans = (len: number): number => len / radBase(len);
 
