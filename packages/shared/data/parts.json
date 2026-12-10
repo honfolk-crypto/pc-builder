@@ -6697,6 +6697,60 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-b860m-mortar-wifi",
+  "name": "MAG B860M Mortar WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B860M-MORTAR-WIFI/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-b860-p-wifi",
+  "name": "PRO B860-P WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-B860-P-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-z890-p-wifi",
+  "name": "PRO Z890-P WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-Z890-P-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
