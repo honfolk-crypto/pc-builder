@@ -1,4 +1,4 @@
-import { buildNotes, CATEGORIES, checkCompat, type Category, type PartDto } from '@pcbuilder/shared';
+import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, type Category, type PartDto } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
@@ -164,7 +164,7 @@ export function Builder() {
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             />
           </div>
-          <Compat problems={problems} notes={notes} partCount={partCount} />
+          <Compat problems={problems} notes={notes} partCount={partCount} watts={resolved.cpu || resolved.gpu ? estimatedWattage(resolved) : null} psuWatts={resolved.psu?.specs.w ?? null} />
           <PriceCompare parts={state.parts} />
           <CaseDetails state={state} onZone={(id) => { dispatch({ type: 'select', id: `${id}:0` }); document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }} />
           <FanEditor state={state} onFans={(fans) => dispatch({ type: 'setFans', fans })} onSelect={(id) => dispatch({ type: 'select', id })} />

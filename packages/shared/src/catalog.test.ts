@@ -74,6 +74,8 @@ function problems(p: Part<any>): string[] {
       need(['ATX', 'SFX', 'SFX-L'].includes(s.ff), 'ff');
       need(num(s.w, 200, 2000), 'w');
       need(num(s.len, 50, 250), 'len');
+      need(s.eff === undefined || ['White', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Titanium'].includes(s.eff), 'eff');
+      need(s.mod === undefined || ['Full', 'Semi', 'None'].includes(s.mod), 'mod');
       break;
   }
   return out;

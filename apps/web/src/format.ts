@@ -40,7 +40,7 @@ export function specLine(p: PartDto): string {
     }
     case 'psu': {
       const w = s as PsuSpecs;
-      return `${w.w} W · ${w.ff} · ${w.len} mm`;
+      return [`${w.w} W`, w.ff, `${w.len} mm deep`, w.eff && `80 Plus ${w.eff}`, w.mod && (w.mod === 'None' ? 'fixed cables' : `${w.mod.toLowerCase()} modular`)].filter(Boolean).join(' · ');
     }
   }
 }
@@ -90,6 +90,7 @@ export const FACETS: Record<Category, Facet[]> = {
   psu: [
     { label: 'Size', get: (p) => sp(p).ff },
     { label: 'Wattage', get: (p) => `${sp(p).w} W` },
+    { label: 'Efficiency', get: (p) => (sp(p).eff ? `80 Plus ${sp(p).eff}` : null) },
   ],
 };
 
