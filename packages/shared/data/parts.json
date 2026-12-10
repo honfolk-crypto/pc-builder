@@ -20080,6 +20080,82 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120",
+  "name": "UNI FAN TL 120",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12TL1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 90.1,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-140",
+  "name": "UNI FAN TL 140",
+  "brand": "Lian Li",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "14TL1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 103.9,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-inf-120",
+  "name": "UNI FAN SL-INF 120",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-SLIN120-1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-infinity/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 61.3,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-inf-140",
+  "name": "UNI FAN SL-INF 140",
+  "brand": "Lian Li",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "UF-SLIN140-1B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-infinity/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 72.7,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)"
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",
