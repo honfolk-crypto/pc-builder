@@ -1140,7 +1140,8 @@
    "ff": "ATX",
    "sk": "AM5",
    "mem": "DDR5",
-   "ram": 4
+   "ram": 4,
+   "chipset": "B650"
   }
  },
  {
@@ -1155,7 +1156,8 @@
    "ff": "ATX",
    "sk": "AM5",
    "mem": "DDR5",
-   "ram": 4
+   "ram": 4,
+   "chipset": "B650"
   }
  },
  {
@@ -1169,7 +1171,8 @@
    "ff": "ATX",
    "sk": "AM5",
    "mem": "DDR5",
-   "ram": 4
+   "ram": 4,
+   "chipset": "X870E"
   }
  },
  {
@@ -1183,7 +1186,8 @@
    "ff": "EATX",
    "sk": "AM5",
    "mem": "DDR5",
-   "ram": 4
+   "ram": 4,
+   "chipset": "X870E"
   }
  },
  {
@@ -1197,7 +1201,8 @@
    "ff": "mATX",
    "sk": "AM5",
    "mem": "DDR5",
-   "ram": 4
+   "ram": 4,
+   "chipset": "B650"
   }
  },
  {
@@ -1212,7 +1217,8 @@
    "ff": "ITX",
    "sk": "AM5",
    "mem": "DDR5",
-   "ram": 2
+   "ram": 2,
+   "chipset": "B650E"
   }
  },
  {
@@ -1226,7 +1232,8 @@
    "ff": "ATX",
    "sk": "AM4",
    "mem": "DDR4",
-   "ram": 4
+   "ram": 4,
+   "chipset": "B550"
   }
  },
  {
@@ -1241,7 +1248,8 @@
    "ff": "mATX",
    "sk": "LGA1700",
    "mem": "DDR4",
-   "ram": 4
+   "ram": 4,
+   "chipset": "B760"
   }
  },
  {
@@ -1255,7 +1263,8 @@
    "ff": "ATX",
    "sk": "LGA1700",
    "mem": "DDR5",
-   "ram": 4
+   "ram": 4,
+   "chipset": "Z790"
   }
  },
  {
@@ -1269,7 +1278,8 @@
    "ff": "ATX",
    "sk": "LGA1851",
    "mem": "DDR5",
-   "ram": 4
+   "ram": 4,
+   "chipset": "Z890"
   }
  },
  {
@@ -1283,7 +1293,1176 @@
    "ff": "ITX",
    "sk": "LGA1851",
    "mem": "DDR5",
-   "ram": 2
+   "ram": 2,
+   "chipset": "Z890"
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-x870-tomahawk-wifi",
+  "name": "MAG X870 Tomahawk WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-X870-TOMAHAWK-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-b650m-a-wifi",
+  "name": "PRO B650M-A WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-B650M-A-WIFI/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-b850-tomahawk-max-wifi",
+  "name": "MAG B850 Tomahawk Max WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-b850-gaming-plus-wifi",
+  "name": "B850 Gaming Plus WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/B850-GAMING-PLUS-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mpg-x870e-carbon-wifi",
+  "name": "MPG X870E Carbon WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MPG-X870E-CARBON-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870E",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mpg-b650i-edge-wifi",
+  "name": "MPG B650I Edge WiFi",
+  "brand": "MSI",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MPG-B650I-EDGE-WIFI/Specification",
+  "specs": {
+   "ff": "ITX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 2,
+   "chipset": "B650",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-a620m-e",
+  "name": "PRO A620M-E",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-A620M-E/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 2,
+   "chipset": "A620",
+   "m2": 1,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-b650m-mortar-wifi",
+  "name": "MAG B650M Mortar WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B650M-MORTAR-WIFI/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-b840-p-wifi",
+  "name": "PRO B840-P WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-B840-P-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B840",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mpg-z890-carbon-wifi",
+  "name": "MPG Z890 Carbon WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MPG-Z890-CARBON-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 5,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-z890-a-wifi",
+  "name": "PRO Z890-A WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-Z890-A-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-b860-tomahawk-wifi",
+  "name": "MAG B860 Tomahawk WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B860-TOMAHAWK-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-b860m-a-wifi",
+  "name": "PRO B860M-A WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-B860M-A-WIFI/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mpg-z890i-edge-ti-wifi",
+  "name": "MPG Z890I Edge Ti WiFi",
+  "brand": "MSI",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MPG-Z890I-EDGE-TI-WIFI/Specification",
+  "specs": {
+   "ff": "ITX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 2,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-b760-tomahawk-wifi",
+  "name": "MAG B760 Tomahawk WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-b760m-a-wifi",
+  "name": "PRO B760M-A WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-B760M-A-WIFI/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-z790-tomahawk-wifi",
+  "name": "MAG Z790 Tomahawk WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z790",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-z790-p-wifi-ddr4",
+  "name": "PRO Z790-P WiFi DDR4",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-Z790-P-WIFI-DDR4/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "Z790",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-b550m-mortar-wifi",
+  "name": "MAG B550M Mortar WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B550M-MORTAR-WIFI/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B550",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-b550-a-pro",
+  "name": "B550-A Pro",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/B550-A-PRO/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B550",
+   "m2": 2,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-x570s-tomahawk-max-wifi",
+  "name": "MAG X570S Tomahawk Max WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-X570S-TOMAHAWK-MAX-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "X570S",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-a520m-a-pro",
+  "name": "A520M-A Pro",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/A520M-A-PRO/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 2,
+   "chipset": "A520",
+   "m2": 1,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b650-a-gaming-wifi",
+  "name": "ROG Strix B650-A Gaming WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-b650-plus-wifi",
+  "name": "TUF Gaming B650-Plus WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-x870-a-gaming-wifi",
+  "name": "ROG Strix X870-A Gaming WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870-a-gaming-wifi/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-x870-plus-wifi",
+  "name": "TUF Gaming X870-Plus WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-plus-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-crosshair-x870e-hero",
+  "name": "ROG Crosshair X870E Hero",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870E",
+   "m2": 5,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-x870-p-wifi",
+  "name": "Prime X870-P WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b850-a-gaming-wifi",
+  "name": "ROG Strix B850-A Gaming WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-a-gaming-wifi/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-b850-plus-wifi",
+  "name": "TUF Gaming B850-Plus WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b850-i-gaming-wifi",
+  "name": "ROG Strix B850-I Gaming WiFi",
+  "brand": "ASUS",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-i-gaming-wifi/spec/",
+  "specs": {
+   "ff": "ITX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 2,
+   "chipset": "B850",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-b850m-plus-wifi",
+  "name": "TUF Gaming B850M-Plus WiFi",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850m-plus-wifi/techspec/",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b650m-a-wifi-ii",
+  "name": "Prime B650M-A WiFi II",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b650m-a-wifi-ii/techspec/",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b650-plus",
+  "name": "Prime B650-Plus",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b650-plus/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 2,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-z890-e-gaming-wifi",
+  "name": "ROG Strix Z890-E Gaming WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-e-gaming-wifi/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 7,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-z890-a-gaming-wifi",
+  "name": "ROG Strix Z890-A Gaming WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 5,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-z890-plus-wifi",
+  "name": "TUF Gaming Z890-Plus WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-z890-p-wifi",
+  "name": "Prime Z890-P WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-maximus-z890-hero",
+  "name": "ROG Maximus Z890 Hero",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z890-hero/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 6,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-b860-plus-wifi",
+  "name": "TUF Gaming B860-Plus WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860-plus-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b860m-a-wifi",
+  "name": "Prime B860M-A WiFi",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b860m-a-wifi/techspec/",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b860-i-gaming-wifi",
+  "name": "ROG Strix B860-I Gaming WiFi",
+  "brand": "ASUS",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+  "specs": {
+   "ff": "ITX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 2,
+   "chipset": "B860",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-z790-e-gaming-wifi-ii",
+  "name": "ROG Strix Z790-E Gaming WiFi II",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z790-e-gaming-wifi-ii/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z790",
+   "m2": 5,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-z790-plus-wifi",
+  "name": "TUF Gaming Z790-Plus WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z790-plus-wifi/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z790",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b760m-a-wifi-d4",
+  "name": "Prime B760M-A WiFi D4",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a-wifi-d4/techspec/",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b760-i-gaming-wifi",
+  "name": "ROG Strix B760-I Gaming WiFi",
+  "brand": "ASUS",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b760-i-gaming-wifi-model/spec/",
+  "specs": {
+   "ff": "ITX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 2,
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-tuf-gaming-b550-plus-wifi-ii",
+  "name": "TUF Gaming B550-Plus WiFi II",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus-wifi-ii/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B550",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b550-f-gaming-wifi-ii",
+  "name": "ROG Strix B550-F Gaming WiFi II",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-f-gaming-wifi-ii-model/spec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B550",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b550m-a-wifi-ii",
+  "name": "Prime B550M-A WiFi II",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a-wifi-ii/techspec/",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B550",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b550-i-gaming",
+  "name": "ROG Strix B550-I Gaming",
+  "brand": "ASUS",
+  "type": "Mini-ITX",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-i-gaming-model/spec/",
+  "specs": {
+   "ff": "ITX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 2,
+   "chipset": "B550",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-z890-aorus-elite-wifi7",
+  "name": "Z890 Aorus Elite WiFi7",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.aorus.com/motherboards/Z890-AORUS-ELITE-WIFI7/specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-z890-aorus-master",
+  "name": "Z890 Aorus Master",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.aorus.com/motherboards/Z890-AORUS-MASTER/specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-x870e-aorus-master",
+  "name": "X870E Aorus Master",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.aorus.com/bd/motherboards/X870E-AORUS-MASTER/specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870E",
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b860m-aorus-elite-wifi6e",
+  "name": "B860M Aorus Elite WiFi6E",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.aorus.com/motherboards/B860M-AORUS-ELITE-WIFI6E/specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-z790-aorus-elite-ax",
+  "name": "Z790 Aorus Elite AX",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.aorus.com/motherboards/Z790-AORUS-ELITE-AX-rev-10/specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z790",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-b650m-pro-rs-wifi",
+  "name": "B650M Pro RS WiFi",
+  "brand": "ASRock",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/B650M%20Pro%20RS%20WiFi/index.asp#Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-x870-steel-legend-wifi",
+  "name": "X870 Steel Legend WiFi",
+  "brand": "ASRock",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/X870%20Steel%20Legend%20WiFi/index.asp#Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-b850m-pro-rs-wifi",
+  "name": "B850M Pro RS WiFi",
+  "brand": "ASRock",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/B850M%20Pro%20RS%20WiFi/index.asp#Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-a620m-hdv-m-2",
+  "name": "A620M-HDV/M.2+",
+  "brand": "ASRock",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/A620M-HDVM.2+/index.asp#Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 2,
+   "chipset": "A620",
+   "m2": 2,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-x870e-taichi",
+  "name": "X870E Taichi",
+  "brand": "ASRock",
+  "type": "E-ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/X870E%20Taichi/index.asp#Specification",
+  "specs": {
+   "ff": "EATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870E",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-b650-steel-legend-wifi",
+  "name": "B650 Steel Legend WiFi",
+  "brand": "ASRock",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/B650%20Steel%20Legend%20WiFi/index.asp#Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-z890-steel-legend-wifi",
+  "name": "Z890 Steel Legend WiFi",
+  "brand": "ASRock",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/Intel/Z890%20Steel%20Legend%20WiFi/index.asp#Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-b860m-pro-rs-wifi",
+  "name": "B860M Pro RS WiFi",
+  "brand": "ASRock",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/Intel/B860M%20Pro%20RS%20WiFi/index.asp#Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-b760m-pro-rs",
+  "name": "B760M Pro RS",
+  "brand": "ASRock",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/Intel/B760M%20Pro%20RS/index.asp#Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 3,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-b550m-pro4",
+  "name": "B550M Pro4",
+  "brand": "ASRock",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM4",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B550",
+   "m2": 2,
+   "wifi": 0
   }
  },
  {
@@ -1296,7 +2475,13 @@
   "mpn": "100-100001015BOX",
   "specs": {
    "tdp": 65,
-   "sk": "AM5"
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.8,
+   "boost": 5.1,
+   "l3": 32,
+   "igpu": 1
   }
  },
  {
@@ -1309,7 +2494,13 @@
   "mpn": "100-100001405WOF",
   "specs": {
    "tdp": 65,
-   "sk": "AM5"
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.9,
+   "boost": 5.4,
+   "l3": 32,
+   "igpu": 1
   }
  },
  {
@@ -1322,7 +2513,13 @@
   "mpn": "100-100000910WOF",
   "specs": {
    "tdp": 120,
-   "sk": "AM5"
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 4.2,
+   "boost": 5.0,
+   "l3": 96,
+   "igpu": 1
   }
  },
  {
@@ -1336,7 +2533,13 @@
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
   "specs": {
    "tdp": 120,
-   "sk": "AM5"
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 4.7,
+   "boost": 5.2,
+   "l3": 96,
+   "igpu": 1
   }
  },
  {
@@ -1349,7 +2552,13 @@
   "mpn": "100-100001277WOF",
   "specs": {
    "tdp": 170,
-   "sk": "AM5"
+   "sk": "AM5",
+   "cores": 16,
+   "threads": 32,
+   "base": 4.3,
+   "boost": 5.7,
+   "l3": 64,
+   "igpu": 1
   }
  },
  {
@@ -1362,7 +2571,13 @@
   "mpn": "100-100000927BOX",
   "specs": {
    "tdp": 65,
-   "sk": "AM4"
+   "sk": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.5,
+   "boost": 4.4,
+   "l3": 32,
+   "igpu": 0
   }
  },
  {
@@ -1375,7 +2590,13 @@
   "mpn": "100-100001503WOF",
   "specs": {
    "tdp": 105,
-   "sk": "AM4"
+   "sk": "AM4",
+   "cores": 8,
+   "threads": 16,
+   "base": 3.0,
+   "boost": 4.1,
+   "l3": 96,
+   "igpu": 0
   }
  },
  {
@@ -1388,7 +2609,13 @@
   "mpn": "BX8071514400F",
   "specs": {
    "tdp": 148,
-   "sk": "LGA1700"
+   "sk": "LGA1700",
+   "cores": 10,
+   "threads": 16,
+   "base": 2.5,
+   "boost": 4.7,
+   "l3": 20,
+   "igpu": 0
   }
  },
  {
@@ -1401,7 +2628,13 @@
   "mpn": "BX8071514700K",
   "specs": {
    "tdp": 253,
-   "sk": "LGA1700"
+   "sk": "LGA1700",
+   "cores": 20,
+   "threads": 28,
+   "base": 3.4,
+   "boost": 5.6,
+   "l3": 33,
+   "igpu": 1
   }
  },
  {
@@ -1414,7 +2647,13 @@
   "mpn": "BX80768245K",
   "specs": {
    "tdp": 159,
-   "sk": "LGA1851"
+   "sk": "LGA1851",
+   "cores": 14,
+   "threads": 14,
+   "base": 4.2,
+   "boost": 5.2,
+   "l3": 24,
+   "igpu": 1
   }
  },
  {
@@ -1427,7 +2666,13 @@
   "mpn": "BX80768265K",
   "specs": {
    "tdp": 250,
-   "sk": "LGA1851"
+   "sk": "LGA1851",
+   "cores": 20,
+   "threads": 20,
+   "base": 3.9,
+   "boost": 5.5,
+   "l3": 30,
+   "igpu": 1
   }
  },
  {
@@ -1440,7 +2685,1128 @@
   "mpn": "BX80768285K",
   "specs": {
    "tdp": 250,
-   "sk": "LGA1851"
+   "sk": "LGA1851",
+   "cores": 24,
+   "threads": 24,
+   "base": 3.7,
+   "boost": 5.7,
+   "l3": 36,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-5500",
+  "name": "Ryzen 5 5500",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.6,
+   "boost": 4.2,
+   "l3": 16,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-5600x",
+  "name": "Ryzen 5 5600X",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.7,
+   "boost": 4.6,
+   "l3": 32,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-5600xt",
+  "name": "Ryzen 5 5600XT",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.7,
+   "boost": 4.7,
+   "l3": 32,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-5600g",
+  "name": "Ryzen 5 5600G",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.9,
+   "boost": 4.4,
+   "l3": 16,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-5600gt",
+  "name": "Ryzen 5 5600GT",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.6,
+   "boost": 4.6,
+   "l3": 16,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-5500gt",
+  "name": "Ryzen 5 5500GT",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.6,
+   "boost": 4.4,
+   "l3": 16,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-5700x",
+  "name": "Ryzen 7 5700X",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM4",
+   "cores": 8,
+   "threads": 16,
+   "base": 3.4,
+   "boost": 4.6,
+   "l3": 32,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-5700g",
+  "name": "Ryzen 7 5700G",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM4",
+   "cores": 8,
+   "threads": 16,
+   "base": 3.8,
+   "boost": 4.6,
+   "l3": 16,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-5800x",
+  "name": "Ryzen 7 5800X",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 105,
+   "sk": "AM4",
+   "cores": 8,
+   "threads": 16,
+   "base": 3.8,
+   "boost": 4.7,
+   "l3": 32,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-5800x3d",
+  "name": "Ryzen 7 5800X3D",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 105,
+   "sk": "AM4",
+   "cores": 8,
+   "threads": 16,
+   "base": 3.4,
+   "boost": 4.5,
+   "l3": 96,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-5900x",
+  "name": "Ryzen 9 5900X",
+  "brand": "AMD",
+  "type": "12-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 105,
+   "sk": "AM4",
+   "cores": 12,
+   "threads": 24,
+   "base": 3.7,
+   "boost": 4.8,
+   "l3": 64,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-5900xt",
+  "name": "Ryzen 9 5900XT",
+  "brand": "AMD",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 105,
+   "sk": "AM4",
+   "cores": 16,
+   "threads": 32,
+   "base": 3.3,
+   "boost": 4.8,
+   "l3": 64,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-5950x",
+  "name": "Ryzen 9 5950X",
+  "brand": "AMD",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 105,
+   "sk": "AM4",
+   "cores": 16,
+   "threads": 32,
+   "base": 3.4,
+   "boost": 4.9,
+   "l3": 64,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-7400f",
+  "name": "Ryzen 5 7400F",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.7,
+   "boost": 4.7,
+   "l3": 32,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-7500f",
+  "name": "Ryzen 5 7500F",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.7,
+   "boost": 5.0,
+   "l3": 32,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-7600x",
+  "name": "Ryzen 5 7600X",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 105,
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 4.7,
+   "boost": 5.3,
+   "l3": 32,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-7700",
+  "name": "Ryzen 7 7700",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 3.8,
+   "boost": 5.3,
+   "l3": 32,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-7700x",
+  "name": "Ryzen 7 7700X",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 105,
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 4.5,
+   "boost": 5.4,
+   "l3": 32,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-7900",
+  "name": "Ryzen 9 7900",
+  "brand": "AMD",
+  "type": "12-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 12,
+   "threads": 24,
+   "base": 3.7,
+   "boost": 5.4,
+   "l3": 64,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-7900x",
+  "name": "Ryzen 9 7900X",
+  "brand": "AMD",
+  "type": "12-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 170,
+   "sk": "AM5",
+   "cores": 12,
+   "threads": 24,
+   "base": 4.7,
+   "boost": 5.6,
+   "l3": 64,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-7900x3d",
+  "name": "Ryzen 9 7900X3D",
+  "brand": "AMD",
+  "type": "12-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 120,
+   "sk": "AM5",
+   "cores": 12,
+   "threads": 24,
+   "base": 4.4,
+   "boost": 5.6,
+   "l3": 128,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-7950x",
+  "name": "Ryzen 9 7950X",
+  "brand": "AMD",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 170,
+   "sk": "AM5",
+   "cores": 16,
+   "threads": 32,
+   "base": 4.5,
+   "boost": 5.7,
+   "l3": 64,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-7950x3d",
+  "name": "Ryzen 9 7950X3D",
+  "brand": "AMD",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 120,
+   "sk": "AM5",
+   "cores": 16,
+   "threads": 32,
+   "base": 4.2,
+   "boost": 5.7,
+   "l3": 128,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-8400f",
+  "name": "Ryzen 5 8400F",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 4.2,
+   "boost": 4.7,
+   "l3": 16,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-8500g",
+  "name": "Ryzen 5 8500G",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "boost": 5.0,
+   "l3": 16,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-8600g",
+  "name": "Ryzen 5 8600G",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 4.3,
+   "boost": 5.0,
+   "l3": 16,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-8700f",
+  "name": "Ryzen 7 8700F",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 4.1,
+   "boost": 5.0,
+   "l3": 16,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-8700g",
+  "name": "Ryzen 7 8700G",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 4.2,
+   "boost": 5.1,
+   "l3": 16,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-9600",
+  "name": "Ryzen 5 9600",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.8,
+   "boost": 5.2,
+   "l3": 32,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-9700x",
+  "name": "Ryzen 7 9700X",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 3.8,
+   "boost": 5.5,
+   "l3": 32,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-9850x3d",
+  "name": "Ryzen 7 9850X3D",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 120,
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 4.7,
+   "boost": 5.6,
+   "l3": 96,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-9900x",
+  "name": "Ryzen 9 9900X",
+  "brand": "AMD",
+  "type": "12-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 120,
+   "sk": "AM5",
+   "cores": 12,
+   "threads": 24,
+   "base": 4.4,
+   "boost": 5.6,
+   "l3": 64,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-9900x3d",
+  "name": "Ryzen 9 9900X3D",
+  "brand": "AMD",
+  "type": "12-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 120,
+   "sk": "AM5",
+   "cores": 12,
+   "threads": 24,
+   "base": 4.4,
+   "boost": 5.5,
+   "l3": 128,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-9950x3d",
+  "name": "Ryzen 9 9950X3D",
+  "brand": "AMD",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 170,
+   "sk": "AM5",
+   "cores": 16,
+   "threads": 32,
+   "base": 4.3,
+   "boost": 5.7,
+   "l3": 128,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-9-9950x3d2-dual-edition",
+  "name": "Ryzen 9 9950X3D2 Dual Edition",
+  "brand": "AMD",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 200,
+   "sk": "AM5",
+   "cores": 16,
+   "threads": 32,
+   "base": 4.3,
+   "boost": 5.6,
+   "l3": 192,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i3-14100",
+  "name": "Core i3-14100",
+  "brand": "Intel",
+  "type": "4-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 110,
+   "sk": "LGA1700",
+   "cores": 4,
+   "threads": 8,
+   "base": 3.5,
+   "boost": 4.7,
+   "l3": 12,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i3-14100f",
+  "name": "Core i3-14100F",
+  "brand": "Intel",
+  "type": "4-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 89,
+   "sk": "LGA1700",
+   "cores": 4,
+   "threads": 8,
+   "base": 3.5,
+   "boost": 4.7,
+   "l3": 12,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-12400f",
+  "name": "Core i5-12400F",
+  "brand": "Intel",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 117,
+   "sk": "LGA1700",
+   "cores": 6,
+   "threads": 12,
+   "base": 2.5,
+   "boost": 4.4,
+   "l3": 18,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-13400f",
+  "name": "Core i5-13400F",
+  "brand": "Intel",
+  "type": "10-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 148,
+   "sk": "LGA1700",
+   "cores": 10,
+   "threads": 16,
+   "base": 2.5,
+   "boost": 4.6,
+   "l3": 20,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-14400",
+  "name": "Core i5-14400",
+  "brand": "Intel",
+  "type": "10-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 148,
+   "sk": "LGA1700",
+   "cores": 10,
+   "threads": 16,
+   "base": 2.5,
+   "boost": 4.7,
+   "l3": 20,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-14500",
+  "name": "Core i5-14500",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 154,
+   "sk": "LGA1700",
+   "cores": 14,
+   "threads": 20,
+   "base": 2.6,
+   "boost": 5.0,
+   "l3": 24,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-14600",
+  "name": "Core i5-14600",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 154,
+   "sk": "LGA1700",
+   "cores": 14,
+   "threads": 20,
+   "base": 2.7,
+   "boost": 5.2,
+   "l3": 24,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-14600k",
+  "name": "Core i5-14600K",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 181,
+   "sk": "LGA1700",
+   "cores": 14,
+   "threads": 20,
+   "base": 3.5,
+   "boost": 5.3,
+   "l3": 24,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-14600kf",
+  "name": "Core i5-14600KF",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 181,
+   "sk": "LGA1700",
+   "cores": 14,
+   "threads": 20,
+   "base": 3.5,
+   "boost": 5.3,
+   "l3": 24,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i7-14700",
+  "name": "Core i7-14700",
+  "brand": "Intel",
+  "type": "20-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 219,
+   "sk": "LGA1700",
+   "cores": 20,
+   "threads": 28,
+   "base": 2.1,
+   "boost": 5.4,
+   "l3": 33,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i7-14700f",
+  "name": "Core i7-14700F",
+  "brand": "Intel",
+  "type": "20-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 219,
+   "sk": "LGA1700",
+   "cores": 20,
+   "threads": 28,
+   "base": 2.1,
+   "boost": 5.4,
+   "l3": 33,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i7-14700kf",
+  "name": "Core i7-14700KF",
+  "brand": "Intel",
+  "type": "20-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 253,
+   "sk": "LGA1700",
+   "cores": 20,
+   "threads": 28,
+   "base": 3.4,
+   "boost": 5.6,
+   "l3": 33,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-14900",
+  "name": "Core i9-14900",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 219,
+   "sk": "LGA1700",
+   "cores": 24,
+   "threads": 32,
+   "base": 2.0,
+   "boost": 5.8,
+   "l3": 36,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-14900f",
+  "name": "Core i9-14900F",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 219,
+   "sk": "LGA1700",
+   "cores": 24,
+   "threads": 32,
+   "base": 2.0,
+   "boost": 5.8,
+   "l3": 36,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-14900k",
+  "name": "Core i9-14900K",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 253,
+   "sk": "LGA1700",
+   "cores": 24,
+   "threads": 32,
+   "base": 3.2,
+   "boost": 6.0,
+   "l3": 36,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-14900kf",
+  "name": "Core i9-14900KF",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 253,
+   "sk": "LGA1700",
+   "cores": 24,
+   "threads": 32,
+   "base": 3.2,
+   "boost": 6.0,
+   "l3": 36,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-14900ks",
+  "name": "Core i9-14900KS",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 253,
+   "sk": "LGA1700",
+   "cores": 24,
+   "threads": 32,
+   "base": 3.2,
+   "boost": 6.2,
+   "l3": 36,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-5-225",
+  "name": "Core Ultra 5 225",
+  "brand": "Intel",
+  "type": "10-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 121,
+   "sk": "LGA1851",
+   "cores": 10,
+   "threads": 10,
+   "base": 3.3,
+   "boost": 4.9,
+   "l3": 20,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-5-225f",
+  "name": "Core Ultra 5 225F",
+  "brand": "Intel",
+  "type": "10-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 121,
+   "sk": "LGA1851",
+   "cores": 10,
+   "threads": 10,
+   "base": 3.3,
+   "boost": 4.9,
+   "l3": 20,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-5-235",
+  "name": "Core Ultra 5 235",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 121,
+   "sk": "LGA1851",
+   "cores": 14,
+   "threads": 14,
+   "base": 3.4,
+   "boost": 5.0,
+   "l3": 24,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-5-245",
+  "name": "Core Ultra 5 245",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 121,
+   "sk": "LGA1851",
+   "cores": 14,
+   "threads": 14,
+   "base": 3.5,
+   "boost": 5.1,
+   "l3": 24,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-5-245kf",
+  "name": "Core Ultra 5 245KF",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 159,
+   "sk": "LGA1851",
+   "cores": 14,
+   "threads": 14,
+   "base": 4.2,
+   "boost": 5.2,
+   "l3": 24,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-5-250k-plus",
+  "name": "Core Ultra 5 250K Plus",
+  "brand": "Intel",
+  "type": "18-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 159,
+   "sk": "LGA1851",
+   "cores": 18,
+   "threads": 18,
+   "base": 4.2,
+   "boost": 5.3,
+   "l3": 30,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-7-265",
+  "name": "Core Ultra 7 265",
+  "brand": "Intel",
+  "type": "20-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 182,
+   "sk": "LGA1851",
+   "cores": 20,
+   "threads": 20,
+   "base": 2.4,
+   "boost": 5.3,
+   "l3": 30,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-7-265kf",
+  "name": "Core Ultra 7 265KF",
+  "brand": "Intel",
+  "type": "20-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 250,
+   "sk": "LGA1851",
+   "cores": 20,
+   "threads": 20,
+   "base": 3.9,
+   "boost": 5.5,
+   "l3": 30,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-7-270k-plus",
+  "name": "Core Ultra 7 270K Plus",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 250,
+   "sk": "LGA1851",
+   "cores": 24,
+   "threads": 24,
+   "base": 3.7,
+   "boost": 5.5,
+   "l3": 36,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-ultra-9-285",
+  "name": "Core Ultra 9 285",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "specs": {
+   "tdp": 182,
+   "sk": "LGA1851",
+   "cores": 24,
+   "threads": 24,
+   "base": 2.5,
+   "boost": 5.6,
+   "l3": 36,
+   "igpu": 1
   }
  },
  {

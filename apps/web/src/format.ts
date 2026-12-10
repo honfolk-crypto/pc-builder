@@ -12,11 +12,15 @@ export function specLine(p: PartDto): string {
     }
     case 'mobo': {
       const m = s as MoboSpecs;
-      return `${FORM_FACTOR_LABEL[m.ff]} · ${m.sk} · ${m.mem} · ${m.ram} slots`;
+      return [FORM_FACTOR_LABEL[m.ff], m.chipset ? `${m.sk} ${m.chipset}` : m.sk, m.mem, `${m.ram} RAM slots`, m.m2 != null && `${m.m2}× M.2`, m.wifi && 'Wi-Fi']
+        .filter(Boolean)
+        .join(' · ');
     }
     case 'cpu': {
       const c = s as CpuSpecs;
-      return `${c.sk} · ${c.tdp} W`;
+      return [c.cores && `${c.cores} cores${c.threads && c.threads !== c.cores ? ` / ${c.threads} threads` : ''}`, c.boost && `up to ${c.boost} GHz`, c.sk, `${c.tdp} W`, c.igpu === 0 && 'no built-in graphics']
+        .filter(Boolean)
+        .join(' · ');
     }
     case 'cool': {
       const c = s as CoolSpecs;
