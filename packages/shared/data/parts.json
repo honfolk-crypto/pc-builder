@@ -13285,6 +13285,74 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-arctic-p14-pwm-pst",
+  "name": "P14 PWM PST",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00125A",
+  "makerUrl": "https://www.arctic.de/media/1d/98/04/1693306037/Spec_Sheet_P14_PWM_PST_EN.pdf",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 1700,
+   "cfm": 72.8,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-120mm-pwm-high-speed-3-pack",
+  "name": "Light Wings 120mm PWM high-speed (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL077",
+  "makerUrl": "https://www.bequiet.com/en-eur/products/light-wings-120mm-pwm-hs-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "rpm": 2500,
+   "cfm": 52.3,
+   "led": "ARGB",
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a14-pwm",
+  "name": "NF-A14 PWM",
+  "brand": "Noctua",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nf-a14-pwm/specification",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "rpm": 1500,
+   "cfm": 82.52,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a12x25-pwm-chromax-black-swap",
+  "name": "NF-A12x25 PWM chromax.black.swap",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nf-a12x25-pwm-chromax-black-swap/specification",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 2000,
+   "cfm": 60.09,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
   "category": "mon",
   "slug": "mon-msi-mag-274qrf-qd-e2",
   "name": "MAG 274QRF QD E2",
