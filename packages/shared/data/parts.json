@@ -5198,6 +5198,121 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-corsair-3000d-airflow",
+  "name": "3000D Airflow",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cases/3000d-airflow-mid-tower-case/",
+  "specs": {
+   "D": 462,
+   "W": 230,
+   "H": 466,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 360,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 435,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 392,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "2 × SP120 Elite (position not stated)",
+   "notes": [
+    "PSU up to 220 mm with the drive cage removed.",
+    "The PSU shroud takes 2 × 120 mm fans.",
+    "Corsair calls it an ATX mid-tower without listing smaller boards; Micro-ATX and Mini-ITX use the standard ATX mounting holes.",
+    "Corsair lists the two included fans but not where they are fitted, so the diagram starts empty."
+   ],
+   "src": [
+    "Corsair 3000D Airflow manual",
+    "https://www.corsair.com/explorer/diy-builder/cases/3000d-airflow-mid-tower-case/"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
