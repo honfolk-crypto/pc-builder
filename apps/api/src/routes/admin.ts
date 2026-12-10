@@ -83,6 +83,7 @@ export const specSchemas = {
     size: z.number().int().min(40).max(250), n: z.number().int().min(1).max(10), t: num(10, 40).optional(),
     rpm: num(100, 6000).optional(), cfm: num(1, 300).optional(), led: z.enum(['ARGB', 'RGB']).optional(), conn: z.string().max(60).optional(),
   }),
+  os: z.object({ fam: z.enum(['Windows', 'Linux']), ed: z.string().min(1).max(40), media: z.array(z.string().max(20)).max(4).optional() }),
   mon: z.object({
     in: num(10, 100), res: z.tuple([z.number().int().min(320), z.number().int().min(200)]), hz: num(24, 1000),
     panel: z.enum(['IPS', 'VA', 'TN', 'OLED', 'Mini-LED']), curve: flag.optional(),

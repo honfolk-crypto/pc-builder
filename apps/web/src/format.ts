@@ -1,4 +1,4 @@
-import { CATEGORIES, FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type FanSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
+import { CATEGORIES, FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type FanSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type OsSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
 
 const ffList = (a: string[]) => a.map((f) => FORM_FACTOR_LABEL[f as keyof typeof FORM_FACTOR_LABEL] ?? f).join(', ');
 
@@ -42,6 +42,10 @@ export function specLine(p: PartDto): string {
       const f = s as FanSpecs;
       return [f.n > 1 ? `${f.n} × ${f.size} mm` : `${f.size} mm`, f.t && f.t !== 25 && `${f.t} mm thick`, f.rpm && `up to ${f.rpm} rpm`, f.cfm && `${f.cfm} CFM`, f.led ?? 'no lighting'].filter(Boolean).join(' · ');
     }
+    case 'os': {
+      const o = s as OsSpecs;
+      return [o.fam, o.ed, o.media?.join(' or ')].filter(Boolean).join(' · ');
+    }
     case 'mon': {
       const m = s as MonSpecs;
       return [`${m.in}"`, `${m.res[0]}×${m.res[1]}`, `${m.hz} Hz`, m.panel, m.curve ? 'curved' : null].filter(Boolean).join(' · ');
@@ -63,6 +67,7 @@ export function priceOf(p: PartDto): PriceInfo | null {
 export function priceText(p: PartDto): string {
   const x = priceOf(p);
   if (!x) return '';
+  if (x.cents === 0) return 'Free';
   return x.live ? `${formatPrice(x.cents)}` : `~${formatPrice(x.cents)}`;
 }
 
@@ -110,6 +115,10 @@ export const FACETS: Record<Category, Facet[]> = {
     { label: 'Size', get: (p) => `${sp(p).size} mm` },
     { label: 'Fans in box', get: (p) => String(sp(p).n) },
     { label: 'Lighting', get: (p) => sp(p).led ?? 'None' },
+  ],
+  os: [
+    { label: 'Family', get: (p) => sp(p).fam },
+    { label: 'Edition', get: (p) => sp(p).ed },
   ],
   mon: [
     { label: 'Size', get: (p) => `${sp(p).in}"` },
@@ -182,6 +191,7 @@ export const SORTS: Record<Category, SpecSort[]> = {
     { label: 'Fastest', get: (p) => sp(p).rpm, desc: true },
     { label: 'Most fans in box', get: (p) => sp(p).n, desc: true },
   ],
+  os: [],
   mon: [
     { label: 'Largest screen', get: (p) => sp(p).in, desc: true },
     { label: 'Highest refresh rate', get: (p) => sp(p).hz, desc: true },
@@ -299,6 +309,11 @@ export const COMPARE: Record<Category, CompareRow[]> = {
     { label: 'Airflow', get: (p) => (sp(p).cfm ? `${sp(p).cfm} CFM` : null) },
     { label: 'Lighting', get: (p) => sp(p).led ?? 'None' },
     { label: 'Connector', get: (p) => sp(p).conn },
+  ],
+  os: [
+    { label: 'Family', get: (p) => sp(p).fam },
+    { label: 'Edition', get: (p) => sp(p).ed },
+    { label: 'Sold as', get: (p) => sp(p).media?.join(', ') },
   ],
   mon: [
     { label: 'Size', get: (p) => `${sp(p).in}"` },

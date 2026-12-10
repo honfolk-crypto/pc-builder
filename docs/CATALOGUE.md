@@ -27,6 +27,7 @@ Required fields are **bold**. Everything else is optional and only used for disp
 | Storage (`stor`) | **`cap`** (e.g. `2TB`), **`m`** (1 = M.2 NVMe, 0 = SATA), `if` (`PCIe 4.0`, `PCIe 5.0`, `SATA`) |
 | Power supply (`psu`) | **`ff`** (`ATX`, `SFX`, `SFX-L`), **`w`** watts, **`len`** depth mm, `eff` 80 Plus rating, `mod` (`Full`, `Semi`, `None`) |
 | Case fans (`fan`) | **`size`** mm, **`n`** fans in the box, `t` thickness mm (if not 25), `rpm` top speed, `cfm` top airflow, `led` (`ARGB`, `RGB`), `conn` connector. The pack is checked against the case's fan mounts. |
+| Operating system (`os`) | **`fam`** (`Windows`, `Linux`), **`ed`** edition, `media` how it is sold (e.g. `["Download", "USB"]`). Doesn't affect compatibility. |
 | Monitor (`mon`) | **`in`** size inches, **`res`** `[width, height]`, **`hz`** refresh rate, **`panel`** (`IPS`, `VA`, `TN`, `OLED`, `Mini-LED`), `curve` (1/0). Monitors don't affect compatibility. |
 | Case (`case`) | See the `CaseSpecs` type in `packages/shared/src/types.ts`; cases need fan and radiator positions measured, so they take the most work. |
 

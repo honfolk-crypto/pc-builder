@@ -45,6 +45,12 @@ const ICONS: Record<Category, JSX.Element> = {
       <path d="M24 21c-1-5 1-8 5-9M27 24c5-1 8 1 9 5M24 27c1 5-1 8-5 9M21 24c-5 1-8-1-9-5" />
     </>
   ),
+  os: (
+    <>
+      <rect x="6" y="6" width="36" height="36" rx="4" />
+      <path d="M12 12h11v11H12zM25 12h11v11H25zM12 25h11v11H12zM25 25h11v11H25z" />
+    </>
+  ),
   mon: (
     <>
       <rect x="4" y="8" width="40" height="26" rx="2" />

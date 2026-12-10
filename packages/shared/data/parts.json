@@ -14359,6 +14359,56 @@
   }
  },
  {
+  "category": "os",
+  "slug": "os-microsoft-windows-11-home",
+  "name": "Windows 11 Home",
+  "brand": "Microsoft",
+  "type": "Windows",
+  "samplePriceCents": 24900,
+  "makerUrl": "https://www.microsoft.com/en-au/d/windows-11-home/dg7gmgf0krt0",
+  "specs": {
+   "fam": "Windows",
+   "ed": "Home",
+   "media": [
+    "Download",
+    "USB"
+   ]
+  }
+ },
+ {
+  "category": "os",
+  "slug": "os-microsoft-windows-11-pro",
+  "name": "Windows 11 Pro",
+  "brand": "Microsoft",
+  "type": "Windows",
+  "samplePriceCents": 37900,
+  "makerUrl": "https://www.microsoft.com/en-au/d/windows-11-pro/dg7gmgf0d8h4",
+  "specs": {
+   "fam": "Windows",
+   "ed": "Pro",
+   "media": [
+    "Download",
+    "USB"
+   ]
+  }
+ },
+ {
+  "category": "os",
+  "slug": "os-canonical-ubuntu-desktop-26-04-lts",
+  "name": "Ubuntu Desktop 26.04 LTS",
+  "brand": "Canonical",
+  "type": "Linux",
+  "samplePriceCents": 0,
+  "makerUrl": "https://ubuntu.com/download/desktop",
+  "specs": {
+   "fam": "Linux",
+   "ed": "Desktop LTS",
+   "media": [
+    "Download"
+   ]
+  }
+ },
+ {
   "category": "mon",
   "slug": "mon-msi-mag-274qrf-qd-e2",
   "name": "MAG 274QRF QD E2",
