@@ -11680,6 +11680,96 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5060-ti-windforce-oc-16g",
+  "name": "GeForce RTX 5060 Ti WINDFORCE OC 16G",
+  "brand": "Gigabyte",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "GV-N506TWF2OC-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N506TWF2OC-16GD/sp",
+  "specs": {
+   "l": 208,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5070-windforce-oc-sff-12g",
+  "name": "GeForce RTX 5070 WINDFORCE OC SFF 12G",
+  "brand": "Gigabyte",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "GV-N5070WF3OC-12GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5070WF3OC-12GD/sp",
+  "specs": {
+   "l": 282,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-windforce-oc-sff-16g",
+  "name": "GeForce RTX 5070 Ti WINDFORCE OC SFF 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-N507TWF3OC-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N507TWF3OC-16GD/sp",
+  "specs": {
+   "l": 304,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5080-windforce-oc-sff-16g",
+  "name": "GeForce RTX 5080 WINDFORCE OC SFF 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-N5080WF3OC-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5080WF3OC-16GD/sp",
+  "specs": {
+   "l": 304,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-radeon-rx-9070-xt-gaming-oc-16g",
+  "name": "Radeon RX 9070 XT GAMING OC 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-R9070XTGAMING OC-16GD",
+  "makerUrl": "https://www.gigabyte.com/us/Graphics-Card/GV-R9070XTGAMING-OC-16GD/sp",
+  "specs": {
+   "l": 288,
+   "tdp": 304,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
