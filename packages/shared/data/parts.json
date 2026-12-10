@@ -8229,6 +8229,101 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-deepcool-ag400",
+  "name": "AG400",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AG400-BKNNMN-G-1",
+  "makerUrl": "https://deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG400-Single-Tower-CPU-Cooler-1851-1700-AM5/2024/15898.shtml",
+  "specs": {
+   "h": 150,
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ag400-plus",
+  "name": "AG400 Plus",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "R-AG400-BKNNMD-G",
+  "makerUrl": "https://deepcool.com/products/Cooling/cpuaircoolers/AG400-PLUS-Dual-Fan-CPU-Cooler-1851-1700-AM5/2022/16123.shtml",
+  "specs": {
+   "h": 150,
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-240-rs",
+  "name": "Nautilus 240 RS",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-360-rs",
+  "name": "Nautilus 360 RS",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9060089-WW",
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-240-rs-argb",
+  "name": "Nautilus 240 RS ARGB",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
