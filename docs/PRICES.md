@@ -53,7 +53,8 @@ AMD Ryzen 7 9800X3D is `cpu-amd-ryzen-7-9800x3d`.
 ## Adding a new product
 
 Products are in [`packages/shared/data/parts.json`](../packages/shared/data/parts.json). Copy an existing product of
-the same kind, change the name, brand, `slug` (its ID) and `specs`, then restart the site. The specs are what the
+the same kind, change the name, brand, `slug` (its ID) and `specs`, then restart the site. Optionally add `mpn` (the
+maker's part number), `makerUrl` (the maker's product page) and `image` (see [PICTURES.md](PICTURES.md)). The specs are what the
 compatibility checker uses, so take them from the maker's spec page:
 
 | Kind | Specs |

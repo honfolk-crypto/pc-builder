@@ -94,6 +94,12 @@ export interface Part<S = Record<string, unknown>> {
   mpn?: string | null;
   specs: S;
   samplePriceCents: number | null;
+  /** Product picture: a path such as /parts/<slug>.jpg (see `npm run images`) or an https URL. */
+  image?: string | null;
+  /** The maker's product or spec page. */
+  makerUrl?: string | null;
+  /** Barcode (EAN/UPC). Optional; used to look up pictures when there is no MPN. */
+  gtin?: string | null;
 }
 
 export type Stock = 'in' | 'out' | 'unknown';

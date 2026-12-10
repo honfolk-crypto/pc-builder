@@ -55,6 +55,7 @@ database are reachable only inside the compose network. Back up the `pgdata` vol
 | `npm run dev:api` / `dev:worker` / `dev:web` | Run each part with reload |
 | `npm run migrate` / `seed` | Apply SQL migrations / load the starter catalogue (only fills an empty database) |
 | `npm run ingest -- <retailer-slug>` | Run a price feed once from the command line |
+| `npm run images -- --user <name>` | Download part pictures from Open Icecat (free account). See [docs/PICTURES.md](docs/PICTURES.md) |
 | `npm run prices` | Save the prices in `packages/shared/data/prices.csv` to the database (`-- --check` only checks the file, `-- --parts` lists part IDs). See [docs/PRICES.md](docs/PRICES.md) |
 | `npm test` | Shared and API tests (API tests use in-memory Postgres) |
 | `npm run typecheck` / `build` | Type-check every package / build the web app |
@@ -98,7 +99,8 @@ one from `GET /api/parts/<slug>` as a template. Specs are validated and rejected
   schematic approximations. Check specs against the maker before relying on them.
 - **Other parts** (59) are real products. Sockets, memory types, sizes and lengths come from the makers' published
   specs; graphics card lengths are for the exact model named, since other versions of the same chip differ. Cooler
-  wattage ratings are rough guides (makers rate them differently). No MPNs yet.
+  wattage ratings are rough guides (makers rate them differently). 43 of the 67 parts have MPNs (maker part numbers), checked against maker or store listings.
+- **Pictures:** none yet. Parts show a drawn icon until a picture is added; see [docs/PICTURES.md](docs/PICTURES.md).
 - **Prices:** only the Lian Li Lancool 216 has real retailer prices (checked 8 Dec 2026). Every other part uses an
   estimated sample price, shown with a `~` and the word "sample", until a row is added to `prices.csv` or a feed.
 - **Retailers** are created disabled with no feed. Nothing is scraped; see the price feeds guide.

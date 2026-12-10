@@ -85,6 +85,8 @@ const partBody = z.object({
   type: z.string().trim().max(40).nullable().optional(),
   mpn: z.string().trim().min(1).max(80).nullable().optional(),
   samplePriceCents: z.number().int().min(0).max(100_000_00).nullable().optional(),
+  image: z.string().trim().max(500).regex(/^(\/parts\/[a-z0-9-]+\.(jpg|jpeg|png|webp)|https:\/\/\S+)$/, 'image must be /parts/<file> or an https URL').nullable().optional(),
+  makerUrl: z.string().trim().max(500).regex(/^https:\/\/\S+$/, 'makerUrl must be an https URL').nullable().optional(),
   specs: z.record(z.unknown()),
 });
 
@@ -172,10 +174,10 @@ export const adminRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env })
     const existing = (await db.query<{ category: string }>('select category from parts where slug = $1', [partSlug]))[0];
     if (existing && existing.category !== b.category) throw new HttpError(400, `${partSlug} already exists as a ${existing.category}; pick a new slug`);
     await db.query(
-      `insert into parts (slug, category, name, brand, type, mpn, specs, sample_price_cents) values ($1,$2,$3,$4,$5,$6,$7,$8)
+      `insert into parts (slug, category, name, brand, type, mpn, specs, sample_price_cents, image, maker_url) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
        on conflict (slug) do update set name = excluded.name, brand = excluded.brand, type = excluded.type, mpn = excluded.mpn,
-         specs = excluded.specs, sample_price_cents = excluded.sample_price_cents`,
-      [partSlug, b.category, b.name, b.brand, b.type ?? null, b.mpn ?? null, JSON.stringify(specs), b.samplePriceCents ?? null],
+         specs = excluded.specs, sample_price_cents = excluded.sample_price_cents, image = excluded.image, maker_url = excluded.maker_url`,
+      [partSlug, b.category, b.name, b.brand, b.type ?? null, b.mpn ?? null, JSON.stringify(specs), b.samplePriceCents ?? null, b.image ?? null, b.makerUrl ?? null],
     );
     return { ok: true, created: !existing };
   });

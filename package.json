@@ -18,6 +18,7 @@
     "seed": "npm run seed -w @pcbuilder/api",
     "ingest": "npm run ingest -w @pcbuilder/api",
     "prices": "npm run prices -w @pcbuilder/api --",
+    "images": "npm run images -w @pcbuilder/api --",
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build -w @pcbuilder/web",

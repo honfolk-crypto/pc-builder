@@ -50,6 +50,11 @@ describe('parts and prices', () => {
     expect(offers[offers.length - 1]).toMatchObject({ retailer: 'PCCaseGear', stock: 'out' });
   });
 
+  it('includes the maker link and part number from the catalogue', async () => {
+    expect(json(await app.inject('/api/parts/case-lian-li-lancool-216')).part).toMatchObject({ makerUrl: 'https://lian-li.com/product/lancool-216/', image: null });
+    expect(json(await app.inject('/api/parts/cpu-amd-ryzen-7-9800x3d')).part).toMatchObject({ mpn: '100-100001084WOF' });
+  });
+
   it('404s for unknown parts and rejects bad input', async () => {
     expect((await app.inject('/api/parts/nope')).statusCode).toBe(404);
     expect((await app.inject('/api/parts?category=toaster')).statusCode).toBe(400);
@@ -221,6 +226,15 @@ describe('admin part management', () => {
     expect(cooler.statusCode).toBe(400);
     const wrongType = await app.inject({ method: 'PUT', url: '/api/admin/parts/cool-notype', headers: admin, payload: { category: 'cool', name: 'X', brand: 'Y', specs: { h: 160, tdp: 200 } } });
     expect(wrongType.statusCode).toBe(400);
+  });
+
+  it('stores a picture and maker link, and only accepts safe addresses', async () => {
+    const media = { image: '/parts/gpu-acme-test-12gb.jpg', makerUrl: 'https://acme.example/gpu' };
+    expect((await app.inject({ method: 'PUT', url: '/api/admin/parts/gpu-acme-test-12gb', headers: admin, payload: { ...gpu, ...media } })).statusCode).toBe(200);
+    expect(json(await app.inject('/api/parts/gpu-acme-test-12gb')).part).toMatchObject(media);
+    for (const bad of [{ image: 'javascript:alert(1)' }, { image: 'http://x.com/a.jpg' }, { image: '/parts/../x.jpg' }, { makerUrl: 'javascript:alert(1)' }]) {
+      expect((await app.inject({ method: 'PUT', url: '/api/admin/parts/gpu-acme-test-12gb', headers: admin, payload: { ...gpu, ...bad } })).statusCode).toBe(400);
+    }
   });
 
   it('does not let a slug change category', async () => {

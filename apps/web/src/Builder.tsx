@@ -179,7 +179,7 @@ export function Builder() {
           />
         </div>
       </main>
-      <footer>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos.</footer>
+      <footer>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures from the makers via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> where available.</footer>
       {dialog?.kind === 'pick' && <Picker cat={dialog.cat} parts={state.parts} radPos={state.radPos} onPick={pick} onClose={() => setDialog(null)} />}
       {dialog?.kind === 'auth' && <AuthDialog onDone={(u) => { setUser(u); setDialog(null); }} onClose={() => setDialog(null)} />}
       {dialog?.kind === 'builds' && <BuildsDialog onClose={() => setDialog(null)} />}
