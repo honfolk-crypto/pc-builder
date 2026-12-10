@@ -10340,6 +10340,7 @@
   "type": "DDR5",
   "samplePriceCents": 15500,
   "mpn": "F5-6000J3038F16GX2-FX5",
+  "makerUrl": "https://www.gskill.com/specification/165/396/1673491242/F5-6000J3038F16GX2-FX5-Specification",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10358,6 +10359,7 @@
   "type": "DDR5",
   "samplePriceCents": 18900,
   "mpn": "F5-6000J3036F16GX2-TZ5RK",
+  "makerUrl": "https://www.gskill.com/product/165/374/1692167090/F5-6000J3036F16GX2-TZ5RK",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10527,6 +10529,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "F5-6000J3038F16GX2-TZ5NR",
+  "makerUrl": "https://www.gskill.com/specification/165/390/1661410135/F5-6000J3038F16GX2-TZ5NR-Specification",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10545,6 +10548,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "F5-6000J3040G32GX2-TZ5NR",
+  "makerUrl": "https://www.gskill.com/specification/165/390/1665020865/F5-6000J3040G32GX2-TZ5NR-Specification",
   "specs": {
    "gb": 64,
    "k": 2,
@@ -10563,6 +10567,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "F5-6000J3636F16GX2-FX5",
+  "makerUrl": "https://www.gskill.com/specification/165/396/1662622664/F5-6000J3636F16GX2-FX5-Specification",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10598,6 +10603,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "F5-6400J3239G16GX2-TZ5RK",
+  "makerUrl": "https://www.gskill.com/specification/165/374/1642064699/F5-6400J3239G16GX2-TZ5RK-F5-6400J3239G16GA2-TZ5RK-Specification",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10796,6 +10802,7 @@
   "type": "DDR4",
   "samplePriceCents": null,
   "mpn": "F4-3200C16D-16GVKB",
+  "makerUrl": "https://www.gskill.com/specification/165/184/1536110676/F4-3200C16D-16GVKB-Specification",
   "specs": {
    "gb": 16,
    "k": 2,
@@ -10814,6 +10821,7 @@
   "type": "DDR4",
   "samplePriceCents": null,
   "mpn": "F4-3600C16D-32GVKC",
+  "makerUrl": "https://www.gskill.com/specification/165/184/1562831784/F4-3600C16D-32GVKC-Specification",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10832,6 +10840,7 @@
   "type": "DDR4",
   "samplePriceCents": null,
   "mpn": "F4-3600C16D-32GTZN",
+  "makerUrl": "https://www.gskill.com/specification/165/326/1562839473/F4-3600C16D-32GTZN-EOL-Specification",
   "specs": {
    "gb": 32,
    "k": 2,
