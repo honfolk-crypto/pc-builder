@@ -1,10 +1,11 @@
+import { CATEGORY_KEYS } from '@pcbuilder/shared';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import type { AppDeps } from '../app';
 import { HttpError } from '../errors';
 import { getOffers, getPartBySlug, getPriceHistory, listParts, listRetailers } from '../repo';
 
-export const categorySchema = z.enum(['case', 'mobo', 'cpu', 'cool', 'ram', 'gpu', 'stor', 'psu']);
+export const categorySchema = z.enum(CATEGORY_KEYS);
 
 const listQuery = z.object({
   category: categorySchema.optional(),

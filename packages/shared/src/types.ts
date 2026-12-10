@@ -1,4 +1,4 @@
-export type Category = 'case' | 'mobo' | 'cpu' | 'cool' | 'ram' | 'gpu' | 'stor' | 'psu';
+export type Category = 'case' | 'mobo' | 'cpu' | 'cool' | 'ram' | 'gpu' | 'stor' | 'psu' | 'mon';
 
 export const CATEGORIES: { key: Category; label: string }[] = [
   { key: 'case', label: 'Case' },
@@ -9,7 +9,11 @@ export const CATEGORIES: { key: Category; label: string }[] = [
   { key: 'gpu', label: 'Video Card' },
   { key: 'stor', label: 'Storage' },
   { key: 'psu', label: 'Power Supply' },
+  { key: 'mon', label: 'Monitor' },
 ];
+
+/** All category keys, in display order. */
+export const CATEGORY_KEYS = CATEGORIES.map((c) => c.key) as [Category, ...Category[]];
 
 export type FormFactor = 'EATX' | 'ATX' | 'mATX' | 'ITX';
 export const FORM_FACTOR_LABEL: Record<FormFactor, string> = {
@@ -155,6 +159,19 @@ export interface PsuSpecs {
   eff?: 'White' | 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Titanium';
   /** Cable style: "Full", "Semi" or "None" (fixed cables). */
   mod?: 'Full' | 'Semi' | 'None';
+}
+
+/** Monitors don't affect compatibility; these fields are for display and filtering. */
+export interface MonSpecs {
+  /** Screen size in inches (diagonal). */
+  in: number;
+  /** Resolution as width and height in pixels. */
+  res: [number, number];
+  /** Highest refresh rate in Hz. */
+  hz: number;
+  panel: 'IPS' | 'VA' | 'TN' | 'OLED' | 'Mini-LED';
+  /** 1 if the screen is curved. */
+  curve?: 0 | 1;
 }
 
 export interface Part<S = Record<string, unknown>> {

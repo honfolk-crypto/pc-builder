@@ -5998,5 +5998,308 @@
    "eff": "Gold",
    "mod": "None"
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-274qrf-qd-e2",
+  "name": "MAG 274QRF QD E2",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-274QRF-QD-E2/Specification",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-271qpx-qd-oled-e2",
+  "name": "MAG 271QPX QD-OLED E2",
+  "brand": "MSI",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-271QPX-QD-OLED-E2/Specification",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mpg-321urx-qd-oled",
+  "name": "MPG 321URX QD-OLED",
+  "brand": "MSI",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MPG-321URX-QD-OLED/Specification",
+  "specs": {
+   "in": 31.5,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-275qf",
+  "name": "MAG 275QF",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-275QF/Specification",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-g244f-e2",
+  "name": "G244F E2",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/G244F-E2/Specification",
+  "specs": {
+   "in": 23.8,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-341cqp-qd-oled",
+  "name": "MAG 341CQP QD-OLED",
+  "brand": "MSI",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-341CQP-QD-OLED/Specification",
+  "specs": {
+   "in": 34,
+   "res": [
+    3440,
+    1440
+   ],
+   "hz": 175,
+   "panel": "OLED",
+   "curve": 1
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mpg-272urx-qd-oled",
+  "name": "MPG 272URX QD-OLED",
+  "brand": "MSI",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MPG-272URX-QD-OLED/Specification",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-274upf-e2",
+  "name": "MAG 274UPF E2",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-274UPF-E2/Specification",
+  "specs": {
+   "in": 27,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 160,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-27c6pf",
+  "name": "MAG 27C6PF",
+  "brand": "MSI",
+  "type": "VA",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-27C6PF/Specification",
+  "specs": {
+   "in": 27,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "VA",
+   "curve": 1
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-dell-27-plus-qhd-s2725ds",
+  "name": "27 Plus QHD S2725DS",
+  "brand": "Dell",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-qhd-monitor-s2725ds/apd/210-bmhc/monitors-monitor-accessories",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 100,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-dell-alienware-aw2725df",
+  "name": "Alienware AW2725DF",
+  "brand": "Dell",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.dell.com/en-us/shop/alienware-27-gaming-monitor-aw2725df/apd/210-bljd/monitors-monitor-accessories",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 360,
+   "panel": "OLED",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-tuf-gaming-vg27aq3a",
+  "name": "TUF Gaming VG27AQ3A",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/ca-en/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aq3a/techspec/",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-27gs95qe-b",
+  "name": "UltraGear 27GS95QE-B",
+  "brand": "LG",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/us/monitors/lg-27gs95qe-b-gaming-monitor",
+  "specs": {
+   "in": 26.5,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-aoc-q27g4x",
+  "name": "Q27G4X",
+  "brand": "AOC",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://aoc.com/uk/gaming/products/monitors/q27g4x/specification",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-benq-zowie-xl2546x",
+  "name": "Zowie XL2546X",
+  "brand": "BenQ",
+  "type": "TN",
+  "samplePriceCents": null,
+  "makerUrl": "https://zowie.benq.eu/en-uk/monitor/xl2546x.html",
+  "specs": {
+   "in": 24.5,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 240,
+   "panel": "TN",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-samsung-odyssey-oled-g6-g60sd",
+  "name": "Odyssey OLED G6 G60SD",
+  "brand": "Samsung",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.samsung.com/us/monitors/gaming/27-inch-odyssey-oled-g6-g60sd-qhd-360hz-03ms-freesync-sku-ls27dg602snxza/",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 360,
+   "panel": "OLED",
+   "curve": 0
+  }
  }
 ]

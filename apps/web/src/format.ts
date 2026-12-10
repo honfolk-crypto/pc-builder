@@ -1,4 +1,4 @@
-import { FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
+import { FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Category, type CoolSpecs, type CpuSpecs, type GpuSpecs, type MoboSpecs, type PartDto, type MonSpecs, type PsuSpecs, type RamSpecs, type StorSpecs } from '@pcbuilder/shared';
 
 const ffList = (a: string[]) => a.map((f) => FORM_FACTOR_LABEL[f as keyof typeof FORM_FACTOR_LABEL] ?? f).join(', ');
 
@@ -38,6 +38,10 @@ export function specLine(p: PartDto): string {
       const t = s as StorSpecs;
       return [t.cap, p.type === 'HDD' ? 'Hard drive' : t.m ? 'M.2 NVMe' : '2.5" SATA SSD', t.m ? t.if : null].filter(Boolean).join(' · ');
     }
+    case 'mon': {
+      const m = s as MonSpecs;
+      return [`${m.in}"`, `${m.res[0]}×${m.res[1]}`, `${m.hz} Hz`, m.panel, m.curve ? 'curved' : null].filter(Boolean).join(' · ');
+    }
     case 'psu': {
       const w = s as PsuSpecs;
       return [`${w.w} W`, w.ff, `${w.len} mm deep`, w.eff && `80 Plus ${w.eff}`, w.mod && (w.mod === 'None' ? 'fixed cables' : `${w.mod.toLowerCase()} modular`)].filter(Boolean).join(' · ');
@@ -65,6 +69,12 @@ export function daysAgo(iso: string): number {
 export interface Facet { label: string; get: (p: PartDto) => string | null | undefined }
 const sp = (p: PartDto) => p.specs as any;
 const typeFacet: Facet = { label: 'Type', get: (p) => p.type };
+const RES_NAME: Record<string, string> = {
+  '1920x1080': '1080p (1920×1080)',
+  '2560x1440': '1440p (2560×1440)',
+  '3440x1440': 'Ultrawide 1440p (3440×1440)',
+  '3840x2160': '4K (3840×2160)',
+};
 /** Extra filters shown in the part picker for each category. */
 export const FACETS: Record<Category, Facet[]> = {
   case: [typeFacet],
@@ -91,6 +101,12 @@ export const FACETS: Record<Category, Facet[]> = {
     { label: 'Size', get: (p) => sp(p).ff },
     { label: 'Wattage', get: (p) => `${sp(p).w} W` },
     { label: 'Efficiency', get: (p) => (sp(p).eff ? `80 Plus ${sp(p).eff}` : null) },
+  ],
+  mon: [
+    { label: 'Size', get: (p) => `${sp(p).in}"` },
+    { label: 'Resolution', get: (p) => RES_NAME[`${sp(p).res?.[0]}x${sp(p).res?.[1]}`] ?? `${sp(p).res?.[0]}×${sp(p).res?.[1]}` },
+    { label: 'Refresh', get: (p) => `${sp(p).hz} Hz` },
+    { label: 'Panel', get: (p) => sp(p).panel },
   ],
 };
 
