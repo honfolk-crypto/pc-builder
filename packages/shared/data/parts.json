@@ -15040,6 +15040,55 @@
   }
  },
  {
+  "category": "psu",
+  "slug": "psu-msi-mag-a1000gls-pcie5",
+  "name": "MAG A1000GLS PCIE5",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Power-Supply/MAG-A1000GLS-PCIE5/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 150,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-cooler-master-mwe-gold-1050-v2-atx-3-1",
+  "name": "MWE Gold 1050 V2 ATX 3.1",
+  "brand": "Cooler Master",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "MPE-A501-AFCAG-3E",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/mwe-gold-1050-v2-atx-3-1/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1050,
+   "len": 180,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-msi-mag-a1000gl-pcie5-ii",
+  "name": "MAG A1000GL PCIE5 II",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://us.msi.com/Power-Supply/MAG-A1000GL-PCIE5-II/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 150,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
   "category": "fan",
   "slug": "fan-noctua-nf-a12x25-g2-pwm",
   "name": "NF-A12x25 G2 PWM",
