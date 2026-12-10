@@ -8050,6 +8050,60 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-z890-eagle-wifi7",
+  "name": "Z890 Eagle WiFi7",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b760m-gaming-x-ax-ddr4",
+  "name": "B760M Gaming X AX DDR4",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B760M-GAMING-X-AX-DDR4/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b760-gaming-x-ax-ddr4",
+  "name": "B760 Gaming X AX DDR4",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-DDR4/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
