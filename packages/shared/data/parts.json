@@ -7100,6 +7100,147 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-lian-li-vector-v100r",
+  "name": "Vector V100R",
+  "brand": "Lian Li",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "V100RX",
+  "makerUrl": "https://lian-li.com/product/vector-v100/",
+  "specs": {
+   "D": 446,
+   "W": 236,
+   "H": 485,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 178,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "Not stated on the spec page"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 419,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 376,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 458,
+     "w": 376,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm (side) and 1 × 120 mm (rear)",
+   "notes": [
+    "Top radiators up to 360 mm and under 60 mm thick.",
+    "Lian Li lists no radiator support for the side, bottom or rear.",
+    "Supports back-connect ATX and mATX boards.",
+    "The side mount position is drawn approximately."
+   ],
+   "src": [
+    "Lian Li spec page",
+    "https://lian-li.com/product/vector-v100/"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
