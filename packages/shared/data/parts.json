@@ -5313,6 +5313,275 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-fractal-design-pop-xl-air-rgb",
+  "name": "Pop XL Air RGB",
+  "brand": "Fractal Design",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.fractal-design.com/products/cases/pop/pop-xl-air/rgb-white-tg-clear/",
+  "specs": {
+   "D": 522,
+   "W": 230,
+   "H": 520,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 455,
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 205,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 495,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 452,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × Aspect 12 (front) and 1 × Aspect 12 (rear)",
+   "notes": [
+    "Fractal lists the size as 522 × 230 × 520 mm without saying whether the feet are included."
+   ],
+   "src": [
+    "Fractal Design product page",
+    "https://www.fractal-design.com/products/cases/pop/pop-xl-air/rgb-white-tg-clear/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-eclipse-g400a",
+  "name": "Eclipse G400A",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://phanteks.com/product/eclipse-g400a/",
+  "specs": {
+   "D": 495,
+   "W": 230,
+   "H": 522,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 184,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 270,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 468,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "140": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 425,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 404,
+     "w": 365,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "4 × M25G2-140 D-RGB: 3 (front) and 1 (rear)",
+   "notes": [
+    "E-ATX boards up to 280 mm wide; supports rear-connector boards (MSI Project Zero, ASUS BTF, Gigabyte Project Stealth).",
+    "Phanteks lists no front radiator support; radiators go in the top (up to 360 mm) or rear (120 mm).",
+    "GPUs up to 184 mm wide."
+   ],
+   "src": [
+    "Phanteks product page",
+    "https://phanteks.com/product/eclipse-g400a/"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
