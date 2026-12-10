@@ -13,6 +13,7 @@ import {
   type PsuSpecs,
   type RamSpecs,
   type StorSpecs,
+  type Zone,
 } from './types';
 
 export interface ResolvedBuild {
@@ -40,13 +41,26 @@ export const isAio = (cooler?: Part<CoolSpecs> | null): boolean => cooler?.type 
 
 const fmList = (a: string[]) => a.map((f) => FORM_FACTOR_LABEL[f as keyof typeof FORM_FACTOR_LABEL] ?? f).join(', ');
 
+/**
+ * Whether a radiator of this length fits a mount position. 'listed': the case maker lists it. 'inferred': the maker
+ * lists only a longer radiator with the same fan size (say 360 mm), and a shorter one (240 mm) bolts to the same fan
+ * holes, leaving one fan space free. null: it doesn't fit.
+ */
+export function radiatorFit(z: Zone, len: number): 'listed' | 'inferred' | null {
+  if ((z.opts[String(radBase(len))] ?? 0) < radFans(len)) return null;
+  if (z.rad.includes(len)) return 'listed';
+  return z.rad.some((r) => r > len && radBase(r) === radBase(len)) ? 'inferred' : null;
+}
+
+/** The listed radiator length a fit is based on: the length itself, or the shortest longer one for an inferred fit. */
+const basisLength = (z: Zone, len: number) =>
+  z.rad.includes(len) ? len : Math.min(...z.rad.filter((r) => r > len && radBase(r) === radBase(len)));
+
 /** Zone ids where this case can mount this AIO's radiator (right length and enough fan slots). */
 export function radiatorOptions(c?: Part<CaseSpecs> | null, cooler?: Part<CoolSpecs> | null): string[] {
   if (!c || !cooler || !isAio(cooler) || !cooler.specs.r) return [];
   const len = cooler.specs.r;
-  return c.specs.zones
-    .filter((z) => z.rad.includes(len) && (z.opts[String(radBase(len))] ?? 0) >= radFans(len))
-    .map((z) => z.id);
+  return c.specs.zones.filter((z) => radiatorFit(z, len)).map((z) => z.id);
 }
 
 /** The radiator position actually used: the requested one if valid, else the first valid position. */
@@ -59,7 +73,10 @@ export function effectiveRadPos(b: ResolvedBuild): string | null {
 export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, radPos?: string | null): number {
   let limit = c.specs.gp;
   if (c.specs.gpRad && cooler && isAio(cooler) && radPos) {
-    const reduced = c.specs.gpRad[`${radPos}:${cooler.specs.r}`];
+    // A shorter radiator than the maker lists sits in the same spot, so use the listed one's clearance.
+    const z = c.specs.zones.find((q) => q.id === radPos);
+    const len = z && cooler.specs.r ? basisLength(z, cooler.specs.r) : cooler.specs.r;
+    const reduced = c.specs.gpRad[`${radPos}:${len}`];
     if (reduced !== undefined) limit = Math.min(limit, reduced);
   }
   return limit;
@@ -181,7 +198,10 @@ export function buildNotes(b: ResolvedBuild): string[] {
   const zone = rp ? C.specs.zones.find((z) => z.id === rp) : undefined;
   if (L && isAio(L) && zone) {
     notes.push(`Radiator: ${L.specs.r} mm mounted at ${zone.label.toLowerCase()}`);
-    const rn = zone.rn?.[String(L.specs.r)];
+    if (radiatorFit(zone, L.specs.r!) === 'inferred') {
+      notes.push(`The case maker doesn't list a ${L.specs.r} mm radiator there, only longer ones. It bolts to the same fan holes and leaves a fan space free`);
+    }
+    const rn = zone.rn?.[String(basisLength(zone, L.specs.r!))];
     if (rn) notes.push(rn);
   }
   if (W && C.specs.psu.sfx && (W.specs.ff === 'SFX' || W.specs.ff === 'SFX-L')) {

@@ -191,7 +191,7 @@ export function renderScene(s: SceneInput): string {
   if (L && L.type === 'AIO' && L.specs.r && rp && s.fans[rp]) {
     rz = C.zones.find((q) => q.id === rp) ?? null;
     if (rz) {
-      rr = radiatorRect(rz, L.specs.r, s.fans[rp]!.size);
+      rr = radiatorRect(rz, L.specs.r, s.fans[rp]!.size, s.fans[rp]!.slots.length, s.fans[rp]!.shift);
       h += `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${rr.h}" rx="4" fill="#262b38" stroke="#0009"/>`;
       const long = rr.w > rr.h;
       for (let k = 1; k < 6; k++) {
@@ -253,7 +253,7 @@ export function renderScene(s: SceneInput): string {
     const zs = s.fans[z.id];
     if (!zs) continue;
     zs.slots.forEach((f, i) => {
-      const g = slotRect(z, zs.size, i);
+      const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
       const id = `${z.id}:${i}`;
       const face = z.ax[0] === 'f';
       h += `<g class="slot" data-id="${id}" role="button" aria-label="${esc(z.label)} fan ${i + 1}, ${f.on ? 'installed' : 'empty'}">`;

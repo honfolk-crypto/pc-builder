@@ -1,5 +1,13 @@
-import { FORM_FACTOR_LABEL, type CaseSpecs, type Part } from '@pcbuilder/shared';
+import { FORM_FACTOR_LABEL, radiatorFit, type CaseSpecs, type Part, type Zone } from '@pcbuilder/shared';
 import { caseOf, type BuilderState } from '../store';
+
+const RAD_LENGTHS = [120, 140, 240, 280, 360, 420];
+
+/** Radiator lengths for a position: the maker's list plus shorter ones that fit the same fan holes, marked *. */
+const radList = (z: Zone) =>
+  [...new Set([...z.rad, ...RAD_LENGTHS.filter((r) => radiatorFit(z, r) === 'inferred')])]
+    .sort((a, b) => a - b)
+    .map((r) => (z.rad.includes(r) ? String(r) : `${r}*`));
 
 export function CaseDetails({ state, onZone }: { state: BuilderState; onZone: (id: string) => void }) {
   const c = caseOf(state) as Part<CaseSpecs> | null;
@@ -25,12 +33,15 @@ export function CaseDetails({ state, onZone }: { state: BuilderState; onZone: (i
             <tr key={z.id} className="clk" onClick={() => onZone(z.id)}>
               <td><b>{z.label}</b></td>
               <td>{Object.entries(z.opts).map(([size, n]) => `${n}×${size} mm`).join(' or ')}</td>
-              <td>{z.rad.length ? `${z.rad.join(' / ')} mm` : <span className="hint">none</span>}</td>
+              <td>{z.rad.length ? `${radList(z).join(' / ')} mm` : <span className="hint">none</span>}</td>
               <td>{state.fans[z.id]?.slots.filter((f) => f.on).length ?? 0} on</td>
             </tr>
           ))}
         </tbody>
       </table>
+      {s.zones.some((z) => radList(z).some((r) => r.endsWith('*'))) && (
+        <div className="hint">* Not listed by the maker. A shorter radiator with the same fan size bolts to the same fan holes as the longer one listed.</div>
+      )}
       <ul className="hint notes">{s.notes.map((n) => <li key={n}>{n}</li>)}</ul>
       <div className="hint">
         Specs from: <a href={s.src[1]} target="_blank" rel="noopener noreferrer">{s.src[0]}</a>. Check them against the maker's current page before buying.

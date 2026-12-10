@@ -1,4 +1,4 @@
-import { FAN_COLORS, radBase, setZoneSize, type CaseSpecs, type CoolSpecs, type FanColor, type FanRgb, type FanSlot, type FanState, type Part } from '@pcbuilder/shared';
+import { FAN_COLORS, radBase, railSlack, setZoneSize, type CaseSpecs, type CoolSpecs, type FanColor, type FanRgb, type FanSlot, type FanState, type Part } from '@pcbuilder/shared';
 import { caseOf, typed, type BuilderState } from '../store';
 
 interface Props {
@@ -65,6 +65,24 @@ export function FanEditor({ state, onFans, onSelect }: Props) {
         <button onClick={() => setAll((s) => ({ ...s, on: true }))}>Fill position</button>
         <button onClick={() => setAll((s) => ({ ...s, on: false }))}>Clear position</button>
       </div>
+      {railSlack(z, zs.size, zs.slots.length) > 0 && (
+        <>
+          <label htmlFor="shift">Slide along the rail{radHere ? ' (moves the radiator too)' : ''}</label>
+          <div className="row" style={{ alignItems: 'center' }}>
+            <span className="hint">Rear</span>
+            <input
+              id="shift"
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round((zs.shift ?? 0.5) * 100)}
+              onChange={(e) => onFans({ ...state.fans, [zid]: { ...zs, shift: Number(e.target.value) / 100 } })}
+            />
+            <span className="hint">Front</span>
+            <button onClick={() => onFans({ ...state.fans, [zid]: { ...zs, shift: 0.5 } })}>Centre</button>
+          </div>
+        </>
+      )}
       <label>Fan slot</label>
       <div className="row">
         {zs.slots.map((s, i) => (

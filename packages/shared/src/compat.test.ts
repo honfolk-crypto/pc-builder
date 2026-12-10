@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { allDrives, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
+import { allDrives, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -46,7 +46,6 @@ describe('checkCompat', () => {
   });
   it('reports when a case has no mount for the radiator', () => {
     expect(checkCompat({ case: nr200p, cool: aio360 })[0]?.message).toMatch(/no mount for a 360 mm radiator/);
-    expect(checkCompat({ case: o11, cool: aio240 })[0]?.message).toMatch(/no mount for a 240 mm radiator/);
   });
   it('requires SFX power supplies in the NR200P and allows SFX in ATX cases', () => {
     expect(checkCompat({ case: nr200p, psu: psuAtx }).some((x) => /ATX power supplies do not fit/.test(x.message))).toBe(true);
@@ -62,6 +61,19 @@ describe('checkCompat', () => {
 });
 
 describe('radiators and fans', () => {
+  it('fits a shorter radiator where the maker lists only a longer one with the same fan size', () => {
+    const top = (o11 as Part<CaseSpecs>).specs.zones.find((z) => z.id === 'top')!;
+    expect(top.rad).not.toContain(240);
+    expect(radiatorFit(top, 360)).toBe('listed');
+    expect(radiatorFit(top, 240)).toBe('inferred');
+    expect(radiatorOptions(o11, aio240)).toContain('top');
+    expect(checkCompat({ case: o11, cool: aio240 })).toEqual([]);
+    expect(buildNotes({ case: o11, cool: aio240, radPos: 'top' }).some((n) => /doesn't list a 240 mm radiator/.test(n))).toBe(true);
+  });
+  it('does not stretch a 120 mm fan mount to a 140 mm radiator', () => {
+    const z = { id: 'x', label: 'X', ax: 'h', x: 0, y: 0, from: 'f', inw: [0, 1], dir: 'out', opts: { '120': 3, '140': 2 }, rad: [360] } as const;
+    expect(radiatorFit(z as any, 280)).toBe(null);
+  });
   it('lists mount positions that fit the radiator', () => {
     expect(radiatorOptions(lancool, aio360)).toEqual(['front', 'top']);
     expect(radiatorOptions(lancool, aio240)).toEqual(['front', 'top', 'bottom']);

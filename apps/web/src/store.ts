@@ -110,7 +110,7 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
           const saved = a.fans[z.id];
           if (!saved || !z.opts[String(saved.size)]) continue;
           const n = z.opts[String(saved.size)]!;
-          fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()) } };
+          fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()), ...(saved.shift !== undefined ? { shift: saved.shift } : {}) } };
         }
       }
       const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, fans };
@@ -128,7 +128,7 @@ export function toBuildData(s: BuilderState): BuildData {
   const parts: BuildData['parts'] = {};
   for (const { key } of CATEGORIES) parts[key] = s.parts[key]?.slug ?? null;
   const fans: BuildData['fans'] = {};
-  for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })) };
+  for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })), ...(z.shift !== undefined ? { shift: z.shift } : {}) };
   return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), fans };
 }
 

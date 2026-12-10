@@ -14,6 +14,11 @@ export interface FanZoneState {
   size: number;
   dir: 'in' | 'out';
   slots: FanSlot[];
+  /**
+   * Where the fans sit along a top or bottom rail that is longer than they need: 0 = rear end, 1 = front end.
+   * Left out means centred.
+   */
+  shift?: number;
 }
 /** Fan configuration keyed by zone id. */
 export type FanState = Record<string, FanZoneState>;
@@ -39,6 +44,7 @@ export function buildFanState(c: CaseSpecs | undefined, prev: FanState = {}): Fa
       size,
       dir: old ? old.dir : z.dir,
       slots: Array.from({ length: n }, (_, i) => old?.slots[i] ?? newSlot()),
+      ...(old?.shift !== undefined ? { shift: old.shift } : {}),
     };
   }
   return next;
@@ -102,10 +108,19 @@ export function presetFanState(c: CaseSpecs, preset: FanPreset): FanState {
 
 export interface SlotRect { x: number; y: number; w: number; h: number }
 
-/** Rectangle (case mm) of fan slot i in a zone. */
-export function slotRect(z: Zone, size: number, i: number): SlotRect {
+/** Spare rail length (mm) in a top or bottom position with n fans of this size; 0 elsewhere. */
+export const railSlack = (z: Zone, size: number, n: number) => (z.ax === 'h' ? Math.max(0, (z.w ?? 0) - size * n) : 0);
+
+/** Start (rear-most x, case mm) of the fan row in a top or bottom position, slid along the rail by shift. */
+const rowStart = (z: Zone, size: number, n: number, shift = 0.5) => z.x + railSlack(z, size, n) * Math.min(1, Math.max(0, shift));
+
+/** Rectangle (case mm) of fan slot i of n in a zone. Top and bottom rows slide along the rail by shift (default centred). */
+export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number): SlotRect {
   if (z.ax === 'v') return { x: z.x, y: z.y + size * i, w: z.w ?? 25, h: size };
-  if (z.ax === 'h') return { x: z.from === 'f' ? z.x + (z.w ?? 0) - size * (i + 1) : z.x + size * i, y: z.y, w: size, h: z.h ?? 25 };
+  if (z.ax === 'h') {
+    const x0 = rowStart(z, size, n, shift);
+    return { x: z.from === 'f' ? x0 + size * (n - i - 1) : x0 + size * i, y: z.y, w: size, h: z.h ?? 25 };
+  }
   if (z.ax === 'fh') return { x: z.x + size * i, y: z.y, w: size, h: size };
   return { x: z.x, y: z.y + size * i, w: size, h: size };
 }
@@ -122,11 +137,13 @@ export function tubeEnds(z: Zone): TubeEnd[] {
 export const effectiveTubeEnd = (z: Zone, t: TubeEnd | null | undefined): TubeEnd => (t && tubeEnds(z).includes(t) ? t : tubeEnds(z)[0]!);
 
 /** Rectangle (case mm) of a radiator of length len mounted in a zone. */
-export function radiatorRect(z: Zone, len: number, fanSize: number): SlotRect {
+export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift?: number): SlotRect {
   if (z.ax === 'fh') return { x: z.x - 5, y: z.y - 5, w: len + 10, h: fanSize + 10 };
   if (z.ax === 'fv') return { x: z.x - 5, y: z.y - 5, w: fanSize + 10, h: len + 10 };
   if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x - 28 : z.x + (z.w ?? 25) + 1, y: z.y, w: 27, h: len };
-  return { x: z.from === 'f' ? z.x + (z.w ?? 0) - len : z.x, y: z.inw[1] > 0 ? z.y + (z.h ?? 25) + 1 : z.y - 28, w: len, h: 27 };
+  // Lined up with the first fans of the row, which are the ones the radiator uses.
+  const x0 = rowStart(z, fanSize, n, shift);
+  return { x: z.from === 'f' ? x0 + fanSize * n - len : x0, y: z.inw[1] > 0 ? z.y + (z.h ?? 25) + 1 : z.y - 28, w: len, h: 27 };
 }
 
 export const fanCount = (s: FanState) => Object.values(s).reduce((t, z) => t + z.slots.filter((f) => f.on).length, 0);
