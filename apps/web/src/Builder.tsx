@@ -15,7 +15,7 @@ import { Preview } from './components/Preview';
 import { getCategory } from './lib/catalog';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
-type Dialog = null | { kind: 'pick'; cat: Category } | { kind: 'auth' } | { kind: 'builds' };
+type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { kind: 'auth' } | { kind: 'builds' };
 
 export function Builder() {
   const { slug } = useParams();
@@ -48,8 +48,10 @@ export function Builder() {
             parts[key] = want ? ((await getCategory(key)).find((p) => p.slug === want) ?? null) : null;
           }),
         );
+        const drives = b.data.extraStor?.length ? await getCategory('stor') : [];
+        const extra = (b.data.extraStor ?? []).map((s) => drives.find((p) => p.slug === s)).filter((p): p is PartDto => !!p);
         if (!alive) return;
-        dispatch({ type: 'load', parts, radPos: b.data.radPos, fans: b.data.fans });
+        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, fans: b.data.fans });
         setName(b.name);
         setSaved({ slug: b.slug, owned: b.owned });
       } catch (e) {
@@ -61,7 +63,7 @@ export function Builder() {
     return () => { alive = false; };
   }, [slug, user?.id]);
 
-  const resolved = useMemo(() => toResolved(state.parts, state.radPos), [state.parts, state.radPos]);
+  const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra), [state.parts, state.radPos, state.extra]);
   const problems = useMemo(() => checkCompat(resolved), [resolved]);
   const notes = useMemo(() => buildNotes(resolved), [resolved]);
   const partCount = CATEGORIES.filter(({ key }) => state.parts[key]).length;
@@ -111,6 +113,7 @@ export function Builder() {
 
   const copyText = async () => {
     const text = buildMarkdown(name, state.parts, {
+      extra: state.extra,
       watts: resolved.cpu || resolved.gpu ? estimatedWattage(resolved) : null,
       link: saved ? `${window.location.origin}/b/${saved.slug}` : null,
     });
@@ -129,7 +132,7 @@ export function Builder() {
   };
 
   const pick = (p: PartDto) => {
-    if (dialog?.kind === 'pick') dispatch({ type: 'setPart', cat: dialog.cat, part: p });
+    if (dialog?.kind === 'pick') dispatch(dialog.extraDrive ? { type: 'addDrive', part: p } : { type: 'setPart', cat: dialog.cat, part: p });
     setDialog(null);
   };
 
@@ -190,6 +193,8 @@ export function Builder() {
               problems={problems}
               onChoose={(cat) => setDialog({ kind: 'pick', cat })}
               onRemove={(cat) => dispatch({ type: 'setPart', cat, part: null })}
+              onAddDrive={() => setDialog({ kind: 'pick', cat: 'stor', extraDrive: true })}
+              onRemoveDrive={(index) => dispatch({ type: 'removeDrive', index })}
               onRadPos={(id) => dispatch({ type: 'setRadPos', id })}
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             />
@@ -210,7 +215,7 @@ export function Builder() {
         </div>
       </main>
       <footer>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures from the makers via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> where available.</footer>
-      {dialog?.kind === 'pick' && <Picker cat={dialog.cat} parts={state.parts} radPos={state.radPos} onPick={pick} onClose={() => setDialog(null)} />}
+      {dialog?.kind === 'pick' && <Picker cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} onPick={pick} onClose={() => setDialog(null)} />}
       {dialog?.kind === 'auth' && <AuthDialog onDone={(u) => { setUser(u); setDialog(null); }} onClose={() => setDialog(null)} />}
       {dialog?.kind === 'builds' && <BuildsDialog onClose={() => setDialog(null)} />}
     </>

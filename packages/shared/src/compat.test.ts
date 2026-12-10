@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyRadiatorFans, buildFanState, buildNotes, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
+import { allDrives, applyRadiatorFans, buildFanState, buildNotes, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -139,5 +139,25 @@ describe('BIOS update notes', () => {
 describe('radiator fan sizes', () => {
   it('uses 140 mm fans for 140, 280 and 420 mm radiators', () => {
     expect([120, 140, 240, 280, 360, 420].map((r) => [radBase(r), radFans(r)])).toEqual([[120, 1], [140, 1], [120, 2], [140, 2], [120, 3], [140, 3]]);
+  });
+});
+
+describe('extra drives', () => {
+  const ssd = by('stor-samsung-990-pro-2tb');
+  const sata = by('stor-samsung-870-evo-1tb');
+  const a620 = by('mobo-msi-pro-a620m-e'); // 1 M.2 slot
+  it('counts M.2 drives against the board\'s M.2 slots', () => {
+    expect(a620.specs.m2).toBe(1);
+    expect(checkCompat({ mobo: a620, stor: ssd }).map((p) => p.message)).toEqual([]);
+    const two = checkCompat({ mobo: a620, stor: ssd, extraStor: [by('stor-wd-black-sn850x-2tb')] });
+    expect(two.map((p) => p.message)).toEqual(['The build has 2 M.2 drives but this board has 1 M.2 slot']);
+    expect(two[0].categories).toEqual(['mobo', 'stor']);
+  });
+  it('does not count SATA drives', () => {
+    expect(checkCompat({ mobo: a620, stor: ssd, extraStor: [sata, by('stor-seagate-barracuda-4tb')] })).toEqual([]);
+  });
+  it('lists the main drive first', () => {
+    expect(allDrives({ stor: ssd, extraStor: [sata] }).map((d) => d.slug)).toEqual([ssd.slug, sata.slug]);
+    expect(allDrives({ extraStor: [sata] }).map((d) => d.slug)).toEqual([sata.slug]);
   });
 });

@@ -21,25 +21,30 @@ export type Parts = Partial<Record<Category, PartDto | null>>;
 
 export interface BuilderState {
   parts: Parts;
+  /** Extra storage drives beyond parts.stor. */
+  extra: PartDto[];
   radPos: string | null;
   fans: FanState;
   sel: string | null;
   spin: boolean;
 }
 
-export const initialState: BuilderState = { parts: {}, radPos: null, fans: {}, sel: null, spin: true };
+export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, fans: {}, sel: null, spin: true };
 
 export type Action =
   | { type: 'setPart'; cat: Category; part: PartDto | null }
+  | { type: 'addDrive'; part: PartDto }
+  | { type: 'removeDrive'; index: number }
   | { type: 'setRadPos'; id: string }
   | { type: 'setFans'; fans: FanState }
   | { type: 'select'; id: string }
   | { type: 'preset'; preset: FanPreset }
   | { type: 'spin' }
-  | { type: 'load'; parts: Parts; radPos: string | null; fans?: BuildData['fans'] }
+  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; fans?: BuildData['fans'] }
   | { type: 'clear' };
 
-export const toResolved = (parts: Parts, radPos: string | null): ResolvedBuild => ({ ...(parts as Record<string, Part | null>), radPos }) as ResolvedBuild;
+export const toResolved = (parts: Parts, radPos: string | null, extra: PartDto[] = []): ResolvedBuild =>
+  ({ ...(parts as Record<string, Part | null>), extraStor: extra, radPos }) as unknown as ResolvedBuild;
 /** View a stored part as one with typed specs. */
 export const typed = <S>(p: PartDto | null | undefined) => (p ?? null) as unknown as Part<S> | null;
 export const caseOf = (s: Pick<BuilderState, 'parts'>) => typed<CaseSpecs>(s.parts.case);
@@ -73,6 +78,10 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
       }
       return normalize(next);
     }
+    case 'addDrive':
+      return { ...s, extra: [...s.extra, a.part] };
+    case 'removeDrive':
+      return { ...s, extra: s.extra.filter((_, i) => i !== a.index) };
     case 'setRadPos':
       return normalize({ ...s, radPos: a.id });
     case 'setFans':
@@ -98,7 +107,7 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
           fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()) } };
         }
       }
-      const next = { ...initialState, spin: s.spin, parts: a.parts, radPos: a.radPos, fans };
+      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, fans };
       // A saved layout already includes radiator fans, so only fix selection and radiator position.
       const rp = effectiveRadPos(toResolved(next.parts, next.radPos));
       const out = fixSelection({ ...next, radPos: rp });
@@ -114,7 +123,7 @@ export function toBuildData(s: BuilderState): BuildData {
   for (const { key } of CATEGORIES) parts[key] = s.parts[key]?.slug ?? null;
   const fans: BuildData['fans'] = {};
   for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })) };
-  return { parts, radPos: s.radPos, fans };
+  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, fans };
 }
 
 export { setZoneSize };

@@ -134,6 +134,20 @@ describe('accounts and saved builds', () => {
     expect(got.data.parts.case).toBe('case-lian-li-lancool-216');
   });
 
+  it('saves extra drives and rejects ones that are not drives', async () => {
+    const withDrives = build({ extraStor: ['stor-samsung-870-evo-1tb', 'stor-seagate-barracuda-4tb'] });
+    const saved = await app.inject({ method: 'POST', url: '/api/builds', payload: withDrives });
+    expect(saved.statusCode).toBe(201);
+    expect(json(await app.inject(`/api/builds/${json(saved).slug}`)).data.extraStor).toEqual(['stor-samsung-870-evo-1tb', 'stor-seagate-barracuda-4tb']);
+    const notDrive = build({ extraStor: ['gpu-sapphire-pulse-radeon-rx-9070-xt'] });
+    expect((await app.inject({ method: 'POST', url: '/api/builds', payload: notDrive })).statusCode).toBe(400);
+  });
+
+  it('counts extra M.2 drives in the compatibility check', async () => {
+    const res = json(await app.inject({ method: 'POST', url: '/api/compat/check', payload: { parts: { mobo: 'mobo-msi-pro-a620m-e', stor: 'stor-samsung-990-pro-2tb' }, extraStor: ['stor-wd-black-sn850x-2tb'] } }));
+    expect(res.problems.map((p: any) => p.message)).toContain('The build has 2 M.2 drives but this board has 1 M.2 slot');
+  });
+
   it('rejects builds with unknown parts or malformed fans', async () => {
     const bad = build();
     (bad.data.parts as any).gpu = 'gpu-does-not-exist';

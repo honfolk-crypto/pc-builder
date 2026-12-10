@@ -235,6 +235,8 @@ export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFan
 /** The document stored for a saved build. */
 export interface BuildData {
   parts: Partial<Record<Category, string | null>>;
+  /** Extra storage drives beyond parts.stor. Older saved builds don't have it. */
+  extraStor?: string[];
   radPos: string | null;
   fans: Record<string, SavedFanZone>;
 }
