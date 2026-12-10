@@ -13240,6 +13240,96 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-120-white",
+  "name": "Peerless Assassin 120 White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-120-white/",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-peerless-assassin-120-se-white-argb",
+  "name": "Peerless Assassin 120 SE White ARGB",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-120-se-white/",
+  "specs": {
+   "h": 155,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-assassin-spirit-120-evo-dark",
+  "name": "Assassin Spirit 120 EVO Dark",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/assassin-spirit-120-evo-dark/",
+  "specs": {
+   "h": 156,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-aqua-elite-240-v3",
+  "name": "Aqua Elite 240 V3",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/aqua-elite-240-v3/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-notte-240-black-argb",
+  "name": "Frozen Notte 240 Black ARGB",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-notte-240-black/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
@@ -18748,6 +18838,24 @@
    "rpm": 1500,
    "cfm": 91.58,
    "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12c-s",
+  "name": "TL-C12C-S",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12c-s/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1550,
+   "cfm": 66.17,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB"
   }
  },
  {
