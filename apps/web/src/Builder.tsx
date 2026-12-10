@@ -1,4 +1,4 @@
-import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, type Category, type PartDto } from '@pcbuilder/shared';
+import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
@@ -16,17 +16,6 @@ import { getCategory } from './lib/catalog';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
 type Dialog = null | { kind: 'pick'; cat: Category } | { kind: 'auth' } | { kind: 'builds' };
-
-/** Parts used by "Load sample build": a typical mid-range gaming PC. */
-const SAMPLE_BUILD: Partial<Record<Category, string>> = {
-  mobo: 'mobo-msi-mag-b650-tomahawk-wifi',
-  cpu: 'cpu-amd-ryzen-7-7800x3d',
-  cool: 'cool-arctic-liquid-freezer-iii-360',
-  ram: 'ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl30',
-  gpu: 'gpu-sapphire-pulse-radeon-rx-9070-xt',
-  stor: 'stor-samsung-990-pro-2tb',
-  psu: 'psu-corsair-rm850e',
-};
 
 export function Builder() {
   const { slug } = useParams();
@@ -77,20 +66,22 @@ export function Builder() {
   const notes = useMemo(() => buildNotes(resolved), [resolved]);
   const partCount = CATEGORIES.filter(({ key }) => state.parts[key]).length;
 
-  const sample = useCallback(async () => {
+  const loadPreset = useCallback(async (preset: PresetBuild) => {
     const parts: Parts = {};
-    const want = await getCategory('case');
-    parts.case = want.find((p) => p.slug === 'case-lian-li-lancool-216') ?? want[0] ?? null;
-    for (const cat of ['mobo', 'cpu', 'cool', 'ram', 'gpu', 'stor', 'psu'] as Category[]) {
-      const all = await getCategory(cat);
-      const fits = (p: PartDto) => !checkCompat(toResolved({ ...parts, [cat]: p }, null)).some((x) => x.categories.includes(cat));
-      // Prefer a typical mid-range pick; fall back to the first part that fits if it is missing.
-      const preferred = all.find((p) => p.slug === SAMPLE_BUILD[cat]);
-      parts[cat] = (preferred && fits(preferred) ? preferred : all.find(fits)) ?? null;
-    }
+    let missing = 0;
+    await Promise.all(
+      CATEGORIES.map(async ({ key }) => {
+        const want = preset.parts[key];
+        if (!want) return;
+        parts[key] = (await getCategory(key)).find((p) => p.slug === want) ?? null;
+        if (!parts[key]) missing++;
+      }),
+    );
     dispatch({ type: 'load', parts, radPos: null });
     setSaved(null);
+    setName(preset.name);
     navigate('/');
+    setMessage({ text: missing ? `${preset.blurb} (${missing} part${missing > 1 ? 's are' : ' is'} no longer listed, so choose a replacement.)` : preset.blurb });
   }, [navigate]);
 
   const save = async () => {
@@ -151,7 +142,17 @@ export function Builder() {
           <button className="pri" onClick={save}>{saved?.owned ? 'Update build' : 'Save build'}</button>
           {saved && <button onClick={copyLink}>Copy link</button>}
           {partCount > 0 && <button onClick={copyText} title="Copy the parts list as a Markdown table">Copy as text</button>}
-          <button onClick={sample}>Load sample build</button>
+          <select
+            aria-label="Start from a build guide"
+            value=""
+            onChange={(e) => {
+              const p = PRESET_BUILDS.find((b) => b.id === e.target.value);
+              if (p) loadPreset(p);
+            }}
+          >
+            <option value="">Start from a build guide…</option>
+            {PRESET_BUILDS.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+          </select>
           <button onClick={() => { dispatch({ type: 'clear' }); setSaved(null); setName('My build'); navigate('/'); }}>Clear all</button>
           {user ? (
             <>
