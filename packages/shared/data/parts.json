@@ -5265,6 +5265,96 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-h610m-e-ddr4",
+  "name": "PRO H610M-E DDR4",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR4",
+   "ram": 2,
+   "chipset": "H610",
+   "m2": 1,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-b760m-a-ddr4-ii",
+  "name": "PRO B760M-A DDR4 II",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-B760M-A-DDR4-II/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-b760-p-wifi-ddr4",
+  "name": "PRO B760-P WiFi DDR4",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-B760-P-WIFI-DDR4/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR4",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-b850m-pro-a-wifi",
+  "name": "B850M Pro-A WiFi",
+  "brand": "ASRock",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asrock-b850-steel-legend-wifi",
+  "name": "B850 Steel Legend WiFi",
+  "brand": "ASRock",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/mb/AMD/B850%20Steel%20Legend%20WiFi/index.asp#Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",

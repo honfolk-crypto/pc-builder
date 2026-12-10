@@ -33,3 +33,15 @@ Required fields are **bold**. Everything else is optional and only used for disp
 
 `tdp` is the number the cooler and power supply checks use. For AMD it is the rated TDP. For Intel it is the
 **Maximum Turbo Power** from Intel's spec page, because Intel CPUs run at that level for long periods under load.
+
+### A note on video card power
+
+`tdp` on a video card is the board power the card's maker lists (MSI's "power consumption", Sapphire's "typical
+board power"). ASUS and ASRock don't list it, so their cards use the chip's reference board power from NVIDIA,
+AMD or Intel. Cards from makers that list neither (for example XFX) are left out rather than guessed. `psu` is the
+maker's recommended (or minimum) power supply and only feeds a note, not a pass/fail check.
+
+### A note on PSU efficiency
+
+`eff` is the 80 Plus rating. Some makers (Corsair's 2024 RMx, for example) only publish a Cybenetics rating, so
+`eff` is left blank for those.
