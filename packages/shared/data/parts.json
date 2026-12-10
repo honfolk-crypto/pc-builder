@@ -10007,6 +10007,60 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-x870-aorus-elite-wifi7",
+  "name": "X870 Aorus Elite WiFi7",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-10-11/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b850m-aorus-elite-wifi6e",
+  "name": "B850M Aorus Elite WiFi6E",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B850M-AORUS-ELITE-WIFI6E-rev-1x/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b850m-gaming-x-wifi6e",
+  "name": "B850M Gaming X WiFi6E",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B850M-GAMING-X-WIFI6E-rev-1x/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
