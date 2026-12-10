@@ -8723,5 +8723,135 @@
    "panel": "OLED",
    "curve": 0
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-rog-strix-xg27acs",
+  "name": "ROG Strix XG27ACS",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-xg27acs/spec/",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 180,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-rog-swift-oled-pg27ucdm",
+  "name": "ROG Swift OLED PG27UCDM",
+  "brand": "ASUS",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-swift-oled-pg27ucdm/spec/",
+  "specs": {
+   "in": 27,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 240,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-aoc-24g4x",
+  "name": "24G4X",
+  "brand": "AOC",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://aoc.com/uk/gaming/products/monitors/24g4x",
+  "specs": {
+   "in": 23.8,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-32gs95ue-b",
+  "name": "UltraGear 32GS95UE-B",
+  "brand": "LG",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/us/monitors/lg-32gs95ue-b-gaming-monitor",
+  "specs": {
+   "in": 32,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 240,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-dell-27-plus-4k-s2725qs",
+  "name": "27 Plus 4K S2725QS",
+  "brand": "Dell",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-4k-monitor-s2725qs/apd/210-brnd/monitors-monitor-accessories",
+  "specs": {
+   "in": 27,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 120,
+   "panel": "IPS",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-dell-alienware-aw3425dw",
+  "name": "Alienware AW3425DW",
+  "brand": "Dell",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.dell.com/en-us/shop/alienware-34-240hz-qd-oled-gaming-monitor-aw3425dw/apd/210-brrk/monitors-monitor-accessories",
+  "specs": {
+   "in": 34.2,
+   "res": [
+    3440,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 1
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-msi-mag-322upf",
+  "name": "MAG 322UPF",
+  "brand": "MSI",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Monitor/MAG-322UPF/Specification",
+  "specs": {
+   "in": 32,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 160,
+   "panel": "IPS",
+   "curve": 0
+  }
  }
 ]
