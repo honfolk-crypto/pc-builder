@@ -7527,6 +7527,271 @@
   "mpn": "CC-H61FB-R1"
  },
  {
+  "category": "case",
+  "slug": "case-lian-li-vector-v100-mini",
+  "name": "Vector V100 Mini",
+  "brand": "Lian Li",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "V100MIX",
+  "makerUrl": "https://lian-li.com/product/vector-v100-mini/",
+  "specs": {
+   "D": 436,
+   "W": 222,
+   "H": 444,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 163,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "Not stated on the spec page"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 409,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 417,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 1,
+   "inc": "None",
+   "notes": [
+    "Top radiators up to 360 mm.",
+    "Lian Li lists no radiator support for the side, bottom or rear.",
+    "Supports back-connect mATX boards.",
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
+    "The side mount position is drawn approximately."
+   ],
+   "src": [
+    "Lian Li spec page",
+    "https://lian-li.com/product/vector-v100-mini/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-vector-v100r-mini",
+  "name": "Vector V100R Mini",
+  "brand": "Lian Li",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "V100RMIX",
+  "makerUrl": "https://lian-li.com/product/vector-v100-mini/",
+  "specs": {
+   "D": 436,
+   "W": 222,
+   "H": 444,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 163,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "Not stated on the spec page"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 409,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 417,
+     "w": 366,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm ARGB (side) and 1 × 120 mm ARGB (rear)",
+   "notes": [
+    "Top radiators up to 360 mm.",
+    "Lian Li lists no radiator support for the side, bottom or rear.",
+    "Supports back-connect mATX boards.",
+    "PSUs longer than 150 mm leave room for only one drive in the bottom bay.",
+    "The side mount position is drawn approximately."
+   ],
+   "src": [
+    "Lian Li spec page",
+    "https://lian-li.com/product/vector-v100-mini/"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
