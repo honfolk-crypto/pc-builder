@@ -12900,6 +12900,96 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5050-twin-edge-oc",
+  "name": "GAMING GeForce RTX 5050 Twin Edge OC",
+  "brand": "ZOTAC",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50500H-10A",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5050/Brochure/ZT-B50500H-10A-brochure.pdf",
+  "specs": {
+   "l": 221,
+   "tdp": 130,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5050",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-zotac-gaming-geforce-rtx-5080-solid-core-oc",
+  "name": "GAMING GeForce RTX 5080 SOLID CORE OC",
+  "brand": "ZOTAC",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "ZT-B50800J2-10A",
+  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5080/Brochure/ZT-B50800J2-10A-brochure.pdf",
+  "specs": {
+   "l": 304,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5090-gaming-oc-32g",
+  "name": "GeForce RTX 5090 GAMING OC 32G",
+  "brand": "Gigabyte",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "mpn": "GV-N5090GAMING-OC-32GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5090GAMING-OC-32GD/sp",
+  "specs": {
+   "l": 342,
+   "tdp": 575,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5090-windforce-oc-32g",
+  "name": "GeForce RTX 5090 WINDFORCE OC 32G",
+  "brand": "Gigabyte",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "mpn": "GV-N5090WF3OC-32GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5090WF3OC-32GD/sp",
+  "specs": {
+   "l": 342,
+   "tdp": 575,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-eagle-oc-sff-16g",
+  "name": "GeForce RTX 5070 Ti EAGLE OC SFF 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-N507TEAGLE-OC-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N507TEAGLE-OC-16GD/sp",
+  "specs": {
+   "l": 304,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
