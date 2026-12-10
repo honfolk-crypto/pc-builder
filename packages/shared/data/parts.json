@@ -9453,6 +9453,80 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-noctua-nh-d15s",
+  "name": "NH-D15S",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nh-d15s/specification",
+  "specs": {
+   "h": 160,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-u12s-chromax-black",
+  "name": "NH-U12S chromax.black",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/nh-u12s-chromax-black/specification",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-212-halo-black",
+  "name": "Hyper 212 Halo Black",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "RR-S4KK-20PA-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-212-halo-black/",
+  "specs": {
+   "h": 154,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-liquid-freezer-iii-360-a-rgb",
+  "name": "Liquid Freezer III 360 A-RGB",
+  "brand": "Arctic",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00144A",
+  "makerUrl": "https://arctic.de/en/liquid-freezer-III-360-a-rgb",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
