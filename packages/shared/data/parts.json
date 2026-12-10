@@ -8541,6 +8541,129 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-asus-tuf-gaming-geforce-rtx-5070-oc",
+  "name": "TUF Gaming GeForce RTX 5070 OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "TUF-RTX5070-O12G-GAMING",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070-o12g-gaming/techspec/",
+  "specs": {
+   "l": 329,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-dual-geforce-rtx-5070-oc",
+  "name": "Dual GeForce RTX 5070 OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "DUAL-RTX5070-O12G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5070-o12g/techspec/",
+  "specs": {
+   "l": 249,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-prime-geforce-rtx-5060-ti-16gb-oc",
+  "name": "Prime GeForce RTX 5060 Ti 16GB OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "PRIME-RTX5060TI-O16G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5060ti-o16g/techspec/",
+  "specs": {
+   "l": 304,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-tuf-gaming-radeon-rx-9070-oc",
+  "name": "TUF Gaming Radeon RX 9070 OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "TUF-RX9070-O16G-GAMING",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rx9070-o16g-gaming/techspec/",
+  "specs": {
+   "l": 330,
+   "tdp": 220,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb",
+  "name": "Radeon RX 9070 XT Steel Legend 16GB",
+  "brand": "ASRock",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
+  "specs": {
+   "l": 298,
+   "tdp": 304,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 800
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc",
+  "name": "Radeon RX 9070 Steel Legend 16GB OC",
+  "brand": "ASRock",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
+  "specs": {
+   "l": 298,
+   "tdp": 220,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 700
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asrock-intel-arc-b570-challenger-10gb-oc",
+  "name": "Intel Arc B570 Challenger 10GB OC",
+  "brand": "ASRock",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B570%20Challenger%2010GB%20OC/",
+  "specs": {
+   "l": 249,
+   "tdp": 150,
+   "c": "#2b2f3a",
+   "chip": "Arc B570",
+   "vram": 10,
+   "psu": 600
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
