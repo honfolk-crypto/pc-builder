@@ -106,6 +106,9 @@ export function buildNotes(b: ResolvedBuild): string[] {
   const notes: string[] = [];
   const { case: C, cool: L, psu: W, cpu: U, gpu: G } = b;
   if (U && U.specs.igpu === 0 && !G) notes.push('This CPU has no built-in graphics, so the build needs a video card');
+  if (G?.specs.psu && W && W.specs.w < G.specs.psu) {
+    notes.push(`The video card's maker recommends at least a ${G.specs.psu} W power supply`);
+  }
   if (!C) return notes;
   const rp = effectiveRadPos(b);
   const zone = rp ? C.specs.zones.find((z) => z.id === rp) : undefined;

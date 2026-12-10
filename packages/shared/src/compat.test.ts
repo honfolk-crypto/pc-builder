@@ -92,3 +92,11 @@ describe('buildNotes', () => {
     expect(buildNotes({ cpu }).some((n) => msg.test(n))).toBe(false);
   });
 });
+
+describe('video card power supply advice', () => {
+  it("notes when the PSU is below the card maker's recommendation", () => {
+    const card = by('gpu-msi-geforce-rtx-5090-32g-suprim-soc');
+    expect(buildNotes({ gpu: card, psu: psuAtx }).some((n) => /recommends at least a 1000 W/.test(n))).toBe(true);
+    expect(buildNotes({ gpu: card, psu: by('psu-seasonic-focus-gx-1000') }).some((n) => /recommends/.test(n))).toBe(false);
+  });
+});

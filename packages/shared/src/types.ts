@@ -107,9 +107,38 @@ export interface CpuSpecs {
 }
 /** Air coolers set h (height mm); AIOs set r (radiator length mm). Part.type is 'Air' or 'AIO'. */
 export interface CoolSpecs { h?: number; r?: number; tdp: number }
-export interface RamSpecs { gb: number; k: number; c: string; rgb: 0 | 1; mem: string }
-export interface GpuSpecs { l: number; tdp: number; c: string }
-export interface StorSpecs { cap: string; m: 0 | 1 }
+export interface RamSpecs {
+  gb: number;
+  /** Number of sticks in the kit. */
+  k: number;
+  c: string;
+  rgb: 0 | 1;
+  mem: string;
+  /** Rated speed in MT/s, e.g. 6000. */
+  speed?: number;
+  /** CAS latency, e.g. 30. */
+  cas?: number;
+}
+export interface GpuSpecs {
+  /** Length in mm. */
+  l: number;
+  /** Board power in watts (the card maker's figure where given, otherwise the chip's reference power). */
+  tdp: number;
+  c: string;
+  /** Graphics chip, e.g. "GeForce RTX 5070". */
+  chip?: string;
+  /** Video memory in GB. */
+  vram?: number;
+  /** Power supply wattage the card's maker recommends. */
+  psu?: number;
+}
+export interface StorSpecs {
+  cap: string;
+  /** 1 = M.2 NVMe, 0 = 2.5"/3.5" SATA. */
+  m: 0 | 1;
+  /** Interface, e.g. "PCIe 4.0" or "SATA". */
+  if?: string;
+}
 export interface PsuSpecs { ff: 'ATX' | 'SFX' | 'SFX-L'; w: number; len: number }
 
 export interface Part<S = Record<string, unknown>> {

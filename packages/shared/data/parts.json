@@ -3948,7 +3948,9 @@
    "k": 2,
    "c": "#1b1d22",
    "rgb": 0,
-   "mem": "DDR4"
+   "mem": "DDR4",
+   "speed": 3200,
+   "cas": 16
   }
  },
  {
@@ -3964,7 +3966,9 @@
    "k": 2,
    "c": "#1b1d22",
    "rgb": 0,
-   "mem": "DDR4"
+   "mem": "DDR4",
+   "speed": 3200,
+   "cas": 16
   }
  },
  {
@@ -3980,7 +3984,9 @@
    "k": 2,
    "c": "#1b1d22",
    "rgb": 0,
-   "mem": "DDR5"
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
   }
  },
  {
@@ -3996,7 +4002,9 @@
    "k": 2,
    "c": "#1b1d22",
    "rgb": 0,
-   "mem": "DDR5"
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
   }
  },
  {
@@ -4012,7 +4020,9 @@
    "k": 2,
    "c": "#23262e",
    "rgb": 1,
-   "mem": "DDR5"
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
   }
  },
  {
@@ -4028,7 +4038,9 @@
    "k": 2,
    "c": "#e6e8ee",
    "rgb": 1,
-   "mem": "DDR5"
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
   }
  },
  {
@@ -4043,7 +4055,490 @@
    "k": 2,
    "c": "#1b1d22",
    "rgb": 0,
-   "mem": "DDR5"
+   "mem": "DDR5",
+   "speed": 6000
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl36",
+  "name": "Vengeance 32GB (2×16GB) DDR5-6000 CL36",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CMK32GX5M2D6000C36",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 36
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-64gb-2-32gb-ddr5-6000-cl30",
+  "name": "Vengeance 64GB (2×32GB) DDR5-6000 CL30",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CMK64GX5M2B6000C30",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-96gb-2-48gb-ddr5-6000-cl30",
+  "name": "Vengeance 96GB (2×48GB) DDR5-6000 CL30",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CMK96GX5M2B6000C30",
+  "specs": {
+   "gb": 96,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Vengeance RGB 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CMH32GX5M2B6000C30",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-rgb-64gb-2-32gb-ddr5-6000-cl30",
+  "name": "Vengeance RGB 64GB (2×32GB) DDR5-6000 CL30",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CMH64GX5M2B6000C30",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-dominator-titanium-rgb-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Dominator Titanium RGB 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "Corsair",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CMP32GX5M2B6000C30",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Trident Z5 Neo RGB 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J3038F16GX2-TZ5NR",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z5-neo-rgb-64gb-2-32gb-ddr5-6000-cl30",
+  "name": "Trident Z5 Neo RGB 64GB (2×32GB) DDR5-6000 CL30",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J3040G32GX2-TZ5NR",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl36",
+  "name": "Flare X5 32GB (2×16GB) DDR5-6000 CL36",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6000J3636F16GX2-FX5",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 36
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-ripjaws-s5-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Ripjaws S5 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6400-cl32",
+  "name": "Trident Z5 RGB 32GB (2×16GB) DDR5-6400 CL32",
+  "brand": "G.Skill",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "F5-6400J3239G16GX2-TZ5RK",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6400,
+   "cas": 32
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Fury Beast 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF560C30BBEK2-32",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-rgb-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Fury Beast RGB 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "KF560C30BBEAK2-32",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-renegade-32gb-2-16gb-ddr5-6400-cl32",
+  "name": "Fury Renegade 32GB (2×16GB) DDR5-6400 CL32",
+  "brand": "Kingston",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#9aa0a8",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6400,
+   "cas": 32
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-crucial-pro-32gb-2-16gb-ddr5-5600-cl46",
+  "name": "Pro 32GB (2×16GB) DDR5-5600 CL46",
+  "brand": "Crucial",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CP2K16G56C46U5",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 5600,
+   "cas": 46
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-crucial-pro-64gb-2-32gb-ddr5-5600-cl46",
+  "name": "Pro 64GB (2×32GB) DDR5-5600 CL46",
+  "brand": "Crucial",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CP2K32G56C46U5",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 5600,
+   "cas": 46
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-crucial-32gb-2-16gb-ddr5-5600-cl46",
+  "name": "32GB (2×16GB) DDR5-5600 CL46",
+  "brand": "Crucial",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CT2K16G56C46U5",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#2a5a3a",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 5600,
+   "cas": 46
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-teamgroup-t-force-delta-rgb-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "T-Force Delta RGB 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "TeamGroup",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-lpx-16gb-2-8gb-ddr4-3200-cl16",
+  "name": "Vengeance LPX 16GB (2×8GB) DDR4-3200 CL16",
+  "brand": "Corsair",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "CMK16GX4M2B3200C16",
+  "specs": {
+   "gb": 16,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3200,
+   "cas": 16
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-lpx-64gb-2-32gb-ddr4-3200-cl16",
+  "name": "Vengeance LPX 64GB (2×32GB) DDR4-3200 CL16",
+  "brand": "Corsair",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "CMK64GX4M2E3200C16",
+  "specs": {
+   "gb": 64,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3200,
+   "cas": 16
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-corsair-vengeance-rgb-pro-32gb-2-16gb-ddr4-3600-cl18",
+  "name": "Vengeance RGB Pro 32GB (2×16GB) DDR4-3600 CL18",
+  "brand": "Corsair",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "CMW32GX4M2D3600C18",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR4",
+   "speed": 3600,
+   "cas": 18
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-ripjaws-v-16gb-2-8gb-ddr4-3200-cl16",
+  "name": "Ripjaws V 16GB (2×8GB) DDR4-3200 CL16",
+  "brand": "G.Skill",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "F4-3200C16D-16GVKB",
+  "specs": {
+   "gb": 16,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3200,
+   "cas": 16
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-ripjaws-v-32gb-2-16gb-ddr4-3600-cl16",
+  "name": "Ripjaws V 32GB (2×16GB) DDR4-3600 CL16",
+  "brand": "G.Skill",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "F4-3600C16D-32GVKC",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3600,
+   "cas": 16
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-g-skill-trident-z-neo-32gb-2-16gb-ddr4-3600-cl16",
+  "name": "Trident Z Neo 32GB (2×16GB) DDR4-3600 CL16",
+  "brand": "G.Skill",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "F4-3600C16D-32GTZN",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#23262e",
+   "rgb": 1,
+   "mem": "DDR4",
+   "speed": 3600,
+   "cas": 16
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-32gb-2-16gb-ddr4-3200-cl16",
+  "name": "Fury Beast 32GB (2×16GB) DDR4-3200 CL16",
+  "brand": "Kingston",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "KF432C16BBK2/32",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3200,
+   "cas": 16
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-kingston-fury-beast-32gb-2-16gb-ddr4-3600-cl18",
+  "name": "Fury Beast 32GB (2×16GB) DDR4-3600 CL18",
+  "brand": "Kingston",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "mpn": "KF436C18BBK2/32",
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3600,
+   "cas": 18
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-teamgroup-t-force-vulcan-z-32gb-2-16gb-ddr4-3200-cl16",
+  "name": "T-Force Vulcan Z 32GB (2×16GB) DDR4-3200 CL16",
+  "brand": "TeamGroup",
+  "type": "DDR4",
+  "samplePriceCents": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#7a1f24",
+   "rgb": 0,
+   "mem": "DDR4",
+   "speed": 3200,
+   "cas": 16
   }
  },
  {
@@ -4057,7 +4552,9 @@
   "specs": {
    "l": 227,
    "tdp": 180,
-   "c": "#2b2f3a"
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16
   }
  },
  {
@@ -4071,7 +4568,9 @@
   "specs": {
    "l": 242,
    "tdp": 250,
-   "c": "#3a3d45"
+   "c": "#3a3d45",
+   "chip": "GeForce RTX 5070",
+   "vram": 12
   }
  },
  {
@@ -4085,7 +4584,9 @@
   "specs": {
    "l": 329,
    "tdp": 300,
-   "c": "#2b2f3a"
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16
   }
  },
  {
@@ -4100,7 +4601,9 @@
   "specs": {
    "l": 320,
    "tdp": 304,
-   "c": "#1d1f26"
+   "c": "#1d1f26",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16
   }
  },
  {
@@ -4113,7 +4616,9 @@
   "specs": {
    "l": 304,
    "tdp": 360,
-   "c": "#3a3d45"
+   "c": "#3a3d45",
+   "chip": "GeForce RTX 5080",
+   "vram": 16
   }
  },
  {
@@ -4126,7 +4631,9 @@
   "specs": {
    "l": 304,
    "tdp": 575,
-   "c": "#3a3d45"
+   "c": "#3a3d45",
+   "chip": "GeForce RTX 5090",
+   "vram": 32
   }
  },
  {
@@ -4140,7 +4647,466 @@
   "specs": {
    "l": 358,
    "tdp": 600,
-   "c": "#171a22"
+   "c": "#171a22",
+   "chip": "GeForce RTX 5090",
+   "vram": 32
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5050-8g-ventus-2x-oc",
+  "name": "GeForce RTX 5050 8G Ventus 2X OC",
+  "brand": "MSI",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5050-8G-VENTUS-2X-OC/Specification",
+  "specs": {
+   "l": 197,
+   "tdp": 130,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5050",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5060-8g-ventus-2x-oc",
+  "name": "GeForce RTX 5060 8G Ventus 2X OC",
+  "brand": "MSI",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-VENTUS-2X-OC/Specification",
+  "specs": {
+   "l": 197,
+   "tdp": 145,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus",
+  "name": "GeForce RTX 5060 Ti 8G Ventus 2X OC Plus",
+  "brand": "MSI",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-8G-VENTUS-2X-OC-PLUS/Specification",
+  "specs": {
+   "l": 227,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 8,
+   "psu": 600
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5060-ti-16g-gaming-trio-oc",
+  "name": "GeForce RTX 5060 Ti 16G Gaming Trio OC",
+  "brand": "MSI",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-GAMING-TRIO-OC/Specification",
+  "specs": {
+   "l": 300,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16,
+   "psu": 600
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5070-12g-ventus-3x-oc",
+  "name": "GeForce RTX 5070 12G Ventus 3X OC",
+  "brand": "MSI",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-12G-VENTUS-3X-OC/Specification",
+  "specs": {
+   "l": 302,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5070-12g-gaming-trio-oc",
+  "name": "GeForce RTX 5070 12G Gaming Trio OC",
+  "brand": "MSI",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-12G-GAMING-TRIO-OC/Specification",
+  "specs": {
+   "l": 338,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5070-ti-16g-shadow-3x-oc",
+  "name": "GeForce RTX 5070 Ti 16G Shadow 3X OC",
+  "brand": "MSI",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-SHADOW-3X-OC/Specification",
+  "specs": {
+   "l": 303,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5070-ti-16g-gaming-trio-oc",
+  "name": "GeForce RTX 5070 Ti 16G Gaming Trio OC",
+  "brand": "MSI",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC/Specification",
+  "specs": {
+   "l": 338,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc",
+  "name": "GeForce RTX 5080 16G Gaming Trio OC",
+  "brand": "MSI",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification",
+  "specs": {
+   "l": 338,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5090-32g-suprim-soc",
+  "name": "GeForce RTX 5090 32G Suprim SOC",
+  "brand": "MSI",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-SUPRIM-SOC/Specification",
+  "specs": {
+   "l": 359,
+   "tdp": 600,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-dual-geforce-rtx-5050-oc",
+  "name": "Dual GeForce RTX 5050 OC",
+  "brand": "ASUS",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "DUAL-RTX5050-O8G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5050-o8g/techspec/",
+  "specs": {
+   "l": 203,
+   "tdp": 130,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5050",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-dual-geforce-rtx-5060-oc",
+  "name": "Dual GeForce RTX 5060 OC",
+  "brand": "ASUS",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "DUAL-RTX5060-O8G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060-o8g/techspec/",
+  "specs": {
+   "l": 228,
+   "tdp": 145,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-dual-geforce-rtx-5060-ti-16gb-oc",
+  "name": "Dual GeForce RTX 5060 Ti 16GB OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "DUAL-RTX5060TI-O16G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o16g/techspec/",
+  "specs": {
+   "l": 229,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-prime-geforce-rtx-5070-oc",
+  "name": "Prime GeForce RTX 5070 OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "PRIME-RTX5070-O12G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5070-o12g/techspec/",
+  "specs": {
+   "l": 304,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-prime-geforce-rtx-5070-ti-oc",
+  "name": "Prime GeForce RTX 5070 Ti OC",
+  "brand": "ASUS",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "PRIME-RTX5070TI-O16G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5070ti-o16g/techspec/",
+  "specs": {
+   "l": 304,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-prime-geforce-rtx-5080-oc",
+  "name": "Prime GeForce RTX 5080 OC",
+  "brand": "ASUS",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "PRIME-RTX5080-O16G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx5080-o16g/techspec/",
+  "specs": {
+   "l": 304,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-tuf-gaming-geforce-rtx-5080-oc",
+  "name": "TUF Gaming GeForce RTX 5080 OC",
+  "brand": "ASUS",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "TUF-RTX5080-O16G-GAMING",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5080-o16g-gaming/techspec/",
+  "specs": {
+   "l": 348,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-tuf-gaming-geforce-rtx-5090-oc",
+  "name": "TUF Gaming GeForce RTX 5090 OC",
+  "brand": "ASUS",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "mpn": "TUF-RTX5090-O32G-GAMING",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5090-o32g-gaming/techspec/",
+  "specs": {
+   "l": 348,
+   "tdp": 575,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-prime-radeon-rx-9060-xt-16gb-oc",
+  "name": "Prime Radeon RX 9060 XT 16GB OC",
+  "brand": "ASUS",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "PRIME-RX9060XT-O16G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rx9060xt-o16g/techspec/",
+  "specs": {
+   "l": 304,
+   "tdp": 160,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-prime-radeon-rx-9070-xt-oc",
+  "name": "Prime Radeon RX 9070 XT OC",
+  "brand": "ASUS",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "PRIME-RX9070XT-O16G",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rx9070xt-o16g/techspec/",
+  "specs": {
+   "l": 312,
+   "tdp": 304,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asus-tuf-gaming-radeon-rx-9070-xt-oc",
+  "name": "TUF Gaming Radeon RX 9070 XT OC",
+  "brand": "ASUS",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "TUF-RX9070XT-O16G-GAMING",
+  "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rx9070xt-o16g-gaming/techspec/",
+  "specs": {
+   "l": 330,
+   "tdp": 304,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-nitro-radeon-rx-9070-xt",
+  "name": "Nitro+ Radeon RX 9070 XT",
+  "brand": "Sapphire",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "11348-01-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-xt-16g-gddr6",
+  "specs": {
+   "l": 331,
+   "tdp": 330,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pure-radeon-rx-9070-xt",
+  "name": "Pure Radeon RX 9070 XT",
+  "brand": "Sapphire",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "11348-02-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9070-xt-16g-gddr6",
+  "specs": {
+   "l": 320,
+   "tdp": 317,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-9070",
+  "name": "Pulse Radeon RX 9070",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11349-03-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
+  "specs": {
+   "l": 280,
+   "tdp": 220,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-9060-xt-16gb",
+  "name": "Pulse Radeon RX 9060 XT 16GB",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11350-03-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6",
+  "specs": {
+   "l": 240,
+   "tdp": 170,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 450
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-intel-arc-b580-limited-edition",
+  "name": "Arc B580 Limited Edition",
+  "brand": "Intel",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html",
+  "specs": {
+   "l": 272,
+   "tdp": 190,
+   "c": "#2b2f3a",
+   "chip": "Arc B580",
+   "vram": 12,
+   "psu": 600
   }
  },
  {
@@ -4153,7 +5119,8 @@
   "mpn": "MZ-V9S1T0BW",
   "specs": {
    "cap": "1TB",
-   "m": 1
+   "m": 1,
+   "if": "PCIe 4.0"
   }
  },
  {
@@ -4166,7 +5133,8 @@
   "mpn": "WDS100T2X0E",
   "specs": {
    "cap": "1TB",
-   "m": 1
+   "m": 1,
+   "if": "PCIe 4.0"
   }
  },
  {
@@ -4180,7 +5148,8 @@
   "makerUrl": "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-pcie-4-0-nvme-ssd-2tb-mz-v9p2t0b-am.html",
   "specs": {
    "cap": "2TB",
-   "m": 1
+   "m": 1,
+   "if": "PCIe 4.0"
   }
  },
  {
@@ -4193,7 +5162,8 @@
   "mpn": "CT2000P3PSSD8",
   "specs": {
    "cap": "2TB",
-   "m": 1
+   "m": 1,
+   "if": "PCIe 4.0"
   }
  },
  {
@@ -4206,7 +5176,8 @@
   "mpn": "MZ-77E1T0BW",
   "specs": {
    "cap": "1TB",
-   "m": 0
+   "m": 0,
+   "if": "SATA"
   }
  },
  {
@@ -4219,7 +5190,428 @@
   "mpn": "ST4000DM004",
   "specs": {
    "cap": "4TB",
-   "m": 0
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-990-pro-1tb",
+  "name": "990 Pro 1TB",
+  "brand": "Samsung",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "MZ-V9P1T0BW",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-990-pro-4tb",
+  "name": "990 Pro 4TB",
+  "brand": "Samsung",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "MZ-V9P4T0BW",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-990-evo-plus-2tb",
+  "name": "990 EVO Plus 2TB",
+  "brand": "Samsung",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "MZ-V9S2T0BW",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-990-evo-plus-4tb",
+  "name": "990 EVO Plus 4TB",
+  "brand": "Samsung",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "MZ-V9S4T0BW",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-9100-pro-2tb",
+  "name": "9100 Pro 2TB",
+  "brand": "Samsung",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "MZ-VAP2T0BW",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-black-sn850x-2tb",
+  "name": "Black SN850X 2TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS200T2X0E",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-black-sn850x-4tb",
+  "name": "Black SN850X 4TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS400T2X0E",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-black-sn8100-2tb",
+  "name": "Black SN8100 2TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS200T1X0M",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-blue-sn5000-1tb",
+  "name": "Blue SN5000 1TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS100T4B0E",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-blue-sn5000-2tb",
+  "name": "Blue SN5000 2TB",
+  "brand": "WD",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "WDS200T4B0E",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-t500-1tb",
+  "name": "T500 1TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT1000T500SSD8",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-t500-2tb",
+  "name": "T500 2TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT2000T500SSD8",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-t705-2tb",
+  "name": "T705 2TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT2000T705SSD3",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-p3-plus-1tb",
+  "name": "P3 Plus 1TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT1000P3PSSD8",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-p3-plus-4tb",
+  "name": "P3 Plus 4TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT4000P3PSSD8",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-p310-1tb",
+  "name": "P310 1TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT1000P310SSD8",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-p310-2tb",
+  "name": "P310 2TB",
+  "brand": "Crucial",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CT2000P310SSD8",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-kingston-nv3-1tb",
+  "name": "NV3 1TB",
+  "brand": "Kingston",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SNV3S/1000G",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-kingston-nv3-2tb",
+  "name": "NV3 2TB",
+  "brand": "Kingston",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SNV3S/2000G",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-kingston-kc3000-2tb",
+  "name": "KC3000 2TB",
+  "brand": "Kingston",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SKC3000D/2048G",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-kingston-fury-renegade-2tb",
+  "name": "Fury Renegade 2TB",
+  "brand": "Kingston",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SFYRD/2000G",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-sk-hynix-platinum-p41-2tb",
+  "name": "Platinum P41 2TB",
+  "brand": "SK hynix",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SHPP41-2000GM",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-870-evo-500gb",
+  "name": "870 EVO 500GB",
+  "brand": "Samsung",
+  "type": "SATA SSD",
+  "samplePriceCents": null,
+  "mpn": "MZ-77E500BW",
+  "specs": {
+   "cap": "500GB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-samsung-870-evo-2tb",
+  "name": "870 EVO 2TB",
+  "brand": "Samsung",
+  "type": "SATA SSD",
+  "samplePriceCents": null,
+  "mpn": "MZ-77E2T0BW",
+  "specs": {
+   "cap": "2TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-mx500-1tb",
+  "name": "MX500 1TB",
+  "brand": "Crucial",
+  "type": "SATA SSD",
+  "samplePriceCents": null,
+  "mpn": "CT1000MX500SSD1",
+  "specs": {
+   "cap": "1TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-crucial-mx500-2tb",
+  "name": "MX500 2TB",
+  "brand": "Crucial",
+  "type": "SATA SSD",
+  "samplePriceCents": null,
+  "mpn": "CT2000MX500SSD1",
+  "specs": {
+   "cap": "2TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-seagate-barracuda-2tb",
+  "name": "BarraCuda 2TB",
+  "brand": "Seagate",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "ST2000DM008",
+  "specs": {
+   "cap": "2TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-seagate-barracuda-8tb",
+  "name": "BarraCuda 8TB",
+  "brand": "Seagate",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "ST8000DM004",
+  "specs": {
+   "cap": "8TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-seagate-ironwolf-4tb",
+  "name": "IronWolf 4TB",
+  "brand": "Seagate",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "ST4000VN006",
+  "specs": {
+   "cap": "4TB",
+   "m": 0,
+   "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-wd-red-plus-4tb",
+  "name": "Red Plus 4TB",
+  "brand": "WD",
+  "type": "HDD",
+  "samplePriceCents": null,
+  "mpn": "WD40EFPX",
+  "specs": {
+   "cap": "4TB",
+   "m": 0,
+   "if": "SATA"
   }
  },
  {
