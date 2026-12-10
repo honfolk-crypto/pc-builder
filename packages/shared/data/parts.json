@@ -10197,6 +10197,7 @@
   "type": "NVMe",
   "samplePriceCents": 12900,
   "mpn": "MZ-V9S1T0BW",
+  "makerUrl": "https://download.semiconductor.samsung.com/resources/brochure/Samsung_990_EVO_Plus_Brochure.pdf",
   "specs": {
    "cap": "1TB",
    "m": 1,
@@ -10211,6 +10212,7 @@
   "type": "NVMe",
   "samplePriceCents": 13900,
   "mpn": "WDS100T2X0E",
+  "makerUrl": "https://shop.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd",
   "specs": {
    "cap": "1TB",
    "m": 1,
@@ -10240,6 +10242,7 @@
   "type": "NVMe",
   "samplePriceCents": 17900,
   "mpn": "CT2000P3PSSD8",
+  "makerUrl": "https://www.crucial.com/ssd/p3-plus/ct2000p3pssd8",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -10282,6 +10285,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "MZ-V9P1T0BW",
+  "makerUrl": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0_10129514072296.pdf",
   "specs": {
    "cap": "1TB",
    "m": 1,
@@ -10296,6 +10300,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "MZ-V9P4T0BW",
+  "makerUrl": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0_10129514072296.pdf",
   "specs": {
    "cap": "4TB",
    "m": 1,
@@ -10310,6 +10315,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "MZ-V9S2T0BW",
+  "makerUrl": "https://download.semiconductor.samsung.com/resources/brochure/Samsung_990_EVO_Plus_Brochure.pdf",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -10324,6 +10330,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "MZ-V9S4T0BW",
+  "makerUrl": "https://download.semiconductor.samsung.com/resources/brochure/Samsung_990_EVO_Plus_Brochure.pdf",
   "specs": {
    "cap": "4TB",
    "m": 1,
@@ -10352,6 +10359,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "WDS200T2X0E",
+  "makerUrl": "https://shop.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -10366,6 +10374,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "WDS400T2X0E",
+  "makerUrl": "https://shop.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd",
   "specs": {
    "cap": "4TB",
    "m": 1,
@@ -10394,6 +10403,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "WDS100T4B0E",
+  "makerUrl": "https://www.sandisk.com/en-se/products/ssd/internal-ssd/wd-blue-sn5000-nvme-ssd",
   "specs": {
    "cap": "1TB",
    "m": 1,
@@ -10408,6 +10418,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "WDS200T4B0E",
+  "makerUrl": "https://www.sandisk.com/en-se/products/ssd/internal-ssd/wd-blue-sn5000-nvme-ssd",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -10436,6 +10447,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "CT2000T500SSD8",
+  "makerUrl": "https://www.crucial.com/ssd/t500/ct2000t500ssd8",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -10450,6 +10462,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "CT2000T705SSD3",
+  "makerUrl": "https://www.crucial.com/ssd/t705/ct2000t705ssd3",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -10506,6 +10519,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "CT2000P310SSD8",
+  "makerUrl": "https://www.crucial.com/ssd/p310/ct2000p310ssd8",
   "specs": {
    "cap": "2TB",
    "m": 1,
