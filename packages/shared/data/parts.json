@@ -12988,6 +12988,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "SNV3S/1000G",
+  "makerUrl": "https://www.kingston.com/datasheets/SNV3S_us.pdf",
   "specs": {
    "cap": "1TB",
    "m": 1,
@@ -13002,6 +13003,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "SNV3S/2000G",
+  "makerUrl": "https://www.kingston.com/datasheets/SNV3S_us.pdf",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -13016,6 +13018,7 @@
   "type": "NVMe",
   "samplePriceCents": null,
   "mpn": "SKC3000D/2048G",
+  "makerUrl": "https://www.kingston.com/datasheets/KC3000_en.pdf",
   "specs": {
    "cap": "2TB",
    "m": 1,
@@ -13419,6 +13422,66 @@
    "cap": "8TB",
    "m": 0,
    "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-kingston-nv3-4tb",
+  "name": "NV3 4TB",
+  "brand": "Kingston",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SNV3S/4000G",
+  "makerUrl": "https://www.kingston.com/datasheets/SNV3S_us.pdf",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-kingston-nv3-500gb",
+  "name": "NV3 500GB",
+  "brand": "Kingston",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SNV3S/500G",
+  "makerUrl": "https://www.kingston.com/datasheets/SNV3S_us.pdf",
+  "specs": {
+   "cap": "500GB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-kingston-kc3000-1tb",
+  "name": "KC3000 1TB",
+  "brand": "Kingston",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SKC3000S/1024G",
+  "makerUrl": "https://www.kingston.com/datasheets/KC3000_en.pdf",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-kingston-kc3000-4tb",
+  "name": "KC3000 4TB",
+  "brand": "Kingston",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "SKC3000D/4096G",
+  "makerUrl": "https://www.kingston.com/datasheets/KC3000_en.pdf",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
   }
  },
  {
