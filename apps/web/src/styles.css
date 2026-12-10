@@ -84,3 +84,7 @@ td.ck{width:28px}
 .guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .guide{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;height:100%}
 .guide .hint{font-weight:400;line-height:1.35}
+.stage.three{overflow:hidden;cursor:grab;touch-action:none;min-height:200px}
+.stage.three:active{cursor:grabbing}
+.stage.three canvas{display:block}
+.stage.three.loading{display:grid;place-items:center;aspect-ratio:1/.85;color:var(--muted)}

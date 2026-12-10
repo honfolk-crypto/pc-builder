@@ -41,4 +41,6 @@ export const api = {
   deleteBuild: (slug: string) => request<{ ok: true }>('DELETE', `/api/builds/${slug}`),
   checkCompat: (parts: BuildData['parts'], radPos: string | null) =>
     request<{ problems: Problem[]; notes: string[]; radiatorPosition: string | null }>('POST', '/api/compat/check', { parts, radPos }),
+  /** Redraw a picture of the 3D model as a realistic photo. image is a JPEG data URL under 512 × 512. */
+  aiRender: (image: string, description: string, aspect: number) => request<{ image: string }>('POST', '/api/render', { image, description, aspect }),
 };
