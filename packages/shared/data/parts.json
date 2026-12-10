@@ -14301,6 +14301,38 @@
   }
  },
  {
+  "category": "psu",
+  "slug": "psu-corsair-rm750x-2024",
+  "name": "RM750x (2024)",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "CP-9020285-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020285-na/rmx-series-rm750x-fully-modular-power-supply-cp-9020285-na",
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 160,
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-rm1000x-shift",
+  "name": "RM1000x Shift",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "CP-9020300-NA",
+  "makerUrl": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 160,
+   "mod": "Full"
+  }
+ },
+ {
   "category": "fan",
   "slug": "fan-noctua-nf-a12x25-g2-pwm",
   "name": "NF-A12x25 G2 PWM",
