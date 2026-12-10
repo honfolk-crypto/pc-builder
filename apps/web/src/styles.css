@@ -81,3 +81,6 @@ td.im{width:1%;padding-right:0}
 .cmp thead th{font-weight:600}.cmp tbody th{color:var(--muted);font-weight:500;white-space:nowrap}
 .cmp tr.diff td{font-weight:600}.cmp .row{display:flex;gap:6px;margin-top:4px}.cmp .row button{padding:3px 8px;font-size:12.5px}
 td.ck{width:28px}
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.guide{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;height:100%}
+.guide .hint{font-weight:400;line-height:1.35}
