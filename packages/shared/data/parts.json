@@ -13304,6 +13304,40 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc",
+  "name": "GeForce RTX 5090 32G Gaming Trio OC",
+  "brand": "MSI",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-GAMING-TRIO-OC/Specification",
+  "specs": {
+   "l": 359,
+   "tdp": 575,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5080-16g-ventus-3x-oc",
+  "name": "GeForce RTX 5080 16G Ventus 3X OC",
+  "brand": "MSI",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X-OC/Specification",
+  "specs": {
+   "l": 303,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
