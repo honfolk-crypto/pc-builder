@@ -16646,6 +16646,96 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-7700-xt",
+  "name": "Pulse Radeon RX 7700 XT",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11335-04-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7700-xt-12g-gddr6",
+  "specs": {
+   "l": 280,
+   "tdp": 230,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7700 XT",
+   "vram": 12,
+   "psu": 700
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-7600-xt",
+  "name": "Pulse Radeon RX 7600 XT",
+  "brand": "Sapphire",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "mpn": "11339-04-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7600-xt-16g-gddr6",
+  "specs": {
+   "l": 250,
+   "tdp": 192,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7600 XT",
+   "vram": 16,
+   "psu": 600
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-nitro-radeon-rx-7900-xtx-vapor-x",
+  "name": "Nitro+ Radeon RX 7900 XTX Vapor-X",
+  "brand": "Sapphire",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "11322-01-40G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xtx-vaporx-24g-gddr6",
+  "specs": {
+   "l": 320,
+   "tdp": 420,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7900 XTX",
+   "vram": 24,
+   "psu": 800
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-7900-xt",
+  "name": "Pulse Radeon RX 7900 XT",
+  "brand": "Sapphire",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "11323-02-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-xt-20g-gddr6",
+  "specs": {
+   "l": 313,
+   "tdp": 331,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7900 XT",
+   "vram": 20,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-7900-xtx",
+  "name": "Pulse Radeon RX 7900 XTX",
+  "brand": "Sapphire",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "11322-02-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-xtx-24g-gddr6",
+  "specs": {
+   "l": 313,
+   "tdp": 370,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 7900 XTX",
+   "vram": 24,
+   "psu": 800
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
