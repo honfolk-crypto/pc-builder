@@ -9724,6 +9724,24 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b650-gaming-x-ax",
+  "name": "B650 Gaming X AX",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B650-GAMING-X-AX-rev-10-11-12/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
@@ -12838,6 +12856,42 @@
   "makerUrl": "https://uk.deepcool.com/products/Cooling/cpuliquidcoolers/LS520-SE-Liquid-CPU-Cooler-1851-1700-AM5/2022/16476.shtml",
   "specs": {
    "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-pretor-130-digital-white",
+  "name": "Royal Pretor 130 Digital White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-pretor-130-digital-white/",
+  "specs": {
+   "h": 165,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-royal-pretor-130-ultra-white",
+  "name": "Royal Pretor 130 Ultra White",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/royal-pretor-130-ultra-white/",
+  "specs": {
+   "h": 158,
    "sk": [
     "AM4",
     "AM5",
