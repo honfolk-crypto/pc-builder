@@ -11205,6 +11205,145 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a12x25-g2-pwm",
+  "name": "NF-A12x25 G2 PWM",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://noctua.at/en/products/nf-a12x25-g2-pwm/specifications",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 1800,
+   "cfm": 63.15,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-a14x25-g2-pwm",
+  "name": "NF-A14x25 G2 PWM",
+  "brand": "Noctua",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nf-a14x25-g2-pwm/specifications",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "rpm": 1500,
+   "cfm": 91.58,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-t30-120",
+  "name": "T30-120",
+  "brand": "Phanteks",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F120T30_BG",
+  "makerUrl": "https://phanteks.com/product/t30-120",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 30,
+   "rpm": 3000,
+   "cfm": 100.9,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-t30-120-3-pack",
+  "name": "T30-120 (3 pack)",
+  "brand": "Phanteks",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "PH-F120T30_BG_3P",
+  "makerUrl": "https://phanteks.com/product/t30-120",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 30,
+   "rpm": 3000,
+   "cfm": 100.9,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-argb-3-pack",
+  "name": "RS120 ARGB (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050181-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/p/case-fans/co-9050181-ww/rs120-argb-120mm-pwm-fans-triple-pack-co-9050181-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "rpm": 2100,
+   "cfm": 72.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-4-140mm-pwm-high-speed",
+  "name": "Silent Wings 4 140mm PWM high-speed",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "BL097",
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-4-140mm-pwm-hs",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "rpm": 1900,
+   "cfm": 78.4,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-3-pack",
+  "name": "UNI FAN TL 120 (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "12TL3B",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 90.1,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (included)"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pwm-pst-a-rgb-0db",
+  "name": "P12 PWM PST A-RGB 0dB",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.arctic.de/en/P12-PWM-PST-A-RGB-0dB",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 2000,
+   "cfm": 48.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM"
+  }
+ },
+ {
   "category": "mon",
   "slug": "mon-msi-mag-274qrf-qd-e2",
   "name": "MAG 274QRF QD E2",

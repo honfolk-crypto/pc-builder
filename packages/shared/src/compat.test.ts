@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { allDrives, applyRadiatorFans, buildFanState, buildNotes, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
+import { allDrives, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -159,5 +159,27 @@ describe('extra drives', () => {
   it('lists the main drive first', () => {
     expect(allDrives({ stor: ssd, extraStor: [sata] }).map((d) => d.slug)).toEqual([ssd.slug, sata.slug]);
     expect(allDrives({ extraStor: [sata] }).map((d) => d.slug)).toEqual([sata.slug]);
+  });
+});
+
+describe('case fans', () => {
+  const pack3 = by('fan-corsair-rs120-argb-3-pack');
+  const f140 = by('fan-noctua-nf-a14x25-g2-pwm');
+  const zone = lancool.specs.zones[0];
+  const tiny: Part<CaseSpecs> = { ...lancool, specs: { ...lancool.specs, zones: [{ ...zone, opts: { '120': 2 } }] } };
+  it('adds up fan mounts of one size across the case', () => {
+    expect(caseFanSlots(tiny, 120)).toBe(2);
+    expect(caseFanSlots(tiny, 140)).toBe(0);
+    expect(caseFanSlots(lancool, 120)).toBeGreaterThanOrEqual(3);
+  });
+  it('flags a pack with more fans than mounts, or a size the case cannot take', () => {
+    expect(checkCompat({ case: lancool, fan: pack3 })).toEqual([]);
+    expect(checkCompat({ case: tiny, fan: pack3 }).map((p) => p.message)).toEqual(['This pack has 3 fans but the case has room for 2 × 120 mm']);
+    const none = checkCompat({ case: tiny, fan: f140 });
+    expect(none.map((p) => p.message)).toEqual(['This case has no 140 mm fan mounts']);
+    expect(none[0].categories).toEqual(['case', 'fan']);
+  });
+  it('ignores fans until a case is chosen', () => {
+    expect(checkCompat({ fan: f140 })).toEqual([]);
   });
 });

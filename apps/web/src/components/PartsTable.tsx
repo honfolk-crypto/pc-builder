@@ -96,7 +96,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
           );
         })}
         <tr>
-          <td className="cat">Case Fans</td>
+          <td className="cat">Fan layout</td>
           <td>
             {c ? (
               <>
@@ -107,7 +107,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
               <span className="hint">Choose a case to see its fan positions</span>
             )}
           </td>
-          <td className="pr">{fans > 0 && formatPrice(fanTotalCents(state.fans))}</td>
+          <td className="pr">{fans > 0 && !state.parts.fan && formatPrice(fanTotalCents(state.fans))}{fans > 0 && state.parts.fan && <div className="hint">priced under Case Fans</div>}</td>
           <td className="ac">{c && <button onClick={onEditFans}>Edit fans</button>}</td>
         </tr>
       </tbody>

@@ -1,4 +1,4 @@
-export type Category = 'case' | 'mobo' | 'cpu' | 'cool' | 'ram' | 'gpu' | 'stor' | 'psu' | 'mon';
+export type Category = 'case' | 'mobo' | 'cpu' | 'cool' | 'ram' | 'gpu' | 'stor' | 'psu' | 'fan' | 'mon';
 
 export const CATEGORIES: { key: Category; label: string }[] = [
   { key: 'case', label: 'Case' },
@@ -9,6 +9,7 @@ export const CATEGORIES: { key: Category; label: string }[] = [
   { key: 'gpu', label: 'Video Card' },
   { key: 'stor', label: 'Storage' },
   { key: 'psu', label: 'Power Supply' },
+  { key: 'fan', label: 'Case Fans' },
   { key: 'mon', label: 'Monitor' },
 ];
 
@@ -159,6 +160,24 @@ export interface PsuSpecs {
   eff?: 'White' | 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Titanium';
   /** Cable style: "Full", "Semi" or "None" (fixed cables). */
   mod?: 'Full' | 'Semi' | 'None';
+}
+
+/** Case fans bought separately. Checked against the case's fan mounts. */
+export interface FanSpecs {
+  /** Fan size in mm (the mount it needs), e.g. 120 or 140. */
+  size: number;
+  /** Fans in the box. */
+  n: number;
+  /** Frame thickness in mm, when not the usual 25 mm. */
+  t?: number;
+  /** Top speed in rpm. */
+  rpm?: number;
+  /** Top airflow in CFM. */
+  cfm?: number;
+  /** Lighting: "ARGB" (addressable, 5 V 3-pin) or "RGB". Absent means no lighting. */
+  led?: 'ARGB' | 'RGB';
+  /** How it connects, e.g. "4-pin PWM". */
+  conn?: string;
 }
 
 /** Monitors don't affect compatibility; these fields are for display and filtering. */

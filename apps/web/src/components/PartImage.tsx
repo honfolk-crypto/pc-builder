@@ -37,6 +37,14 @@ const ICONS: Record<Category, JSX.Element> = {
       <path d="M9 20h6v6H9zM18 20h6v6h-6zM27 20h6v6h-6zM36 20h4v6h-4zM8 30v4M14 30v4M20 30v4M28 30v4M34 30v4M40 30v4" />
     </>
   ),
+  fan: (
+    <>
+      <rect x="6" y="6" width="36" height="36" rx="4" />
+      <circle cx="24" cy="24" r="14" />
+      <circle cx="24" cy="24" r="3" />
+      <path d="M24 21c-1-5 1-8 5-9M27 24c5-1 8 1 9 5M24 27c1 5-1 8-5 9M21 24c-5 1-8-1-9-5" />
+    </>
+  ),
   mon: (
     <>
       <rect x="4" y="8" width="40" height="26" rx="2" />

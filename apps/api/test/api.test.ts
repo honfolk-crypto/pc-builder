@@ -79,6 +79,15 @@ describe('compatibility', () => {
     expect(json(res).problems[0].message).toMatch(/168 mm tall.*145 mm/);
   });
 
+  it('lists case fans and checks them against the case', async () => {
+    const list = json(await app.inject({ method: 'GET', url: '/api/parts?category=fan' }));
+    const items = list.items ?? list;
+    expect(items.length).toBeGreaterThan(0);
+    expect(items.every((p: any) => p.category === 'fan')).toBe(true);
+    const res = json(await check({ case: 'case-lian-li-lancool-216', fan: 'fan-corsair-rs120-argb-3-pack' }));
+    expect(res.problems).toEqual([]);
+  });
+
   it('accepts a good build and reports the radiator position', async () => {
     const res = await check({
       case: 'case-lian-li-lancool-216',
