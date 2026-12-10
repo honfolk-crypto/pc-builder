@@ -11935,6 +11935,82 @@
   }
  },
  {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-3-8300g",
+  "name": "Ryzen 3 8300G",
+  "brand": "AMD",
+  "type": "4-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 4,
+   "threads": 8,
+   "base": 3.4,
+   "boost": 4.9,
+   "l3": 8,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-7-9700f",
+  "name": "Ryzen 7 9700F",
+  "brand": "AMD",
+  "type": "8-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 8,
+   "threads": 16,
+   "base": 3.8,
+   "boost": 5.5,
+   "l3": 32,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-9500f",
+  "name": "Ryzen 5 9500F",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9500f.html",
+  "specs": {
+   "tdp": 65,
+   "sk": "AM5",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.8,
+   "boost": 5.0,
+   "l3": 32,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-amd-ryzen-5-5500x3d",
+  "name": "Ryzen 5 5500X3D",
+  "brand": "AMD",
+  "type": "6-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500x3d.html",
+  "specs": {
+   "tdp": 105,
+   "sk": "AM4",
+   "cores": 6,
+   "threads": 12,
+   "base": 3.0,
+   "boost": 4.0,
+   "l3": 96,
+   "igpu": 0
+  }
+ },
+ {
   "category": "cool",
   "slug": "cool-noctua-nh-l9a-am5",
   "name": "NH-L9a-AM5",
