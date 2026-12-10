@@ -28,6 +28,9 @@ services:
       ADMIN_API_KEY: ${ADMIN_API_KEY:?set ADMIN_API_KEY in .env}
       # Set to true once the site is served over HTTPS.
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      # Optional: free Gemini key for reading case photos (see .env.example).
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
       PORT: 3001
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]

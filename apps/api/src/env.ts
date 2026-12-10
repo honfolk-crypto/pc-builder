@@ -15,6 +15,12 @@ const schema = z.object({
     .enum(['true', 'false'])
     .default('true')
     .transform((v) => v === 'true'),
+  /**
+   * Google Gemini key for reading case photos (free from https://aistudio.google.com/apikey). Leave unset and
+   * users fill in the add-a-case form themselves.
+   */
+  GEMINI_API_KEY: z.string().trim().optional().transform((v) => v || undefined),
+  GEMINI_MODEL: z.string().trim().min(1).default('gemini-2.5-flash'),
   INGEST_CRON: z.string().default('0 */6 * * *'),
   INGEST_ON_START: z
     .enum(['true', 'false'])

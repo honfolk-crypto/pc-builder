@@ -3,18 +3,22 @@ import rateLimit from '@fastify/rate-limit';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { ZodError } from 'zod';
 import { SESSION_COOKIE, verifySession } from './auth';
+import type { AnalyseInput, CaseAnalysis } from './caseVision';
 import type { Db } from './db';
 import type { Env } from './env';
 import { HttpError } from './errors';
 import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { buildRoutes } from './routes/builds';
+import { caseRoutes } from './routes/cases';
 import { compatRoutes } from './routes/compat';
 import { partRoutes } from './routes/parts';
 
 export interface AppDeps {
   db: Db;
   env: Env;
+  /** Replaces the call to Gemini (tests). */
+  analyseCase?: (input: AnalyseInput) => Promise<CaseAnalysis>;
 }
 
 declare module 'fastify' {
@@ -61,6 +65,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(compatRoutes, deps);
   await app.register(authRoutes, deps);
   await app.register(buildRoutes, deps);
+  await app.register(caseRoutes, deps);
   await app.register(adminRoutes, deps);
   return app;
 }

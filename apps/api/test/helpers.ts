@@ -1,5 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
-import { buildApp } from '../src/app';
+import { buildApp, type AppDeps } from '../src/app';
 import { wrapPglite, type Db } from '../src/db';
 import { loadEnv } from '../src/env';
 import { runMigrations } from '../src/migrate';
@@ -15,10 +15,10 @@ export async function createTestDb(): Promise<Db> {
   return db;
 }
 
-export async function createTestApp() {
+export async function createTestApp(extra: Pick<AppDeps, 'analyseCase'> = {}) {
   const db = await createTestDb();
   const env = loadEnv({ NODE_ENV: 'test', DATABASE_URL: 'memory', JWT_SECRET: 'x'.repeat(40), ADMIN_API_KEY: ADMIN_KEY } as NodeJS.ProcessEnv);
-  const app = await buildApp({ db, env });
+  const app = await buildApp({ db, env, ...extra });
   return { app, db, env };
 }
 

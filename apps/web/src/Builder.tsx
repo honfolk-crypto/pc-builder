@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
 import { buildMarkdown } from './format';
+import { AddCaseDialog } from './components/AddCaseDialog';
 import { AuthDialog } from './components/AuthDialog';
 import { BuildsDialog } from './components/BuildsDialog';
 import { CaseDetails } from './components/CaseDetails';
@@ -12,10 +13,13 @@ import { PartsTable } from './components/PartsTable';
 import { Picker } from './components/Picker';
 import { PriceCompare } from './components/PriceCompare';
 import { Preview } from './components/Preview';
-import { getCategory } from './lib/catalog';
+import { getCategory, refreshCatalog } from './lib/catalog';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
-type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { kind: 'auth' } | { kind: 'builds' };
+type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { kind: 'auth'; then?: 'addCase' } | { kind: 'builds' } | { kind: 'addCase' };
+
+/** A part that isn't in the lists, such as a case someone added from photos that hasn't been checked yet. */
+const unlisted = (slug: string): Promise<PartDto | null> => api.part(slug).then((r) => ({ ...r.part, best: null, offerCount: 0 }), () => null);
 
 export function Builder() {
   const { slug } = useParams();
@@ -45,7 +49,7 @@ export function Builder() {
         await Promise.all(
           CATEGORIES.map(async ({ key }) => {
             const want = b.data.parts[key];
-            parts[key] = want ? ((await getCategory(key)).find((p) => p.slug === want) ?? null) : null;
+            parts[key] = want ? ((await getCategory(key)).find((p) => p.slug === want) ?? (await unlisted(want))) : null;
           }),
         );
         const drives = b.data.extraStor?.length ? await getCategory('stor') : [];
@@ -127,6 +131,7 @@ export function Builder() {
 
   const logout = async () => {
     await api.logout().catch(() => {});
+    refreshCatalog();
     setUser(null);
     setSaved((s) => (s ? { ...s, owned: false } : s));
   };
@@ -216,8 +221,29 @@ export function Builder() {
         </div>
       </main>
       <footer>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures from the makers via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> where available.</footer>
-      {dialog?.kind === 'pick' && <Picker cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} onPick={pick} onClose={() => setDialog(null)} />}
-      {dialog?.kind === 'auth' && <AuthDialog onDone={(u) => { setUser(u); setDialog(null); }} onClose={() => setDialog(null)} />}
+      {dialog?.kind === 'pick' && (
+        <Picker
+          cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} onPick={pick} onClose={() => setDialog(null)}
+          onAddCase={dialog.cat === 'case' && !dialog.extraDrive ? () => setDialog(user ? { kind: 'addCase' } : { kind: 'auth', then: 'addCase' }) : undefined}
+        />
+      )}
+      {dialog?.kind === 'auth' && (
+        <>
+          {dialog.then === 'addCase' && <div className="banner modal-note" role="status">Log in or create an account to add a case. Your added cases are kept under your account.</div>}
+          <AuthDialog onDone={(u) => { setUser(u); refreshCatalog(); setDialog(dialog.then === 'addCase' ? { kind: 'addCase' } : null); }} onClose={() => setDialog(null)} />
+        </>
+      )}
+      {dialog?.kind === 'addCase' && (
+        <AddCaseDialog
+          onClose={() => setDialog(null)}
+          onAdded={(p) => {
+            refreshCatalog();
+            dispatch({ type: 'setPart', cat: 'case', part: p });
+            setDialog(null);
+            setMessage({ text: `Added ${p.brand} ${p.name} to your build. It is marked "not checked" and only you see it in the list until it has been reviewed. Check the case details below.` });
+          }}
+        />
+      )}
       {dialog?.kind === 'builds' && <BuildsDialog onClose={() => setDialog(null)} />}
     </>
   );

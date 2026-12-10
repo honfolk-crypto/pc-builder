@@ -18,6 +18,13 @@ export function CaseDetails({ state, onZone }: { state: BuilderState; onZone: (i
   return (
     <div className="card">
       <h2>{c.brand} {c.name} · case details</h2>
+      {c.status && (
+        <div className="chk bad">
+          {c.status === 'rejected'
+            ? 'This case was added from photos and did not pass review, so its figures may be wrong.'
+            : 'Added from photos and not checked yet. The figures may be estimates, so confirm them with the maker before buying.'}
+        </div>
+      )}
       <dl className="kv">
         <dt>Size (D×W×H)</dt><dd>{s.D}×{s.W}×{s.H} mm</dd>
         <dt>Motherboards</dt><dd>{s.ff.map((f) => FORM_FACTOR_LABEL[f]).join(', ')}</dd>
@@ -44,7 +51,7 @@ export function CaseDetails({ state, onZone }: { state: BuilderState; onZone: (i
       )}
       <ul className="hint notes">{s.notes.map((n) => <li key={n}>{n}</li>)}</ul>
       <div className="hint">
-        Specs from: <a href={s.src[1]} target="_blank" rel="noopener noreferrer">{s.src[0]}</a>. Check them against the maker's current page before buying.
+        Specs from: {s.src[1] ? <a href={s.src[1]} target="_blank" rel="noopener noreferrer">{s.src[0]}</a> : s.src[0]}. Check them against the maker's current page before buying.
       </div>
     </div>
   );

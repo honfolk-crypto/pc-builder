@@ -236,6 +236,48 @@ export const adminRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env })
     return { ok: true };
   });
 
+  // Cases people added from photos. List them with their photos and what the AI said, then approve or reject.
+  app.get('/api/admin/cases', async (req) => {
+    const q = z.object({ status: z.enum(['pending', 'live', 'rejected']).default('pending'), photos: z.enum(['0', '1']).default('1') }).parse(req.query);
+    const rows = await db.query(
+      `select p.*, s.ai, s.review_note, s.created_at as submitted_at, s.reviewed_at, u.email as submitted_by_email${q.photos === '1' ? ', s.photos' : ''}
+         from parts p join case_submissions s on s.part_id = p.id left join users u on u.id = p.submitted_by
+        where p.status = $1 order by s.created_at desc limit 200`,
+      [q.status],
+    );
+    return {
+      cases: rows.map((r) => ({
+        slug: r.slug, name: r.name, brand: r.brand, type: r.type, mpn: r.mpn, makerUrl: r.maker_url, status: r.status, specs: r.specs,
+        ai: r.ai, photos: r.photos, reviewNote: r.review_note, submittedBy: r.submitted_by_email, submittedAt: r.submitted_at, reviewedAt: r.reviewed_at,
+      })),
+    };
+  });
+
+  app.post('/api/admin/cases/:slug/review', async (req) => {
+    const partSlug = z.string().regex(/^[a-z0-9-]{1,120}$/).parse((req.params as { slug: string }).slug);
+    const b = z
+      .object({
+        action: z.enum(['approve', 'reject']),
+        note: z.string().trim().max(500).optional(),
+        // Corrections made while checking. Specs replace the template wholesale and are checked like any case.
+        name: z.string().trim().min(1).max(120).optional(),
+        brand: z.string().trim().min(1).max(60).optional(),
+        specs: z.record(z.unknown()).optional(),
+      })
+      .parse(req.body);
+    const part = (await db.query<{ id: number }>(`select p.id from parts p join case_submissions s on s.part_id = p.id where p.slug = $1`, [partSlug]))[0];
+    if (!part) throw new HttpError(404, 'No added case with that slug');
+    const specs = b.specs ? specSchemas.case.parse(b.specs) : null;
+    await db.transaction(async (tx) => {
+      await tx.query(
+        `update parts set status = $2, name = coalesce($3, name), brand = coalesce($4, brand), specs = coalesce($5::jsonb, specs) where id = $1`,
+        [part.id, b.action === 'approve' ? 'live' : 'rejected', b.name ?? null, b.brand ?? null, specs ? JSON.stringify(specs) : null],
+      );
+      await tx.query('update case_submissions set review_note = $2, reviewed_at = now() where part_id = $1', [part.id, b.note ?? null]);
+    });
+    return { ok: true, status: b.action === 'approve' ? 'live' : 'rejected' };
+  });
+
   app.get('/api/admin/ingest-runs', async () => {
     const rows = await db.query(
       `select i.id, r.slug as retailer, i.started_at, i.finished_at, i.status, i.stats, i.error
