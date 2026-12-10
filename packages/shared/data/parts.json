@@ -5582,6 +5582,266 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-fractal-design-epoch",
+  "name": "Epoch",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "FD-C-EPO1A-01",
+  "makerUrl": "https://www.fractal-design.com/products/cases/epoch/epoch/black-solid/",
+  "specs": {
+   "D": 447,
+   "W": 215,
+   "H": 469,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 372,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 255,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 420,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 377,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × Momentum 12 (front)",
+   "notes": [
+    "Fractal lists 280 and 360 mm front radiators but not 240 mm."
+   ],
+   "src": [
+    "Fractal Design product page",
+    "https://www.fractal-design.com/products/cases/epoch/epoch/black-solid/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-pop-2-vision",
+  "name": "Pop 2 Vision",
+  "brand": "Fractal Design",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "FD-C-POV2A-01",
+  "makerUrl": "https://assets.fractal-design.com/files/uxzbxy2o/production/8a13731754d395764b440f1eaa4317e7e464a2e9.pdf",
+  "specs": {
+   "D": 434,
+   "W": 297,
+   "H": 441,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 412,
+   "cc": 172,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 190,
+    "pos": "rear chamber, with two mounting positions"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 407,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 414,
+     "w": 364,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120
+    ],
+    [
+     "bottom",
+     2,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "4 × Aspect 12X Reverse: 2 (front-right) and 2 (bottom); RGB versions have RGB fans",
+   "notes": [
+    "E-ATX boards up to 280 mm wide; reverse-connector ATX and Micro-ATX boards fit.",
+    "Height is 421 mm without feet.",
+    "Glass on the left side and front, so intake fans sit at the front-right edge."
+   ],
+   "src": [
+    "Fractal Design product sheet",
+    "https://assets.fractal-design.com/files/uxzbxy2o/production/8a13731754d395764b440f1eaa4317e7e464a2e9.pdf"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
