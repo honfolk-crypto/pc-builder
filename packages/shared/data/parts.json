@@ -10622,6 +10622,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "KF560C30BBEK2-32",
+  "makerUrl": "https://www.kingston.com/datasheets/KF560C30BBEK2-32.pdf",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -10640,6 +10641,7 @@
   "type": "DDR5",
   "samplePriceCents": null,
   "mpn": "KF560C30BBEAK2-32",
+  "makerUrl": "https://www.kingston.com/datasheets/KF560C30BBEAK2-32.pdf",
   "specs": {
    "gb": 32,
    "k": 2,
