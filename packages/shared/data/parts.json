@@ -2706,7 +2706,7 @@
   "category": "case",
   "slug": "case-hyte-y70",
   "name": "Y70",
-  "brand": "Hyte",
+  "brand": "HYTE",
   "type": "Dual chamber",
   "samplePriceCents": null,
   "makerUrl": "https://hyte.com/store/y70/cs-hyte-y70-tm",
@@ -3072,6 +3072,435 @@
    "src": [
     "Montech product page",
     "https://www.montechpc.com/xr"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-lancool-217",
+  "name": "Lancool 217",
+  "brand": "Lian Li",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/lancool-217/",
+  "specs": {
+   "D": 482,
+   "W": 238,
+   "H": 503,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 455,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "170": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 412,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 385,
+     "w": 352,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     170
+    ],
+    [
+     "bottom",
+     2,
+     120
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 170 mm (front), 2 × 120 mm (above the PSU shroud) and 1 × 140 mm (rear)",
+   "notes": [
+    "Radiators fit only in the top.",
+    "E-ATX boards up to 280 mm wide; supports rear-connector ATX and mATX boards.",
+    "PSU up to 180 mm when mounted rotated."
+   ],
+   "src": [
+    "Lian Li product page",
+    "https://lian-li.com/product/lancool-217/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-nv5-mkii",
+  "name": "NV5 MKII",
+  "brand": "Phanteks",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "PH-NV523TG_DBK02",
+  "makerUrl": "https://phanteks.com/product/nv5-mk2-black/",
+  "specs": {
+   "D": 477,
+   "W": 239,
+   "H": 528,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 440,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 230,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 450,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 407,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 501,
+     "w": 407,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None",
+   "notes": [
+    "Phanteks lists 239 × 477 × 528 mm without labelling the axes.",
+    "E-ATX boards up to 280 mm wide; supports rear-connector boards."
+   ],
+   "src": [
+    "Phanteks product page",
+    "https://phanteks.com/product/nv5-mk2-black/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-king-95-pro",
+  "name": "King 95 Pro",
+  "brand": "Montech",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.montechpc.com/king-95-pro",
+  "specs": {
+   "D": 475,
+   "W": 300,
+   "H": 442,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 185,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 448,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 405,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 415,
+     "w": 405,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     140
+    ],
+    [
+     "bottom",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × RX140 ARGB (side), 3 × RX120 ARGB (bottom) and 1 × AX120 ARGB (rear)",
+   "notes": [],
+   "src": [
+    "Montech product page",
+    "https://www.montechpc.com/king-95-pro"
    ]
   }
  },
