@@ -13748,6 +13748,63 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-lcd-360",
+  "name": "Galahad II LCD 360",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "GA2ALCD36B",
+  "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-lcd-360-sl-inf",
+  "name": "Galahad II LCD 360 SL-INF",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "GA2ALCD36INB",
+  "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-lcd-280",
+  "name": "Galahad II LCD 280",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "GA2ALCD28B",
+  "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
+  "specs": {
+   "r": 280,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
@@ -18662,6 +18719,22 @@
    "ff": "ATX",
    "w": 1000,
    "len": 150,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-lian-li-sp750",
+  "name": "SP750",
+  "brand": "Lian Li",
+  "type": "SFX",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/sp750/",
+  "specs": {
+   "ff": "SFX",
+   "w": 750,
+   "len": 100,
    "eff": "Gold",
    "mod": "Full"
   }
