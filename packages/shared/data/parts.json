@@ -6097,6 +6097,139 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-be-quiet-pure-base-501-dx",
+  "name": "Pure Base 501 DX",
+  "brand": "be quiet!",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "BGW76",
+  "makerUrl": "https://www.bequiet.com/en/case/5753",
+  "specs": {
+   "D": 450,
+   "W": 231,
+   "H": 463,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 368,
+   "cc": 178,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 423,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     140
+    ],
+    [
+     "top",
+     1,
+     140
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × Pure Wings 3 140 mm PWM (front, top and rear)",
+   "notes": [
+    "Height includes the feet (449 mm without)."
+   ],
+   "src": [
+    "be quiet! product page",
+    "https://www.bequiet.com/en/case/5753"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
