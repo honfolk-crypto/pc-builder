@@ -15129,6 +15129,78 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-gaming-oc-16g",
+  "name": "GeForce RTX 5070 Ti GAMING OC 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-N507TGAMING-OC-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N507TGAMING-OC-16GD/sp",
+  "specs": {
+   "l": 342,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-aorus-geforce-rtx-5090-master-32g",
+  "name": "AORUS GeForce RTX 5090 MASTER 32G",
+  "brand": "Gigabyte",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "mpn": "GV-N5090AORUS-M-32GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5090AORUS-M-32GD/sp",
+  "specs": {
+   "l": 360,
+   "tdp": 575,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-eagle-oc-ice-sff-16g",
+  "name": "GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-N507TEAGLEOC-ICE-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N507TEAGLEOC-ICE-16GD/sp",
+  "specs": {
+   "l": 304,
+   "tdp": 300,
+   "c": "#e6e8ee",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5090-windforce-32g",
+  "name": "GeForce RTX 5090 WINDFORCE 32G",
+  "brand": "Gigabyte",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "mpn": "GV-N5090WF3-32GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5090WF3-32GD/sp",
+  "specs": {
+   "l": 342,
+   "tdp": 575,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
