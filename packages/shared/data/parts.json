@@ -4961,6 +4961,243 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-phanteks-xt-pro",
+  "name": "XT Pro",
+  "brand": "Phanteks",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "PH-XT523P1_BK01",
+  "makerUrl": "https://phanteks.com/product/xt-pro/",
+  "specs": {
+   "D": 450,
+   "W": 230,
+   "H": 500,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 184,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 270,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 423,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "1 × M25-120 (position not stated)",
+   "notes": [
+    "The midplate also takes 3 × 120 mm fans.",
+    "Phanteks lists the included M25-120 fan but not where it is fitted, so the diagram starts empty."
+   ],
+   "src": [
+    "Phanteks product page",
+    "https://phanteks.com/product/xt-pro/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-sky-two",
+  "name": "Sky Two",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.montechpc.com/sky-two",
+  "specs": {
+   "D": 430,
+   "W": 215,
+   "H": 490,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 168,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 210,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 403,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × RX120 ARGB PWM (side), 1 × RX120 ARGB PWM (PSU shroud) and 1 × AX120 ARGB PWM (rear)",
+   "notes": [
+    "There is no front fan mount; intake fans go on the side.",
+    "The PSU shroud takes 2 × 120 mm fans (one included, not drawn)."
+   ],
+   "src": [
+    "Montech product page",
+    "https://www.montechpc.com/sky-two"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
