@@ -4202,6 +4202,142 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-corsair-5000d-core-airflow",
+  "name": "5000D Core Airflow",
+  "brand": "Corsair",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CC-9011261-WW",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011261-ww/5000d-core-airflow-mid-tower-atx-pc-case-black-cc-9011261-ww",
+  "specs": {
+   "D": 520,
+   "W": 245,
+   "H": 521,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 493,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 450,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side panel (face-on)",
+     "ax": "fv",
+     "x": 296,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None",
+   "notes": [
+    "E-ATX boards up to 277 mm wide.",
+    "Corsair lists top radiator support only in its overview (\"360 mm push/pull in the roof\")."
+   ],
+   "src": [
+    "Corsair product page",
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011261-ww/5000d-core-airflow-mid-tower-atx-pc-case-black-cc-9011261-ww"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
@@ -10047,6 +10183,121 @@
    "ff": "ATX",
    "w": 850,
    "len": 160,
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-seasonic-core-gx-650-atx-3-1",
+  "name": "Core GX-650 ATX 3.1",
+  "brand": "Seasonic",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
+  "specs": {
+   "ff": "ATX",
+   "w": 650,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-seasonic-core-gx-750-atx-3-1",
+  "name": "Core GX-750 ATX 3.1",
+  "brand": "Seasonic",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-seasonic-core-gx-850-atx-3-1",
+  "name": "Core GX-850 ATX 3.1",
+  "brand": "Seasonic",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-seasonic-core-gx-1000-atx-3-1",
+  "name": "Core GX-1000 ATX 3.1",
+  "brand": "Seasonic",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-be-quiet-pure-power-13-m-750w",
+  "name": "Pure Power 13 M 750W",
+  "brand": "be quiet!",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "BP026EU",
+  "makerUrl": "https://www.bequiet.com/en-eu/products/pure-power-13-m-750w",
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-be-quiet-pure-power-13-m-850w",
+  "name": "Pure Power 13 M 850W",
+  "brand": "be quiet!",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "BP027EU",
+  "makerUrl": "https://www.bequiet.com/en-eu/products/pure-power-13-m-850w",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-be-quiet-pure-power-13-m-1000w",
+  "name": "Pure Power 13 M 1000W",
+  "brand": "be quiet!",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "BP028EU",
+  "makerUrl": "https://www.bequiet.com/en-eu/products/pure-power-13-m-1000w",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 160,
+   "eff": "Gold",
    "mod": "Full"
   }
  },
