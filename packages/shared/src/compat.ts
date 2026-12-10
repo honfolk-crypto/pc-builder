@@ -60,6 +60,13 @@ export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, ra
   return limit;
 }
 
+/** True unless the cooler lists its sockets and this one isn't among them. LGA1851 takes LGA1700 mounting. */
+export function coolerFitsSocket(cooler: Part<CoolSpecs>, socket: string): boolean {
+  const sk = cooler.specs.sk;
+  if (!sk) return true;
+  return sk.includes(socket) || (socket === 'LGA1851' && sk.includes('LGA1700'));
+}
+
 /** Everything that stops these parts working together. */
 export function checkCompat(b: ResolvedBuild): Problem[] {
   const out: Problem[] = [];
@@ -93,7 +100,8 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   if (M && U && M.specs.sk !== U.specs.sk) bad(['mobo', 'cpu'], `CPU is ${U.specs.sk}, board is ${M.specs.sk}`);
   if (M && R && M.specs.mem !== R.specs.mem) bad(['mobo', 'ram'], `Memory is ${R.specs.mem}, board takes ${M.specs.mem}`);
   if (M && R && R.specs.k > M.specs.ram) bad(['mobo', 'ram'], `Board has only ${M.specs.ram} memory slots`);
-  if (L && U && L.specs.tdp < U.specs.tdp) bad(['cool', 'cpu'], `Cooler is rated ${L.specs.tdp} W, CPU is ${U.specs.tdp} W`);
+  if (L && U && L.specs.tdp != null && L.specs.tdp < U.specs.tdp) bad(['cool', 'cpu'], `Cooler is rated ${L.specs.tdp} W, CPU is ${U.specs.tdp} W`);
+  if (L && U && !coolerFitsSocket(L, U.specs.sk)) bad(['cool', 'cpu'], `Cooler does not list support for ${U.specs.sk} (it lists ${L.specs.sk!.join(', ')})`);
   if (W) {
     const need = (U?.specs.tdp ?? 0) + (G?.specs.tdp ?? 0) + 120;
     if (W.specs.w < need) bad(['psu', 'cpu', 'gpu'], `PSU may be too small (about ${need} W needed)`);
@@ -106,6 +114,9 @@ export function buildNotes(b: ResolvedBuild): string[] {
   const notes: string[] = [];
   const { case: C, cool: L, psu: W, cpu: U, gpu: G } = b;
   if (U && U.specs.igpu === 0 && !G) notes.push('This CPU has no built-in graphics, so the build needs a video card');
+  if (L && U && L.specs.tdp == null) {
+    notes.push(`The cooler's maker doesn't publish a heat rating, so check reviews to be sure it suits a ${U.specs.tdp} W CPU`);
+  }
   if (G?.specs.psu && W && W.specs.w < G.specs.psu) {
     notes.push(`The video card's maker recommends at least a ${G.specs.psu} W power supply`);
   }

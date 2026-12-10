@@ -24,7 +24,7 @@ export function specLine(p: PartDto): string {
     }
     case 'cool': {
       const c = s as CoolSpecs;
-      return c.r ? `${p.type} · ${c.r} mm radiator · up to ${c.tdp} W` : `${p.type} · ${c.h} mm tall · up to ${c.tdp} W`;
+      return [p.type, c.r ? `${c.r} mm radiator` : `${c.h} mm tall`, c.tdp ? `rated ${c.tdp} W` : 'no maker heat rating'].join(' · ');
     }
     case 'ram': {
       const r = s as RamSpecs;
@@ -60,4 +60,46 @@ export function priceText(p: PartDto): string {
 
 export function daysAgo(iso: string): number {
   return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 864e5));
+}
+
+export interface Facet { label: string; get: (p: PartDto) => string | null | undefined }
+const sp = (p: PartDto) => p.specs as any;
+const typeFacet: Facet = { label: 'Type', get: (p) => p.type };
+/** Extra filters shown in the part picker for each category. */
+export const FACETS: Record<Category, Facet[]> = {
+  case: [typeFacet],
+  mobo: [
+    { label: 'Socket', get: (p) => sp(p).sk },
+    { label: 'Size', get: (p) => FORM_FACTOR_LABEL[sp(p).ff as keyof typeof FORM_FACTOR_LABEL] },
+    { label: 'Memory', get: (p) => sp(p).mem },
+  ],
+  cpu: [
+    { label: 'Socket', get: (p) => sp(p).sk },
+    { label: 'Graphics', get: (p) => (sp(p).igpu === 1 ? 'Built-in graphics' : sp(p).igpu === 0 ? 'No built-in graphics' : null) },
+  ],
+  cool: [typeFacet],
+  ram: [
+    { label: 'Memory', get: (p) => sp(p).mem },
+    { label: 'Capacity', get: (p) => `${sp(p).gb} GB` },
+  ],
+  gpu: [{ label: 'Chip', get: (p) => sp(p).chip }],
+  stor: [
+    typeFacet,
+    { label: 'Capacity', get: (p) => sp(p).cap },
+  ],
+  psu: [
+    { label: 'Size', get: (p) => sp(p).ff },
+    { label: 'Wattage', get: (p) => `${sp(p).w} W` },
+  ],
+};
+
+/** Sort filter values so "500GB" comes before "1TB" and "850 W" before "1000 W". */
+export function facetOrder(a: string, b: string): number {
+  const n = (s: string) => {
+    const m = /(\d+(?:\.\d+)?)\s*(TB|GB|W)?\b/.exec(s);
+    return m ? Number(m[1]) * (m[2] === 'TB' ? 1000 : 1) : NaN;
+  };
+  const x = n(a), y = n(b);
+  if (!Number.isNaN(x) && !Number.isNaN(y) && x !== y) return x - y;
+  return a.localeCompare(b, undefined, { numeric: true });
 }

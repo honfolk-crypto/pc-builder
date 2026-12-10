@@ -106,7 +106,14 @@ export interface CpuSpecs {
   igpu?: 0 | 1;
 }
 /** Air coolers set h (height mm); AIOs set r (radiator length mm). Part.type is 'Air' or 'AIO'. */
-export interface CoolSpecs { h?: number; r?: number; tdp: number }
+export interface CoolSpecs {
+  h?: number;
+  r?: number;
+  /** Heat the maker says it can handle, in watts. Left out when the maker doesn't publish one. */
+  tdp?: number;
+  /** CPU sockets the maker lists. LGA1851 uses the same mounting as LGA1700. Left out if not checked. */
+  sk?: string[];
+}
 export interface RamSpecs {
   gb: number;
   /** Number of sticks in the kit. */

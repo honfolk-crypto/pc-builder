@@ -1,6 +1,6 @@
 import { CATEGORIES, checkCompat, type Category, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { priceOf, priceText, specLine } from '../format';
+import { FACETS, facetOrder, priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
 import { PartImage } from './PartImage';
 import { toResolved, type Parts } from '../store';
@@ -22,7 +22,7 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [q, setQ] = useState('');
   const [brand, setBrand] = useState('');
-  const [type, setType] = useState('');
+  const [picked, setPicked] = useState<Record<string, string>>({});
   const [sort, setSort] = useState<Sort>(cat === 'case' ? 'name' : 'price');
   const [okOnly, setOkOnly] = useState(true);
   const search = useRef<HTMLInputElement>(null);
@@ -38,7 +38,13 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
   }, [onClose]);
 
   const brands = useMemo(() => [...new Set((items ?? []).map((p) => p.brand))].sort(), [items]);
-  const types = useMemo(() => [...new Set((items ?? []).map((p) => p.type).filter(Boolean) as string[])].sort(), [items]);
+  const facets = useMemo(
+    () =>
+      FACETS[cat]
+        .map((f) => ({ ...f, values: [...new Set((items ?? []).map(f.get).filter(Boolean) as string[])].sort(facetOrder) }))
+        .filter((f) => f.values.length > 1),
+    [items, cat],
+  );
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -51,7 +57,7 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
       ({ p, problem }) =>
         (!needle || `${p.name} ${p.brand} ${specLine(p)}`.toLowerCase().includes(needle)) &&
         (!brand || p.brand === brand) &&
-        (!type || p.type === type) &&
+        FACETS[cat].every((f) => !picked[f.label] || f.get(p) === picked[f.label]) &&
         (!okOnly || !problem),
     );
     const price = (p: PartDto, none: number) => priceOf(p)?.cents ?? none;
@@ -59,7 +65,7 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
       sort === 'name' ? `${a.p.brand}${a.p.name}`.localeCompare(`${b.p.brand}${b.p.name}`) : sort === 'priceDesc' ? price(b.p, 0) - price(a.p, 0) : price(a.p, 1e12) - price(b.p, 1e12),
     );
     return out;
-  }, [items, q, brand, type, sort, okOnly, parts, radPos, cat]);
+  }, [items, q, brand, picked, sort, okOnly, parts, radPos, cat]);
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -76,18 +82,19 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
               {brands.map((b) => <option key={b}>{b}</option>)}
             </select>
           )}
-          {types.length > 1 && (
-            <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Type">
-              <option value="">All types</option>
-              {types.map((t) => <option key={t}>{t}</option>)}
+          {facets.map((f) => (
+            <select key={f.label} value={picked[f.label] ?? ''} onChange={(e) => setPicked({ ...picked, [f.label]: e.target.value })} aria-label={f.label}>
+              <option value="">{f.label}: any</option>
+              {f.values.map((v) => <option key={v}>{v}</option>)}
             </select>
-          )}
+          ))}
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
             <option value="price">Price: low to high</option>
             <option value="priceDesc">Price: high to low</option>
             <option value="name">Name</option>
           </select>
           <label><input type="checkbox" checked={okOnly} onChange={(e) => setOkOnly(e.target.checked)} /> Compatible only</label>
+          {items && <span className="hint">{rows.length === items.length ? `${items.length} parts` : `${rows.length} of ${items.length} parts`}</span>}
         </div>
         <div className="tw">
           {error ? (
