@@ -10115,6 +10115,42 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-x870e-aorus-pro",
+  "name": "X870E Aorus Pro",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870E",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b850i-aorus-pro",
+  "name": "B850I Aorus Pro",
+  "brand": "Gigabyte",
+  "type": "ITX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B850I-AORUS-PRO/sp",
+  "specs": {
+   "ff": "ITX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 2,
+   "chipset": "B850",
+   "m2": 2,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
