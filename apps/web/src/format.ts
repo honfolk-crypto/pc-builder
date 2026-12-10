@@ -202,3 +202,82 @@ export function buildMarkdown(name: string, parts: Partial<Record<Category, Part
   if (opts.link) lines.push('', opts.link);
   return lines.join('\n');
 }
+
+/** Rows for the side-by-side comparison in the picker. A missing value shows as "-". */
+export interface CompareRow {
+  label: string;
+  get: (p: PartDto) => string | number | null | undefined;
+}
+const yn = (v: unknown) => (v === 1 ? 'Yes' : v === 0 ? 'No' : null);
+const mm = (v: unknown) => (v != null ? `${v} mm` : null);
+const w = (v: unknown) => (v != null ? `${v} W` : null);
+
+export const COMPARE: Record<Category, CompareRow[]> = {
+  case: [
+    { label: 'Type', get: (p) => p.type },
+    { label: 'Size (D×W×H)', get: (p) => `${sp(p).D}×${sp(p).W}×${sp(p).H} mm` },
+    { label: 'Boards', get: (p) => ffList(sp(p).ff ?? []) },
+    { label: 'Graphics card up to', get: (p) => mm(sp(p).gp) },
+    { label: 'Cooler up to', get: (p) => mm(sp(p).cc) },
+    { label: 'Power supply up to', get: (p) => mm(sp(p).psu?.len) },
+    { label: 'Fans included', get: (p) => sp(p).inc },
+  ],
+  mobo: [
+    { label: 'Size', get: (p) => FORM_FACTOR_LABEL[sp(p).ff as keyof typeof FORM_FACTOR_LABEL] },
+    { label: 'Socket', get: (p) => sp(p).sk },
+    { label: 'Chipset', get: (p) => sp(p).chipset },
+    { label: 'Memory', get: (p) => sp(p).mem },
+    { label: 'RAM slots', get: (p) => sp(p).ram },
+    { label: 'M.2 slots', get: (p) => sp(p).m2 },
+    { label: 'Wi-Fi', get: (p) => yn(sp(p).wifi) },
+  ],
+  cpu: [
+    { label: 'Socket', get: (p) => sp(p).sk },
+    { label: 'Cores / threads', get: (p) => (sp(p).cores ? `${sp(p).cores} / ${sp(p).threads ?? '-'}` : null) },
+    { label: 'Base clock', get: (p) => (sp(p).base ? `${sp(p).base} GHz` : null) },
+    { label: 'Boost clock', get: (p) => (sp(p).boost ? `${sp(p).boost} GHz` : null) },
+    { label: 'L3 cache', get: (p) => (sp(p).l3 ? `${sp(p).l3} MB` : null) },
+    { label: 'Power', get: (p) => w(sp(p).tdp) },
+    { label: 'Built-in graphics', get: (p) => yn(sp(p).igpu) },
+  ],
+  cool: [
+    { label: 'Type', get: (p) => p.type },
+    { label: 'Height', get: (p) => mm(sp(p).h) },
+    { label: 'Radiator', get: (p) => mm(sp(p).r) },
+    { label: 'Heat rating', get: (p) => w(sp(p).tdp) },
+    { label: 'Sockets', get: (p) => sp(p).sk?.join(', ') },
+  ],
+  ram: [
+    { label: 'Type', get: (p) => sp(p).mem },
+    { label: 'Capacity', get: (p) => `${sp(p).gb} GB (${sp(p).k}×${sp(p).gb / sp(p).k} GB)` },
+    { label: 'Speed', get: (p) => (sp(p).speed ? `${sp(p).speed} MT/s` : null) },
+    { label: 'CAS latency', get: (p) => (sp(p).cas ? `CL${sp(p).cas}` : null) },
+    { label: 'RGB', get: (p) => yn(sp(p).rgb) },
+  ],
+  gpu: [
+    { label: 'Chip', get: (p) => sp(p).chip },
+    { label: 'Video memory', get: (p) => (sp(p).vram ? `${sp(p).vram} GB` : null) },
+    { label: 'Length', get: (p) => mm(sp(p).l) },
+    { label: 'Board power', get: (p) => w(sp(p).tdp) },
+    { label: 'Recommended PSU', get: (p) => w(sp(p).psu) },
+  ],
+  stor: [
+    { label: 'Capacity', get: (p) => sp(p).cap },
+    { label: 'Type', get: (p) => p.type },
+    { label: 'Interface', get: (p) => sp(p).if },
+  ],
+  psu: [
+    { label: 'Wattage', get: (p) => w(sp(p).w) },
+    { label: 'Size', get: (p) => sp(p).ff },
+    { label: 'Depth', get: (p) => mm(sp(p).len) },
+    { label: '80 Plus', get: (p) => sp(p).eff },
+    { label: 'Modular', get: (p) => sp(p).mod },
+  ],
+  mon: [
+    { label: 'Size', get: (p) => `${sp(p).in}"` },
+    { label: 'Resolution', get: (p) => (sp(p).res ? `${sp(p).res[0]}×${sp(p).res[1]}` : null) },
+    { label: 'Refresh rate', get: (p) => (sp(p).hz ? `${sp(p).hz} Hz` : null) },
+    { label: 'Panel', get: (p) => sp(p).panel },
+    { label: 'Curved', get: (p) => yn(sp(p).curve) },
+  ],
+};

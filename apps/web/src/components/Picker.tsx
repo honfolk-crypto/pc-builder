@@ -2,8 +2,11 @@ import { CATEGORIES, checkCompat, type Category, type PartDto } from '@pcbuilder
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
+import { CompareTable } from './CompareTable';
 import { PartImage } from './PartImage';
 import { toResolved, type Parts } from '../store';
+
+const MAX_COMPARE = 4;
 
 /** 'spec:N' sorts by SORTS[cat][N]. */
 type Sort = 'price' | 'priceDesc' | 'name' | `spec:${number}`;
@@ -26,6 +29,7 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [sort, setSort] = useState<Sort | null>(null);
   const [okOnly, setOkOnly] = useState(true);
+  const [cmp, setCmp] = useState<string[]>([]);
   const search = useRef<HTMLInputElement>(null);
 
   const anyPriced = useMemo(() => (items ?? []).some((p) => priceOf(p)), [items]);
@@ -51,6 +55,10 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
         .filter((f) => f.values.length > 1),
     [items, cat],
   );
+
+  const toggleCmp = (slug: string) =>
+    setCmp((c) => (c.includes(slug) ? c.filter((s) => s !== slug) : c.length >= MAX_COMPARE ? c : [...c, slug]));
+  const cmpParts = cmp.map((s) => items?.find((p) => p.slug === s)).filter((p): p is PartDto => !!p);
 
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -103,6 +111,13 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
           <label><input type="checkbox" checked={okOnly} onChange={(e) => setOkOnly(e.target.checked)} /> Compatible only</label>
           {items && <span className="hint">{rows.length === items.length ? `${items.length} parts` : `${rows.length} of ${items.length} parts`}</span>}
         </div>
+        {cmpParts.length > 0 && (
+          <div className="hint" style={{ marginBottom: 6 }}>
+            {cmpParts.length < 2 ? `Tick another part to compare (up to ${MAX_COMPARE}).` : `Comparing ${cmpParts.length} parts. Bold rows differ.`}{' '}
+            <button onClick={() => setCmp([])}>Clear comparison</button>
+          </div>
+        )}
+        {cmpParts.length >= 2 && <CompareTable cat={cat} parts={cmpParts} onRemove={toggleCmp} onPick={onPick} />}
         <div className="tw">
           {error ? (
             <div className="chk bad">{error}</div>
@@ -113,6 +128,16 @@ export function Picker({ cat, parts, radPos, onPick, onClose }: Props) {
               <tbody>
                 {rows.map(({ p, problem }) => (
                   <tr key={p.slug}>
+                    <td className="ck">
+                      <input
+                        type="checkbox"
+                        aria-label={`Compare ${p.name}`}
+                        title="Compare"
+                        checked={cmp.includes(p.slug)}
+                        disabled={!cmp.includes(p.slug) && cmp.length >= MAX_COMPARE}
+                        onChange={() => toggleCmp(p.slug)}
+                      />
+                    </td>
                     <td className="im"><PartImage part={p} size={44} /></td>
                     <td>
                       <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
