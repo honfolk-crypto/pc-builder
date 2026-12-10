@@ -6021,6 +6021,7 @@
   "type": "6-core",
   "samplePriceCents": 28900,
   "mpn": "100-100001015BOX",
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6040,6 +6041,7 @@
   "type": "6-core",
   "samplePriceCents": 34900,
   "mpn": "100-100001405WOF",
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6059,6 +6061,7 @@
   "type": "8-core",
   "samplePriceCents": 59900,
   "mpn": "100-100000910WOF",
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
   "specs": {
    "tdp": 120,
    "sk": "AM5",
@@ -6098,6 +6101,7 @@
   "type": "16-core",
   "samplePriceCents": 99900,
   "mpn": "100-100001277WOF",
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html",
   "specs": {
    "tdp": 170,
    "sk": "AM5",
@@ -6155,6 +6159,7 @@
   "type": "10-core",
   "samplePriceCents": 26900,
   "mpn": "BX8071514400F",
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
   "specs": {
    "tdp": 148,
    "sk": "LGA1700",
@@ -6174,6 +6179,7 @@
   "type": "20-core",
   "samplePriceCents": 59900,
   "mpn": "BX8071514700K",
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html",
   "specs": {
    "tdp": 253,
    "sk": "LGA1700",
@@ -6193,6 +6199,7 @@
   "type": "14-core",
   "samplePriceCents": 44900,
   "mpn": "BX80768245K",
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 159,
    "sk": "LGA1851",
@@ -6212,6 +6219,7 @@
   "type": "20-core",
   "samplePriceCents": 59900,
   "mpn": "BX80768265K",
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html",
   "specs": {
    "tdp": 250,
    "sk": "LGA1851",
@@ -6231,6 +6239,7 @@
   "type": "24-core",
   "samplePriceCents": 89900,
   "mpn": "BX80768285K",
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
   "specs": {
    "tdp": 250,
    "sk": "LGA1851",
@@ -6267,6 +6276,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -6393,6 +6403,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x.html",
   "specs": {
    "tdp": 105,
    "sk": "AM4",
@@ -6411,6 +6422,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html",
   "specs": {
    "tdp": 105,
    "sk": "AM4",
@@ -6429,6 +6441,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html",
   "specs": {
    "tdp": 105,
    "sk": "AM4",
@@ -6447,6 +6460,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900xt.html",
   "specs": {
    "tdp": 105,
    "sk": "AM4",
@@ -6465,6 +6479,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5950x.html",
   "specs": {
    "tdp": 105,
    "sk": "AM4",
@@ -6483,6 +6498,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7400f.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6501,6 +6517,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500f.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6519,6 +6536,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
   "specs": {
    "tdp": 105,
    "sk": "AM5",
@@ -6537,6 +6555,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6555,6 +6574,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html",
   "specs": {
    "tdp": 105,
    "sk": "AM5",
@@ -6573,6 +6593,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6591,6 +6612,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900x.html",
   "specs": {
    "tdp": 170,
    "sk": "AM5",
@@ -6609,6 +6631,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900x3d.html",
   "specs": {
    "tdp": 120,
    "sk": "AM5",
@@ -6627,6 +6650,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x.html",
   "specs": {
    "tdp": 170,
    "sk": "AM5",
@@ -6645,6 +6669,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
   "specs": {
    "tdp": 120,
    "sk": "AM5",
@@ -6663,6 +6688,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6681,6 +6707,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500g.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6698,6 +6725,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6716,6 +6744,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700f.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6734,6 +6763,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700g.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6752,6 +6782,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6770,6 +6801,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
   "specs": {
    "tdp": 65,
    "sk": "AM5",
@@ -6806,6 +6838,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html",
   "specs": {
    "tdp": 120,
    "sk": "AM5",
@@ -6824,6 +6857,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x3d.html",
   "specs": {
    "tdp": 120,
    "sk": "AM5",
@@ -6842,6 +6876,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
   "specs": {
    "tdp": 170,
    "sk": "AM5",
@@ -6860,6 +6895,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
   "specs": {
    "tdp": 200,
    "sk": "AM5",
@@ -6878,6 +6914,7 @@
   "brand": "Intel",
   "type": "4-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236774/intel-core-i3-processor-14100-12m-cache-up-to-4-70-ghz/specifications.html",
   "specs": {
    "tdp": 110,
    "sk": "LGA1700",
@@ -6896,6 +6933,7 @@
   "brand": "Intel",
   "type": "4-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236786/intel-core-i3-processor-14100f-12m-cache-up-to-4-70-ghz/specifications.html",
   "specs": {
    "tdp": 89,
    "sk": "LGA1700",
@@ -6914,6 +6952,7 @@
   "brand": "Intel",
   "type": "6-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html",
   "specs": {
    "tdp": 117,
    "sk": "LGA1700",
@@ -6932,6 +6971,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
   "specs": {
    "tdp": 148,
    "sk": "LGA1700",
@@ -6950,6 +6990,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/specifications.html",
   "specs": {
    "tdp": 148,
    "sk": "LGA1700",
@@ -6968,6 +7009,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/specifications.html",
   "specs": {
    "tdp": 154,
    "sk": "LGA1700",
@@ -6986,6 +7028,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236845/intel-core-i5-processor-14600-24m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 154,
    "sk": "LGA1700",
@@ -7004,6 +7047,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 181,
    "sk": "LGA1700",
@@ -7022,6 +7066,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 181,
    "sk": "LGA1700",
@@ -7040,6 +7085,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html",
   "specs": {
    "tdp": 219,
    "sk": "LGA1700",
@@ -7058,6 +7104,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html",
   "specs": {
    "tdp": 219,
    "sk": "LGA1700",
@@ -7076,6 +7123,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236789/intel-core-i7-processor-14700kf-33m-cache-up-to-5-60-ghz/specifications.html",
   "specs": {
    "tdp": 253,
    "sk": "LGA1700",
@@ -7094,6 +7142,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236793/intel-core-i9-processor-14900-36m-cache-up-to-5-80-ghz/specifications.html",
   "specs": {
    "tdp": 219,
    "sk": "LGA1700",
@@ -7112,6 +7161,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236853/intel-core-i9-processor-14900f-36m-cache-up-to-5-80-ghz/specifications.html",
   "specs": {
    "tdp": 219,
    "sk": "LGA1700",
@@ -7130,6 +7180,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
   "specs": {
    "tdp": 253,
    "sk": "LGA1700",
@@ -7148,6 +7199,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236787/intel-core-i9-processor-14900kf-36m-cache-up-to-6-00-ghz/specifications.html",
   "specs": {
    "tdp": 253,
    "sk": "LGA1700",
@@ -7166,6 +7218,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/237504/intel-core-i9-processor-14900ks-36m-cache-up-to-6-20-ghz/specifications.html",
   "specs": {
    "tdp": 253,
    "sk": "LGA1700",
@@ -7184,6 +7237,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
   "specs": {
    "tdp": 121,
    "sk": "LGA1851",
@@ -7202,6 +7256,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/specifications.html",
   "specs": {
    "tdp": 121,
    "sk": "LGA1851",
@@ -7220,6 +7275,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241674/intel-core-ultra-5-processor-235-24m-cache-up-to-5-00-ghz/specifications.html",
   "specs": {
    "tdp": 121,
    "sk": "LGA1851",
@@ -7238,6 +7294,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241876/intel-core-ultra-5-processor-245-24m-cache-up-to-5-10-ghz/specifications.html",
   "specs": {
    "tdp": 121,
    "sk": "LGA1851",
@@ -7256,6 +7313,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 159,
    "sk": "LGA1851",
@@ -7274,6 +7332,7 @@
   "brand": "Intel",
   "type": "18-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 159,
    "sk": "LGA1851",
@@ -7292,6 +7351,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241068/intel-core-ultra-7-processor-265-30m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 182,
    "sk": "LGA1851",
@@ -7310,6 +7370,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241062/intel-core-ultra-7-processor-265kf-30m-cache-up-to-5-50-ghz/specifications.html",
   "specs": {
    "tdp": 250,
    "sk": "LGA1851",
@@ -7328,6 +7389,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html",
   "specs": {
    "tdp": 250,
    "sk": "LGA1851",
@@ -7346,6 +7408,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241061/intel-core-ultra-9-processor-285-36m-cache-up-to-5-60-ghz/specifications.html",
   "specs": {
    "tdp": 182,
    "sk": "LGA1851",
