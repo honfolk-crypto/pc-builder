@@ -47,7 +47,8 @@ function problems(p: Part<any>): string[] {
     case 'cool':
       need(p.type === 'Air' || p.type === 'AIO', 'type Air/AIO');
       need(p.type === 'Air' ? num(s.h, 20, 200) : [120, 140, 240, 280, 360, 420].includes(s.r), 'h or r');
-      need(num(s.tdp, 30, 400), 'tdp');
+      need(optNum(s.tdp, 30, 400), 'tdp');
+      need(s.sk === undefined || (Array.isArray(s.sk) && s.sk.length > 0 && s.sk.every((k: string) => SOCKETS.includes(k))), 'sk (sockets)');
       break;
     case 'ram':
       need(MEM.includes(s.mem), 'mem');

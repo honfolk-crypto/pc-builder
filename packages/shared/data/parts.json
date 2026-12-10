@@ -3936,6 +3936,215 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-be-quiet-dark-rock-5",
+  "name": "Dark Rock 5",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK035",
+  "makerUrl": "https://www.bequiet.com/en/cpucooler/5110",
+  "specs": {
+   "h": 161,
+   "tdp": 210,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-dark-rock-pro-5",
+  "name": "Dark Rock Pro 5",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK036",
+  "makerUrl": "https://www.bequiet.com/en-uk/products/dark-rock-pro-5",
+  "specs": {
+   "h": 168,
+   "tdp": 270,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-rock-3",
+  "name": "Pure Rock 3",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en/cpucooler/5591",
+  "specs": {
+   "h": 154,
+   "tdp": 190,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-be-quiet-pure-rock-pro-3",
+  "name": "Pure Rock Pro 3",
+  "brand": "be quiet!",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "BK042",
+  "makerUrl": "https://www.bequiet.com/en/cpucooler/5600",
+  "specs": {
+   "h": 155,
+   "tdp": 250,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-deepcool-ak400",
+  "name": "AK400",
+  "brand": "DeepCool",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler/2021/15222.shtml",
+  "specs": {
+   "h": 155,
+   "tdp": 220,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-phantom-spirit-120-evo",
+  "name": "Phantom Spirit 120 EVO",
+  "brand": "Thermalright",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-120-evo/",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-arctic-freezer-36",
+  "name": "Freezer 36",
+  "brand": "Arctic",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "ACFRE00121A",
+  "makerUrl": "https://www.arctic.de/en/Freezer-36/ACFRE00121A",
+  "specs": {
+   "h": 159,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-id-cooling-se-214-xt",
+  "name": "SE-214-XT",
+  "brand": "ID-Cooling",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=187&name=SE-214-XT",
+  "specs": {
+   "h": 154,
+   "tdp": 180,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-u12s-redux",
+  "name": "NH-U12S redux",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nh-u12s-redux/specifications",
+  "specs": {
+   "h": 158,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-cooler-master-hyper-212-black",
+  "name": "Hyper 212 Black",
+  "brand": "Cooler Master",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "RR-S4KK-25SN-R1",
+  "makerUrl": "https://www.coolermaster.com/en-global/products/hyper-212-black.html",
+  "specs": {
+   "h": 152,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-nautilus-360-rs-argb",
+  "name": "Nautilus 360 RS ARGB",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "CW-9060093-WW",
+  "makerUrl": "https://www.corsair.com/ww/en/p/cpu-coolers/CW-9060093-WW/nautilus-360-rs-argb-liquid-cpu-cooler-cw-9060093-ww",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",

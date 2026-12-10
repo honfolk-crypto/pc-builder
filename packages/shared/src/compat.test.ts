@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyRadiatorFans, buildFanState, buildNotes, checkCompat, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
+import { applyRadiatorFans, buildFanState, buildNotes, checkCompat, coolerFitsSocket, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -98,5 +98,22 @@ describe('video card power supply advice', () => {
     const card = by('gpu-msi-geforce-rtx-5090-32g-suprim-soc');
     expect(buildNotes({ gpu: card, psu: psuAtx }).some((n) => /recommends at least a 1000 W/.test(n))).toBe(true);
     expect(buildNotes({ gpu: card, psu: by('psu-seasonic-focus-gx-1000') }).some((n) => /recommends/.test(n))).toBe(false);
+  });
+});
+
+describe('cooler sockets and ratings', () => {
+  const amdOnly = { ...air168, specs: { ...air168.specs, sk: ['AM4', 'AM5'] } };
+  it('flags a cooler that does not list the CPU socket', () => {
+    expect(checkCompat({ cool: amdOnly, cpu: by('cpu-intel-core-i5-14400f') }).some((x) => /does not list support for LGA1700/.test(x.message))).toBe(true);
+    expect(checkCompat({ cool: amdOnly, cpu })).toEqual([]);
+  });
+  it('treats LGA1700 mounting as fitting LGA1851', () => {
+    expect(coolerFitsSocket(by('cool-deepcool-ak400'), 'LGA1851')).toBe(true);
+  });
+  it('skips the power check and adds a note when the maker gives no heat rating', () => {
+    const unrated = by('cool-noctua-nh-u12s-redux');
+    const intel = by('cpu-intel-core-i7-14700k');
+    expect(checkCompat({ cool: unrated, cpu: intel })).toEqual([]);
+    expect(buildNotes({ cool: unrated, cpu: intel }).some((n) => /doesn't publish a heat rating.*253 W/.test(n))).toBe(true);
   });
 });

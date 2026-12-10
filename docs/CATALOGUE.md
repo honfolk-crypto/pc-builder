@@ -21,10 +21,10 @@ Required fields are **bold**. Everything else is optional and only used for disp
 | --- | --- |
 | CPU (`cpu`) | **`sk`** socket (`AM4`, `AM5`, `LGA1700`, `LGA1851`), **`tdp`** watts, `cores`, `threads`, `base` / `boost` GHz, `l3` MB, `igpu` (1 = built-in graphics) |
 | Motherboard (`mobo`) | **`ff`** (`EATX`, `ATX`, `mATX`, `ITX`), **`sk`**, **`mem`** (`DDR4`/`DDR5`), **`ram`** slot count, `chipset`, `m2` slot count, `wifi` (1/0) |
-| CPU cooler (`cool`) | `type` `Air` with **`h`** height mm, or `AIO` with **`r`** radiator mm; **`tdp`** rated watts |
-| Memory (`ram`) | **`gb`** total, **`k`** sticks, **`mem`**, **`rgb`** (1/0), **`c`** colour hex |
-| Video card (`gpu`) | **`l`** length mm, **`tdp`** board power watts, **`c`** colour hex |
-| Storage (`stor`) | **`cap`** (e.g. `2TB`), **`m`** (1 = M.2 NVMe, 0 = SATA) |
+| CPU cooler (`cool`) | `type` `Air` with **`h`** height mm, or `AIO` with **`r`** radiator mm; `tdp` rated watts (only if the maker publishes one; many don't); `sk` list of sockets the maker lists |
+| Memory (`ram`) | **`gb`** total, **`k`** sticks, **`mem`**, **`rgb`** (1/0), **`c`** colour hex, `speed` MT/s, `cas` |
+| Video card (`gpu`) | **`l`** length mm, **`tdp`** board power watts, **`c`** colour hex, `chip`, `vram` GB, `psu` maker's recommended PSU watts |
+| Storage (`stor`) | **`cap`** (e.g. `2TB`), **`m`** (1 = M.2 NVMe, 0 = SATA), `if` (`PCIe 4.0`, `PCIe 5.0`, `SATA`) |
 | Power supply (`psu`) | **`ff`** (`ATX`, `SFX`, `SFX-L`), **`w`** watts, **`len`** depth mm |
 | Case (`case`) | See the `CaseSpecs` type in `packages/shared/src/types.ts`; cases need fan and radiator positions measured, so they take the most work. |
 
