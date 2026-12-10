@@ -16491,5 +16491,62 @@
    "hz": 240,
    "panel": "OLED"
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-27gx704a-b",
+  "name": "UltraGear 27GX704A-B",
+  "brand": "LG",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/us/monitors/lg-27gx704a-b-gaming-monitor",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-aoc-24g15n2",
+  "name": "24G15N2",
+  "brand": "AOC",
+  "type": "VA",
+  "samplePriceCents": null,
+  "makerUrl": "https://aoc.com/uk/gaming/monitors/24g15n2",
+  "specs": {
+   "in": 23.8,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "VA",
+   "curve": 0
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-samsung-odyssey-g7-g70f-27",
+  "name": "Odyssey G7 G70F 27\"",
+  "brand": "Samsung",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "mpn": "LS27FG702EUXXU",
+  "makerUrl": "https://www.samsung.com/uk/monitors/gaming/odyssey-g7-g70f-27-inch-dual-mode-4k-180hz-fhd-360hz-ls27fg702euxxu",
+  "specs": {
+   "in": 27,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 180,
+   "panel": "IPS",
+   "curve": 0
+  }
  }
 ]
