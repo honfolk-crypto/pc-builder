@@ -2405,6 +2405,677 @@
   }
  },
  {
+  "category": "case",
+  "slug": "case-nzxt-h9-flow-2025",
+  "name": "H9 Flow (2025)",
+  "brand": "NZXT",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "makerUrl": "https://support.nzxt.com/hc/en-us/articles/37159688790171",
+  "specs": {
+   "D": 481,
+   "W": 315,
+   "H": 506,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 459,
+   "gpRad": {
+    "side:420": 410
+   },
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 454,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 411,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 479,
+     "w": 411,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [
+      360
+     ],
+     "opts": {
+      "120": 3
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     140
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × F140Q (side intake) and 1 × F120Q (rear)",
+   "notes": [
+    "GPU limit drops to 410 mm with a 420 mm radiator and 56 mm thick fans on the intake side."
+   ],
+   "src": [
+    "NZXT support article",
+    "https://support.nzxt.com/hc/en-us/articles/37159688790171"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-design-north-xl",
+  "name": "North XL",
+  "brand": "Fractal Design",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.fractal-design.com/products/cases/north/north-xl/",
+  "specs": {
+   "D": 503,
+   "W": 240,
+   "H": 509,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 413,
+   "gpRad": {
+    "front:240": 380,
+    "front:280": 380,
+    "front:360": 380,
+    "front:420": 380
+   },
+   "cc": 185,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 290,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 476,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      240,
+      280,
+      360,
+      420
+     ],
+     "opts": {
+      "120": 3,
+      "140": 3
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 433,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "180": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side panel (face-on)",
+     "ax": "fv",
+     "x": 286,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ]
+   ],
+   "sv": 0,
+   "inc": "3 × Aspect 14 (front)",
+   "notes": [
+    "GPU limit drops to 380 mm with a front radiator."
+   ],
+   "src": [
+    "Fractal Design product page",
+    "https://www.fractal-design.com/products/cases/north/north-xl/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-hyte-y70",
+  "name": "Y70",
+  "brand": "Hyte",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "makerUrl": "https://hyte.com/store/y70/cs-hyte-y70-tm",
+  "specs": {
+   "D": 470,
+   "W": 320,
+   "H": 470,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 422,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 235,
+    "sfx": 1,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 443,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 443,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "Not stated on the spec page",
+   "notes": [
+    "Panoramic glass front; the GPU sits vertically with the included riser."
+   ],
+   "src": [
+    "Hyte store page",
+    "https://hyte.com/store/y70/cs-hyte-y70-tm"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-prime-ap201",
+  "name": "Prime AP201",
+  "brand": "ASUS",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/us/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/",
+  "specs": {
+   "D": 350,
+   "W": 205,
+   "H": 460,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 338,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "sfx": 1,
+    "pos": "bottom front"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 280,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120
+     ],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 0,
+   "inc": "1 × 120 mm (rear)",
+   "notes": [
+    "Mesh panels on all sides; ASUS lists 205 × 350 × 460 mm without labelling the axes."
+   ],
+   "src": [
+    "ASUS tech specs",
+    "https://www.asus.com/us/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-xr",
+  "name": "XR",
+  "brand": "Montech",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.montechpc.com/xr",
+  "specs": {
+   "D": 450,
+   "W": 230,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 230,
+    "sfx": 1,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140,
+      240,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      120,
+      140
+     ],
+     "opts": {
+      "120": 1,
+      "140": 1
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 337,
+     "w": 320,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 3
+     }
+    },
+    {
+     "id": "sidepanel",
+     "label": "Side panel (face-on)",
+     "ax": "fv",
+     "x": 256,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "rad": [],
+     "opts": {
+      "120": 2
+     }
+    }
+   ],
+   "stock": [
+    [
+     "sidepanel",
+     2,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm ARGB (side intake) and 1 × 120 mm ARGB (rear)",
+   "notes": [],
+   "src": [
+    "Montech product page",
+    "https://www.montechpc.com/xr"
+   ]
+  }
+ },
+ {
   "category": "mobo",
   "slug": "mobo-msi-mag-b650-tomahawk-wifi",
   "name": "MAG B650 Tomahawk WiFi",
