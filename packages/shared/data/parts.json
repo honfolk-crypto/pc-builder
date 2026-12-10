@@ -9389,6 +9389,114 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan",
+  "name": "GeForce RTX 5070 12GB OC Triple Fan",
+  "brand": "PNY",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "VCG507012TFXPB1-O",
+  "makerUrl": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/rtx-5070-12gb-triple-fan-oc-brochure.pdf",
+  "specs": {
+   "l": 300,
+   "tdp": 250,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070",
+   "vram": 12,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan",
+  "name": "GeForce RTX 5070 Ti 16GB OC Triple Fan",
+  "brand": "PNY",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "VCG5070T16TFXPB1-O",
+  "makerUrl": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/GeForce%20Graphics/English/RTX-5070-Ti-16GB-Triple-Fan-OC-Brochure.pdf",
+  "specs": {
+   "l": 300,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc",
+  "name": "GeForce RTX 5070 Ti 16GB Slim OC",
+  "brand": "PNY",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "VCG5070T16DFSXPB1-O",
+  "makerUrl": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/rtx-5070-ti-slim-16gb-dual-fan-oc-brochure.pdf",
+  "specs": {
+   "l": 290,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan",
+  "name": "GeForce RTX 5080 16GB OC Triple Fan",
+  "brand": "PNY",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "VCG508016TFXPB1-O",
+  "makerUrl": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/rtx-5080-16gb-triple-fan-oc-brochure.pdf",
+  "specs": {
+   "l": 329,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5080-16gb-slim-oc",
+  "name": "GeForce RTX 5080 16GB Slim OC",
+  "brand": "PNY",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "VCG508016DFSXPB1-O",
+  "makerUrl": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/rtx-5080-slim-16gb-dual-fan-oc-brochure.pdf",
+  "specs": {
+   "l": 300,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan",
+  "name": "GeForce RTX 5090 32GB OC Triple Fan",
+  "brand": "PNY",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "mpn": "VCG509032TFXPB1-O",
+  "makerUrl": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/rtx-5090-32gb-triple-fan-oc-brochure.pdf",
+  "specs": {
+   "l": 329,
+   "tdp": 600,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
