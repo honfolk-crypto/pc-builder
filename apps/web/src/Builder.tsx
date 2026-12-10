@@ -169,6 +169,20 @@ export function Builder() {
       )}
       <main>
         <div className="col">
+          {partCount === 0 && !loading && !slug && (
+            <div className="card">
+              <h2>New here? Start from a build guide</h2>
+              <div className="guides">
+                {PRESET_BUILDS.map((b) => (
+                  <button key={b.id} className="guide" onClick={() => loadPreset(b)}>
+                    <b>{b.name}</b>
+                    <span className="hint">{b.blurb}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="hint" style={{ marginBottom: 0 }}>Or choose parts one at a time below. Every part is checked against the others as you go.</p>
+            </div>
+          )}
           <div className="card" style={{ overflowX: 'auto' }}>
             <h2>Your build</h2>
             <PartsTable
