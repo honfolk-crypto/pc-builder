@@ -1,0 +1,107 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { CATEGORIES, type Part } from './index';
+
+/** Checks every part in parts.json has the specs the compatibility rules rely on, in the right shape. */
+const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
+
+const FF = ['EATX', 'ATX', 'mATX', 'ITX'];
+const SOCKETS = ['AM4', 'AM5', 'LGA1700', 'LGA1851'];
+const MEM = ['DDR4', 'DDR5'];
+const num = (v: unknown, min: number, max: number) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+const optNum = (v: unknown, min: number, max: number) => v === undefined || num(v, min, max);
+const flag = (v: unknown) => v === 0 || v === 1;
+const optFlag = (v: unknown) => v === undefined || flag(v);
+
+/** Returns a list of problems with one part's specs (empty if fine). */
+function problems(p: Part<any>): string[] {
+  const s = p.specs ?? {};
+  const out: string[] = [];
+  const need = (ok: boolean, what: string) => ok || out.push(what);
+  switch (p.category) {
+    case 'case':
+      need(Array.isArray(s.ff) && s.ff.length > 0 && s.ff.every((f: string) => FF.includes(f)), 'ff');
+      need(num(s.gp, 100, 600), 'gp (max GPU length)');
+      need(num(s.cc, 20, 250), 'cc (max cooler height)');
+      need(Array.isArray(s.psu?.t) && num(s.psu?.len, 50, 400), 'psu');
+      need(Array.isArray(s.zones), 'zones');
+      break;
+    case 'mobo':
+      need(FF.includes(s.ff), 'ff');
+      need(SOCKETS.includes(s.sk), 'sk (socket)');
+      need(MEM.includes(s.mem), 'mem');
+      need([2, 4, 8].includes(s.ram), 'ram (slots)');
+      need(optNum(s.m2, 0, 10), 'm2');
+      need(optFlag(s.wifi), 'wifi');
+      need(s.chipset === undefined || /^[ABHXZ]\d{3}[ES]?$/.test(s.chipset), 'chipset');
+      break;
+    case 'cpu':
+      need(SOCKETS.includes(s.sk), 'sk (socket)');
+      need(num(s.tdp, 20, 400), 'tdp');
+      need(optNum(s.cores, 1, 64) && optNum(s.threads, 1, 128), 'cores/threads');
+      need(s.threads === undefined || s.cores === undefined || s.threads >= s.cores, 'threads >= cores');
+      need(optNum(s.base, 0.5, 7) && optNum(s.boost, 0.5, 7), 'clocks');
+      need(s.base === undefined || s.boost === undefined || s.boost >= s.base, 'boost >= base');
+      need(optFlag(s.igpu), 'igpu');
+      break;
+    case 'cool':
+      need(p.type === 'Air' || p.type === 'AIO', 'type Air/AIO');
+      need(p.type === 'Air' ? num(s.h, 20, 200) : [120, 140, 240, 280, 360, 420].includes(s.r), 'h or r');
+      need(num(s.tdp, 30, 400), 'tdp');
+      break;
+    case 'ram':
+      need(MEM.includes(s.mem), 'mem');
+      need(num(s.gb, 4, 512) && num(s.k, 1, 8) && s.gb % s.k === 0, 'gb / k');
+      need(flag(s.rgb), 'rgb');
+      need(typeof s.c === 'string' && /^#[0-9a-f]{6}$/i.test(s.c), 'c (colour)');
+      break;
+    case 'gpu':
+      need(num(s.l, 100, 400), 'l (length)');
+      need(num(s.tdp, 20, 700), 'tdp');
+      need(typeof s.c === 'string', 'c (colour)');
+      break;
+    case 'stor':
+      need(typeof s.cap === 'string' && /^\d+(\.\d+)?(GB|TB)$/.test(s.cap), 'cap');
+      need(flag(s.m), 'm');
+      break;
+    case 'psu':
+      need(['ATX', 'SFX', 'SFX-L'].includes(s.ff), 'ff');
+      need(num(s.w, 200, 2000), 'w');
+      need(num(s.len, 50, 250), 'len');
+      break;
+  }
+  return out;
+}
+
+describe('parts.json', () => {
+  it('has unique slugs that match the category and name format', () => {
+    const seen = new Set<string>();
+    const bad: string[] = [];
+    for (const p of parts) {
+      if (seen.has(p.slug)) bad.push(`duplicate ${p.slug}`);
+      seen.add(p.slug);
+      if (!/^[a-z0-9-]{1,120}$/.test(p.slug) || !p.slug.startsWith(p.category + '-')) bad.push(`bad slug ${p.slug}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('only uses known categories and has a name and brand for every part', () => {
+    const cats = CATEGORIES.map((c) => c.key as string);
+    const bad = parts.filter((p) => !cats.includes(p.category) || !p.name?.trim() || !p.brand?.trim()).map((p) => p.slug);
+    expect(bad).toEqual([]);
+  });
+
+  it('gives every part the specs the compatibility checks need', () => {
+    const bad = parts.map((p) => [p.slug, problems(p)] as const).filter(([, x]) => x.length).map(([slug, x]) => `${slug}: ${x.join(', ')}`);
+    expect(bad).toEqual([]);
+  });
+
+  it('has a motherboard for every CPU socket and memory type in the catalogue', () => {
+    const boards = parts.filter((p) => p.category === 'mobo');
+    const lonely = parts
+      .filter((p) => p.category === 'cpu' || p.category === 'ram')
+      .filter((p) => !boards.some((b) => (p.category === 'cpu' ? b.specs.sk === p.specs.sk : b.specs.mem === p.specs.mem)))
+      .map((p) => p.slug);
+    expect(lonely).toEqual([]);
+  });
+});

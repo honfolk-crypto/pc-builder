@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyRadiatorFans, buildFanState, checkCompat, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
+import { applyRadiatorFans, buildFanState, buildNotes, checkCompat, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -80,5 +80,15 @@ describe('radiators and fans', () => {
       }
       expect(fanCount(presetFanState(c.specs, 'airflow'))).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('buildNotes', () => {
+  it('reminds you to add a video card when the CPU has no built-in graphics', () => {
+    const f = by('cpu-amd-ryzen-5-5600');
+    const msg = /no built-in graphics/;
+    expect(buildNotes({ cpu: f }).some((n) => msg.test(n))).toBe(true);
+    expect(buildNotes({ cpu: f, gpu: gpu320 }).some((n) => msg.test(n))).toBe(false);
+    expect(buildNotes({ cpu }).some((n) => msg.test(n))).toBe(false);
   });
 });

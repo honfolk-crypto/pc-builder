@@ -75,8 +75,36 @@ export interface CaseSpecs {
   notes: string[];
   src: [string, string];
 }
-export interface MoboSpecs { ff: FormFactor; sk: string; mem: string; ram: number }
-export interface CpuSpecs { tdp: number; sk: string }
+export interface MoboSpecs {
+  ff: FormFactor;
+  sk: string;
+  mem: string;
+  /** Memory slots. */
+  ram: number;
+  /** Optional detail, shown in lists. */
+  chipset?: string;
+  /** M.2 slots for SSDs. */
+  m2?: number;
+  /** 1 if Wi-Fi is built in. */
+  wifi?: 0 | 1;
+}
+/**
+ * tdp: the power figure used for cooler and PSU checks. AMD: the rated TDP. Intel: Maximum Turbo Power (PL2),
+ * because that is what the cooler really has to handle.
+ */
+export interface CpuSpecs {
+  tdp: number;
+  sk: string;
+  cores?: number;
+  threads?: number;
+  /** Clock speeds in GHz (Intel: performance cores). */
+  base?: number;
+  boost?: number;
+  /** L3 cache in MB. */
+  l3?: number;
+  /** 1 if the CPU has built-in graphics (so it can run without a video card). */
+  igpu?: 0 | 1;
+}
 /** Air coolers set h (height mm); AIOs set r (radiator length mm). Part.type is 'Air' or 'AIO'. */
 export interface CoolSpecs { h?: number; r?: number; tdp: number }
 export interface RamSpecs { gb: number; k: number; c: string; rgb: 0 | 1; mem: string }
