@@ -11631,6 +11631,139 @@
   }
  },
  {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-12600kf",
+  "name": "Core i5-12600KF",
+  "brand": "Intel",
+  "type": "10-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134590/intel-core-i512600kf-processor-20m-cache-up-to-4-90-ghz/specifications.html",
+  "specs": {
+   "tdp": 150,
+   "sk": "LGA1700",
+   "cores": 10,
+   "threads": 16,
+   "base": 3.7,
+   "boost": 4.9,
+   "l3": 20,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i7-12700kf",
+  "name": "Core i7-12700KF",
+  "brand": "Intel",
+  "type": "12-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134595/intel-core-i712700kf-processor-25m-cache-up-to-5-00-ghz/specifications.html",
+  "specs": {
+   "tdp": 190,
+   "sk": "LGA1700",
+   "cores": 12,
+   "threads": 20,
+   "base": 3.6,
+   "boost": 5.0,
+   "l3": 25,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i5-13600kf",
+  "name": "Core i5-13600KF",
+  "brand": "Intel",
+  "type": "14-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230494/intel-core-i513600kf-processor-24m-cache-up-to-5-10-ghz/specifications.html",
+  "specs": {
+   "tdp": 181,
+   "sk": "LGA1700",
+   "cores": 14,
+   "threads": 20,
+   "base": 3.5,
+   "boost": 5.1,
+   "l3": 24,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-13900f",
+  "name": "Core i9-13900F",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230502/intel-core-i913900f-processor-36m-cache-up-to-5-60-ghz/specifications.html",
+  "specs": {
+   "tdp": 219,
+   "sk": "LGA1700",
+   "cores": 24,
+   "threads": 32,
+   "base": 2.0,
+   "boost": 5.6,
+   "l3": 36,
+   "igpu": 0
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i9-13900",
+  "name": "Core i9-13900",
+  "brand": "Intel",
+  "type": "24-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230499/intel-core-i913900-processor-36m-cache-up-to-5-60-ghz/specifications.html",
+  "specs": {
+   "tdp": 219,
+   "sk": "LGA1700",
+   "cores": 24,
+   "threads": 32,
+   "base": 2.0,
+   "boost": 5.6,
+   "l3": 36,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i7-13700",
+  "name": "Core i7-13700",
+  "brand": "Intel",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230490/intel-core-i713700-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+  "specs": {
+   "tdp": 219,
+   "sk": "LGA1700",
+   "cores": 16,
+   "threads": 24,
+   "base": 2.1,
+   "boost": 5.2,
+   "l3": 30,
+   "igpu": 1
+  }
+ },
+ {
+  "category": "cpu",
+  "slug": "cpu-intel-core-i7-13700f",
+  "name": "Core i7-13700F",
+  "brand": "Intel",
+  "type": "16-core",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230491/intel-core-i713700f-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+  "specs": {
+   "tdp": 219,
+   "sk": "LGA1700",
+   "cores": 16,
+   "threads": 24,
+   "base": 2.1,
+   "boost": 5.2,
+   "l3": 30,
+   "igpu": 0
+  }
+ },
+ {
   "category": "cool",
   "slug": "cool-noctua-nh-l9a-am5",
   "name": "NH-L9a-AM5",
