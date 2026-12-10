@@ -60,6 +60,34 @@ export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, ra
   return limit;
 }
 
+/** Rough peak power draw: CPU and video card power plus 120 W for the board, memory, drives and fans. */
+export function estimatedWattage(b: Pick<ResolvedBuild, 'cpu' | 'gpu'>): number {
+  return (b.cpu?.specs.tdp ?? 0) + (b.gpu?.specs.tdp ?? 0) + 120;
+}
+
+/**
+ * True when a board of this chipset was sold before this CPU came out, so it may need a BIOS update first.
+ * Boards sold today usually have it already, so this is a note, not a problem.
+ */
+export function mayNeedBios(board: Part<MoboSpecs>, cpu: Part<CpuSpecs>): boolean {
+  const chip = board.specs.chipset;
+  const n = cpu.name;
+  if (!chip || board.specs.sk !== cpu.specs.sk) return false;
+  switch (cpu.specs.sk) {
+    case 'AM4':
+      return /Ryzen \d 5\d{3}/.test(n);
+    case 'AM5':
+      if (/9850X3D|9950X3D2/.test(n)) return true;
+      return /Ryzen \d 9\d{3}/.test(n) && ['A620', 'B650', 'B650E', 'X670', 'X670E'].includes(chip);
+    case 'LGA1700':
+      if (/i\d-14\d{3}/.test(n)) return true;
+      return /i\d-13\d{3}/.test(n) && ['H610', 'B660', 'H670', 'Z690'].includes(chip);
+    case 'LGA1851':
+      return / Plus$/.test(n);
+  }
+  return false;
+}
+
 /** True unless the cooler lists its sockets and this one isn't among them. LGA1851 takes LGA1700 mounting. */
 export function coolerFitsSocket(cooler: Part<CoolSpecs>, socket: string): boolean {
   const sk = cooler.specs.sk;
@@ -103,7 +131,7 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   if (L && U && L.specs.tdp != null && L.specs.tdp < U.specs.tdp) bad(['cool', 'cpu'], `Cooler is rated ${L.specs.tdp} W, CPU is ${U.specs.tdp} W`);
   if (L && U && !coolerFitsSocket(L, U.specs.sk)) bad(['cool', 'cpu'], `Cooler does not list support for ${U.specs.sk} (it lists ${L.specs.sk!.join(', ')})`);
   if (W) {
-    const need = (U?.specs.tdp ?? 0) + (G?.specs.tdp ?? 0) + 120;
+    const need = estimatedWattage(b);
     if (W.specs.w < need) bad(['psu', 'cpu', 'gpu'], `PSU may be too small (about ${need} W needed)`);
   }
   return out;
@@ -112,7 +140,10 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
 /** Non-blocking information about the build. */
 export function buildNotes(b: ResolvedBuild): string[] {
   const notes: string[] = [];
-  const { case: C, cool: L, psu: W, cpu: U, gpu: G } = b;
+  const { case: C, cool: L, psu: W, cpu: U, gpu: G, mobo: M } = b;
+  if (M && U && mayNeedBios(M, U)) {
+    notes.push(`The ${M.specs.chipset} board may need a BIOS update before it will start with this CPU. Check the board's CPU support list; boards sold now often have it already`);
+  }
   if (U && U.specs.igpu === 0 && !G) notes.push('This CPU has no built-in graphics, so the build needs a video card');
   if (L && U && L.specs.tdp == null) {
     notes.push(`The cooler's maker doesn't publish a heat rating, so check reviews to be sure it suits a ${U.specs.tdp} W CPU`);

@@ -146,7 +146,16 @@ export interface StorSpecs {
   /** Interface, e.g. "PCIe 4.0" or "SATA". */
   if?: string;
 }
-export interface PsuSpecs { ff: 'ATX' | 'SFX' | 'SFX-L'; w: number; len: number }
+export interface PsuSpecs {
+  ff: 'ATX' | 'SFX' | 'SFX-L';
+  w: number;
+  /** Depth in mm (the dimension the case limit refers to). */
+  len: number;
+  /** 80 Plus rating, e.g. "Gold". */
+  eff?: 'White' | 'Bronze' | 'Silver' | 'Gold' | 'Platinum' | 'Titanium';
+  /** Cable style: "Full", "Semi" or "None" (fixed cables). */
+  mod?: 'Full' | 'Semi' | 'None';
+}
 
 export interface Part<S = Record<string, unknown>> {
   id?: number;

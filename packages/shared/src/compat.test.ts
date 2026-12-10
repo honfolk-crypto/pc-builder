@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyRadiatorFans, buildFanState, buildNotes, checkCompat, coolerFitsSocket, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
+import { applyRadiatorFans, buildFanState, buildNotes, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -115,5 +115,23 @@ describe('cooler sockets and ratings', () => {
     const intel = by('cpu-intel-core-i7-14700k');
     expect(checkCompat({ cool: unrated, cpu: intel })).toEqual([]);
     expect(buildNotes({ cool: unrated, cpu: intel }).some((n) => /doesn't publish a heat rating.*253 W/.test(n))).toBe(true);
+  });
+});
+
+describe('BIOS update notes', () => {
+  it('notes older chipsets with newer CPUs only', () => {
+    const b650 = by('mobo-msi-mag-b650-tomahawk-wifi');
+    const x870 = by('mobo-msi-mag-x870-tomahawk-wifi');
+    const r9000 = by('cpu-amd-ryzen-7-9800x3d');
+    expect(mayNeedBios(b650, r9000)).toBe(true);
+    expect(mayNeedBios(x870, r9000)).toBe(false);
+    expect(mayNeedBios(b650, by('cpu-amd-ryzen-7-7800x3d'))).toBe(false);
+    expect(mayNeedBios(by('mobo-msi-mag-z890-tomahawk-wifi'), by('cpu-intel-core-ultra-7-270k-plus'))).toBe(true);
+    expect(mayNeedBios(by('mobo-msi-mag-z890-tomahawk-wifi'), by('cpu-intel-core-ultra-7-265k'))).toBe(false);
+    expect(buildNotes({ mobo: b650, cpu: r9000 }).some((n) => /B650 board may need a BIOS update/.test(n))).toBe(true);
+  });
+  it('estimates power draw from the CPU and video card', () => {
+    expect(estimatedWattage({ cpu, gpu: gpu320 })).toBe(120 + 304 + 120);
+    expect(estimatedWattage({})).toBe(120);
   });
 });

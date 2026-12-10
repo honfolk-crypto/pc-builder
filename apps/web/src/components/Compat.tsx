@@ -1,6 +1,8 @@
 import type { Problem } from '@pcbuilder/shared';
 
-export function Compat({ problems, notes, partCount }: { problems: Problem[]; notes: string[]; partCount: number }) {
+interface Props { problems: Problem[]; notes: string[]; partCount: number; watts: number | null; psuWatts: number | null }
+
+export function Compat({ problems, notes, partCount, watts, psuWatts }: Props) {
   return (
     <div className="card">
       <h2>Compatibility</h2>
@@ -12,6 +14,11 @@ export function Compat({ problems, notes, partCount }: { problems: Problem[]; no
         <div className="hint">Add a few parts and they will be checked against each other.</div>
       )}
       {notes.map((n) => <div key={n} className="chk note">{n}</div>)}
+      {watts != null && (
+        <div className="hint" style={{ marginTop: 6 }}>
+          Estimated power draw: about {watts} W{psuWatts ? ` (power supply: ${psuWatts} W)` : ''}
+        </div>
+      )}
     </div>
   );
 }

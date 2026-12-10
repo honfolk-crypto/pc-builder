@@ -5902,5 +5902,101 @@
    "w": 850,
    "len": 100
   }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-rm750e",
+  "name": "RM750e",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
+  "specs": {
+   "ff": "ATX",
+   "w": 750,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-rm1000e",
+  "name": "RM1000e",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-msi-mag-a850gl-pcie5",
+  "name": "MAG A850GL PCIE5",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Power-Supply/MAG-A850GL-PCIE5/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-msi-mag-a1000gl-pcie5",
+  "name": "MAG A1000GL PCIE5",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Power-Supply/MAG-A1000GL-PCIE5/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 150,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-msi-mpg-a850g-pcie5",
+  "name": "MPG A850G PCIE5",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Power-Supply/MPG-A850G-PCIE5/Specification",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 150,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-be-quiet-pure-power-12-850w",
+  "name": "Pure Power 12 850W",
+  "brand": "be quiet!",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en-fr/products/pure-power-12-850w",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 160,
+   "eff": "Gold",
+   "mod": "None"
+  }
  }
 ]

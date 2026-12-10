@@ -25,7 +25,7 @@ Required fields are **bold**. Everything else is optional and only used for disp
 | Memory (`ram`) | **`gb`** total, **`k`** sticks, **`mem`**, **`rgb`** (1/0), **`c`** colour hex, `speed` MT/s, `cas` |
 | Video card (`gpu`) | **`l`** length mm, **`tdp`** board power watts, **`c`** colour hex, `chip`, `vram` GB, `psu` maker's recommended PSU watts |
 | Storage (`stor`) | **`cap`** (e.g. `2TB`), **`m`** (1 = M.2 NVMe, 0 = SATA), `if` (`PCIe 4.0`, `PCIe 5.0`, `SATA`) |
-| Power supply (`psu`) | **`ff`** (`ATX`, `SFX`, `SFX-L`), **`w`** watts, **`len`** depth mm |
+| Power supply (`psu`) | **`ff`** (`ATX`, `SFX`, `SFX-L`), **`w`** watts, **`len`** depth mm, `eff` 80 Plus rating, `mod` (`Full`, `Semi`, `None`) |
 | Case (`case`) | See the `CaseSpecs` type in `packages/shared/src/types.ts`; cases need fan and radiator positions measured, so they take the most work. |
 
 ### A note on CPU power
