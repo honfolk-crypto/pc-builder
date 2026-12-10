@@ -11542,6 +11542,76 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-120mm-pwm",
+  "name": "Pure Wings 3 120mm PWM",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "BL105",
+  "makerUrl": "https://www.bequiet.com/en-at/products/pure-wings-3-120mm-pwm",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 1600,
+   "cfm": 49.9,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-noctua-nf-p12-redux-1700-pwm",
+  "name": "NF-P12 redux-1700 PWM",
+  "brand": "Noctua",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.noctua.at/en/products/nf-p12-redux-1700-pwm/specifications",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 1700,
+   "cfm": 70.75,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-pwm-pst-a-rgb",
+  "name": "P14 PWM PST A-RGB",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00239A",
+  "makerUrl": "https://www.arctic.de/en/P14-PWM-PST-A-RGB/ACFAN00239A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 1900,
+   "cfm": 68.9,
+   "led": "ARGB",
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs140-max-2-pack",
+  "name": "RS140 MAX (2 pack)",
+  "brand": "Corsair",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "mpn": "CO-9050175-WW",
+  "makerUrl": "https://www.corsair.com/uk/en/p/case-fans/co-9050175-ww/rs140-max-140mm-pwm-thick-fans-dual-pack-co-9050175-ww",
+  "specs": {
+   "size": 140,
+   "n": 2,
+   "t": 30,
+   "rpm": 1600,
+   "cfm": 104,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
   "category": "mon",
   "slug": "mon-msi-mag-274qrf-qd-e2",
   "name": "MAG 274QRF QD E2",
