@@ -7386,6 +7386,181 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-sapphire-nitro-radeon-rx-9070",
+  "name": "Nitro+ Radeon RX 9070",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11349-01-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-16g-gddr6",
+  "specs": {
+   "l": 331,
+   "tdp": 245,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pure-radeon-rx-9070",
+  "name": "Pure Radeon RX 9070",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11349-02-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9070-16g-gddr6",
+  "specs": {
+   "l": 320,
+   "tdp": 245,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 650
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pulse-radeon-rx-9060-xt-8gb",
+  "name": "Pulse Radeon RX 9060 XT 8GB",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11350-04-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-8g-gddr6",
+  "specs": {
+   "l": 244,
+   "tdp": 170,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 8,
+   "psu": 450
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-nitro-radeon-rx-9060-xt-16gb",
+  "name": "Nitro+ Radeon RX 9060 XT 16GB",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11350-01-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9060-xt-16g-gddr6",
+  "specs": {
+   "l": 300,
+   "tdp": 182,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 450
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-sapphire-pure-radeon-rx-9060-xt-16gb",
+  "name": "Pure Radeon RX 9060 XT 16GB",
+  "brand": "Sapphire",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "11350-02-20G",
+  "makerUrl": "https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9060-xt-16g-gddr6",
+  "specs": {
+   "l": 240,
+   "tdp": 170,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 450
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5080-16g-vanguard-soc",
+  "name": "GeForce RTX 5080 16G Vanguard SOC",
+  "brand": "MSI",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VANGUARD-SOC/Specification",
+  "specs": {
+   "l": 357,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc",
+  "name": "GeForce RTX 5090 32G Ventus 3X OC",
+  "brand": "MSI",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-VENTUS-3X-OC/Specification",
+  "specs": {
+   "l": 325,
+   "tdp": 575,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc",
+  "name": "GeForce RTX 5070 Ti 16G Ventus 3X OC",
+  "brand": "MSI",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC/Specification",
+  "specs": {
+   "l": 303,
+   "tdp": 300,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5070 Ti",
+   "vram": 16,
+   "psu": 750
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5060-8g-gaming-oc",
+  "name": "GeForce RTX 5060 8G Gaming OC",
+  "brand": "MSI",
+  "type": "Entry",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-GAMING-OC/Specification",
+  "specs": {
+   "l": 248,
+   "tdp": 155,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060",
+   "vram": 8,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5060-ti-16g-ventus-3x-oc",
+  "name": "GeForce RTX 5060 Ti 16G Ventus 3X OC",
+  "brand": "MSI",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-VENTUS-3X-OC/Specification",
+  "specs": {
+   "l": 304,
+   "tdp": 180,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5060 Ti",
+   "vram": 16,
+   "psu": 600
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
