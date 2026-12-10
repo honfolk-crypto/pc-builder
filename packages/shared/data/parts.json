@@ -11482,6 +11482,114 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition",
+  "name": "Swift Radeon RX 9070 XT Triple Fan Gaming Edition",
+  "brand": "XFX",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "RX-97TSWF3B9",
+  "makerUrl": "https://xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070xt-triple-fan-gaming-edition",
+  "specs": {
+   "l": 325,
+   "tdp": 304,
+   "c": "#1d1f26",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-xfx-quicksilver-radeon-rx-9070-xt-gaming-edition",
+  "name": "Quicksilver Radeon RX 9070 XT Gaming Edition",
+  "brand": "XFX",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "RX-97TQICKB9",
+  "makerUrl": "https://www.xfxforce.com/shop/xfx-quicksilver-amd-radeon-rx-9070xt-gaming-edition",
+  "specs": {
+   "l": 350,
+   "tdp": 304,
+   "c": "#1d1f26",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-xfx-mercury-radeon-rx-9070-xt-oc-gaming-edition-with-rgb",
+  "name": "Mercury Radeon RX 9070 XT OC Gaming Edition with RGB",
+  "brand": "XFX",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "RX-97TRGBBB9",
+  "makerUrl": "https://www.xfxforce.com/shop/xfx-mercury-amd-radeon-rx-9070xt-oc-gaming-edition-with-rgb",
+  "specs": {
+   "l": 360,
+   "tdp": 304,
+   "c": "#1d1f26",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-xfx-swift-radeon-rx-9070-oc-white-triple-fan-gaming-edition",
+  "name": "Swift Radeon RX 9070 OC White Triple Fan Gaming Edition",
+  "brand": "XFX",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "RX-97SWFT3W7",
+  "makerUrl": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-triple-90mm-fan-gaming-edition-3",
+  "specs": {
+   "l": 290,
+   "tdp": 220,
+   "c": "#e8e8ea",
+   "chip": "Radeon RX 9070",
+   "vram": 16,
+   "psu": 800
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-xfx-swift-radeon-rx-9060-xt-oc-gaming-edition-16gb",
+  "name": "Swift Radeon RX 9060 XT OC Gaming Edition 16GB",
+  "brand": "XFX",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "RX-96TSW16BQ",
+  "makerUrl": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-gaming-edition-16gb",
+  "specs": {
+   "l": 270,
+   "tdp": 160,
+   "c": "#1d1f26",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 450
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-xfx-swift-radeon-rx-9060-xt-oc-triple-fan-gaming-edition-16gb",
+  "name": "Swift Radeon RX 9060 XT OC Triple Fan Gaming Edition 16GB",
+  "brand": "XFX",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "mpn": "RX-96TS316B7",
+  "makerUrl": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-triple-fan-gaming-edition-16gb",
+  "specs": {
+   "l": 290,
+   "tdp": 160,
+   "c": "#1d1f26",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 450
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
