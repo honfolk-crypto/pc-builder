@@ -6625,6 +6625,78 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-b850m-mortar-wifi",
+  "name": "MAG B850M Mortar WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B850M-MORTAR-WIFI/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-b850m-mortar-max-wifi",
+  "name": "MAG B850M Mortar Max WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-B850M-MORTAR-MAX-WIFI/Specification",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-pro-x870-p-wifi",
+  "name": "PRO X870-P WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/PRO-X870-P-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-x870e-tomahawk-wifi",
+  "name": "MAG X870E Tomahawk WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Motherboard/MAG-X870E-TOMAHAWK-WIFI/Specification",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870E",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
