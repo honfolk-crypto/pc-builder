@@ -12640,6 +12640,57 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc",
+  "name": "Radeon RX 9060 XT Challenger 16GB OC",
+  "brand": "ASRock",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Challenger%2016GB%20OC/",
+  "specs": {
+   "l": 249,
+   "tdp": 160,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc",
+  "name": "Radeon RX 9060 XT Steel Legend 16GB OC",
+  "brand": "ASRock",
+  "type": "Mid",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Steel%20Legend%2016GB%20OC/",
+  "specs": {
+   "l": 298,
+   "tdp": 160,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9060 XT",
+   "vram": 16,
+   "psu": 550
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc",
+  "name": "Radeon RX 9070 XT Taichi 16GB OC",
+  "brand": "ASRock",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Taichi%2016GB%20OC/index.asp",
+  "specs": {
+   "l": 330,
+   "tdp": 304,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
