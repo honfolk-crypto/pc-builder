@@ -17412,6 +17412,43 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pro",
+  "name": "P12 Pro",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00305A",
+  "makerUrl": "https://www.arctic.de/us/P12-Pro/ACFAN00305A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 3000,
+   "cfm": 77,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pro-a-rgb-ln",
+  "name": "P12 Pro A-RGB LN",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00344A",
+  "makerUrl": "https://www.arctic.de/us/P12-Pro-A-RGB-LN/ACFAN00344A",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2000,
+   "cfm": 49,
+   "led": "ARGB",
+   "conn": "4-pin PWM"
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",
