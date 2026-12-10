@@ -9563,6 +9563,59 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-a620m-gaming-x-ax",
+  "name": "A620M Gaming X AX",
+  "brand": "Gigabyte",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/A620M-GAMING-X-AX-rev-10/sp",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "A620",
+   "m2": 1,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b650-aorus-elite-ax-ice",
+  "name": "B650 Aorus Elite AX ICE",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-ICE/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 3,
+   "wifi": 1
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-z890-eagle",
+  "name": "Z890 Eagle",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/Z890-EAGLE/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
