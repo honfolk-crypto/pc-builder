@@ -13805,6 +13805,135 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-noctua-nh-d15",
+  "name": "NH-D15",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-D15",
+  "makerUrl": "https://www.noctua.at/en/products/nh-d15/specifications",
+  "specs": {
+   "h": 168,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-d15-chromax-black",
+  "name": "NH-D15 chromax.black",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-D15 chromax.black",
+  "makerUrl": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications",
+  "specs": {
+   "h": 168,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-l9x65",
+  "name": "NH-L9x65",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-L9x65",
+  "makerUrl": "https://www.noctua.at/en/products/nh-l9x65/specifications",
+  "specs": {
+   "h": 65,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-d9l",
+  "name": "NH-D9L",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-D9L",
+  "makerUrl": "https://www.noctua.at/en/products/nh-d9l/specifications",
+  "specs": {
+   "h": 110,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-u9s-chromax-black",
+  "name": "NH-U9S chromax.black",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-U9S chromax.black",
+  "makerUrl": "https://www.noctua.at/en/products/nh-u9s-chromax-black/specifications",
+  "specs": {
+   "h": 125,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-d15-g2-lbc",
+  "name": "NH-D15 G2 LBC",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-D15 G2 LBC",
+  "makerUrl": "https://www.noctua.at/en/products/nh-d15-g2-lbc/specifications",
+  "specs": {
+   "h": 168,
+   "sk": [
+    "AM4",
+    "AM5"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-noctua-nh-d15-g2-hbc",
+  "name": "NH-D15 G2 HBC",
+  "brand": "Noctua",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "NH-D15 G2 HBC",
+  "makerUrl": "https://www.noctua.at/en/products/nh-d15-g2-hbc/specifications",
+  "specs": {
+   "h": 168,
+   "sk": [
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
