@@ -18904,5 +18904,80 @@
    "hz": 270,
    "panel": "IPS"
   }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-samsung-odyssey-oled-g6-g60sf-27",
+  "name": "Odyssey OLED G6 G60SF 27\"",
+  "brand": "Samsung",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "mpn": "LS27FG602SNXZA",
+  "makerUrl": "https://www.samsung.com/us/monitors/gaming/27-inch-odyssey-oled-g6-g60sf-qhd-500hz-gaming-monitor-sku-ls27fg602snxza/",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 500,
+   "panel": "OLED"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-lg-ultragear-24gs65f-b",
+  "name": "UltraGear 24GS65F-B",
+  "brand": "LG",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.lg.com/us/monitors/lg-24gs65f-b-gaming-monitor",
+  "specs": {
+   "in": 24,
+   "res": [
+    1920,
+    1080
+   ],
+   "hz": 180,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-asus-rog-strix-xg27ucs-gen2-xg27ucsr",
+  "name": "ROG Strix XG27UCS Gen2 (XG27UCSR)",
+  "brand": "ASUS",
+  "type": "IPS",
+  "samplePriceCents": null,
+  "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-xg27ucs-gen2-xg27ucsr/spec/",
+  "specs": {
+   "in": 27,
+   "res": [
+    3840,
+    2160
+   ],
+   "hz": 160,
+   "panel": "IPS"
+  }
+ },
+ {
+  "category": "mon",
+  "slug": "mon-samsung-odyssey-oled-g6-g61sh-27",
+  "name": "Odyssey OLED G6 G61SH 27\"",
+  "brand": "Samsung",
+  "type": "OLED",
+  "samplePriceCents": null,
+  "mpn": "LS27HG612SEXXP",
+  "makerUrl": "https://www.samsung.com/ph/monitors/gaming/odyssey-oled-g6-g61sh-27-inch-240hz-ls27hg612sexxp/",
+  "specs": {
+   "in": 27,
+   "res": [
+    2560,
+    1440
+   ],
+   "hz": 240,
+   "panel": "OLED",
+   "curve": 0
+  }
  }
 ]
