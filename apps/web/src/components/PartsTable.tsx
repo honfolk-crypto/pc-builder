@@ -55,7 +55,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onRadPos, onEd
                   <button className="pri" onClick={() => onChoose(key)}>+ Choose {label}</button>
                 )}
               </td>
-              <td className="pr">{p && priceText(p)}{p && !priceOf(p)?.live && <div className="hint">sample</div>}</td>
+              <td className="pr">{p && priceText(p)}{p && (() => { const x = priceOf(p); return !x ? <div className="hint">no price yet</div> : !x.live && <div className="hint">sample</div>; })()}</td>
               <td className="ac">
                 {p && (
                   <>
