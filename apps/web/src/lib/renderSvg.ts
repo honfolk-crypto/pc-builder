@@ -1,5 +1,7 @@
 import {
   BOARD_SIZE,
+  SLOT1_MM,
+  SLOT_PITCH_MM,
   FAN_COLORS,
   gpuLimit,
   radiatorRect,
@@ -108,7 +110,7 @@ export function renderScene(s: SceneInput): string {
   }
 
   // Motherboard, memory, storage, CPU
-  const gy = C.bd.y + (itx ? 100 : 92);
+  let gy = C.bd.y + (itx ? 100 : 92);
   const gx = C.bd.x - 4;
   let b: { x: number; y: number; w: number; h: number } | null = null;
   let sx = 0;
@@ -128,6 +130,12 @@ export function renderScene(s: SceneInput): string {
     }
     if (ST && ST.specs.m) h += `<rect x="${b.x + 12}" y="${b.y + b.h * 0.45}" width="62" height="14" rx="2" fill="#3b4663" stroke="#788"/>`;
     if (U) h += `<rect x="${sx - 14}" y="${sy - 14}" width="28" height="28" rx="3" fill="#7d8597"/>`;
+    // The card plugs into the board's first x16 slot. Its backplate sits just above the slot line and the cooler hangs below.
+    if (!itx) {
+      const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+      gy = Math.round(slotY - 6);
+      h += `<rect x="${b.x + 50}" y="${slotY - 3}" width="${Math.min(90, b.w * 0.37)}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
+    }
   }
 
   // Radiator
@@ -147,11 +155,22 @@ export function renderScene(s: SceneInput): string {
     }
   }
 
-  // Air cooler
+  // Air cooler, as seen through the side panel. A tower cooler's heat pipes point at the viewer, so what shows is the side
+  // of the fin stack with the fan edge-on on the intake (front) side. Fin depth isn't in the catalogue, so a typical
+  // single tower is drawn (about 50 mm of fins plus a 25 mm fan). Low-profile coolers (70 mm or less) have the fan
+  // on top, facing the viewer, so they are drawn face-on.
   if (b && L && L.type === 'Air') {
-    h += `<rect x="${sx - 60}" y="${sy - 50}" width="120" height="100" rx="6" fill="#5b6478" stroke="#0007"/>`;
-    for (let i = 0; i < 7; i++) h += `<line x1="${sx - 52 + i * 17}" y1="${sy - 44}" x2="${sx - 52 + i * 17}" y2="${sy + 44}" stroke="#8a93a6" opacity=".55"/>`;
-    h += `<circle cx="${sx}" cy="${sy}" r="30" fill="#2a3042" stroke="#9aa"/><circle cx="${sx}" cy="${sy}" r="9" fill="#556"/>`;
+    if ((L.specs.h ?? 150) <= 70) {
+      h += `<rect x="${sx - 50}" y="${sy - 50}" width="100" height="100" rx="8" fill="#5b6478" stroke="#0007"/>`;
+      h += `<circle cx="${sx}" cy="${sy}" r="44" fill="#1d2130" stroke="#9aa"/><circle cx="${sx}" cy="${sy}" r="12" fill="#556"/>`;
+    } else {
+      const top = sy - 62;
+      const ht = 125;
+      h += `<rect x="${sx - 38}" y="${top}" width="50" height="${ht}" rx="3" fill="#5b6478" stroke="#0007"/>`;
+      for (let y = top + 6; y < top + ht - 3; y += 6) h += `<line x1="${sx - 36}" y1="${y}" x2="${sx + 10}" y2="${y}" stroke="#8a93a6" opacity=".55"/>`;
+      h += `<rect x="${sx + 13}" y="${top + 2}" width="25" height="${ht - 4}" rx="4" fill="#1d2130" stroke="#9aa"/>`;
+      h += `<rect x="${sx + 21}" y="${sy - 22}" width="9" height="44" rx="3" fill="#3a4050"/>`;
+    }
   }
 
   // GPU, seen edge-on as it sits in the case: a long, flat shroud with a backplate on top and fins below.

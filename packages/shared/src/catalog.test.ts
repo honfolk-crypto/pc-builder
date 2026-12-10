@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, type Part } from './index';
+import { CATEGORIES, MAX_SLOTS, type FormFactor, type Part } from './index';
 
 /** Checks every part in parts.json has the specs the compatibility rules rely on, in the right shape. */
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -33,6 +33,7 @@ function problems(p: Part<any>): string[] {
       need([2, 4, 8].includes(s.ram), 'ram (slots)');
       need(optNum(s.m2, 0, 10), 'm2');
       need(optFlag(s.wifi), 'wifi');
+      need(s.pcie === undefined || (Number.isInteger(s.pcie) && s.pcie >= 1 && s.pcie <= MAX_SLOTS[s.ff as FormFactor]), 'pcie (slot position)');
       need(s.chipset === undefined || /^[ABHXZ]\d{3}[ES]?$/.test(s.chipset), 'chipset');
       break;
     case 'cpu':
