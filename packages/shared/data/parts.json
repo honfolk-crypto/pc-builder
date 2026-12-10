@@ -15382,6 +15382,41 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5080-16g-ventus-3x-oc-white",
+  "name": "GeForce RTX 5080 16G Ventus 3X OC White",
+  "brand": "MSI",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X-OC-WHITE/Specification",
+  "specs": {
+   "l": 303,
+   "tdp": 360,
+   "c": "#e6e8ee",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-geforce-rtx-5090-gaming-32g",
+  "name": "GeForce RTX 5090 GAMING 32G",
+  "brand": "Gigabyte",
+  "type": "Flagship",
+  "samplePriceCents": null,
+  "mpn": "GV-N5090GAMING-32GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5090GAMING-32GD/sp",
+  "specs": {
+   "l": 342,
+   "tdp": 575,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5090",
+   "vram": 32,
+   "psu": 1000
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
@@ -16404,6 +16439,21 @@
    "cap": "24TB",
    "m": 0,
    "if": "SATA"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-lexar-nm790-8tb",
+  "name": "NM790 8TB",
+  "brand": "Lexar",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "LNM790X008T-RNNNU",
+  "makerUrl": "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/",
+  "specs": {
+   "cap": "8TB",
+   "m": 1,
+   "if": "PCIe 4.0"
   }
  },
  {
