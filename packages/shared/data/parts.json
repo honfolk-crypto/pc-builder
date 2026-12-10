@@ -12828,6 +12828,25 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-deepcool-ls520-se-white",
+  "name": "LS520 SE White",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": "R-LS520-WHAMMM-G-1",
+  "makerUrl": "https://uk.deepcool.com/products/Cooling/cpuliquidcoolers/LS520-SE-Liquid-CPU-Cooler-1851-1700-AM5/2022/16476.shtml",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
@@ -15709,6 +15728,23 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-msi-geforce-rtx-5080-16g-ventus-3x",
+  "name": "GeForce RTX 5080 16G Ventus 3X",
+  "brand": "MSI",
+  "type": "High",
+  "samplePriceCents": null,
+  "makerUrl": "https://us.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X/Specification",
+  "specs": {
+   "l": 303,
+   "tdp": 360,
+   "c": "#2b2f3a",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
@@ -18191,6 +18227,42 @@
    "t": 25,
    "rpm": 1200,
    "cfm": 57.4,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pro-reverse",
+  "name": "P12 Pro Reverse",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00331A",
+  "makerUrl": "https://www.arctic.de/media/0b/42/45/1759131338/Spec_Sheet_P12_Pro_Reverse_EN.pdf",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 27,
+   "rpm": 3000,
+   "cfm": 73,
+   "conn": "4-pin PWM"
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-pro-reverse-3-pack",
+  "name": "P12 Pro Reverse (3 pack)",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "mpn": "ACFAN00332A",
+  "makerUrl": "https://www.arctic.de/media/0b/42/45/1759131338/Spec_Sheet_P12_Pro_Reverse_EN.pdf",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 27,
+   "rpm": 3000,
+   "cfm": 73,
    "conn": "4-pin PWM"
   }
  },
