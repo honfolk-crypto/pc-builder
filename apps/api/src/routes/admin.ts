@@ -52,16 +52,32 @@ const zoneSchema = z.object({
   rn: z.record(z.string()).optional(),
 });
 /** Spec shape each category must have; the compatibility checker and the preview depend on these fields. */
-const specSchemas = {
-  mobo: z.object({ ff, sk: z.string().min(1), mem: z.string().min(1), ram: z.number().int().min(1).max(8) }),
-  cpu: z.object({ tdp: num(1, 500), sk: z.string().min(1) }),
+export const specSchemas = {
+  mobo: z.object({
+    ff, sk: z.string().min(1), mem: z.string().min(1), ram: z.number().int().min(1).max(8),
+    chipset: z.string().min(1).max(10).optional(), m2: z.number().int().min(0).max(10).optional(), wifi: flag.optional(),
+  }),
+  cpu: z.object({
+    tdp: num(1, 500), sk: z.string().min(1),
+    cores: z.number().int().min(1).max(128).optional(), threads: z.number().int().min(1).max(256).optional(),
+    base: num(0.1, 10).optional(), boost: num(0.1, 10).optional(), l3: num(1, 1024).optional(), igpu: flag.optional(),
+  }),
   cool: z
-    .object({ h: num(1, 300).optional(), r: num(100, 600).optional(), tdp: num(1, 1000) })
+    .object({ h: num(1, 300).optional(), r: num(100, 600).optional(), tdp: num(1, 1000).optional(), sk: z.array(z.string().min(1)).min(1).optional() })
     .refine((v) => (v.h == null) !== (v.r == null), 'Set exactly one of h (air cooler height, mm) or r (radiator length, mm)'),
-  ram: z.object({ gb: num(1, 1024), k: z.number().int().min(1).max(8), c: z.string().min(1), rgb: flag, mem: z.string().min(1) }),
-  gpu: z.object({ l: num(50, 500), tdp: num(1, 1000), c: z.string().min(1) }),
-  stor: z.object({ cap: z.string().min(1), m: flag }),
-  psu: z.object({ ff: z.enum(['ATX', 'SFX', 'SFX-L']), w: num(100, 3000), len: num(50, 300) }),
+  ram: z.object({
+    gb: num(1, 1024), k: z.number().int().min(1).max(8), c: z.string().min(1), rgb: flag, mem: z.string().min(1),
+    speed: num(800, 20000).optional(), cas: num(1, 100).optional(),
+  }),
+  gpu: z.object({
+    l: num(50, 500), tdp: num(1, 1000), c: z.string().min(1),
+    chip: z.string().min(1).max(60).optional(), vram: num(1, 256).optional(), psu: num(100, 3000).optional(),
+  }),
+  stor: z.object({ cap: z.string().min(1), m: flag, if: z.string().min(1).max(20).optional() }),
+  psu: z.object({
+    ff: z.enum(['ATX', 'SFX', 'SFX-L']), w: num(100, 3000), len: num(50, 300),
+    eff: z.enum(['White', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Titanium']).optional(), mod: z.enum(['Full', 'Semi', 'None']).optional(),
+  }),
   case: z.object({
     D: num(100, 800), W: num(100, 800), H: num(100, 900),
     ff: z.array(ff).min(1),
