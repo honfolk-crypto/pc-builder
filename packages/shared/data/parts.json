@@ -9670,6 +9670,60 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b850m-a",
+  "name": "Prime B850M-A",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b850m-a/techspec/",
+  "specs": {
+   "ff": "mATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 3,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-prime-b860-plus",
+  "name": "Prime B860-Plus",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b860-plus/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 3,
+   "wifi": 0
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-z890-eagle-wifi7-plus",
+  "name": "Z890 Eagle WiFi7 Plus",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7-PLUS/sp",
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 4,
+   "wifi": 1
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
