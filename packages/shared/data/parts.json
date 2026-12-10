@@ -13835,6 +13835,51 @@
   }
  },
  {
+  "category": "stor",
+  "slug": "stor-lexar-nm790-1tb",
+  "name": "NM790 1TB",
+  "brand": "Lexar",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "LNM790X001T-RNNNU",
+  "makerUrl": "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/",
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-lexar-nm790-2tb",
+  "name": "NM790 2TB",
+  "brand": "Lexar",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "LNM790X002T-RNNNU",
+  "makerUrl": "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-lexar-nm790-4tb",
+  "name": "NM790 4TB",
+  "brand": "Lexar",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "LNM790X004T-RNNNU",
+  "makerUrl": "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/",
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
   "category": "psu",
   "slug": "psu-seasonic-focus-gx-750",
   "name": "Focus GX-750",
