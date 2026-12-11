@@ -14,8 +14,9 @@ We never use models taken from other builder sites (BuildCores' FAQ forbids reus
   rebuilds the scene when it arrives; `scene3d.ts` uses it only if it is already loaded, so tests and the first frame
   are unchanged.
 - Case fans: each fan position (front, top, rear, bottom, side brackets) has a "Fan model shown in 3D" choice in the
-  fan editor. Left on "Same as Case Fans", it shows the fans picked under Case Fans when they come in that position's
-  size. "Use in every position" copies the choice everywhere, using the same line's 120 or 140 mm fan where the size
+  fan editor. Left on "Same as Case Fans", it shows the fans picked under Case Fans, or the same line's fan in the
+  other size where the position is 120 mm and the pick is 140 mm (or the other way round), using the pairs in
+  `cadList.ts`. A fan with no partner (NF-A12x15, NF-F12, NF-S12A, NF-A15) keeps the drawn fan in other-size positions. "Use in every position" copies the choice everywhere, using the same line's 120 or 140 mm fan where the size
   differs (pairs are in `cadList.ts`). The choice is saved with the build (`model` on each fan zone).
 - The parts picker and the build's parts list tag every part the 3D view draws as "3D model" or "No model", and the
   picker can filter on it, so it is easy to see what still needs a model. The list of parts with models is

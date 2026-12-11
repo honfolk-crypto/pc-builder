@@ -32,4 +32,16 @@ describe('maker CAD models', () => {
     expect(cadFanForSize('fan-noctua-nf-a12x15-pwm', 140)).toBeNull();
     expect(hasCadModel('fan-arctic-p12-pro')).toBe(false);
   });
+
+  it('cover every Noctua fan in the catalogue, colour and pack versions included', () => {
+    const noctua = parts.filter((p) => p.category === 'fan' && p.brand === 'Noctua').map((p) => p.slug);
+    expect(noctua.length).toBeGreaterThan(0);
+    expect(noctua.filter((s) => !hasCadModel(s))).toEqual([]);
+  });
+
+  it('show the 140 mm partner when 120 mm fans are picked for a 140 mm position, and back', () => {
+    expect(cadFanForSize('fan-noctua-nf-a12x25-pwm-chromax-black-swap', 140)).toBe('fan-noctua-nf-a14-pwm-chromax-black-swap');
+    expect(cadFanForSize('fan-noctua-nf-a14x25-g2-pwm-chromax-black', 120)).toBe('fan-noctua-nf-a12x25-g2-pwm-chromax-black');
+    expect(cadFanForSize(null, 120)).toBeNull();
+  });
 });
