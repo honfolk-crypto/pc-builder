@@ -55,7 +55,7 @@ export function Builder() {
         const drives = b.data.extraStor?.length ? await getCategory('stor') : [];
         const extra = (b.data.extraStor ?? []).map((s) => drives.find((p) => p.slug === s)).filter((p): p is PartDto => !!p);
         if (!alive) return;
-        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, fans: b.data.fans });
+        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, fans: b.data.fans, lcd: b.data.lcd });
         setName(b.name);
         setSaved({ slug: b.slug, owned: b.owned });
       } catch (e) {
@@ -218,6 +218,7 @@ export function Builder() {
             onSelect={(id) => dispatch({ type: 'select', id })}
             onPreset={(preset) => dispatch({ type: 'preset', preset })}
             onSpin={() => dispatch({ type: 'spin' })}
+            onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })}
           />
         </div>
       </main>

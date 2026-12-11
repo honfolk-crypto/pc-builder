@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, MAX_SLOTS, type FormFactor, type Part } from './index';
+import { CATEGORIES, MAX_SLOTS, screenMm, type FormFactor, type Part } from './index';
 
 /** Checks every part in parts.json has the specs the compatibility rules rely on, in the right shape. */
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -77,6 +77,16 @@ function problems(p: Part<any>): string[] {
       need(optNum(s.tdp, 30, 400), 'tdp');
       need(optNum(s.t, 10, 80) && optNum(s.ft, 10, 40), 't / ft (radiator and fan thickness)');
       need(s.sk === undefined || (Array.isArray(s.sk) && s.sk.length > 0 && s.sk.every((k: string) => SOCKETS.includes(k))), 'sk (sockets)');
+      need(
+        s.lcd === undefined ||
+          (p.type === 'AIO' && ['round', 'square', 'rect'].includes(s.lcd.sh) && num(s.lcd.in, 1, 7) && Array.isArray(s.lcd.px) && s.lcd.px.length === 2 && s.lcd.px.every((n: number) => Number.isInteger(n) && n >= 64 && n <= 2000) && (s.lcd.sh !== 'rect' || s.lcd.px[0] !== s.lcd.px[1])),
+        'lcd (pump screen, AIOs only)',
+      );
+      need(s.pump === undefined || (p.type === 'AIO' && ['round', 'square'].includes(s.pump.sh) && num(s.pump.w, 40, 120) && optNum(s.pump.d, 40, 120) && optNum(s.pump.h, 25, 90)), 'pump (block, AIOs only)');
+      if (s.lcd && s.pump) {
+        const [w, h] = screenMm(s.lcd);
+        need(w <= s.pump.w && h <= (s.pump.d ?? s.pump.w), 'lcd fits on the pump');
+      }
       break;
     case 'ram':
       need(MEM.includes(s.mem), 'mem');

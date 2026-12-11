@@ -1,4 +1,5 @@
 import { placeGpu, shroudEnd } from './gpuPlace';
+import { screenSvg } from './pumpScreen';
 import {
   BOARD_SIZE,
   effectiveGpuMount,
@@ -11,12 +12,15 @@ import {
   radiatorRect,
   effectiveTubeEnd,
   slotRect,
+  pumpBlock,
+  screenMm,
   type CaseSpecs,
   type CoolSpecs,
   type FanSlot,
   type FanState,
   type GpuMountKind,
   type GpuSpecs,
+  type LcdChoice,
   type MoboSpecs,
   type Part,
   type PsuSpecs,
@@ -40,6 +44,8 @@ export interface SceneInput {
   /** Requested graphics card mount; the case's usual one when absent. */
   gpuMount?: GpuMountKind | null;
   fans: FanState;
+  /** What the AIO pump screen shows, for coolers that have one. */
+  lcd?: LcdChoice | null;
   selected: string | null;
   spin: boolean;
 }
@@ -313,7 +319,17 @@ export function renderScene(s: SceneInput): string {
   // AIO pump block and hoses
   if (b && L && L.type === 'AIO') {
     if (rr && rz) h += hoses(rz, rr, effectiveTubeEnd(rz, s.radTubes), sx, sy);
-    h += `<circle cx="${sx}" cy="${sy}" r="26" fill="#20242f" stroke="#9aa" stroke-width="2"/><circle class="rgbr" cx="${sx}" cy="${sy}" r="14" fill="#ff2d95" opacity=".85"/>`;
+    // The pump block at its real size and shape where the catalogue has it, with its screen if it has one.
+    const pb = pumpBlock(L);
+    h += pb.sh === 'round'
+      ? `<circle cx="${sx}" cy="${sy}" r="${pb.w / 2}" fill="#20242f" stroke="#9aa" stroke-width="2"/>`
+      : `<rect x="${sx - pb.w / 2}" y="${sy - pb.d / 2}" width="${pb.w}" height="${pb.d}" rx="8" fill="#20242f" stroke="#9aa" stroke-width="2"/>`;
+    if (L.specs.lcd) {
+      const [lw, lh] = screenMm(L.specs.lcd);
+      h += screenSvg(sx, sy, lw, lh, L.specs.lcd, s.lcd);
+    } else {
+      h += `<circle class="rgbr" cx="${sx}" cy="${sy}" r="${Math.min(14, pb.w * 0.22)}" fill="#ff2d95" opacity=".85"/>`;
+    }
   }
 
   // Fans (clickable slots)

@@ -39,3 +39,12 @@ Cloudflare charges, or the button reports that it is busy until the allowance re
 Without these the button shows "AI photos are not switched on for this site yet" and everything else works.
 The key stays on the server: the browser only talks to `/api/render`, which is limited to 4 requests a minute per
 visitor so the free allowance can't be used up by one person.
+
+## AIO pump screens
+
+Coolers with a screen on the pump (NZXT Kraken and Kraken Elite, Lian Li Galahad II LCD and HydroShift II LCD-C/LCD-S,
+Thermalright Frozen Warframe) carry the screen's shape, size and pixels in the catalogue (`lcd`). The 3D view and the
+flat plan draw it at that size on the pump, showing what the user picked under "Pump screen" (a sample temperature, an
+uploaded picture, a short text, or off). The description sent to the image model names the screen, for example
+"a 2.72 inch (69 mm) round LCD screen showing a CPU temperature readout", and the prompt then asks the model to keep
+the screen as the reference image shows it instead of the usual "no text".

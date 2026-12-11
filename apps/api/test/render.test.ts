@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { buildApp } from '../src/app';
 import type { Db } from '../src/db';
 import { loadEnv } from '../src/env';
-import { outputSize, RENDER_MODEL } from '../src/routes/render';
+import { outputSize, RENDER_MODEL, renderPrompt } from '../src/routes/render';
 import { createTestDb } from './helpers';
 
 const IMG = 'data:image/jpeg;base64,' + Buffer.from('fake-jpeg').toString('base64');
@@ -23,6 +23,13 @@ afterEach(() => {
 const appWith = (extra: Record<string, string>) => buildApp({ db, env: loadEnv({ ...baseEnv, ...extra } as NodeJS.ProcessEnv) });
 
 describe('AI photo of the 3D view', () => {
+  it('asks to keep the pump screen when the cooler has one, and no text otherwise', () => {
+    const lcd = renderPrompt(`${DESC} Parts: NZXT Kraken Elite 360 liquid cooler, its pump facing the glass has a 2.72 inch (69 mm) round LCD screen showing a CPU temperature readout.`);
+    expect(lcd).toContain('Keep the AIO pump screen exactly as the model shows it');
+    expect(lcd).not.toContain('No text, no labels');
+    expect(renderPrompt(DESC)).toContain('No text, no labels');
+  });
+
   it('says it is not set up when there is no key', async () => {
     const app = await appWith({ CF_ACCOUNT_ID: '', CF_AI_TOKEN: '' });
     const res = await app.inject({ method: 'POST', url: '/api/render', payload: { image: IMG, description: DESC, aspect: 1.2 } });

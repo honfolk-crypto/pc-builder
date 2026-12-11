@@ -13,6 +13,14 @@ const slot = z.object({
 });
 const zoneState = z.object({ size: z.number().int().min(40).max(250), dir: z.enum(['in', 'out']), slots: z.array(slot).max(12), shift: z.number().min(0).max(1).optional() });
 
+/** What the AIO pump screen shows. The picture is a small JPEG the browser has already shrunk (about 20 KB). */
+const lcdSchema = z.object({
+  show: z.enum(['temp', 'image', 'text', 'off']),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  image: z.string().max(120_000).regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/).optional(),
+  text: z.string().max(14).optional(),
+});
+
 export const buildDataSchema = z.object({
   parts: selectionSchema,
   extraStor: extraStorSchema.optional(),
@@ -20,6 +28,7 @@ export const buildDataSchema = z.object({
   radTubes: z.enum(['top', 'bottom', 'front', 'rear']).nullable().optional(),
   gpuMount: z.enum(['flat', 'vertical', 'upright']).nullable().optional(),
   fans: z.record(z.string().max(40), zoneState).refine((f) => Object.keys(f).length <= 12, 'Too many fan zones'),
+  lcd: lcdSchema.optional(),
 });
 
 const slugParam = z.object({ slug: z.string().regex(/^[A-Za-z0-9_-]{6,20}$/) });

@@ -17,7 +17,7 @@ const body = z.object({
     .string()
     .max(900_000)
     .regex(/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/, 'image must be a JPEG or PNG data URL'),
-  description: z.string().min(10).max(1200),
+  description: z.string().min(10).max(1600),
   aspect: z.number().min(0.5).max(2).default(1.18),
 });
 
@@ -33,7 +33,9 @@ export function renderPrompt(description: string): string {
     'Keep every part in the same place and size, keep the same number of fans, and keep the case shape. ' +
     'Realistic tempered glass reflections, brushed metal, soft studio lighting, RGB lighting glow where the model shows it, dark seamless background. ' +
     `The build: ${description} ` +
-    'No text, no labels, no people, no extra parts.'
+    (/LCD screen/.test(description)
+      ? 'Keep the AIO pump screen exactly as the model shows it: the same shape, size and picture, glowing like a real display. No other text or labels, no people, no extra parts.'
+      : 'No text, no labels, no people, no extra parts.')
   );
 }
 
