@@ -23865,5 +23865,134 @@
     "https://www.thermaltake.com.au/view-270-tg-argb-mid-tower-chassis.html"
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-o11-dynamic-mini-v2",
+  "name": "O11 Dynamic Mini V2",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+  "specs": {
+   "D": 424,
+   "W": 273,
+   "H": 392,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 397,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [
+      240
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 354,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": []
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 365,
+     "w": 354,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": []
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None listed",
+   "notes": [
+    "No fans included (the Flow edition adds 2 side and 3 bottom 120 mm reverse-blade fans).",
+    "A 280 mm top radiator needs the motherboard mounted one slot lower.",
+    "Takes back-connect ATX boards as well as standard ones.",
+    "Comes with height-adjustable graphics card support brackets; there is no vertical card mount."
+   ],
+   "src": [
+    "Lian Li O11 Dynamic Mini V2 spec page",
+    "https://lian-li.com/product/o11-dynamic-mini-v2/"
+   ]
+  }
  }
 ]
