@@ -10702,6 +10702,26 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-z790-aorus-pro-x",
+  "name": "Z790 Aorus Pro X",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z790",
+   "m2": 5,
+   "wifi": 1,
+   "sd": 90
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
