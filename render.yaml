@@ -1,0 +1,23 @@
+# Render Blueprint for the private preview site (see docs/PREVIEW_HOSTING.md).
+# Render rebuilds and redeploys automatically every time something is merged into main.
+services:
+  - type: web
+    name: pc-builder-preview
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./deploy/preview.Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      # Asked for when the Blueprint is created; never stored in the repository.
+      - key: SITE_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # Random values Render generates once.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_API_KEY
+        generateValue: true
