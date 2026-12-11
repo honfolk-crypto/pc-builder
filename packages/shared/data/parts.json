@@ -22662,5 +22662,403 @@
     }
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-corsair-2500x",
+  "name": "2500X",
+  "brand": "Corsair",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.corsair.com/eu/ro/explorer/diy-builder/cases/corsair-2500-series-cases-everything-you-need-to-know/",
+  "specs": {
+   "D": 479,
+   "W": 304,
+   "H": 376,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX"
+    ],
+    "len": 225,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 452,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": [
+      240
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 409,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 349,
+     "w": 409,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280,
+      360
+     ]
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None listed",
+   "notes": [
+    "Side intake beside the motherboard: 2 × 120 mm fans or a 240 mm radiator.",
+    "No fans included.",
+    "Corsair sells a vertical GPU mount separately; its limits aren't recorded here yet."
+   ],
+   "src": [
+    "Corsair 2500 Series spec table",
+    "https://www.corsair.com/eu/ro/explorer/diy-builder/cases/corsair-2500-series-cases-everything-you-need-to-know/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-nzxt-h9-elite",
+  "name": "H9 Elite",
+  "brand": "NZXT",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "CM-H91EB-01",
+  "makerUrl": "https://nzxt.com/products/h9-elite",
+  "specs": {
+   "D": 466,
+   "W": 290,
+   "H": 495,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 435,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 439,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 396,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 468,
+     "w": 396,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ]
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None listed",
+   "notes": [
+    "Comes with three 120 mm F120 RGB Duo fans and one 120 mm F120Q rear fan; the starter layout shows a typical arrangement.",
+    "Side intake beside the motherboard: 3 × 120 mm fans or up to a 360 mm radiator."
+   ],
+   "src": [
+    "NZXT spec page",
+    "https://nzxt.com/products/h9-elite"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch510",
+  "name": "CH510",
+  "brand": "DeepCool",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.guru3d.com/articles-pages/deepcool-ch510-chassis-review,1.html",
+  "specs": {
+   "D": 435,
+   "W": 230,
+   "H": 471,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 170,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 408,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 365,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120,
+      140
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 0,
+   "inc": "1×120 mm rear",
+   "notes": [
+    "Power supplies up to 170 mm long only.",
+    "One 120 mm rear fan included."
+   ],
+   "src": [
+    "Guru3D review spec table",
+    "https://www.guru3d.com/articles-pages/deepcool-ch510-chassis-review,1.html"
+   ]
+  }
  }
 ]
