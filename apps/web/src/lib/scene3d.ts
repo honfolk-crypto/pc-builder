@@ -43,6 +43,7 @@ import type { SceneInput } from './renderSvg';
 import { placeGpu, shroudEnd } from './gpuPlace';
 import { paintScreen } from './pumpScreen';
 import { fanGeometry, type FanGeometry } from './fanModel';
+import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
 
 export interface Scene3dOptions {
@@ -489,10 +490,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    */
   /**
    * The maker's model to draw for a case fan position, once it has loaded (the viewer loads it and rebuilds): the one
-   * chosen for that position, else the fans picked under Case Fans when they come in that size.
+   * chosen for that position, else the fans picked under Case Fans, or the same line's 120 or 140 mm fan when the
+   * position is the other size (so 120 mm NF-A12x25 G2 fans also show as NF-A14x25 G2 in 140 mm positions).
    */
   const cadFor = (zs: FanZoneState): THREE.Group | null => {
-    const slug = zs.model === 'none' ? null : (zs.model ?? s.fan?.slug);
+    if (zs.model === 'none') return null;
+    const slug = zs.model ?? cadFanForSize(s.fan?.slug, zs.size);
     return slug && cadSize(slug) === zs.size ? cadModel(slug) : null;
   };
   const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bare?: boolean; cad?: THREE.Group | null } = {}) => {

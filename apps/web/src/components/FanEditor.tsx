@@ -34,9 +34,8 @@ export function FanEditor({ state, onFans, onSelect }: Props) {
     onFans(next);
   };
 
-  // The model these fans show: the one chosen here, else the picked case fans when they come in this size.
-  const picked = state.parts.fan?.slug;
-  const autoSlug = picked && CAD_MODELS[picked]?.size === zs.size ? picked : null;
+  // The model these fans show: the one chosen here, else the picked case fans (or the same line in this size).
+  const autoSlug = cadFanForSize(state.parts.fan?.slug, zs.size);
   const autoName = autoSlug ? CAD_MODELS[autoSlug]!.name : null;
   const modelHere = zs.model === 'none' ? null : (zs.model ?? autoSlug);
   const modelName = modelHere ? CAD_MODELS[modelHere]!.name : '';

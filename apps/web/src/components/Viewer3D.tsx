@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { api, ApiError, type AiStatus } from '../api';
 import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
+import { cadFanForSize } from '../lib/cadList';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
 
 type View = 'three-quarter' | 'glass' | 'front' | 'back' | 'top' | 'other-side';
@@ -179,7 +180,9 @@ export default function Viewer3D({ scene }: Props) {
 
   // Fetch the maker's 3D models the build uses in the background, then rebuild with them.
   const [cadReady, setCadReady] = useState(0);
-  const cadKey = [scene.fan?.slug, ...Object.values(scene.fans ?? {}).map((z) => z.model)]
+  // Each position shows its own choice, else the Case Fans pick or its 120/140 mm partner, so load whichever applies.
+  const cadKey = Object.values(scene.fans ?? {})
+    .map((z) => (z.model === 'none' ? null : (z.model ?? cadFanForSize(scene.fan?.slug, z.size))))
     .filter((x): x is string => !!x && needsCadLoad(x))
     .sort()
     .join(',');
