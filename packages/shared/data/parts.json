@@ -146,6 +146,13 @@
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/lancool-216/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Lian Li PCIe 4.0 x16 riser cable (PW-PCI-420); the slot panel rotates, so no bracket is needed"
+    }
    ]
   }
  },
@@ -835,11 +842,19 @@
    "notes": [
     "Top and bottom radiators: up to 87.5 mm total thickness.",
     "Side radiator thickness depends on fan size (63 to 83 mm inside the chamber).",
-    "The side mount position is drawn approximately."
+    "The side mount position is drawn approximately.",
+    "Vertical GPU: the optional O11D EVO Vertical GPU Kit fits a lower or upper position (50 mm or 90.5 mm of room below the card)."
    ],
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/o11-dynamic-evo/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Lian Li O11D EVO Vertical GPU Kit"
+    }
    ]
   }
  },
@@ -979,12 +994,20 @@
    "inc": "1× 120 mm rear + 2× 120 mm bottom (per TechPowerUp)",
    "notes": [
     "The front is panoramic glass, so there is no front fan or radiator mount.",
-    "The side mount position is drawn approximately."
+    "The side mount position is drawn approximately.",
+    "The GPU mounts vertically only, on the included PCIe 4.0 riser (3 vertical slots)."
    ],
    "src": [
     "TechPowerUp review (spec table)",
     "https://techpowerup.com/review/hyte-y60"
-   ]
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 1
+    }
+   ],
+   "noFlat": 1
   }
  },
  {
@@ -1125,6 +1148,14 @@
    "src": [
     "Cooler Master product sheet",
     "https://www.igorslab.de/wp-content/uploads/2022/02/Product-Sheet-MasterBox-NR200P-Color-Variants.pdf"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "PCIe 4.0 riser cable for the NR200P's vertical bracket",
+     "cc": 76
+    }
    ]
   }
  },
@@ -1802,6 +1833,13 @@
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/lancool-iii/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Lian Li O11D EVO Vertical GPU Kit (O11DE-1X / O11DE-1W)"
+    }
    ]
   }
  },
@@ -2548,6 +2586,13 @@
    "src": [
     "NZXT support article",
     "https://support.nzxt.com/hc/en-us/articles/37159688790171"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer"
+    }
    ]
   }
  },
@@ -2839,7 +2884,15 @@
    "src": [
     "Hyte store page",
     "https://hyte.com/store/y70/cs-hyte-y70-tm"
-   ]
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 1,
+     "th": 105
+    }
+   ],
+   "noFlat": 1
   }
  },
  {
@@ -21813,6 +21866,131 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 0
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-sup-01",
+  "name": "SUP 01",
+  "brand": "Lian Li",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SUP01X",
+  "makerUrl": "https://lian-li.com/product/sup-01/",
+  "specs": {
+   "D": 403,
+   "W": 212,
+   "H": 524,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "gm": [
+    {
+     "kind": "upright",
+     "len": 400,
+     "th": 81,
+     "riser": 1,
+     "x": 300,
+     "y": 510
+    }
+   ],
+   "noFlat": 1,
+   "cc": 88,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom, under the shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 40,
+    "y": 40
+   },
+   "zones": [
+    {
+     "id": "side2",
+     "label": "Side 2 (behind the tray)",
+     "ax": "fv",
+     "x": 40,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "out",
+     "rad": [
+      280,
+      360
+     ],
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "back": 1
+    },
+    {
+     "id": "side1",
+     "label": "Side 1 (behind the tray)",
+     "ax": "fv",
+     "x": 170,
+     "y": 60,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 3
+     },
+     "back": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear (outside bracket)",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "rad": [],
+     "opts": {
+      "120": 1
+     }
+    }
+   ],
+   "stock": [
+    [
+     "side1",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3 × 120 mm PWM fans",
+   "notes": [
+    "The graphics card stands upright at the front on the included 510 mm PCIe 4.0 riser and draws air through the front mesh. It can't plug straight into the board.",
+    "Air coolers up to 88 mm only, so most builds use a liquid cooler with its radiator on the side behind the motherboard tray.",
+    "Supports ATX back-connect boards.",
+    "The side fan and radiator positions are behind the motherboard tray, and are drawn faintly and approximately.",
+    "Lian Li's feature text says 380 mm for the GPU in one place; the spec table says 400 mm."
+   ],
+   "src": [
+    "Lian Li spec page",
+    "https://lian-li.com/product/sup-01/"
+   ]
   }
  }
 ]

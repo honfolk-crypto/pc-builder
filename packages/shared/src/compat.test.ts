@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { allDrives, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
+import { allDrives, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -193,5 +193,46 @@ describe('case fans', () => {
   });
   it('ignores fans until a case is chosen', () => {
     expect(checkCompat({ fan: f140 })).toEqual([]);
+  });
+});
+
+describe('graphics card mounts', () => {
+  const y70 = by('case-hyte-y70');
+  const sup = by('case-lian-li-sup-01');
+  const l9 = by('cool-noctua-nh-l9a-am5');
+  it('lists the standard slot first, then any riser mounts', () => {
+    expect(gpuMounts(north)).toEqual(['flat']);
+    expect(gpuMounts(lancool)).toEqual(['flat', 'vertical']);
+    expect(gpuMounts(o11)).toEqual(['flat', 'vertical']);
+    expect(gpuMounts(y70)).toEqual(['vertical']);
+    expect(gpuMounts(sup)).toEqual(['upright']);
+  });
+  it('falls back to the case usual mount when the chosen one is missing', () => {
+    expect(effectiveGpuMount(o11, 'vertical')).toBe('vertical');
+    expect(effectiveGpuMount(o11, 'upright')).toBe('flat');
+    expect(effectiveGpuMount(north, 'vertical')).toBe('flat');
+    expect(effectiveGpuMount(y70, null)).toBe('vertical');
+  });
+  it('says when a riser kit must be bought separately, or comes with the case', () => {
+    expect(buildNotes({ case: o11, gpu: gpu320, gpuMount: 'vertical' }).join(' ')).toMatch(/sold separately \(Lian Li O11D EVO Vertical GPU Kit\)/);
+    expect(buildNotes({ case: o11, gpu: gpu320 }).join(' ')).not.toMatch(/riser/);
+    expect(buildNotes({ case: sup, gpu: gpu320 }).join(' ')).toMatch(/comes with the riser/);
+  });
+  it('uses the upright mount limits and the lower cooler limit', () => {
+    expect(gpuLimit(sup)).toBe(400);
+    expect(checkCompat({ case: sup, gpu: gpu320 })).toEqual([]);
+    expect(checkCompat({ case: sup, cool: air168 }).map((p) => p.message)).toEqual(['Cooler is 168 mm tall, this case allows 88 mm']);
+    expect(checkCompat({ case: sup, cool: l9 })).toEqual([]);
+  });
+  it('lowers the cooler limit when a card is mounted vertically in a small case', () => {
+    const cool = by('cool-thermalright-phantom-spirit-120-se');
+    expect(checkCompat({ case: nr200p, cool: { ...cool, specs: { ...cool.specs, h: 100 } }, gpu: gpu320 })).toEqual([]);
+    expect(checkCompat({ case: nr200p, cool: { ...cool, specs: { ...cool.specs, h: 100 } }, gpu: gpu320, gpuMount: 'vertical' }).map((p) => p.message)).toContainEqual(
+      'Cooler is 100 mm tall, this case allows 76 mm with the card mounted vertically',
+    );
+  });
+  it('flags a card thicker than the mount allows, when the thickness is known', () => {
+    const fat = { ...gpu320, specs: { ...gpu320.specs, th: 110 } };
+    expect(checkCompat({ case: y70, gpu: fat }).map((p) => p.message)).toEqual(['GPU is 110 mm thick, this case allows 105 mm when mounted vertically']);
   });
 });

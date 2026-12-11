@@ -1,5 +1,7 @@
+import { placeGpu, shroudEnd } from './gpuPlace';
 import {
   BOARD_SIZE,
+  effectiveGpuMount,
   SLOT1_MM,
   SLOT_PITCH_MM,
   FAN_COLORS,
@@ -11,6 +13,7 @@ import {
   type CoolSpecs,
   type FanSlot,
   type FanState,
+  type GpuMountKind,
   type GpuSpecs,
   type MoboSpecs,
   type Part,
@@ -32,6 +35,8 @@ export interface SceneInput {
   psu: Part<PsuSpecs> | null;
   radPos: string | null;
   radTubes?: TubeEnd | null;
+  /** Requested graphics card mount; the case's usual one when absent. */
+  gpuMount?: GpuMountKind | null;
   fans: FanState;
   selected: string | null;
   spin: boolean;
@@ -140,16 +145,20 @@ export function renderScene(s: SceneInput): string {
   const tx = Math.round((580 - D * k) / 2);
   const ty = Math.round((580 - (H + 44) * k) / 2 + 4 * k);
   const rp = s.radPos;
-  const lim = gpuLimit(cp, L, rp);
+  const mount = effectiveGpuMount(cp, s.gpuMount);
+  const lim = gpuLimit(cp, L, rp, mount);
   const itx = C.lay === 'itx';
   let h = `<g transform="translate(${tx},${ty})${k < 1 ? ` scale(${k.toFixed(4)})` : ''}" font-family="system-ui,sans-serif">`;
   h += `<rect x="-4" y="-4" width="${D + 8}" height="${H + 8}" rx="16" fill="var(--shell)"/><rect x="4" y="4" width="${D - 8}" height="${H - 8}" rx="10" fill="var(--glass)"/>`;
+  // Fans behind the motherboard tray are drawn faintly underneath everything else; see the fan loop below.
+  const backAt = h.length;
+  let back = '';
 
   // PSU bay and PSU
   const bl = C.psu.len;
   const bx = itx ? D - 9 - bl : 9;
   const pH = W && W.specs.ff === 'ATX' ? 86 : 64;
-  if (C.lay === 'std') h += `<rect x="4" y="${H - 96}" width="${D - 60}" height="92" fill="var(--shroud)" stroke="#0007"/>`;
+  if (C.lay === 'std') h += `<rect x="4" y="${H - 96}" width="${shroudEnd(C) - 4}" height="92" fill="var(--shroud)" stroke="#0007"/>`;
   h += `<rect x="${bx}" y="${H - 95}" width="${bl}" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
   if (W) {
     const px = itx ? D - 9 - W.specs.len : 9;
@@ -162,6 +171,7 @@ export function renderScene(s: SceneInput): string {
   let b: { x: number; y: number; w: number; h: number } | null = null;
   let sx = 0;
   let sy = 0;
+  let slot: { x: number; y: number } | null = null;
   if (M) {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
     b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? 40 : 0), w: bw, h: bh };
@@ -182,8 +192,11 @@ export function renderScene(s: SceneInput): string {
       const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
       gy = Math.round(slotY - 6);
       h += `<rect x="${b.x + 50}" y="${slotY - 3}" width="${Math.min(90, b.w * 0.37)}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
+      slot = { x: b.x + 50 + Math.min(90, b.w * 0.37) / 2, y: slotY };
     }
   }
+
+  const gt = G && G.specs.l >= 300 ? 60 : 50;
 
   // Radiator
   let rr: { x: number; y: number; w: number; h: number } | null = null;
@@ -192,6 +205,8 @@ export function renderScene(s: SceneInput): string {
     rz = C.zones.find((q) => q.id === rp) ?? null;
     if (rz) {
       rr = radiatorRect(rz, L.specs.r, s.fans[rp]!.size, s.fans[rp]!.slots.length, s.fans[rp]!.shift);
+      const before = h;
+      if (rz.back) h = `<g opacity=".4">`;
       h += `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${rr.h}" rx="4" fill="#262b38" stroke="#0009"/>`;
       const long = rr.w > rr.h;
       for (let k = 1; k < 6; k++) {
@@ -204,6 +219,10 @@ export function renderScene(s: SceneInput): string {
       h += long
         ? `<rect x="${rr.x}" y="${rr.y}" width="${tk}" height="${rr.h}" rx="3" fill="#1b1f29" stroke="#0009"/><rect x="${rr.x + rr.w - tk}" y="${rr.y}" width="${tk}" height="${rr.h}" rx="3" fill="#1b1f29" stroke="#0009"/>`
         : `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${tk}" rx="3" fill="#1b1f29" stroke="#0009"/><rect x="${rr.x}" y="${rr.y + rr.h - tk}" width="${rr.w}" height="${tk}" rx="3" fill="#1b1f29" stroke="#0009"/>`;
+      if (rz.back) {
+        back += h + `</g>`;
+        h = before;
+      }
     }
   }
 
@@ -225,22 +244,64 @@ export function renderScene(s: SceneInput): string {
     }
   }
 
-  // GPU, seen edge-on as it sits in the case: a long, flat shroud with a backplate on top and fins below.
-  // Makers don't all publish thickness, so it is drawn at a typical size: about 2.5 slots, or 3 slots for long cards.
-  const gt = G && G.specs.l >= 300 ? 60 : 50;
+  // GPU. Makers don't all publish thickness, so cards without one are drawn at a typical size: about 2.5 slots, or 3
+  // slots for long cards.
   if (G) {
+    const p = placeGpu(cp, G, L, rp, mount, gy);
     const over = G.specs.l > lim;
-    const L2 = G.specs.l;
-    const op = itx ? 0.55 : 1;
+    const op = itx && mount === 'flat' ? 0.55 : 1;
+    const edge = `stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}"`;
+    // The riser cable from the board's slot to the card, behind it.
+    if (mount !== 'flat' && slot) {
+      const ex = mount === 'vertical' ? p.x + 40 : p.x + p.w / 2;
+      const ey = mount === 'vertical' ? p.y + p.h : p.y + p.h - 10;
+      const d = `M${slot.x},${slot.y} C${slot.x},${slot.y + 70} ${ex},${ey + 40} ${ex},${ey}`;
+      h += `<path d="${d}" fill="none" stroke="#0b0d12" stroke-width="9" opacity=".8"/><path d="${d}" fill="none" stroke="#6b7385" stroke-width="5" stroke-dasharray="2 3" opacity=".9"/>`;
+    }
     h += `<g opacity="${op}">`;
-    h += `<rect x="${gx}" y="${gy}" width="${L2}" height="5" rx="2" fill="#2b303c"/>`;
-    h += `<rect x="${gx}" y="${gy + 5}" width="${L2}" height="${gt - 5}" rx="6" fill="${G.specs.c}" stroke="${over ? '#ef4444' : '#778'}" stroke-width="${over ? 3 : 1.5}" ${itx ? 'stroke-dasharray="6 4"' : ''}/>`;
-    for (let x = gx + 14; x < gx + L2 - 10; x += 9) h += `<line x1="${x}" y1="${gy + gt - 16}" x2="${x}" y2="${gy + gt - 4}" stroke="#0007"/>`;
-    h += `<rect class="rgbr" x="${gx + L2 * 0.55}" y="${gy + 12}" width="${L2 * 0.38}" height="4" rx="2" fill="#ff2d95"/>`;
+    if (mount === 'flat') {
+      // Seen edge-on as it sits in the case: a long, flat shroud with a backplate on top and fins below.
+      h += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="5" rx="2" fill="#2b303c"/>`;
+      h += `<rect x="${p.x}" y="${p.y + 5}" width="${p.w}" height="${p.h - 5}" rx="6" fill="${G.specs.c}" ${edge} ${itx ? 'stroke-dasharray="6 4"' : ''}/>`;
+      for (let x = p.x + 14; x < p.x + p.w - 10; x += 9) h += `<line x1="${x}" y1="${p.y + p.h - 16}" x2="${x}" y2="${p.y + p.h - 4}" stroke="#0007"/>`;
+      h += `<rect class="rgbr" x="${p.x + p.w * 0.55}" y="${p.y + 12}" width="${p.w * 0.38}" height="4" rx="2" fill="#ff2d95"/>`;
+    } else if (mount === 'vertical') {
+      // Turned to face the glass: the whole fan side shows.
+      h += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8" fill="${G.specs.c}" ${edge}/>`;
+      const n = p.w >= 260 ? 3 : 2;
+      const r = Math.min(p.h / 2 - 10, (p.w - 24) / n / 2 - 4);
+      for (let i = 0; i < n; i++) {
+        const cx = p.x + 12 + (p.w - 24) * ((i + 0.5) / n);
+        const cy = p.y + p.h / 2 + 4;
+        h += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#14161c" stroke="#0009"/><circle cx="${cx}" cy="${cy}" r="${r * 0.28}" fill="#2b303c"/>`;
+        for (let k = 0; k < 7; k++) h += `<line x1="${cx}" y1="${cy}" x2="${cx + r * 0.9 * Math.cos((k * 2 * Math.PI) / 7)}" y2="${cy + r * 0.9 * Math.sin((k * 2 * Math.PI) / 7)}" stroke="#3a4050" stroke-width="3"/>`;
+      }
+      h += `<rect class="rgbr" x="${p.x + 10}" y="${p.y + 6}" width="${p.w * 0.5}" height="4" rx="2" fill="#ff2d95"/>`;
+      // Rotated slot covers at the rear.
+      h += `<rect x="${p.x - 6}" y="${p.y + 4}" width="6" height="${p.h - 8}" rx="1" fill="#9aa0aa"/>`;
+    } else {
+      // Standing on its end: the top edge of the card shows, fans facing the front.
+      h += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="6" fill="${G.specs.c}" ${edge}/>`;
+      h += `<rect x="${p.x}" y="${p.y}" width="5" height="${p.h}" rx="2" fill="#2b303c"/>`;
+      for (let y = p.y + 14; y < p.y + p.h - 10; y += 9) h += `<line x1="${p.x + p.w - 16}" y1="${y}" x2="${p.x + p.w - 4}" y2="${y}" stroke="#0007"/>`;
+      h += `<rect class="rgbr" x="${p.x + 12}" y="${p.y + p.h * 0.1}" width="4" height="${p.h * 0.38}" rx="2" fill="#ff2d95"/>`;
+    }
     h += `</g>`;
-    h += `<text x="${gx + 8}" y="${gy + 22}" fill="#aab" font-size="11">GPU ${L2} mm${itx ? ' (separate compartment)' : ''}</text>`;
+    const label = `GPU ${G.specs.l} mm${mount === 'vertical' ? ' (vertical)' : mount === 'upright' ? '' : itx ? ' (separate compartment)' : ''}`;
+    h += mount === 'upright'
+      ? `<text x="${p.x + p.w / 2 + 4}" y="${p.y + p.h / 2}" fill="#dde" font-size="11" text-anchor="middle" transform="rotate(-90 ${p.x + p.w / 2 + 4} ${p.y + p.h / 2})">${label}</text>`
+      : `<text x="${p.x + 8}" y="${p.y + (mount === 'vertical' ? -6 : 22)}" fill="#aab" font-size="11">${label}</text>`;
   }
-  h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${gx + lim}" y1="${gy - 12}" x2="${gx + lim}" y2="${gy + gt + 12}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${gx + lim - 4}" y="${gy - 16}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
+  if (mount === 'upright') {
+    const p = placeGpu(cp, { slug: '', category: 'gpu', name: '', brand: '', type: null, samplePriceCents: null, specs: { l: lim, tdp: 0, c: '' } }, L, rp, mount, gy);
+    const ly = p.y;
+    h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${p.x - 12}" y1="${ly}" x2="${p.x + p.w + 12}" y2="${ly}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${p.x + p.w + 12}" y="${ly - 6}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
+  } else {
+    const ty = mount === 'vertical' && G ? placeGpu(cp, G, L, rp, mount, gy) : null;
+    const y0 = ty ? ty.y : gy;
+    const y1 = ty ? ty.y + ty.h : gy + gt;
+    h += `<g stroke="#f59e0b" fill="#f59e0b"><line x1="${gx + lim}" y1="${y0 - 12}" x2="${gx + lim}" y2="${y1 + 12}" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${gx + lim - 4}" y="${y0 - 16}" text-anchor="end" font-size="11" stroke="none">GPU limit ${lim} mm</text></g>`;
+  }
 
   // AIO pump block and hoses
   if (b && L && L.type === 'AIO') {
@@ -252,15 +313,21 @@ export function renderScene(s: SceneInput): string {
   for (const z of C.zones) {
     const zs = s.fans[z.id];
     if (!zs) continue;
+    const front = h;
+    if (z.back) h = '';
     zs.slots.forEach((f, i) => {
       const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
       const id = `${z.id}:${i}`;
       const face = z.ax[0] === 'f';
-      h += `<g class="slot" data-id="${id}" role="button" aria-label="${esc(z.label)} fan ${i + 1}, ${f.on ? 'installed' : 'empty'}">`;
+      h += `<g class="slot" data-id="${id}" role="button" aria-label="${esc(z.label)} fan ${i + 1}, ${f.on ? 'installed' : 'empty'}"${z.back ? ' opacity=".4"' : ''}>`;
       h += f.on ? (face ? faceFan(g, f, s.spin) : edgeFan(z, zs.dir, g, f)) : `<rect class="ring" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="${face ? 10 : 3}"/>`;
       if (s.selected === id) h += `<rect x="${g.x - 3}" y="${g.y - 3}" width="${g.w + 6}" height="${g.h + 6}" rx="${face ? 12 : 5}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
       h += `<rect class="hit" x="${g.x - 4}" y="${g.y - 4}" width="${g.w + 8}" height="${g.h + 8}"/></g>`;
     });
+    if (z.back) {
+      back += h;
+      h = front;
+    }
   }
   if (rz && rr && L?.specs.r) {
     const face = rz.ax[0] === 'f';
@@ -270,5 +337,5 @@ export function renderScene(s: SceneInput): string {
   h += `<text x="${bx + 6}" y="${H - 100}" fill="#8a93a6" font-size="11">PSU bay · max ${bl} mm</text>`;
   h += `<text x="0" y="${H + 30}" fill="var(--muted)" font-size="12">◀ REAR</text><text x="${D}" y="${H + 30}" text-anchor="end" fill="var(--muted)" font-size="12">FRONT ▶</text><line x1="${D / 2 - 50}" y1="${H + 24}" x2="${D / 2 + 50}" y2="${H + 24}" stroke="var(--muted)" stroke-width="2"/><text x="${D / 2}" y="${H + 38}" text-anchor="middle" fill="var(--muted)" font-size="11">100 mm</text>`;
   h += `</g>`;
-  return h;
+  return h.slice(0, backAt) + back + h.slice(backAt);
 }

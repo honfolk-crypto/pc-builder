@@ -14,7 +14,6 @@ import {
   SLOT1_MM,
   SLOT_PITCH_MM,
   effectiveTubeEnd,
-  gpuLimit,
   radiatorRect,
   slotRect,
   type FanSlot,
@@ -23,6 +22,7 @@ import {
   type Zone,
 } from '@pcbuilder/shared';
 import type { SceneInput } from './renderSvg';
+import { placeGpu, shroudEnd } from './gpuPlace';
 
 export type CaseFinish = 'black' | 'white';
 
@@ -188,7 +188,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // ----- PSU shroud and power supply -----
   const W_ = s.psu;
   const bl = C.psu.len;
-  if (C.lay === 'std') box(R, D - 60, H - 96, H - t, trayZ, W - t - 2, shell);
+  if (C.lay === 'std') box(R, shroudEnd(C), H - 96, H - t, trayZ, W - t - 2, shell);
   if (W_) {
     const atx = W_.specs.ff === 'ATX';
     const len = W_.specs.len;
@@ -214,6 +214,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   let gy = C.bd.y + (itx ? 100 : 92);
   const gx = C.bd.x - 4;
   let b: SlotRect | null = null;
+  let slotAt: THREE.Vector3 | null = null;
   if (M) {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
     b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? 40 : 0), w: bw, h: bh };
@@ -254,6 +255,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
       gy = Math.round(slotY - 6);
       box(b.x + 50, b.x + 50 + Math.min(90, b.w * 0.37), slotY - 3, slotY + 3, boardZ, boardZ + 10, mat({ color: '#0b0d12' }));
+      slotAt = P(b.x + 50 + Math.min(90, b.w * 0.37) / 2, slotY, boardZ + 10);
     }
   }
   if (s.stor && !s.stor.specs.m) {
@@ -349,6 +351,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 
   const fanZ = (z: Zone, size: number) => {
     // Fans on the edges sit across the main chamber; side-panel fans sit just inside the glass.
+    if (z.back) return Math.max(t + 14, trayZ - 16);
     if (z.ax === 'fh' || z.ax === 'fv') return W - t - 16;
     return Math.min(W - t - size / 2 - 2, Math.max(trayZ + size / 2 + 2, midZ));
   };
@@ -364,7 +367,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const cz = fanZ(z, zs.size);
       const axis = z.ax === 'v' ? 'x' : z.ax === 'h' ? 'y' : 'z';
       const inward = new THREE.Vector3(z.inw[0], -z.inw[1], z.ax[0] === 'f' ? -1 : 0);
-      if (z.ax[0] === 'f') inward.set(0, 0, -1);
+      if (z.ax[0] === 'f') inward.set(0, 0, z.back ? 1 : -1);
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
       addFan(zs.size, f, cx, cy, cz, axis, (axis === 'x' ? flow.x : axis === 'y' ? flow.y : flow.z) >= 0 ? 1 : -1);
@@ -389,7 +392,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       rr = radiatorRect(rz, L.specs.r, fz.size, fz.slots.length, fz.shift);
       const face = rz.ax[0] === 'f';
       const cz = fanZ(rz, fz.size);
-      rad = face ? { z0: cz - 12.5 - 28, z1: cz - 12.5 - 1 } : { z0: cz - fz.size / 2 - 2, z1: cz + fz.size / 2 + 2 };
+      rad = face && rz.back ? { z0: cz + 12.5 + 1, z1: cz + 12.5 + 28 } : face ? { z0: cz - 12.5 - 28, z1: cz - 12.5 - 1 } : { z0: cz - fz.size / 2 - 2, z1: cz + fz.size / 2 + 2 };
       const ftx = fins().clone();
       textures.add(ftx);
       const long = face ? rr.w > rr.h : rr.w > rr.h;
@@ -443,34 +446,88 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // ----- graphics card -----
   const G = s.gpu;
   if (G) {
-    const lim = gpuLimit(cp, L, rp);
-    const over = G.specs.l > lim;
+    const p = placeGpu(cp, G, L, rp, s.gpuMount, gy);
+    const over = G.specs.l > p.lim;
     const len = G.specs.l;
-    const th = len >= 300 ? 60 : 50;
-    const ht = Math.min(135, W - boardZ - 12);
+    const th = p.th;
     const shroudM = mat({ color: G.specs.c, metalness: 0.45, roughness: 0.45, emissive: over ? '#ff0000' : '#000', emissiveIntensity: over ? 0.35 : 0 });
     const back = mat({ color: '#22252d', metalness: 0.8, roughness: 0.3 });
-    const z0 = boardZ + 2;
-    // Backplate on top, shroud below, fans on the underside.
-    box(gx, gx + len, gy, gy + 5, z0, z0 + ht, back);
-    box(gx, gx + len, gy + 5, gy + th - 22, z0, z0 + ht, shroudM);
-    // Heatsink fins between the shroud and the fans, and the shroud's edges around the fans.
-    const ftx = fins().clone();
-    textures.add(ftx);
-    ftx.repeat.set(len / 6, 1);
-    box(gx + 6, gx + len - 6, gy + th - 22, gy + th - 10, z0 + 10, z0 + ht - 10, mat({ map: ftx, metalness: 0.6, roughness: 0.5 }));
-    box(gx, gx + len, gy + th - 22, gy + th, z0, z0 + 8, shroudM);
-    box(gx, gx + len, gy + th - 22, gy + th, z0 + ht - 8, z0 + ht, shroudM);
-    // PCIe bracket at the rear.
-    box(1, 4, gy - 4, gy + th + 2, z0 + 8, z0 + ht - 10, mat({ color: '#9aa0aa', metalness: 0.9, roughness: 0.3 }));
-    // Light bar on the glass-facing edge.
-    box(gx + len * 0.55, gx + len * 0.93, gy + 12, gy + 17, z0 + ht, z0 + ht + 1.5, glow('#ff2d95', 'rainbow'));
+    const bracketM = mat({ color: '#9aa0aa', metalness: 0.9, roughness: 0.3 });
+    const finTx = (n: number) => {
+      const ftx = fins().clone();
+      textures.add(ftx);
+      ftx.repeat.set(n / 6, 1);
+      return mat({ map: ftx, metalness: 0.6, roughness: 0.5 });
+    };
     const n = len >= 260 ? 3 : 2;
-    const fs = Math.min(92, (len - 20) / n - 6);
-    for (let i = 0; i < n; i++) {
-      const cx = gx + 12 + (len - 24) * ((i + 0.5) / n);
-      addFan(Math.round(fs), { on: true, color: 'Black', rgb: 'none', glow: '#000' }, cx, gy + th - 12.5, z0 + ht / 2, 'y', -1, '#1d2027');
+    const fs = Math.round(Math.min(92, (len - 20) / n - 6));
+    const black = { on: true, color: 'Black', rgb: 'none', glow: '#000' } as const;
+    if (p.mount === 'flat') {
+      const ht = Math.min(p.cardH, W - boardZ - 12);
+      const z0 = boardZ + 2;
+      const gy0 = p.y;
+      // Backplate on top, shroud below, fans on the underside.
+      box(gx, gx + len, gy0, gy0 + 5, z0, z0 + ht, back);
+      box(gx, gx + len, gy0 + 5, gy0 + th - 22, z0, z0 + ht, shroudM);
+      // Heatsink fins between the shroud and the fans, and the shroud's edges around the fans.
+      box(gx + 6, gx + len - 6, gy0 + th - 22, gy0 + th - 10, z0 + 10, z0 + ht - 10, finTx(len));
+      box(gx, gx + len, gy0 + th - 22, gy0 + th, z0, z0 + 8, shroudM);
+      box(gx, gx + len, gy0 + th - 22, gy0 + th, z0 + ht - 8, z0 + ht, shroudM);
+      // PCIe bracket at the rear.
+      box(1, 4, gy0 - 4, gy0 + th + 2, z0 + 8, z0 + ht - 10, bracketM);
+      // Light bar on the glass-facing edge.
+      box(gx + len * 0.55, gx + len * 0.93, gy0 + 12, gy0 + 17, z0 + ht, z0 + ht + 1.5, glow('#ff2d95', 'rainbow'));
+      for (let i = 0; i < n; i++) {
+        const cx = gx + 12 + (len - 24) * ((i + 0.5) / n);
+        addFan(fs, black, cx, gy0 + th - 12.5, z0 + ht / 2, 'y', -1, '#1d2027');
+      }
+    } else if (p.mount === 'vertical') {
+      // Fans face the glass, about 20 mm behind it; the backplate faces the board.
+      const zf = W - t - 20;
+      const zb = Math.max(boardZ + 12, zf - th);
+      box(p.x, p.x + len, p.y, p.y + p.h, zb, zb + 5, back);
+      box(p.x + 6, p.x + len - 6, p.y + 6, p.y + p.h - 6, zb + 5, zf - 22, finTx(len));
+      box(p.x, p.x + len, p.y, p.y + 8, zb + 5, zf, shroudM);
+      box(p.x, p.x + len, p.y + p.h - 8, p.y + p.h, zb + 5, zf, shroudM);
+      box(p.x, p.x + len, p.y, p.y + p.h, zf - 22, zf - 18, shroudM);
+      box(1, 4, p.y + 4, p.y + p.h - 4, zb - 2, zf + 2, bracketM);
+      box(p.x + 10, p.x + len * 0.5, p.y + 1, p.y + 5, zf - 1, zf + 0.5, glow('#ff2d95', 'rainbow'));
+      for (let i = 0; i < n; i++) {
+        const cx = p.x + 12 + (len - 24) * ((i + 0.5) / n);
+        addFan(Math.round(Math.min(fs, p.h - 20)), black, cx, p.y + p.h / 2, zf - 10, 'z', -1, '#1d2027');
+      }
+      if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
+    } else {
+      // Standing on its end with fans facing the front panel, centred across the case.
+      const ht = Math.min(p.cardH, W - 20);
+      const z0 = Math.max(t + 4, (W - ht) / 2);
+      box(p.x, p.x + 5, p.y, p.y + p.h, z0, z0 + ht, back);
+      box(p.x + 5, p.x + th - 22, p.y, p.y + p.h, z0, z0 + ht, shroudM);
+      const ftx = fins().clone();
+      textures.add(ftx);
+      ftx.repeat.set(1, len / 6);
+      ftx.rotation = Math.PI / 2;
+      box(p.x + th - 22, p.x + th - 10, p.y + 6, p.y + p.h - 6, z0 + 10, z0 + ht - 10, mat({ map: ftx, metalness: 0.6, roughness: 0.5 }));
+      box(p.x + th - 22, p.x + th, p.y, p.y + p.h, z0, z0 + 8, shroudM);
+      box(p.x + th - 22, p.x + th, p.y, p.y + p.h, z0 + ht - 8, z0 + ht, shroudM);
+      box(p.x - 2, p.x + th + 2, p.y + p.h, p.y + p.h + 3, z0 + 8, z0 + ht - 10, bracketM);
+      box(p.x + 8, p.x + 12, p.y + p.h * 0.1, p.y + p.h * 0.5, z0 + ht, z0 + ht + 1.5, glow('#ff2d95', 'rainbow'));
+      for (let i = 0; i < n; i++) {
+        const cy = p.y + 12 + (len - 24) * ((i + 0.5) / n);
+        addFan(fs, black, p.x + th - 12.5, cy, z0 + ht / 2, 'x', 1, '#1d2027');
+      }
+      if (slotAt) riser(slotAt, P(p.x + th / 2, p.y + p.h - 10, z0 + ht / 2));
     }
+  }
+
+  /** A flat riser ribbon from the board's slot to a card on a riser mount. */
+  function riser(from: THREE.Vector3, to: THREE.Vector3) {
+    const curve = new THREE.CubicBezierCurve3(from, from.clone().add(new THREE.Vector3(0, -70, 20)), to.clone().add(new THREE.Vector3(0, -50, 0)), to);
+    const tg = new THREE.TubeGeometry(curve, 40, 4, 6, false);
+    geos.add(tg);
+    const m = new THREE.Mesh(tg, mat({ color: '#2a2d35', roughness: 0.7 }));
+    m.scale.set(1, 1, 1);
+    group.add(m);
   }
 
   // ----- AIO pump and tubes -----
@@ -511,8 +568,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Side-panel radiator: tubes leave the inner face, towards the board.
       px = z.ax === 'fv' ? r.x + r.w / 2 : end === 'front' ? r.x + r.w - 7 : r.x + 7;
       py = z.ax === 'fv' ? (end === 'top' ? r.y + 7 : r.y + r.h - 7) : r.y + r.h / 2;
-      pz = rd.z0;
-      d = new THREE.Vector3(0, 0, -1);
+      pz = z.back ? rd.z1 : rd.z0;
+      d = new THREE.Vector3(0, 0, z.back ? 1 : -1);
     }
     const a0 = P(px, py, pz);
     const arm = Math.max(30, Math.min(90, a0.distanceTo(pumpAt) * 0.35));

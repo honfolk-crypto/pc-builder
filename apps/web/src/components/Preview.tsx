@@ -30,11 +30,12 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
         psu: typed<PsuSpecs>(p.psu),
         radPos: state.radPos,
         radTubes: state.radTubes,
+        gpuMount: state.gpuMount,
         fans: state.fans,
         selected: state.sel,
         spin: state.spin,
       }),
-    [c, p, state.radPos, state.radTubes, state.fans, state.sel, state.spin],
+    [c, p, state.radPos, state.radTubes, state.gpuMount, state.fans, state.sel, state.spin],
   );
   const svg = useMemo(() => renderScene(scene), [scene]);
   const [mode, setMode] = useState<'3d' | 'flat'>('3d');

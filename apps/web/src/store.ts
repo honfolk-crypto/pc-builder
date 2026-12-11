@@ -12,6 +12,7 @@ import {
   type Category,
   type FanPreset,
   type FanState,
+  type GpuMountKind,
   type PartDto,
   type TubeEnd,
   type Part,
@@ -27,12 +28,14 @@ export interface BuilderState {
   radPos: string | null;
   /** Requested radiator tube end; null means the recommended one for the position. */
   radTubes: TubeEnd | null;
+  /** Requested graphics card mount; null means the case's usual one. */
+  gpuMount: GpuMountKind | null;
   fans: FanState;
   sel: string | null;
   spin: boolean;
 }
 
-export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, radTubes: null, fans: {}, sel: null, spin: true };
+export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, radTubes: null, gpuMount: null, fans: {}, sel: null, spin: true };
 
 export type Action =
   | { type: 'setPart'; cat: Category; part: PartDto | null }
@@ -40,15 +43,16 @@ export type Action =
   | { type: 'removeDrive'; index: number }
   | { type: 'setRadPos'; id: string }
   | { type: 'setRadTubes'; end: TubeEnd }
+  | { type: 'setGpuMount'; mount: GpuMountKind }
   | { type: 'setFans'; fans: FanState }
   | { type: 'select'; id: string }
   | { type: 'preset'; preset: FanPreset }
   | { type: 'spin' }
-  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; radTubes?: TubeEnd | null; fans?: BuildData['fans'] }
+  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; radTubes?: TubeEnd | null; gpuMount?: GpuMountKind | null; fans?: BuildData['fans'] }
   | { type: 'clear' };
 
-export const toResolved = (parts: Parts, radPos: string | null, extra: PartDto[] = []): ResolvedBuild =>
-  ({ ...(parts as Record<string, Part | null>), extraStor: extra, radPos }) as unknown as ResolvedBuild;
+export const toResolved = (parts: Parts, radPos: string | null, extra: PartDto[] = [], gpuMount: GpuMountKind | null = null): ResolvedBuild =>
+  ({ ...(parts as Record<string, Part | null>), extraStor: extra, radPos, gpuMount }) as unknown as ResolvedBuild;
 /** View a stored part as one with typed specs. */
 export const typed = <S>(p: PartDto | null | undefined) => (p ?? null) as unknown as Part<S> | null;
 export const caseOf = (s: Pick<BuilderState, 'parts'>) => typed<CaseSpecs>(s.parts.case);
@@ -90,6 +94,8 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
       return normalize({ ...s, radPos: a.id, radTubes: null });
     case 'setRadTubes':
       return { ...s, radTubes: a.end };
+    case 'setGpuMount':
+      return { ...s, gpuMount: a.mount };
     case 'setFans':
       return { ...s, fans: a.fans };
     case 'select':
@@ -113,7 +119,7 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
           fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()), ...(saved.shift !== undefined ? { shift: saved.shift } : {}) } };
         }
       }
-      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, fans };
+      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, gpuMount: a.gpuMount ?? null, fans };
       // A saved layout already includes radiator fans, so only fix selection and radiator position.
       const rp = effectiveRadPos(toResolved(next.parts, next.radPos));
       const out = fixSelection({ ...next, radPos: rp });
@@ -129,7 +135,7 @@ export function toBuildData(s: BuilderState): BuildData {
   for (const { key } of CATEGORIES) parts[key] = s.parts[key]?.slug ?? null;
   const fans: BuildData['fans'] = {};
   for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })), ...(z.shift !== undefined ? { shift: z.shift } : {}) };
-  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), fans };
+  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), ...(s.gpuMount ? { gpuMount: s.gpuMount } : {}), fans };
 }
 
 export { setZoneSize };

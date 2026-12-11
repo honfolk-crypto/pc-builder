@@ -1,4 +1,4 @@
-import { CATEGORIES, checkCompat, type Category, type PartDto } from '@pcbuilder/shared';
+import { CATEGORIES, checkCompat, type Category, type GpuMountKind, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
@@ -19,6 +19,7 @@ interface Props {
   /** Picking an additional drive rather than replacing the main part. */
   extraDrive?: boolean;
   radPos: string | null;
+  gpuMount?: GpuMountKind | null;
   onPick: (p: PartDto) => void;
   onClose: () => void;
   /** Cases only: open the add-a-case-from-photos dialog. */
@@ -26,7 +27,7 @@ interface Props {
 }
 
 /** Modal list of every part in a category, with search, filters and a compatible-only switch. */
-export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose, onAddCase }: Props) {
+export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null, onPick, onClose, onAddCase }: Props) {
   const label = CATEGORIES.find((c) => c.key === cat)!.label;
   const [items, setItems] = useState<PartDto[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -70,7 +71,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose,
     const needle = q.trim().toLowerCase();
     const list = (items ?? []).map((p) => {
       // Would this part clash with what is already chosen? Only problems that involve this slot count.
-      const build = extraDrive ? toResolved(parts, radPos, [...extra, p]) : toResolved({ ...parts, [cat]: p }, radPos, extra);
+      const build = extraDrive ? toResolved(parts, radPos, [...extra, p], gpuMount) : toResolved({ ...parts, [cat]: p }, radPos, extra, gpuMount);
       const problem = checkCompat(build).find((x) => x.categories.includes(cat));
       return { p, problem: problem?.message ?? null };
     });
@@ -86,7 +87,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose,
       specSort ? compareBySpec(specSort, a.p, b.p) : sortBy === 'name' ? `${a.p.brand}${a.p.name}`.localeCompare(`${b.p.brand}${b.p.name}`) : sortBy === 'priceDesc' ? price(b.p, 0) - price(a.p, 0) : price(a.p, 1e12) - price(b.p, 1e12),
     );
     return out;
-  }, [items, q, brand, picked, sortBy, specSort, okOnly, parts, extra, extraDrive, radPos, cat]);
+  }, [items, q, brand, picked, sortBy, specSort, okOnly, parts, extra, extraDrive, radPos, gpuMount, cat]);
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
