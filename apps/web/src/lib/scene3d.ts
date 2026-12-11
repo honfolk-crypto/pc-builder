@@ -13,6 +13,7 @@ import {
   FAN_COLORS,
   SLOT1_MM,
   SLOT_PITCH_MM,
+  effectiveGpuMount,
   effectiveTubeEnd,
   radiatorRect,
   slotRect,
@@ -626,6 +627,10 @@ export function describeBuild(s: SceneInput, finish: CaseFinish): string {
   if (s.mobo) parts.push(`${s.mobo.name} motherboard`);
   if (s.cool) parts.push(s.cool.type === 'AIO' ? `${s.cool.name} liquid cooler with a ${s.cool.specs.r} mm radiator` : `${s.cool.name} tower air cooler`);
   if (s.ram) parts.push(`${s.ram.specs.k} sticks of ${s.ram.specs.rgb ? 'RGB ' : ''}memory`);
-  if (s.gpu) parts.push(`${s.gpu.name} graphics card`);
+  if (s.gpu) {
+    const m = effectiveGpuMount(c, s.gpuMount);
+    const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
+    parts.push(`${s.gpu.name} graphics card${how}`);
+  }
   return `${finish} ${c ? `${c.brand} ${c.name}` : 'mid-tower'} PC case with a tempered glass side panel. Parts: ${parts.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}.`;
 }
