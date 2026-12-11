@@ -39,8 +39,11 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
     return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };
   }
   if (mount === 'upright') {
-    const x = spec?.x ?? C.D - 30 - th;
-    const bottom = spec?.y ?? C.H - 15;
+    // Without a maker position, stand it just behind the front fans, leaving room for a radiator there.
+    const front = Math.min(C.D, ...C.zones.filter((z) => z.ax === 'v' && z.inw[0] < 0).map((z) => z.x));
+    const x = spec?.x ?? (front < C.D ? front - 40 - th : C.D - 30 - th);
+    const floorFans = C.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0 && z.x + (z.w ?? 0) > x && z.x < x + th).map((z) => z.y - 3);
+    const bottom = spec?.y ?? Math.min(C.H - 15, ...floorFans);
     return { mount, x, y: bottom - g.specs.l, w: th, h: g.specs.l, th, cardH, lim };
   }
   return { mount, x: gx, y: flatY, w: g.specs.l, h: th, th, cardH, lim };

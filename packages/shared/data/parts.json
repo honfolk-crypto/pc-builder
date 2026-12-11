@@ -2311,6 +2311,13 @@
    "src": [
     "Antec product page",
     "https://antec.com/product/case/c8"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "a vertical GPU bracket and riser cable (Antec says the slot covers come out to fit one)"
+    }
    ]
   }
  },
@@ -3505,6 +3512,10 @@
      "opts": {
       "120": 2,
       "140": 2
+     },
+     "th": {
+      "120": 60,
+      "140": 60
      }
     },
     {
@@ -6189,6 +6200,14 @@
    "src": [
     "Lian Li product page",
     "https://lian-li.com/product/o11-vision/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 81,
+     "kit": "Lian Li VG4-5 vertical GPU bracket (VG4-5-V4X / VG4-5-V4W), which includes a PCIe 5.0 riser"
+    }
    ]
   }
  },
@@ -7187,11 +7206,25 @@
    "inc": "Not listed on the spec page used",
    "notes": [
     "E-ATX boards up to 280 mm wide.",
-    "The side mount position is drawn approximately."
+    "The side mount position is drawn approximately.",
+    "The optional upright GPU kit stands the card on its end; its position in the drawing is approximate."
    ],
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/o11-dynamic-evo-xl/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 81,
+     "kit": "Lian Li VG4-5 vertical GPU bracket (VG4-5-V4X / VG4-5-V4W), which includes a PCIe 5.0 riser"
+    },
+    {
+     "kind": "upright",
+     "riser": 0,
+     "kit": "Lian Li O11D EVO XL Upright GPU Kit (O11DEXL-1X / 1W) with the 900 mm PW-PCIV-4-90X riser"
+    }
    ]
   }
  },
