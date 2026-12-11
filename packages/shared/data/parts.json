@@ -23267,5 +23267,329 @@
     "https://www.guru3d.com/articles-pages/deepcool-ch510-chassis-review,1.html"
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-antec-flux-pro",
+  "name": "Flux Pro",
+  "brand": "Antec",
+  "type": "Full tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.antec.com/product/case/flux-pro",
+  "specs": {
+   "D": 530,
+   "W": 245,
+   "H": 545,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 455,
+   "cc": 190,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 300,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 503,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 460,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120,
+      140
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 427,
+     "w": 400,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     140
+    ],
+    [
+     "bottom",
+     2,
+     120
+    ],
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 0,
+   "inc": "3×140 mm front + 2×120 mm bottom + 1×140 mm rear",
+   "notes": [
+    "The bottom mount here is the top of the PSU shroud. There is also a floor mount for 2 × 120/140 mm fans or a 240 mm radiator.",
+    "PSU up to 300 mm with the drive cage fitted, or 470 mm without it.",
+    "Vertical graphics card mounting needs a separate vertical bracket and riser cable."
+   ],
+   "src": [
+    "Antec Flux Pro spec page",
+    "https://www.antec.com/product/case/flux-pro"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Vertical GPU bracket and PCIe riser cable (sold separately)"
+    }
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-o11-air-mini",
+  "name": "O11 Air Mini",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://lian-li.com/product/o11-air-mini/",
+  "specs": {
+   "D": 400,
+   "W": 288,
+   "H": 384,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 362,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 373,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 330,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 357,
+     "w": 330,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 0,
+   "inc": "2×140 mm front + 1×120 mm rear",
+   "notes": [
+    "Extra side mount for 2 × 120 mm fans or a 240 mm radiator.",
+    "Optional vertical GPU kit: top mode leaves 60 mm and room for two 120 mm fans underneath; bottom mode leaves 20 mm and no fans."
+   ],
+   "src": [
+    "Lian Li O11 Air Mini spec page",
+    "https://lian-li.com/product/o11-air-mini/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Lian Li O11 Air Mini vertical GPU kit (sold separately)"
+    }
+   ]
+  }
  }
 ]
