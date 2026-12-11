@@ -1,0 +1,566 @@
+/**
+ * A 3D model of the build, made from the same catalogue measurements as the flat preview (renderSvg.ts).
+ *
+ * Case frame, in mm: x runs from the rear (0) to the front (D), y from the top (0) down to the bottom (H), and z from
+ * the far side panel behind the motherboard tray (0) to the glass side panel (W). The model is centred on the origin
+ * with three.js axes: +X towards the front, +Y up, +Z towards the glass.
+ *
+ * Sizes that makers don't publish (graphics card height, cooler fin depth, chamber widths) use typical values.
+ */
+import * as THREE from 'three';
+import {
+  BOARD_SIZE,
+  FAN_COLORS,
+  SLOT1_MM,
+  SLOT_PITCH_MM,
+  effectiveTubeEnd,
+  gpuLimit,
+  radiatorRect,
+  slotRect,
+  type FanSlot,
+  type SlotRect,
+  type TubeEnd,
+  type Zone,
+} from '@pcbuilder/shared';
+import type { SceneInput } from './renderSvg';
+
+export type CaseFinish = 'black' | 'white';
+
+export interface Scene3dOptions {
+  finish: CaseFinish;
+  /** Draw arrows showing which way each fan blows. */
+  airflow: boolean;
+}
+
+/** Things the viewer animates every frame. */
+export interface PcModel {
+  group: THREE.Group;
+  /** Fan rotors, spun about their local z axis. */
+  rotors: THREE.Object3D[];
+  /** Materials that cycle through the rainbow. */
+  rainbow: THREE.MeshStandardMaterial[];
+  /** Overall size in mm: [depth, height, width]. */
+  size: [number, number, number];
+  dispose: () => void;
+}
+
+// ---------- shared textures ----------
+
+let meshTex: THREE.Texture | null = null;
+/** Perforated mesh for airflow panels: an alpha map of round holes. */
+function perforation(): THREE.Texture {
+  if (meshTex) return meshTex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, 64, 64);
+  g.fillStyle = '#000';
+  for (const [x, y] of [[16, 16], [48, 16], [0, 48], [32, 48], [64, 48]]) {
+    g.beginPath();
+    g.arc(x!, y!, 13.5, 0, Math.PI * 2);
+    g.fill();
+  }
+  meshTex = new THREE.CanvasTexture(c);
+  meshTex.wrapS = meshTex.wrapT = THREE.RepeatWrapping;
+  return meshTex;
+}
+
+let finTex: THREE.Texture | null = null;
+/** Fine stripes for radiator and heatsink fins. */
+function fins(): THREE.Texture {
+  if (finTex) return finTex;
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 8;
+  const g = c.getContext('2d')!;
+  for (let x = 0; x < 64; x += 4) {
+    g.fillStyle = x % 8 ? '#9aa1ad' : '#596070';
+    g.fillRect(x, 0, 4, 8);
+  }
+  finTex = new THREE.CanvasTexture(c);
+  finTex.colorSpace = THREE.SRGBColorSpace;
+  finTex.wrapS = finTex.wrapT = THREE.RepeatWrapping;
+  return finTex;
+}
+
+// ---------- builder ----------
+
+export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
+  const group = new THREE.Group();
+  const rotors: THREE.Object3D[] = [];
+  const rainbow: THREE.MeshStandardMaterial[] = [];
+  const geos = new Set<THREE.BufferGeometry>();
+  const mats = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+
+  const mat = (p: THREE.MeshStandardMaterialParameters) => {
+    const m = new THREE.MeshStandardMaterial(p);
+    mats.add(m);
+    return m;
+  };
+  const glow = (color: string, rgb: FanSlot['rgb']) => {
+    const m = mat({ color: '#111', emissive: rgb === 'rainbow' ? '#ff2d95' : color, emissiveIntensity: 2.2, roughness: 0.4 });
+    if (rgb === 'rainbow') rainbow.push(m);
+    return m;
+  };
+
+  const cp = s.case;
+  if (!cp) {
+    return { group, rotors, rainbow, size: [400, 400, 200], dispose: () => {} };
+  }
+  const C = cp.specs;
+  const { D, H, W } = C;
+  const itx = C.lay === 'itx';
+  const dual = C.lay === 'dual';
+  /** The motherboard tray. Dual-chamber cases keep the power supply and cables in a chamber behind it. */
+  const trayZ = dual ? Math.max(30, W - 195) : itx ? 18 : Math.min(28, W * 0.12);
+  const boardZ = trayZ + 8;
+  const midZ = (trayZ + W) / 2;
+
+  /** A box given by its case-frame extents (mm). */
+  const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: THREE.Material, parent: THREE.Object3D = group) => {
+    const g = new THREE.BoxGeometry(Math.max(0.5, x1 - x0), Math.max(0.5, y1 - y0), Math.max(0.5, z1 - z0));
+    geos.add(g);
+    const mesh = new THREE.Mesh(g, m);
+    mesh.position.set((x0 + x1) / 2 - D / 2, H / 2 - (y0 + y1) / 2, (z0 + z1) / 2 - W / 2);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+  /** Case-frame point to model space. */
+  const P = (x: number, y: number, z: number) => new THREE.Vector3(x - D / 2, H / 2 - y, z - W / 2);
+
+  // ----- case shell -----
+  const white = opt.finish === 'white';
+  const shellCol = white ? '#e7e9ee' : '#1a1d24';
+  const shell = mat({ color: shellCol, metalness: 0.55, roughness: 0.45 });
+  const inner = mat({ color: white ? '#d6d9df' : '#14161c', metalness: 0.4, roughness: 0.6 });
+  const perfTex = perforation().clone();
+  textures.add(perfTex);
+  perfTex.repeat.set(D / 9, W / 9);
+  const perf = mat({ color: shellCol, metalness: 0.5, roughness: 0.5, alphaMap: perfTex, alphaTest: 0.5, side: THREE.DoubleSide });
+  const perfFront = perf.clone();
+  mats.add(perfFront);
+  const ft = perfTex.clone();
+  textures.add(ft);
+  ft.repeat.set(W / 9, H / 9);
+  perfFront.alphaMap = ft;
+  const glass = new THREE.MeshPhysicalMaterial({ color: '#dfe8f5', metalness: 0, roughness: 0.03, transparent: true, opacity: 0.07, envMapIntensity: 0.5, side: THREE.DoubleSide, depthWrite: false });
+  mats.add(glass);
+  const t = 3; // panel thickness
+  const R = 6; // frame bar size
+
+  // Frame edges
+  for (const [y0, y1] of [[0, R], [H - R, H]] as const) {
+    for (const [z0, z1] of [[0, R], [W - R, W]] as const) box(0, D, y0, y1, z0, z1, shell);
+  }
+  for (const x of [0, D - R]) {
+    for (const [z0, z1] of [[0, R], [W - R, W]] as const) box(x, x + R, R, H - R, z0, z1, shell);
+    for (const [y0, y1] of [[0, R], [H - R, H]] as const) box(x, x + R, y0, y1, R, W - R, shell);
+  }
+  // Far side panel, bottom, motherboard tray
+  box(R, D - R, R, H - R, 0, t, shell);
+  box(R, D - R, H - t, H, R, W - R, shell);
+  box(R, D - R, R, H - R, trayZ - 2, trayZ, inner);
+  // Top and rear: perforated mesh. Front: mesh, or glass on dual-chamber showcase cases.
+  const top = box(R, D - R, 0, t, R, W - R, perf);
+  top.castShadow = false;
+  const rearPerf = perf.clone();
+  mats.add(rearPerf);
+  const rt = perfTex.clone();
+  textures.add(rt);
+  rt.repeat.set(W / 9, H / 9);
+  rearPerf.alphaMap = rt;
+  box(0, t, R, H - R, R, W - R, rearPerf);
+  const front = box(D - t, D, R, H - R, R, W - R, dual ? glass : perfFront);
+  front.castShadow = false;
+  // Glass side panel
+  const side = box(R, D - R, R, H - R, W - t, W, glass);
+  side.castShadow = false;
+  side.renderOrder = 2;
+  // Rear expansion-slot covers
+  for (let i = 0; i < 7; i++) box(0.5, t + 1, SLOT1_MM + C.bd.y - 8 + i * SLOT_PITCH_MM, SLOT1_MM + C.bd.y + 6 + i * SLOT_PITCH_MM, midZ - 55, midZ + 15, inner);
+  // Feet
+  for (const x of [30, D - 60]) for (const z of [20, W - 50]) box(x, x + 30, H, H + 10, z, z + 30, mat({ color: '#0b0c10', roughness: 0.9 }));
+
+  // ----- PSU shroud and power supply -----
+  const W_ = s.psu;
+  const bl = C.psu.len;
+  if (C.lay === 'std') box(R, D - 60, H - 96, H - t, trayZ, W - t - 2, shell);
+  if (W_) {
+    const atx = W_.specs.ff === 'ATX';
+    const len = W_.specs.len;
+    const px = itx ? D - 9 - len : 9;
+    const psuMat = mat({ color: '#2a2e38', metalness: 0.6, roughness: 0.4 });
+    if (dual) {
+      // On its side in the rear chamber.
+      const th = atx ? 86 : 64;
+      const z0 = Math.max(3, (trayZ - th) / 2);
+      box(px, px + len, H - 9 - (atx ? 150 : 125), H - 9, z0, z0 + th, psuMat);
+    } else {
+      const ph = atx ? 86 : 64;
+      const pw = atx ? 150 : 125;
+      box(px, px + len, H - 9 - ph, H - 9, midZ - pw / 2, midZ + pw / 2, psuMat);
+    }
+  }
+  void bl;
+
+  // ----- motherboard and what sits on it -----
+  const M = s.mobo;
+  let sx = 0;
+  let sy = 0;
+  let gy = C.bd.y + (itx ? 100 : 92);
+  const gx = C.bd.x - 4;
+  let b: SlotRect | null = null;
+  if (M) {
+    const [bw, bh] = BOARD_SIZE[M.specs.ff];
+    b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? 40 : 0), w: bw, h: bh };
+    sx = b.x + b.w * 0.4;
+    sy = b.y + Math.min(62, b.h * 0.3);
+    box(b.x, b.x + b.w, b.y, b.y + b.h, boardZ - 2, boardZ, mat({ color: '#15181f', roughness: 0.7 }));
+    // Rear I/O cover and VRM heatsinks
+    box(b.x + 2, b.x + 30, b.y + 6, b.y + Math.min(120, b.h * 0.45), boardZ, boardZ + 24, mat({ color: '#30353f', metalness: 0.7, roughness: 0.35 }));
+    box(b.x + 40, b.x + b.w * 0.55, b.y + 4, b.y + 22, boardZ, boardZ + 18, mat({ color: '#30353f', metalness: 0.7, roughness: 0.35 }));
+    // Chipset heatsink and M.2 cover
+    box(b.x + b.w * 0.6, b.x + b.w * 0.85, b.y + b.h * 0.7, b.y + b.h * 0.9, boardZ, boardZ + 8, mat({ color: '#2a2f39', metalness: 0.7, roughness: 0.35 }));
+    // CPU socket
+    box(sx - 22, sx + 22, sy - 22, sy + 22, boardZ, boardZ + 5, mat({ color: '#8c929e', metalness: 0.9, roughness: 0.3 }));
+    // 24-pin power connector
+    box(b.x + b.w - 14, b.x + b.w - 4, b.y + b.h * 0.3, b.y + b.h * 0.3 + 52, boardZ, boardZ + 14, mat({ color: '#1b1b1b' }));
+
+    // Memory: sticks 133 mm long, standing 32 mm off the board (44 mm with a light bar).
+    const Rm = s.ram;
+    const slots = M.specs.ram ?? 4;
+    for (let i = 0; i < slots; i++) {
+      const x = b.x + b.w * 0.62 + i * 9;
+      box(x, x + 6, b.y + 14, b.y + 14 + Math.min(133, b.h * 0.6), boardZ, boardZ + 4, mat({ color: '#2c313c' }));
+    }
+    if (Rm) {
+      // Fill slots 2 and 4 first, as boards recommend for two sticks.
+      const order = Rm.specs.k === 2 && slots >= 4 ? [1, 3] : Array.from({ length: Rm.specs.k }, (_, i) => i);
+      const ramMat = mat({ color: Rm.specs.c, metalness: 0.5, roughness: 0.4 });
+      const len = Math.min(133, b.h * 0.6);
+      for (const i of order) {
+        const x = b.x + b.w * 0.62 + i * 9 - 0.5;
+        box(x, x + 7, b.y + 14, b.y + 14 + len, boardZ + 4, boardZ + 36, ramMat);
+        if (Rm.specs.rgb) box(x + 1, x + 6, b.y + 15, b.y + 13 + len, boardZ + 36, boardZ + 44, glow('#ff2d95', 'rainbow'));
+      }
+    }
+    // M.2 drive
+    if (s.stor?.specs.m) box(b.x + 30, b.x + 110, b.y + b.h * 0.47, b.y + b.h * 0.47 + 22, boardZ, boardZ + 3, mat({ color: '#244', roughness: 0.6 }));
+    if (!itx) {
+      const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+      gy = Math.round(slotY - 6);
+      box(b.x + 50, b.x + 50 + Math.min(90, b.w * 0.37), slotY - 3, slotY + 3, boardZ, boardZ + 10, mat({ color: '#0b0d12' }));
+    }
+  }
+  if (s.stor && !s.stor.specs.m) {
+    // 2.5"/3.5" drive cage under the shroud, at the front.
+    box(D - 150, D - 40, H - 80, H - 54, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
+  }
+
+  // ----- fans -----
+  const fanGeo = new Map<number, { frame: THREE.BufferGeometry; blade: THREE.BufferGeometry; hub: THREE.BufferGeometry; ring: THREE.BufferGeometry }>();
+  const fanParts = (size: number) => {
+    let f = fanGeo.get(size);
+    if (f) return f;
+    const h = size / 2;
+    const r = h - 3;
+    const sh = new THREE.Shape();
+    sh.moveTo(-h, -h);
+    sh.lineTo(h, -h);
+    sh.lineTo(h, h);
+    sh.lineTo(-h, h);
+    sh.lineTo(-h, -h);
+    const hole = new THREE.Path();
+    hole.absarc(0, 0, r, 0, Math.PI * 2, true);
+    sh.holes.push(hole);
+    const frame = new THREE.ExtrudeGeometry(sh, { depth: 25, bevelEnabled: false, curveSegments: 40 });
+    frame.translate(0, 0, -12.5);
+    const bs = new THREE.Shape();
+    bs.moveTo(r * 0.28, -6);
+    bs.quadraticCurveTo(r * 0.7, -r * 0.25, r * 0.97, r * 0.05);
+    bs.quadraticCurveTo(r * 0.75, r * 0.38, r * 0.28, 10);
+    bs.lineTo(r * 0.28, -6);
+    const blade = new THREE.ExtrudeGeometry(bs, { depth: 2, bevelEnabled: false });
+    blade.translate(0, 0, -1);
+    const hub = new THREE.CylinderGeometry(r * 0.3, r * 0.3, 18, 32);
+    hub.rotateX(Math.PI / 2);
+    const ring = new THREE.TorusGeometry(r + 0.5, 2.2, 8, 48);
+    f = { frame, blade, hub, ring };
+    for (const g of Object.values(f)) geos.add(g);
+    fanGeo.set(size, f);
+    return f;
+  };
+
+  /** A fan facing along its local z axis, placed with its centre at the case-frame point and its axis along `axis`. */
+  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, axis: 'x' | 'y' | 'z', blowDir: 1 | -1, frameColor?: string) => {
+    const f = fanParts(size);
+    const fc = frameColor ?? FAN_COLORS[slot.color];
+    const frameM = mat({ color: fc, roughness: 0.55, metalness: 0.1 });
+    const bladeM = slot.rgb === 'none' ? frameM : mat({ color: slot.color === 'Black' ? '#2a2d35' : fc, roughness: 0.4, transparent: true, opacity: 0.85 });
+    const g = new THREE.Group();
+    const fm = new THREE.Mesh(f.frame, frameM);
+    fm.castShadow = true;
+    g.add(fm);
+    const rotor = new THREE.Group();
+    for (let i = 0; i < 9; i++) {
+      const bm = new THREE.Mesh(f.blade, bladeM);
+      bm.rotation.z = (i * Math.PI * 2) / 9;
+      bm.rotation.x = 0.35;
+      rotor.add(bm);
+    }
+    rotor.add(new THREE.Mesh(f.hub, frameM));
+    rotor.userData.dir = blowDir;
+    rotors.push(rotor);
+    g.add(rotor);
+    if (slot.rgb !== 'none') {
+      const gm = glow(slot.glow, slot.rgb);
+      for (const zz of [-11, 11]) {
+        const ring = new THREE.Mesh(f.ring, gm);
+        ring.position.z = zz;
+        g.add(ring);
+      }
+    }
+    if (axis === 'x') g.rotation.y = Math.PI / 2;
+    if (axis === 'y') g.rotation.x = Math.PI / 2;
+    g.position.copy(P(x, y, z));
+    group.add(g);
+  };
+
+  const arrowM = mat({ color: '#4f8cff', emissive: '#2f6bff', emissiveIntensity: 0.8, transparent: true, opacity: 0.8 });
+  const arrow = (from: THREE.Vector3, dir: THREE.Vector3, len: number) => {
+    const shaft = new THREE.CylinderGeometry(3, 3, len * 0.7, 10);
+    const head = new THREE.ConeGeometry(9, len * 0.3, 14);
+    geos.add(shaft);
+    geos.add(head);
+    const a = new THREE.Group();
+    const m1 = new THREE.Mesh(shaft, arrowM);
+    m1.position.y = len * 0.35;
+    const m2 = new THREE.Mesh(head, arrowM);
+    m2.position.y = len * 0.85;
+    a.add(m1, m2);
+    a.position.copy(from);
+    a.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    group.add(a);
+  };
+
+  const fanZ = (z: Zone, size: number) => {
+    // Fans on the edges sit across the main chamber; side-panel fans sit just inside the glass.
+    if (z.ax === 'fh' || z.ax === 'fv') return W - t - 16;
+    return Math.min(W - t - size / 2 - 2, Math.max(trayZ + size / 2 + 2, midZ));
+  };
+
+  for (const z of C.zones) {
+    const zs = s.fans[z.id];
+    if (!zs) continue;
+    zs.slots.forEach((f, i) => {
+      if (!f.on) return;
+      const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
+      const cx = g.x + g.w / 2;
+      const cy = g.y + g.h / 2;
+      const cz = fanZ(z, zs.size);
+      const axis = z.ax === 'v' ? 'x' : z.ax === 'h' ? 'y' : 'z';
+      const inward = new THREE.Vector3(z.inw[0], -z.inw[1], z.ax[0] === 'f' ? -1 : 0);
+      if (z.ax[0] === 'f') inward.set(0, 0, -1);
+      // Air goes inward for intake, outward for exhaust.
+      const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
+      addFan(zs.size, f, cx, cy, cz, axis, (axis === 'x' ? flow.x : axis === 'y' ? flow.y : flow.z) >= 0 ? 1 : -1);
+      if (opt.airflow) {
+        const c = P(cx, cy, cz);
+        const start = zs.dir === 'in' ? c.clone().addScaledVector(inward, -55) : c.clone().addScaledVector(inward, -20);
+        arrow(start, flow, 40);
+      }
+    });
+  }
+
+  // ----- radiator and AIO tubes -----
+  const L = s.cool;
+  const rp = s.radPos;
+  let rr: SlotRect | null = null;
+  let rz: Zone | null = null;
+  let rad: { z0: number; z1: number } | null = null;
+  if (L && L.type === 'AIO' && L.specs.r && rp && s.fans[rp]) {
+    rz = C.zones.find((q) => q.id === rp) ?? null;
+    if (rz) {
+      const fz = s.fans[rp]!;
+      rr = radiatorRect(rz, L.specs.r, fz.size, fz.slots.length, fz.shift);
+      const face = rz.ax[0] === 'f';
+      const cz = fanZ(rz, fz.size);
+      rad = face ? { z0: cz - 12.5 - 28, z1: cz - 12.5 - 1 } : { z0: cz - fz.size / 2 - 2, z1: cz + fz.size / 2 + 2 };
+      const ftx = fins().clone();
+      textures.add(ftx);
+      const long = face ? rr.w > rr.h : rr.w > rr.h;
+      ftx.repeat.set(long ? rr.w / 6 : 1, long ? 1 : rr.h / 6);
+      if (!long) ftx.rotation = Math.PI / 2;
+      const core = mat({ map: ftx, metalness: 0.6, roughness: 0.5 });
+      const tank = mat({ color: '#15171d', metalness: 0.4, roughness: 0.5 });
+      const tk = 14;
+      if (long) {
+        box(rr.x + tk, rr.x + rr.w - tk, rr.y, rr.y + rr.h, rad.z0, rad.z1, core);
+        box(rr.x, rr.x + tk, rr.y, rr.y + rr.h, rad.z0, rad.z1, tank);
+        box(rr.x + rr.w - tk, rr.x + rr.w, rr.y, rr.y + rr.h, rad.z0, rad.z1, tank);
+      } else {
+        box(rr.x, rr.x + rr.w, rr.y + tk, rr.y + rr.h - tk, rad.z0, rad.z1, core);
+        box(rr.x, rr.x + rr.w, rr.y, rr.y + tk, rad.z0, rad.z1, tank);
+        box(rr.x, rr.x + rr.w, rr.y + rr.h - tk, rr.y + rr.h, rad.z0, rad.z1, tank);
+      }
+    }
+  }
+
+  // ----- CPU cooler -----
+  if (b && L && L.type === 'Air') {
+    const h = Math.min(L.specs.h ?? 155, W - boardZ - 8);
+    const alu = mat({ color: '#b7bcc6', metalness: 0.8, roughness: 0.35 });
+    const cu = mat({ color: '#c27a4a', metalness: 0.9, roughness: 0.3 });
+    if (h <= 70) {
+      box(sx - 50, sx + 50, sy - 50, sy + 50, boardZ + 8, boardZ + h - 15, alu);
+      addFan(92, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx, sy, boardZ + h - 12, 'z', -1);
+    } else {
+      // Single tower: fins across the board, heat pipes rising from the base, fan on the intake (front) side.
+      const ftx = fins().clone();
+      textures.add(ftx);
+      ftx.repeat.set(1, 12);
+      ftx.rotation = Math.PI / 2;
+      const finM = mat({ map: ftx, metalness: 0.7, roughness: 0.35 });
+      box(sx - 22, sx + 22, sy - 20, sy + 20, boardZ + 5, boardZ + 14, cu);
+      for (const dy of [-14, -5, 5, 14]) {
+        const pg = new THREE.CylinderGeometry(3, 3, h - 30, 12);
+        geos.add(pg);
+        const pipe = new THREE.Mesh(pg, cu);
+        pipe.rotation.x = Math.PI / 2;
+        pipe.position.copy(P(sx - 10, sy + dy, boardZ + 14 + (h - 30) / 2));
+        group.add(pipe);
+      }
+      box(sx - 38, sx + 12, sy - 62, sy + 63, boardZ + 40, boardZ + h - 2, finM);
+      box(sx - 38, sx + 12, sy - 62, sy + 63, boardZ + h - 4, boardZ + h, alu);
+      addFan(120, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx + 25, sy, boardZ + 40 + (h - 42) / 2, 'x', -1);
+    }
+  }
+
+  // ----- graphics card -----
+  const G = s.gpu;
+  if (G) {
+    const lim = gpuLimit(cp, L, rp);
+    const over = G.specs.l > lim;
+    const len = G.specs.l;
+    const th = len >= 300 ? 60 : 50;
+    const ht = Math.min(135, W - boardZ - 12);
+    const shroudM = mat({ color: G.specs.c, metalness: 0.45, roughness: 0.45, emissive: over ? '#ff0000' : '#000', emissiveIntensity: over ? 0.35 : 0 });
+    const back = mat({ color: '#22252d', metalness: 0.8, roughness: 0.3 });
+    const z0 = boardZ + 2;
+    // Backplate on top, shroud below, fans on the underside.
+    box(gx, gx + len, gy, gy + 5, z0, z0 + ht, back);
+    box(gx, gx + len, gy + 5, gy + th - 22, z0, z0 + ht, shroudM);
+    // Heatsink fins between the shroud and the fans, and the shroud's edges around the fans.
+    const ftx = fins().clone();
+    textures.add(ftx);
+    ftx.repeat.set(len / 6, 1);
+    box(gx + 6, gx + len - 6, gy + th - 22, gy + th - 10, z0 + 10, z0 + ht - 10, mat({ map: ftx, metalness: 0.6, roughness: 0.5 }));
+    box(gx, gx + len, gy + th - 22, gy + th, z0, z0 + 8, shroudM);
+    box(gx, gx + len, gy + th - 22, gy + th, z0 + ht - 8, z0 + ht, shroudM);
+    // PCIe bracket at the rear.
+    box(1, 4, gy - 4, gy + th + 2, z0 + 8, z0 + ht - 10, mat({ color: '#9aa0aa', metalness: 0.9, roughness: 0.3 }));
+    // Light bar on the glass-facing edge.
+    box(gx + len * 0.55, gx + len * 0.93, gy + 12, gy + 17, z0 + ht, z0 + ht + 1.5, glow('#ff2d95', 'rainbow'));
+    const n = len >= 260 ? 3 : 2;
+    const fs = Math.min(92, (len - 20) / n - 6);
+    for (let i = 0; i < n; i++) {
+      const cx = gx + 12 + (len - 24) * ((i + 0.5) / n);
+      addFan(Math.round(fs), { on: true, color: 'Black', rgb: 'none', glow: '#000' }, cx, gy + th - 12.5, z0 + ht / 2, 'y', -1, '#1d2027');
+    }
+  }
+
+  // ----- AIO pump and tubes -----
+  if (b && L && L.type === 'AIO') {
+    const pg = new THREE.CylinderGeometry(32, 32, 38, 48);
+    geos.add(pg);
+    const pump = new THREE.Mesh(pg, mat({ color: '#1a1d24', metalness: 0.5, roughness: 0.4 }));
+    pump.rotation.x = Math.PI / 2;
+    pump.position.copy(P(sx, sy, boardZ + 6 + 19));
+    pump.castShadow = true;
+    group.add(pump);
+    const cap = new THREE.CylinderGeometry(26, 26, 2, 48);
+    geos.add(cap);
+    const capM = new THREE.Mesh(cap, glow('#ff2d95', 'rainbow'));
+    capM.rotation.x = Math.PI / 2;
+    capM.position.copy(P(sx, sy, boardZ + 6 + 39));
+    group.add(capM);
+    if (rr && rz && rad) addTubes(rz, rr, effectiveTubeEnd(rz, s.radTubes), rad, P(sx, sy, boardZ + 25));
+  }
+
+  function addTubes(z: Zone, r: SlotRect, end: TubeEnd, rd: { z0: number; z1: number }, pumpAt: THREE.Vector3) {
+    const tubeM = mat({ color: '#121318', roughness: 0.75 });
+    let px: number;
+    let py: number;
+    let pz: number;
+    let d: THREE.Vector3;
+    if (z.ax === 'v') {
+      px = z.inw[0] < 0 ? r.x : r.x + r.w;
+      py = end === 'top' ? r.y + 7 : r.y + r.h - 7;
+      pz = (rd.z0 + rd.z1) / 2;
+      d = new THREE.Vector3(Math.sign(z.inw[0]) || -1, 0, 0);
+    } else if (z.ax === 'h') {
+      px = end === 'front' ? r.x + r.w - 7 : r.x + 7;
+      py = z.inw[1] > 0 ? r.y + r.h : r.y;
+      pz = (rd.z0 + rd.z1) / 2;
+      d = new THREE.Vector3(0, -(Math.sign(z.inw[1]) || 1), 0);
+    } else {
+      // Side-panel radiator: tubes leave the inner face, towards the board.
+      px = z.ax === 'fv' ? r.x + r.w / 2 : end === 'front' ? r.x + r.w - 7 : r.x + 7;
+      py = z.ax === 'fv' ? (end === 'top' ? r.y + 7 : r.y + r.h - 7) : r.y + r.h / 2;
+      pz = rd.z0;
+      d = new THREE.Vector3(0, 0, -1);
+    }
+    const a0 = P(px, py, pz);
+    const arm = Math.max(30, Math.min(90, a0.distanceTo(pumpAt) * 0.35));
+    const side = Math.sign(a0.x - pumpAt.x) || 1;
+    for (const o of [-9, 9]) {
+      const off = new THREE.Vector3(0, 0, o);
+      if (d.z !== 0) off.set(0, o, 0);
+      const a = a0.clone().add(off);
+      const e = pumpAt.clone().add(new THREE.Vector3(side * 34, o * 0.8, 0));
+      const curve = new THREE.CubicBezierCurve3(a, a.clone().addScaledVector(d, arm), e.clone().add(new THREE.Vector3(side * arm, 0, 0)), e);
+      const tg = new THREE.TubeGeometry(curve, 48, 6, 12, false);
+      geos.add(tg);
+      const tube = new THREE.Mesh(tg, tubeM);
+      tube.castShadow = true;
+      group.add(tube);
+    }
+  }
+
+  return {
+    group,
+    rotors,
+    rainbow,
+    size: [D, H + 10, W],
+    dispose: () => {
+      geos.forEach((g) => g.dispose());
+      mats.forEach((m) => m.dispose());
+      textures.forEach((x) => x.dispose());
+    },
+  };
+}
+
+/** A short description of the build for an image model, written from the chosen parts and fans. */
+export function describeBuild(s: SceneInput, finish: CaseFinish): string {
+  const c = s.case;
+  const fs: string[] = [];
+  if (c) {
+    for (const z of c.specs.zones) {
+      const zs = s.fans[z.id];
+      const l = zs?.slots.filter((f) => f.on) ?? [];
+      if (!zs || !l.length) continue;
+      const styles = [...new Set(l.map((f) => `${f.color.toLowerCase()}${f.rgb === 'none' ? '' : ' ' + (f.rgb === 'rainbow' ? 'rainbow' : 'glowing') + ' RGB'}`))].join('/');
+      fs.push(`${l.length} ${z.label.replace(/ \(.*\)/, '').toLowerCase()} ${zs.size} mm ${styles} fan${l.length > 1 ? 's' : ''}`);
+    }
+  }
+  const parts: string[] = [];
+  if (s.mobo) parts.push(`${s.mobo.name} motherboard`);
+  if (s.cool) parts.push(s.cool.type === 'AIO' ? `${s.cool.name} liquid cooler with a ${s.cool.specs.r} mm radiator` : `${s.cool.name} tower air cooler`);
+  if (s.ram) parts.push(`${s.ram.specs.k} sticks of ${s.ram.specs.rgb ? 'RGB ' : ''}memory`);
+  if (s.gpu) parts.push(`${s.gpu.name} graphics card`);
+  return `${finish} ${c ? `${c.brand} ${c.name}` : 'mid-tower'} PC case with a tempered glass side panel. Parts: ${parts.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}.`;
+}

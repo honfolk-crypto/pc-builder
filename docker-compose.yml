@@ -26,6 +26,8 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-pcbuilder}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-pcbuilder}
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (32+ characters)}
       ADMIN_API_KEY: ${ADMIN_API_KEY:?set ADMIN_API_KEY in .env}
+      CF_ACCOUNT_ID: ${CF_ACCOUNT_ID:-}
+      CF_AI_TOKEN: ${CF_AI_TOKEN:-}
       # Set to true once the site is served over HTTPS.
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       # Optional: free Gemini key for reading case photos (see .env.example).

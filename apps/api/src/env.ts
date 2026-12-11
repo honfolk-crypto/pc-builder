@@ -23,6 +23,9 @@ const schema = z.object({
   GEMINI_MODEL: z.string().trim().min(1).default('gemini-3.8-flash'),
   /** Live Google Search for spec pages: 'auto' uses it when the key is allowed it (free keys usually aren't). */
   GEMINI_SEARCH: z.enum(['auto', 'on', 'off']).default('auto'),
+  /** Optional: Cloudflare account id and Workers AI token for AI photos of the 3D view (docs/AI_RENDER.md). */
+  CF_ACCOUNT_ID: z.string().regex(/^[a-f0-9]{32}$/i, 'CF_ACCOUNT_ID must be the 32-character account id').optional().or(z.literal('').transform(() => undefined)),
+  CF_AI_TOKEN: z.string().min(20).optional().or(z.literal('').transform(() => undefined)),
   INGEST_CRON: z.string().default('0 */6 * * *'),
   INGEST_ON_START: z
     .enum(['true', 'false'])
