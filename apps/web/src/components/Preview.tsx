@@ -1,6 +1,7 @@
 import { CATEGORIES, fanCount, formatPrice, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
 import { lazy, Suspense, useMemo, useState, type MouseEvent } from 'react';
 import { buildTotal } from '../lib/total';
+import { Money } from './Money';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
 import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
@@ -15,9 +16,11 @@ interface Props {
   onPreset: (p: FanPreset) => void;
   onSpin: () => void;
   onLcd: (lcd: LcdChoice) => void;
+  /** Opens the case picker from the empty preview. */
+  onChooseCase?: () => void;
 }
 
-export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd }: Props) {
+export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, onChooseCase }: Props) {
   const c = caseOf(state);
   const p = state.parts;
   const scene = useMemo<SceneInput>(
@@ -78,7 +81,17 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd }: 
             <Viewer3D scene={scene} />
           </Suspense>
         ) : (
-          <p className="hint">Choose a case to see your build in 3D.</p>
+          <div className="stage empty">
+            <svg className="empty-art" viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="30" y="12" width="60" height="96" rx="6" />
+              <rect x="38" y="22" width="44" height="54" rx="3" />
+              <circle cx="60" cy="90" r="8" />
+              <path d="M44 34h22M44 42h14" />
+            </svg>
+            <b>Your build appears here in 3D</b>
+            <span className="hint">Pick a case to start. Every part you add shows up inside it, to scale.</span>
+            {onChooseCase && <button className="pri" onClick={onChooseCase}>Choose a case</button>}
+          </div>
         )
       ) : (
         <>
@@ -89,25 +102,32 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd }: 
         </>
       )}
       {scene.cool?.type === 'AIO' && scene.cool.specs.lcd && <PumpScreenControls name={`${scene.cool.brand} ${scene.cool.name}`} screen={scene.cool.specs.lcd} lcd={state.lcd} onLcd={onLcd} />}
+      {(count > 0 || c) && (
       <div className="between">
         <div>
           <div className="hint">Estimated parts total</div>
-          <div className="tot">{formatPrice(Math.round(total / 100) * 100)}</div>
+          <div className="tot"><Money cents={total} /></div>
           <div className="hint small">{live} of {count} parts use the lowest retailer price (out-of-stock excluded); the rest use sample prices.{unpriced > 0 && ` ${unpriced} ${unpriced === 1 ? 'part has' : 'parts have'} no price yet and ${unpriced === 1 ? "isn't" : "aren't"} counted.`}</div>
         </div>
-        <div className="row">
-          <button onClick={() => onPreset('starter')}>{c && c.specs.sv ? 'Included fans' : 'Typical layout'}</button>
-          <button onClick={() => onPreset('silent')}>Silent</button>
-          <button onClick={() => onPreset('airflow')}>Airflow</button>
-          <button onClick={() => onPreset('show')}>Showcase</button>
-          <button className={state.spin ? 'on' : ''} onClick={onSpin}>Spin: {state.spin ? 'on' : 'off'}</button>
-        </div>
+        {c && (
+          <div className="fanset">
+            <span className="hint">Fan layout</span>
+            <div className="row">
+              <button onClick={() => onPreset('starter')}>{c.specs.sv ? 'Included fans' : 'Typical'}</button>
+              <button onClick={() => onPreset('silent')}>Silent</button>
+              <button onClick={() => onPreset('airflow')}>Airflow</button>
+              <button onClick={() => onPreset('show')}>Showcase</button>
+              <button className={state.spin ? 'on' : ''} aria-pressed={state.spin} onClick={onSpin} title="Animate the fans">{state.spin ? 'Fans spinning' : 'Fans still'}</button>
+            </div>
+          </div>
+        )}
       </div>
-      <div className="hint" style={{ marginTop: 8 }}>
+      )}
+      {count > 0 && <div className="hint" style={{ marginTop: 8 }}>
         {chosen.length} of {CATEGORIES.length} parts · {fanCount(state.fans)} fans{c ? ` · ${intake} intake / ${exhaust} exhaust` : ''}
         {problems.length > 0 && <> · <span className="chk bad inline">{problems.length} issue{problems.length > 1 ? 's' : ''}</span></>}
         {lines.map((l) => <div key={l}>{l}</div>)}
-      </div>
+      </div>}
     </div>
   );
 }

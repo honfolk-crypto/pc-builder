@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Money } from './Money';
 
 export interface NavItem { id: string; label: string; badge?: string; tone?: 'ok' | 'bad' }
 
 /** Sticky jump links to each part of the page. The one in view is highlighted. */
-export function SectionNav({ items, total }: { items: NavItem[]; total: string | null }) {
+export function SectionNav({ items, total }: { items: NavItem[]; total: number | null }) {
   const [active, setActive] = useState(items[0]?.id ?? '');
   const ids = items.map((i) => i.id).join(',');
   useEffect(() => {
@@ -14,7 +15,7 @@ export function SectionNav({ items, total }: { items: NavItem[]; total: string |
       (entries) => {
         for (const e of entries) seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
         // The topmost section that is at least partly in the reading band wins.
-        const first = els.find((el) => (seen.get(el.id) ?? 0) > 0);
+        const first = window.scrollY < 40 ? els[0] : els.find((el) => (seen.get(el.id) ?? 0) > 0);
         if (first) setActive(first.id);
       },
       { rootMargin: '-120px 0px -45% 0px', threshold: [0, 0.01, 0.25] },
@@ -47,7 +48,7 @@ export function SectionNav({ items, total }: { items: NavItem[]; total: string |
             </a>
           ))}
         </div>
-        {total && <div className="subtotal" aria-label="Estimated total"><span className="hint">Total</span> <b>{total}</b></div>}
+        {total && <div className="subtotal" aria-label="Estimated total"><span className="hint">Total</span> <b><Money cents={total} /></b></div>}
       </div>
     </nav>
   );

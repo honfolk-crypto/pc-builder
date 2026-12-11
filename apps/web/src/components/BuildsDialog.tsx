@@ -18,6 +18,12 @@ export function BuildsDialog({ onClose }: { onClose: () => void }) {
     }
   };
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="box narrow" role="dialog" aria-label="My builds">

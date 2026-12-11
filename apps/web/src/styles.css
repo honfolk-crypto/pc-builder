@@ -363,3 +363,46 @@ button.choose span{font-size:17px;line-height:1}
   table.plist tr:has(td:only-child){display:block}
 }
 @media(min-width:641px){.filters .more{display:contents}}
+
+/* ==========================================================================
+   Motion and feedback
+   ========================================================================== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spinner{to{transform:rotate(360deg)}}
+main .col>*{animation:fadeUp .35s var(--ease) both}
+main .col>*:nth-child(2){animation-delay:.04s}
+main .col>*:nth-child(3){animation-delay:.08s}
+main .col>*:nth-child(4){animation-delay:.12s}
+.psel.fresh{animation:fadeUp .3s var(--ease) both}
+.modal{animation:fadeIn .16s ease-out both}
+.modal .box{animation:fadeUp .22s var(--ease) both}
+.guide{transition:transform .15s var(--ease),box-shadow .15s var(--ease),border-color .15s var(--ease)}
+.guide:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--shadow)}
+.card{transition:border-color .2s var(--ease)}
+
+/* Toast messages */
+.toasts{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;max-width:min(620px,100%);padding:10px 8px 10px 14px;background:var(--text);color:var(--bg);border-radius:14px;box-shadow:var(--shadow-lg);font-size:14px;animation:fadeUp .25s var(--ease) both;overflow-wrap:anywhere}
+.toast .toast-text{padding-top:6px;flex:1}
+.toast-dot{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:5px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:800}
+.toast.bad .toast-dot{background:var(--warn)}
+.toast button.ghost{color:inherit;opacity:.7;flex:none}
+.toast button.ghost:hover:not(:disabled){background:color-mix(in srgb,var(--bg) 15%,transparent);opacity:1}
+.spinner{flex:none;width:18px;height:18px;margin:7px 2px 0 0;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);border-top-color:var(--bg);border-radius:50%;animation:spinner .8s linear infinite}
+
+/* Empty preview */
+.stage.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:36px 20px;min-height:280px;border:1px dashed var(--line-strong);background:var(--panel-2)}
+.stage.empty .hint{max-width:300px}
+.stage.empty button{margin-top:10px}
+.empty-art{width:84px;height:84px;margin-bottom:6px;fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.fanset{display:flex;flex-direction:column;gap:6px}
+
+/* First-visit welcome */
+.hero{background:radial-gradient(120% 140% at 100% 0%,var(--accent-soft) 0%,transparent 55%),var(--panel)}
+.hero h2.hero-title{font-size:24px;line-height:1.2;text-transform:none;letter-spacing:-.02em;color:var(--text);font-weight:750;margin:0 0 6px}
+.hero-sub{margin:0 0 14px;color:var(--muted);max-width:620px}
+.steps{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;font-weight:550}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700}
+@media(max-width:640px){.hero h2.hero-title{font-size:20px}.steps{flex-direction:column}}

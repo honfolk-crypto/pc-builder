@@ -1,4 +1,4 @@
-import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, formatPrice, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
+import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
@@ -11,6 +11,7 @@ import { Compat } from './components/Compat';
 import { FanEditor } from './components/FanEditor';
 import { ThemeToggle } from './components/ThemeToggle';
 import { Menu } from './components/Menu';
+import { Toast } from './components/Toast';
 import { SectionNav, type NavItem } from './components/SectionNav';
 import { buildTotal } from './lib/total';
 import { PartsTable } from './components/PartsTable';
@@ -91,7 +92,7 @@ export function Builder() {
     setSaved(null);
     setName(preset.name);
     navigate('/');
-    setMessage({ text: missing ? `${preset.blurb} (${missing} part${missing > 1 ? 's are' : ' is'} no longer listed, so choose a replacement.)` : preset.blurb });
+    setMessage({ text: missing ? `Loaded “${preset.name}”. ${missing} part${missing > 1 ? 's are' : ' is'} no longer listed, so choose a replacement.` : `Loaded “${preset.name}”: ${preset.blurb}`, bad: missing > 0 });
   }, [navigate]);
 
   const save = async () => {
@@ -115,7 +116,7 @@ export function Builder() {
       await navigator.clipboard.writeText(url);
       setMessage({ text: 'Link copied.' });
     } catch {
-      setMessage({ text: url });
+      setMessage({ text: `Couldn't copy automatically. Here is the link: ${url}`, bad: true });
     }
   };
 
@@ -140,6 +141,7 @@ export function Builder() {
     setSaved((s) => (s ? { ...s, owned: false } : s));
   };
 
+  const dismiss = useCallback(() => setMessage(null), []);
   const clearAll = () => { dispatch({ type: 'clear' }); setSaved(null); setName('My build'); navigate('/'); };
 
   const total = useMemo(() => buildTotal(state), [state]);
@@ -207,15 +209,21 @@ export function Builder() {
           </Menu>
         </div>
       </header>
-      <SectionNav items={navItems} total={partCount ? formatPrice(Math.round(total.cents / 100) * 100) : null} />
+      <SectionNav items={navItems} total={partCount ? total.cents : null} />
       {(message || loading) && (
-        <div className={`banner${message?.bad ? ' bad' : ''}`} role="status">{loading ? 'Loading build…' : message!.text}</div>
+        <Toast key={loading ? 'loading' : message!.text} text={loading ? 'Loading build…' : message!.text} bad={!loading && message?.bad} busy={loading} onClose={dismiss} />
       )}
       <main>
         <div className="col">
           {partCount === 0 && !loading && !slug && (
-            <div className="card">
-              <h2>New here? Start from a build guide</h2>
+            <section className="card hero">
+              <h2 className="hero-title">Plan your next PC</h2>
+              <p className="hero-sub">Pick parts, see them fit together in 3D and compare Australian prices. Every part is checked against the others as you go.</p>
+              <ol className="steps">
+                <li><span>1</span>Start from a guide or choose parts</li>
+                <li><span>2</span>Check fit, clearances and power</li>
+                <li><span>3</span>Compare prices and save or share</li>
+              </ol>
               <div className="guides">
                 {PRESET_BUILDS.map((b) => (
                   <button key={b.id} className="guide" onClick={() => loadPreset(b)}>
@@ -224,8 +232,7 @@ export function Builder() {
                   </button>
                 ))}
               </div>
-              <p className="hint" style={{ marginBottom: 0 }}>Or choose parts one at a time below. Every part is checked against the others as you go.</p>
-            </div>
+            </section>
           )}
           <section className="card" id="parts">
             <h2>Your build</h2>
@@ -255,6 +262,7 @@ export function Builder() {
             onPreset={(preset) => dispatch({ type: 'preset', preset })}
             onSpin={() => dispatch({ type: 'spin' })}
             onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })}
+            onChooseCase={() => setDialog({ kind: 'pick', cat: 'case' })}
           />
         </div>
       </main>

@@ -44,7 +44,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
               <td className="cat">{label}</td>
               <td className="sel">
                 {p ? (
-                  <div className="psel">
+                  <div className="psel fresh" key={p.slug}>
                   <PartImage key={p.slug} part={p} />
                   <div>
                     <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
@@ -97,7 +97,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   </div>
                   </div>
                 ) : (
-                  <button className="choose" onClick={() => onChoose(key)}><span aria-hidden="true">+</span> Choose {label.toLowerCase()}</button>
+                  <button className="choose" onClick={() => onChoose(key)}><span aria-hidden="true">+</span> Choose {label}</button>
                 )}
               </td>
               <td className="pr">{p && priceText(p)}{p && (() => { const x = priceOf(p); return !x ? <div className="hint">no price yet</div> : !x.live && x.cents > 0 && <div className="hint">sample</div>; })()}</td>
