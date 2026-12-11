@@ -191,7 +191,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       {priceText(p)}
                       {p.best && <div className="hint">{p.best.retailer}</div>}
                     </td>
-                    <td className="ac"><button className="pri" onClick={() => onPick(p)}>{!extraDrive && parts[cat]?.slug === p.slug ? 'Selected' : 'Add'}</button></td>
+                    <td className="ac">{!extraDrive && parts[cat]?.slug === p.slug ? <button className="on" onClick={() => onPick(p)}>✓ Selected</button> : <button className="pri" onClick={() => onPick(p)}>Add</button>}</td>
                   </tr>
                 ))}
                 {rows.length === 0 && <tr><td className="hint">No parts match. Try clearing a filter or unticking "Compatible only".{onAddCase && <> Can't find your case? <button onClick={onAddCase}>Add it from photos</button></>}</td></tr>}

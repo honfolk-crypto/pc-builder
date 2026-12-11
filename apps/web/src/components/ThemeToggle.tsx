@@ -22,7 +22,7 @@ export function applyStoredTheme() {
 }
 
 /** Cycles light, dark and "match the device". The choice is kept in this browser only. */
-export function ThemeToggle({ className = 'ghost icon' }: { className?: string }) {
+export function ThemeToggle({ className = 'ghost icon', withLabel = false }: { className?: string; withLabel?: boolean }) {
   const [theme, setTheme] = useState<Theme>(read);
   useEffect(() => {
     if (theme === 'auto') delete document.documentElement.dataset.theme;
@@ -51,6 +51,7 @@ export function ThemeToggle({ className = 'ghost icon' }: { className?: string }
           </>
         )}
       </svg>
+      {withLabel && LABEL[theme]}
     </button>
   );
 }

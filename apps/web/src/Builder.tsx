@@ -187,7 +187,7 @@ export function Builder() {
           ) : (
             <button className="hide-sm" onClick={() => setDialog({ kind: 'auth' })}>Log in</button>
           )}
-          <ThemeToggle />
+          <ThemeToggle className="ghost icon hide-xs" />
           <Menu label="Menu" className="show-sm" icon={<Icon d="M4 6h16M4 12h16M4 18h16" />}>
             <label htmlFor="bn-sm" className="menu-label">Build name</label>
             <input id="bn-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} onClick={(e) => e.stopPropagation()} />
@@ -204,6 +204,7 @@ export function Builder() {
             ) : (
               <button onClick={() => setDialog({ kind: 'auth' })}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log in</button>
             )}
+            <ThemeToggle className="show-xs" withLabel />
             <hr />
             <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>
           </Menu>

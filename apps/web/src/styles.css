@@ -134,6 +134,8 @@ header.top{position:sticky;top:0;z-index:20;height:var(--header-h);padding:10px 
 header.top .actions{flex-wrap:nowrap}
 @media(max-width:1060px){.brand small{display:none}input.name{width:170px}}
 /* Show or hide by screen size */
+.show-xs{display:none!important}
+@media(max-width:380px){.hide-xs{display:none!important}.show-xs{display:inline-flex!important}}
 .show-sm{display:none!important}
 @media(max-width:760px){
   .hide-sm{display:none!important}
@@ -240,6 +242,7 @@ tr.clk{cursor:pointer}
 .pimg svg{width:70%;height:70%;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 td.im{width:1%;padding-right:0}
 td.ck{width:28px}
+td.st .chk.ok{white-space:nowrap}
 .plinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;font-size:13px}
 .plinks a{text-decoration:none}.plinks a:hover{text-decoration:underline}
 .plinks a.buy{font-weight:600}
@@ -423,3 +426,10 @@ main .col>*:nth-child(4){animation-delay:.12s}
 .ai-off summary:hover{color:var(--text)}
 .ai-off p{margin:8px 0 0}
 .spinner.light{margin:0;border-color:color-mix(in srgb,var(--on-accent) 35%,transparent);border-top-color:var(--on-accent)}
+
+/* Short screens (phones held sideways): only the section links stay pinned */
+@media(max-height:500px) and (orientation:landscape){
+  header.top{position:static}
+  .subnav{top:0}
+  html{scroll-padding-top:calc(var(--subnav-h) + 8px)}
+}
