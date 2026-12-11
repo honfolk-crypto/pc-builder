@@ -257,7 +257,7 @@ export function AddCaseDialog({ onAdded, onClose }: Props) {
                   </select>
                 </label>
                 <div className={`fld${est('mounts') ? ' est' : ''}`}><span>Fan and radiator mounts{est('mounts') && <em> estimate</em>}</span></div>
-                <table className="zt mt">
+                <div className="tw" tabIndex={0} role="region" aria-label="Fan and radiator mounts"><table className="zt mt">
                   <thead><tr><th>Position</th><th>120 mm fans</th><th>140 mm fans</th><th>Radiators (mm)</th></tr></thead>
                   <tbody>
                     {MOUNT_KEYS.map((k) => {
@@ -284,7 +284,7 @@ export function AddCaseDialog({ onAdded, onClose }: Props) {
                       );
                     })}
                   </tbody>
-                </table>
+                </table></div>
                 <div className="fld">
                   <span>Fans in the box</span>
                   {f.included.length === 0 && <span className="hint">None listed</span>}

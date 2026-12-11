@@ -267,7 +267,8 @@ td.st .chk.ok{white-space:nowrap}
 .addcase input[type=number]{width:84px}
 .addcase textarea{width:100%;resize:vertical}
 .acgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:20px;align-items:start}
-@media(max-width:860px){.acgrid{grid-template-columns:1fr}}
+@media(max-width:860px){.acgrid{grid-template-columns:minmax(0,1fr)}}
+.acgrid>*{min-width:0}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px}
 .fld{display:block;margin:8px 0 2px;color:var(--muted);font-size:13px}
 .fld>span:first-child{display:block;margin-bottom:3px}
