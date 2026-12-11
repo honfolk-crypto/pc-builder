@@ -14,7 +14,7 @@
   --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.06);
   --shadow-lg:0 10px 40px rgba(15,23,42,.18);
   --radius:14px;--radius-sm:10px;
-  --header-h:60px;
+  --header-h:60px;--subnav-h:48px;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -40,7 +40,7 @@
    Base
    ========================================================================== */
 *{box-sizing:border-box}
-html{scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%}
+html{scroll-padding-top:calc(var(--header-h) + var(--subnav-h) + 12px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--accent);text-underline-offset:2px}
 a:hover{color:var(--accent-strong)}
@@ -93,7 +93,7 @@ button.link:disabled{opacity:.5;cursor:default}
 /* ==========================================================================
    App bar
    ========================================================================== */
-header.top{position:sticky;top:0;z-index:20;min-height:var(--header-h);padding:10px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:12px;
+header.top{position:sticky;top:0;z-index:20;height:var(--header-h);padding:10px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:12px;
   background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;flex:none}
 .brand:hover{color:var(--text)}
@@ -101,18 +101,57 @@ header.top{position:sticky;top:0;z-index:20;min-height:var(--header-h);padding:1
 .logo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
 .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.actions{min-width:0}
-@media(max-width:760px){header.top{flex-wrap:wrap}.brand small{display:none}.actions{justify-content:flex-start}}
 .actions .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 2px}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Drop-down menus in the app bar */
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:240px;max-width:min(320px,calc(100vw - 24px));padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:2px;animation:pop .14s var(--ease)}
+.menu button{justify-content:flex-start;width:100%;background:transparent;border-color:transparent;box-shadow:none;font-weight:500}
+.menu button:hover:not(:disabled){background:var(--btn-hover);border-color:transparent}
+.menu button.danger{color:var(--bad)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.menu select,.menu input{width:100%;margin:0 0 4px}
+.menu-label{margin:6px 6px 4px;font-size:12px}
+.menu-note{padding:6px 10px 8px;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.menu-note b{color:var(--text);font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+
+/* Section jump links under the app bar */
+.subnav{position:sticky;top:var(--header-h);z-index:19;height:var(--subnav-h);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.subnav-in{max-width:1440px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;gap:12px}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);padding-right:24px}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:550;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.chip:hover{color:var(--text);background:var(--btn-hover)}
+.chip.on{color:var(--accent-strong);background:var(--accent-soft)}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--line);color:var(--muted);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.bad{background:var(--warn-soft);color:var(--warn)}
+.subtotal{flex:none;font-size:14px;font-variant-numeric:tabular-nums}
+.subtotal b{font-size:16px}
+
+header.top .actions{flex-wrap:nowrap}
+@media(max-width:1060px){.brand small{display:none}input.name{width:170px}}
+/* Show or hide by screen size */
+.show-sm{display:none!important}
+@media(max-width:760px){
+  .hide-sm{display:none!important}
+  .show-sm{display:inline-flex!important}
+  .menuwrap.show-sm{display:block!important}
+  header.top{padding:8px 12px}
+  .brand small{display:none}
+  .actions{gap:4px}
+  .subnav-in{padding:0 8px 0 12px}
+}
 
 /* ==========================================================================
    Layout
    ========================================================================== */
 main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:20px;padding:20px;max-width:1440px;margin:0 auto;align-items:start}
-@media(max-width:900px){main{grid-template-columns:1fr}.side{order:-1;position:static!important}}
+@media(max-width:900px){main{grid-template-columns:1fr}.side{position:static!important}}
 .col{display:flex;flex-direction:column;gap:20px;min-width:0}
-.side{position:sticky;top:calc(var(--header-h) + 16px)}
+.side{position:sticky;top:calc(var(--header-h) + var(--subnav-h) + 16px)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .card>h2:first-child{margin-bottom:12px}
 .stage{background:var(--stage);border-radius:var(--radius-sm)}
@@ -248,3 +287,79 @@ label.tick{display:inline-flex;gap:6px;align-items:center;margin:0 10px 0 0;colo
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Segmented switch (3D view / Flat plan) */
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px}
+.seg button{min-height:32px;border-color:transparent;background:transparent;box-shadow:none;color:var(--muted);border-radius:9px;padding:4px 14px}
+.seg button:hover:not(:disabled){background:transparent;color:var(--text);border-color:transparent}
+.seg button.on,.seg button.on:hover:not(:disabled){background:var(--panel);color:var(--text);border-color:var(--line);box-shadow:var(--shadow)}
+@media(max-width:640px){
+  .row.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:0 14px 2px}
+  .row.scroll::-webkit-scrollbar{display:none}
+  .row.scroll>button{flex:none}
+}
+
+/* ==========================================================================
+   Parts list
+   ========================================================================== */
+button.choose{border-style:dashed;color:var(--accent-strong);background:transparent;box-shadow:none}
+button.choose:hover:not(:disabled){background:var(--accent-soft);border-color:var(--accent)}
+button.choose span{font-size:17px;line-height:1}
+
+/* ==========================================================================
+   Phones and small tablets
+   ========================================================================== */
+@media(max-width:640px){
+  main{padding:12px;gap:14px}
+  .col{gap:14px}
+  .card{padding:14px;border-radius:12px}
+  .banner{width:calc(100% - 24px);margin-top:12px}
+  footer{padding:4px 14px 28px}
+  .tot{font-size:24px}
+
+  /* The parts table becomes one card per part */
+  table.parts thead{display:none}
+  table.parts,table.parts tbody{display:block}
+  table.parts tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat ac" "sel sel" "pr pr";column-gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+  table.parts tbody tr:last-child{border-bottom:0}
+  table.parts tr:hover{background:none}
+  table.parts td{display:block;border:0;padding:0}
+  table.parts td.cat{grid-area:cat;width:auto;align-self:center;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  table.parts td.sel{grid-area:sel;margin-top:8px}
+  table.parts td.pr{grid-area:pr;padding-left:62px;margin-top:4px;display:flex;gap:8px;align-items:baseline}
+  table.parts td.pr:empty{display:none}
+  table.parts td.ac{grid-area:ac;align-self:center}
+  table.parts td.ac:empty,table.parts td.blank{display:none}
+  table.parts td.sel>button.choose{width:100%}
+  table.parts tr:has(td.blank){grid-template-areas:"sel sel";padding-top:0}
+  table.parts tr:has(td.blank) td.sel{margin-top:0}
+  table.parts .psel .pimg{width:50px!important;height:50px!important}
+
+  /* Price and case tables scroll sideways inside their card */
+  .zt{display:block;overflow-x:auto;white-space:nowrap}
+  .zt td{white-space:normal;min-width:90px}
+
+  /* Dialogs fill the screen */
+  .modal:has(.sheet){padding:0;align-items:stretch}
+  .box.sheet{width:100%;max-width:none;max-height:none;height:100%;height:100dvh;border-radius:0;border:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+  .box.narrow{border-radius:16px}
+
+  /* Part picker: filters fold away, rows become cards */
+  .filters input[type=search]{flex:1 1 0}
+  .filters .more{display:none;width:100%;gap:8px;flex-wrap:wrap}
+  .filters .more.open{display:flex}
+  .filters .more select{flex:1 1 140px}
+  .filters .count{width:100%}
+  table.plist,table.plist tbody{display:block}
+  table.plist tr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"ck im info info" "ck im st st" "ck im pr ac";gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+  table.plist td{display:block;border:0;padding:0;width:auto}
+  table.plist td.ck{grid-area:ck;padding-top:2px}
+  table.plist td.im{grid-area:im}
+  table.plist td.info{grid-area:info}
+  table.plist td.st{grid-area:st;font-size:13px}
+  table.plist td.st .chk{margin:0}
+  table.plist td.pr{grid-area:pr;align-self:center}
+  table.plist td.ac{grid-area:ac}
+  table.plist tr:has(td:only-child){display:block}
+}
+@media(min-width:641px){.filters .more{display:contents}}

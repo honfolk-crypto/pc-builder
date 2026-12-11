@@ -30,7 +30,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
   const mounts = gpuMounts(c);
   const mount = effectiveGpuMount(c, state.gpuMount);
   return (
-    <table>
+    <table className="parts">
       <thead>
         <tr><th>Component</th><th>Selection</th><th>Price</th><th /></tr>
       </thead>
@@ -42,7 +42,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
             <Fragment key={key}>
             <tr>
               <td className="cat">{label}</td>
-              <td>
+              <td className="sel">
                 {p ? (
                   <div className="psel">
                   <PartImage key={p.slug} part={p} />
@@ -97,7 +97,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   </div>
                   </div>
                 ) : (
-                  <button className="pri" onClick={() => onChoose(key)}>+ Choose {label}</button>
+                  <button className="choose" onClick={() => onChoose(key)}><span aria-hidden="true">+</span> Choose {label.toLowerCase()}</button>
                 )}
               </td>
               <td className="pr">{p && priceText(p)}{p && (() => { const x = priceOf(p); return !x ? <div className="hint">no price yet</div> : !x.live && x.cents > 0 && <div className="hint">sample</div>; })()}</td>
@@ -113,7 +113,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
             {key === 'stor' && state.extra.map((d, i) => (
               <tr key={`${d.slug}-${i}`}>
                 <td className="cat hint">Extra drive</td>
-                <td>
+                <td className="sel">
                   <div className="psel">
                     <PartImage part={d} />
                     <div>
@@ -129,8 +129,8 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
             ))}
             {key === 'stor' && p && state.extra.length < 7 && (
               <tr>
-                <td />
-                <td colSpan={3}><button onClick={onAddDrive}>+ Add another drive</button></td>
+                <td className="blank" />
+                <td className="sel" colSpan={3}><button onClick={onAddDrive}>+ Add another drive</button></td>
               </tr>
             )}
             </Fragment>
@@ -138,7 +138,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
         })}
         <tr>
           <td className="cat">Fan layout</td>
-          <td>
+          <td className="sel">
             {c ? (
               <>
                 <b>{fans} fans installed</b>

@@ -47,6 +47,8 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
   const in3d = IN_3D.has(cat);
   const [cmp, setCmp] = useState<string[]>([]);
   const search = useRef<HTMLInputElement>(null);
+  const [showFilters, setShowFilters] = useState(false);
+  const activeFilters = (brand ? 1 : 0) + Object.values(picked).filter(Boolean).length + (model ? 1 : 0) + (okOnly ? 0 : 1);
 
   const anyPriced = useMemo(() => (items ?? []).some((p) => priceOf(p)), [items]);
   // Until the user picks, sort by price when prices exist, otherwise by name.
@@ -101,16 +103,20 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="box" role="dialog" aria-label={`Choose ${label}`}>
+      <div className="box sheet" role="dialog" aria-modal="true" aria-label={`Choose ${label}`}>
         <div className="mh">
           <h2 style={{ margin: 0 }}>{extraDrive ? 'Add another drive' : `Choose ${label}`}</h2>
           <div className="row">
-            {onAddCase && <button onClick={onAddCase} title="Upload photos of your case and the AI fills in its details">Case not listed? Add it from photos</button>}
-            <button onClick={onClose}>Close</button>
+            {onAddCase && <button onClick={onAddCase} title="Upload photos of your case and the AI fills in its details"><span className="hide-sm">Case not listed?&nbsp;</span>Add from photos</button>}
+            <button className="ghost icon" onClick={onClose} aria-label="Close" title="Close (Esc)"><svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
           </div>
         </div>
         <div className="filters">
-          <input ref={search} type="search" placeholder={`Search ${label.toLowerCase()}...`} value={q} onChange={(e) => setQ(e.target.value)} />
+          <input ref={search} type="search" placeholder={`Search ${label.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} />
+          <button className={`show-sm${showFilters ? ' on' : ''}`} aria-expanded={showFilters} onClick={() => setShowFilters((v) => !v)}>
+            Filters{activeFilters ? ` (${activeFilters})` : ''}
+          </button>
+          <div className={`more${showFilters ? ' open' : ''}`}>
           {brands.length > 1 && (
             <select value={brand} onChange={(e) => setBrand(e.target.value)} aria-label="Brand">
               <option value="">All brands</option>
@@ -137,7 +143,8 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
             </select>
           )}
           <label><input type="checkbox" checked={okOnly} onChange={(e) => setOkOnly(e.target.checked)} /> Compatible only</label>
-          {items && <span className="hint">{rows.length === items.length ? `${items.length} parts` : `${rows.length} of ${items.length} parts`}</span>}
+          </div>
+          {items && <span className="hint count">{rows.length === items.length ? `${items.length} parts` : `${rows.length} of ${items.length} parts`}</span>}
         </div>
         {cmpParts.length > 0 && (
           <div className="hint" style={{ marginBottom: 6 }}>
@@ -152,7 +159,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
           ) : !items ? (
             <div className="hint">Loading…</div>
           ) : (
-            <table>
+            <table className="plist">
               <tbody>
                 {rows.map(({ p, problem }) => (
                   <tr key={p.slug}>
@@ -167,7 +174,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       />
                     </td>
                     <td className="im"><PartImage part={p} size={44} /></td>
-                    <td>
+                    <td className="info">
                       <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
                       {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
                       {in3d &&
@@ -179,7 +186,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       <div className="hint">{specLine(p)}</div>
                       {alsoSoldAs(p) && <div className="hint">{alsoSoldAs(p)}</div>}
                     </td>
-                    <td>{problem ? <span className="chk bad">{problem}</span> : <span className="chk ok">Compatible</span>}</td>
+                    <td className="st">{problem ? <span className="chk bad">{problem}</span> : <span className="chk ok">Compatible</span>}</td>
                     <td className="pr">
                       {priceText(p)}
                       {p.best && <div className="hint">{p.best.retailer}</div>}

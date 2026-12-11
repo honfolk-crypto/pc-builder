@@ -1,0 +1,33 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+
+/**
+ * A button that opens a small panel of actions. Closes on Escape, on a click outside,
+ * and after any button inside it is pressed.
+ */
+export function Menu({ label, icon, children, className = '' }: { label: string; icon?: ReactNode; children: ReactNode; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: PointerEvent) => wrap.current && !wrap.current.contains(e.target as Node) && setOpen(false);
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', down);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', down);
+      document.removeEventListener('keydown', key);
+    };
+  }, [open]);
+  return (
+    <div className={`menuwrap ${className}`} ref={wrap}>
+      <button className={icon ? 'ghost icon' : ''} aria-haspopup="true" aria-expanded={open} aria-label={label} title={label} onClick={() => setOpen((o) => !o)}>
+        {icon ?? <>{label} <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></>}
+      </button>
+      {open && (
+        <div className="menu" onClick={(e) => (e.target as Element).closest('button') && setOpen(false)} onChange={(e) => (e.target as Element).tagName === 'SELECT' && setOpen(false)}>
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}

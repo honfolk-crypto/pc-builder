@@ -21,7 +21,7 @@ export function BuildsDialog({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="box narrow" role="dialog" aria-label="My builds">
-        <div className="mh"><h2 style={{ margin: 0 }}>My builds</h2><button onClick={onClose}>Close</button></div>
+        <div className="mh"><h2 style={{ margin: 0 }}>My builds</h2><button className="ghost icon" onClick={onClose} aria-label="Close" title="Close"><svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button></div>
         {error && <div className="chk bad">{error}</div>}
         {!builds ? <div className="hint">Loading…</div> : builds.length === 0 ? <div className="hint">No saved builds yet. Use Save build while logged in.</div> : (
           <table>

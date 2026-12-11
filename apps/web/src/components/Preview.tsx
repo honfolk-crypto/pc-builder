@@ -1,6 +1,6 @@
-import { CATEGORIES, fanCount, fanTotalCents, formatPrice, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, fanCount, formatPrice, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
 import { lazy, Suspense, useMemo, useState, type MouseEvent } from 'react';
-import { priceOf } from '../format';
+import { buildTotal } from '../lib/total';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
 import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
@@ -50,10 +50,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd }: 
   };
 
   const chosen = CATEGORIES.filter(({ key }) => p[key]);
-  const all = [...chosen.map(({ key }) => p[key]!), ...state.extra];
-  const total = all.reduce((t, part) => t + (priceOf(part)?.cents ?? 0), 0) + (p.fan ? 0 : fanTotalCents(state.fans, c?.specs, typed<CoolSpecs>(p.cool), state.radPos));
-  const live = all.filter((part) => part.best).length;
-  const unpriced = all.filter((part) => !priceOf(part)).length;
+  const { cents: total, count, live, unpriced } = buildTotal(state);
 
   let intake = 0;
   let exhaust = 0;
@@ -71,7 +68,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd }: 
 
   return (
     <div className="card">
-      <div className="row" role="tablist" aria-label="Preview style" style={{ marginBottom: 8 }}>
+      <div className="seg" role="tablist" aria-label="Preview style" style={{ marginBottom: 10 }}>
         <button role="tab" aria-selected={mode === '3d'} className={mode === '3d' ? 'on' : ''} onClick={() => setMode('3d')}>3D view</button>
         <button role="tab" aria-selected={mode === 'flat'} className={mode === 'flat' ? 'on' : ''} onClick={() => setMode('flat')}>Flat plan</button>
       </div>
@@ -96,7 +93,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd }: 
         <div>
           <div className="hint">Estimated parts total</div>
           <div className="tot">{formatPrice(Math.round(total / 100) * 100)}</div>
-          <div className="hint small">{live} of {all.length} parts use the lowest retailer price (out-of-stock excluded); the rest use sample prices.{unpriced > 0 && ` ${unpriced} ${unpriced === 1 ? 'part has' : 'parts have'} no price yet and ${unpriced === 1 ? "isn't" : "aren't"} counted.`}</div>
+          <div className="hint small">{live} of {count} parts use the lowest retailer price (out-of-stock excluded); the rest use sample prices.{unpriced > 0 && ` ${unpriced} ${unpriced === 1 ? 'part has' : 'parts have'} no price yet and ${unpriced === 1 ? "isn't" : "aren't"} counted.`}</div>
         </div>
         <div className="row">
           <button onClick={() => onPreset('starter')}>{c && c.specs.sv ? 'Included fans' : 'Typical layout'}</button>

@@ -129,7 +129,8 @@ export default function Viewer3D({ scene }: Props) {
 
     const resize = () => {
       const w = el.clientWidth;
-      const h = Math.round(w * 0.85);
+      // Keep the whole stage on screen on wide but short screens (tablets, landscape phones).
+      const h = Math.round(Math.min(w * 0.85, Math.max(260, window.innerHeight * 0.62)));
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -137,6 +138,7 @@ export default function Viewer3D({ scene }: Props) {
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(el);
+    window.addEventListener('resize', resize);
 
     let raf = 0;
     let last = performance.now();
@@ -163,6 +165,7 @@ export default function Viewer3D({ scene }: Props) {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      window.removeEventListener('resize', resize);
       controls.dispose();
       ctx.current?.model?.dispose();
       envTex.dispose();
@@ -293,13 +296,13 @@ export default function Viewer3D({ scene }: Props) {
   return (
     <div>
       <div ref={host} className="stage three" aria-label="3D model of the build. Drag to turn it, scroll or pinch to zoom." />
-      <div className="row views" style={{ marginTop: 8, flexWrap: 'wrap' }}>
+      <div className="row views scroll" style={{ marginTop: 10 }}>
         {VIEWS.map((v) => (
           <button key={v.id} onClick={() => go(v)}>{v.label}</button>
         ))}
         <button className={turn ? 'on' : ''} onClick={() => setTurn((t) => !t)}>Turntable: {turn ? 'on' : 'off'}</button>
       </div>
-      <div className="row" style={{ marginTop: 6, flexWrap: 'wrap' }}>
+      <div className="row scroll" style={{ marginTop: 6 }}>
         {L?.col.map(([name, hex], i) => (
           <button key={name} className={(finish.colour ?? 0) === i ? 'on' : ''} title={`Show the ${name.toLowerCase()} version`} onClick={() => setLook({ slug: caseSlug, colour: i, side: finish.side })}>
             <span className="swatch" style={{ background: hex }} aria-hidden="true" />

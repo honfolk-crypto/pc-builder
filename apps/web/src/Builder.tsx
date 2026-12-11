@@ -1,4 +1,4 @@
-import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
+import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, formatPrice, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
@@ -10,6 +10,9 @@ import { CaseDetails } from './components/CaseDetails';
 import { Compat } from './components/Compat';
 import { FanEditor } from './components/FanEditor';
 import { ThemeToggle } from './components/ThemeToggle';
+import { Menu } from './components/Menu';
+import { SectionNav, type NavItem } from './components/SectionNav';
+import { buildTotal } from './lib/total';
 import { PartsTable } from './components/PartsTable';
 import { Picker } from './components/Picker';
 import { PriceCompare } from './components/PriceCompare';
@@ -137,6 +140,18 @@ export function Builder() {
     setSaved((s) => (s ? { ...s, owned: false } : s));
   };
 
+  const clearAll = () => { dispatch({ type: 'clear' }); setSaved(null); setName('My build'); navigate('/'); };
+
+  const total = useMemo(() => buildTotal(state), [state]);
+  const navItems: NavItem[] = [
+    { id: 'parts', label: 'Parts', badge: partCount ? `${partCount}/${CATEGORIES.length}` : undefined },
+    { id: 'preview', label: 'Preview' },
+    { id: 'checks', label: 'Checks', badge: partCount < 2 ? undefined : problems.length ? String(problems.length) : '✓', tone: problems.length ? 'bad' : 'ok' },
+    { id: 'prices', label: 'Prices' },
+    { id: 'case', label: 'Case' },
+    { id: 'fan-editor', label: 'Fans' },
+  ];
+
   const pick = (p: PartDto) => {
     if (dialog?.kind === 'pick') dispatch(dialog.extraDrive ? { type: 'addDrive', part: p } : { type: 'setPart', cat: dialog.cat, part: p });
     setDialog(null);
@@ -152,33 +167,47 @@ export function Builder() {
           <span><h1>PC Part Builder</h1><small>Pick parts · check fit · compare prices</small></span>
         </a>
         <div className="actions">
-          <input className="name" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
-          <button className="pri" onClick={save}>{saved?.owned ? 'Update build' : 'Save build'}</button>
-          {saved && <button onClick={copyLink}>Copy link</button>}
-          {partCount > 0 && <button onClick={copyText} title="Copy the parts list as a Markdown table">Copy as text</button>}
-          <select
-            aria-label="Start from a build guide"
-            value=""
-            onChange={(e) => {
-              const p = PRESET_BUILDS.find((b) => b.id === e.target.value);
-              if (p) loadPreset(p);
-            }}
-          >
-            <option value="">Start from a build guide…</option>
-            {PRESET_BUILDS.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-          </select>
-          <button onClick={() => { dispatch({ type: 'clear' }); setSaved(null); setName('My build'); navigate('/'); }}>Clear all</button>
+          <input className="name hide-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+          <button className="pri" onClick={save}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-sm"> build</span></span></button>
+          <Menu label="Build options" className="hide-sm">
+            {saved && <button onClick={copyLink}><Icon d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />Copy link</button>}
+            <button onClick={copyText} disabled={partCount === 0} title="Copy the parts list as a Markdown table"><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
+            <GuideSelect onPick={loadPreset} />
+            <hr />
+            <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>
+          </Menu>
           {user ? (
-            <>
-              <button onClick={() => setDialog({ kind: 'builds' })}>My builds</button>
-              <button onClick={logout} title={user.email}>Log out</button>
-            </>
+            <Menu label="Account" className="hide-sm" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
+              <div className="menu-note">Signed in as<br /><b>{user.email}</b></div>
+              <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
+              <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
+            </Menu>
           ) : (
-            <button onClick={() => setDialog({ kind: 'auth' })}>Log in</button>
+            <button className="hide-sm" onClick={() => setDialog({ kind: 'auth' })}>Log in</button>
           )}
           <ThemeToggle />
+          <Menu label="Menu" className="show-sm" icon={<Icon d="M4 6h16M4 12h16M4 18h16" />}>
+            <label htmlFor="bn-sm" className="menu-label">Build name</label>
+            <input id="bn-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} onClick={(e) => e.stopPropagation()} />
+            {saved && <button onClick={copyLink}><Icon d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />Copy link</button>}
+            <button onClick={copyText} disabled={partCount === 0}><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
+            <GuideSelect onPick={loadPreset} />
+            <hr />
+            {user ? (
+              <>
+                <div className="menu-note">Signed in as <b>{user.email}</b></div>
+                <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
+                <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
+              </>
+            ) : (
+              <button onClick={() => setDialog({ kind: 'auth' })}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log in</button>
+            )}
+            <hr />
+            <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>
+          </Menu>
         </div>
       </header>
+      <SectionNav items={navItems} total={partCount ? formatPrice(Math.round(total.cents / 100) * 100) : null} />
       {(message || loading) && (
         <div className={`banner${message?.bad ? ' bad' : ''}`} role="status">{loading ? 'Loading build…' : message!.text}</div>
       )}
@@ -198,7 +227,7 @@ export function Builder() {
               <p className="hint" style={{ marginBottom: 0 }}>Or choose parts one at a time below. Every part is checked against the others as you go.</p>
             </div>
           )}
-          <div className="card" style={{ overflowX: 'auto' }}>
+          <section className="card" id="parts">
             <h2>Your build</h2>
             <PartsTable
               state={state}
@@ -212,13 +241,13 @@ export function Builder() {
               onGpuMount={(mount) => dispatch({ type: 'setGpuMount', mount })}
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             />
-          </div>
-          <Compat problems={problems} notes={notes} partCount={partCount} watts={resolved.cpu || resolved.gpu ? estimatedWattage(resolved) : null} psuWatts={resolved.psu?.specs.w ?? null} />
-          <PriceCompare parts={state.parts} />
-          <CaseDetails state={state} onZone={(id) => { dispatch({ type: 'select', id: `${id}:0` }); document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }} />
+          </section>
+          <section id="checks"><Compat problems={problems} notes={notes} partCount={partCount} watts={resolved.cpu || resolved.gpu ? estimatedWattage(resolved) : null} psuWatts={resolved.psu?.specs.w ?? null} /></section>
+          <section id="prices"><PriceCompare parts={state.parts} /></section>
+          <section id="case"><CaseDetails state={state} onZone={(id) => { dispatch({ type: 'select', id: `${id}:0` }); document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }} /></section>
           <FanEditor state={state} onFans={(fans) => dispatch({ type: 'setFans', fans })} onSelect={(id) => dispatch({ type: 'select', id })} />
         </div>
-        <div className="col side">
+        <div className="col side" id="preview">
           <Preview
             state={state}
             problems={problems}
@@ -254,6 +283,32 @@ export function Builder() {
         />
       )}
       {dialog?.kind === 'builds' && <BuildsDialog onClose={() => setDialog(null)} />}
+    </>
+  );
+}
+
+/** A small line icon from one SVG path. */
+function Icon({ d }: { d: string }) {
+  return <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+}
+
+/** The build guides as a drop-down, for use inside a menu. */
+function GuideSelect({ onPick }: { onPick: (p: PresetBuild) => void }) {
+  return (
+    <>
+      <label className="menu-label" htmlFor="guide-sel">Start from a build guide</label>
+      <select
+        id="guide-sel"
+        value=""
+        onClick={(e) => e.stopPropagation()}
+        onChange={(e) => {
+          const p = PRESET_BUILDS.find((b) => b.id === e.target.value);
+          if (p) onPick(p);
+        }}
+      >
+        <option value="">Choose a guide…</option>
+        {PRESET_BUILDS.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+      </select>
     </>
   );
 }
