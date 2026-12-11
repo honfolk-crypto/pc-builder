@@ -113,12 +113,39 @@ export function radiatorTooThick(z: Zone, cooler: Part<CoolSpecs>): boolean {
   return lim !== undefined && radiatorStack(cooler) > lim;
 }
 
-/** The radiator position actually used: the requested one if valid, else the first position it fits, thickness included. */
+/**
+ * Order in which radiator positions are recommended: top exhaust first (hot air rises and leaves straight away, and the
+ * pump stays below the radiator), then a side bracket beside the board, then the front intake, then side-panel and
+ * behind-the-tray brackets, the rear, and last the bottom.
+ */
+export function radPriority(z: Zone): number {
+  if (z.ax === 'h') return z.inw[1] > 0 ? 0 : 5;
+  if (z.tray) return 1;
+  if (z.ax === 'v') return z.inw[0] < 0 ? 2 : 4;
+  return 3;
+}
+
+/**
+ * Where this AIO's radiator is best mounted in this case: the first fitting position in radPriority order (top exhaust
+ * first) that has room for the radiator's thickness and, where the maker gives a limit, the memory under it.
+ */
+export function recommendedRadPos(b: Pick<ResolvedBuild, 'case' | 'cool' | 'ram'>): string | null {
+  const opts = radiatorOptions(b.case, b.cool);
+  if (!opts.length) return null;
+  const zones = opts.map((id) => b.case!.specs.zones.find((z) => z.id === id)!).sort((p, q) => radPriority(p) - radPriority(q));
+  const ok = (z: Zone) => {
+    if (radiatorTooThick(z, b.cool!)) return false;
+    const rl = b.cool!.specs.r ? ramLimit(z, b.cool!.specs.r) : undefined;
+    return !(b.ram?.specs.ht && rl !== undefined && b.ram.specs.ht > rl);
+  };
+  return (zones.find(ok) ?? zones.find((z) => !radiatorTooThick(z, b.cool!)) ?? zones[0]!).id;
+}
+
+/** The radiator position actually used: the requested one if valid, else the recommended one (recommendedRadPos). */
 export function effectiveRadPos(b: ResolvedBuild): string | null {
   const opts = radiatorOptions(b.case, b.cool);
   if (b.radPos && opts.includes(b.radPos)) return b.radPos;
-  const roomy = opts.find((id) => !radiatorTooThick(b.case!.specs.zones.find((z) => z.id === id)!, b.cool!));
-  return roomy ?? opts[0] ?? null;
+  return recommendedRadPos(b);
 }
 
 /** Tallest memory that clears this radiator in this position, where the case maker says. */

@@ -43,7 +43,9 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
     const front = Math.min(C.D, ...C.zones.filter((z) => z.ax === 'v' && z.inw[0] < 0).map((z) => z.x));
     const x = spec?.x ?? (front < C.D ? front - 40 - th : C.D - 30 - th);
     const floorFans = C.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0 && z.x + (z.w ?? 0) > x && z.x < x + th).map((z) => z.y - 3);
-    const bottom = spec?.y ?? Math.min(C.H - 15, ...floorFans);
+    // A maker position gives the lowest the card stands (on the PSU shroud in the SUP 01); a card shorter than the
+    // longest allowed sits centred in that space, as the bracket's raised position allows.
+    const bottom = spec?.y !== undefined ? spec.y - Math.max(0, Math.round(((spec.len ?? lim) - g.specs.l) / 2)) : Math.min(C.H - 15, ...floorFans);
     return { mount, x, y: bottom - g.specs.l, w: th, h: g.specs.l, th, cardH, lim };
   }
   return { mount, x: gx, y: flatY, w: g.specs.l, h: th, th, cardH, lim };
@@ -52,5 +54,7 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
 /** Where the PSU shroud ends towards the front: short of an upright card standing at the front. */
 export function shroudEnd(C: CaseSpecs): number {
   const up = C.gm?.find((m) => m.kind === 'upright');
+  // A card that stands on the shroud (its lowest point is above the shroud) leaves the shroud running to the front.
+  if (up && up.y !== undefined && up.y <= C.H - 96) return C.D - 6;
   return up ? (up.x ?? C.D - 120) - 6 : C.D - 60;
 }

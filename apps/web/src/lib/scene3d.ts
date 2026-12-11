@@ -19,12 +19,13 @@ import {
   effectiveGpuMount,
   effectiveTubeEnd,
   radiatorRect,
+  radFanOffset,
+  radFans,
   pumpBlock,
   screenMm,
   slotRect,
   type FanSlot,
   type SlotRect,
-  type TubeEnd,
   type CaseLook,
   type CaseSpecs,
   type Part,
@@ -33,6 +34,7 @@ import {
 import type { SceneInput } from './renderSvg';
 import { placeGpu, shroudEnd } from './gpuPlace';
 import { paintScreen } from './pumpScreen';
+import { fanGeometry, type FanGeometry } from './fanModel';
 
 export interface Scene3dOptions {
   /** Which of the case's colours to show (index into its look's col). */
@@ -165,7 +167,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const itx = C.lay === 'itx';
   const dual = C.lay === 'dual';
   /** The motherboard tray. Dual-chamber cases keep the power supply and cables in a chamber behind it. */
-  const trayZ = dual ? Math.max(30, W - 195) : itx ? 18 : Math.min(28, W * 0.12);
+  const trayZ = C.tz ?? (dual ? Math.max(30, W - 195) : itx ? 18 : Math.min(28, W * 0.12));
   const boardZ = trayZ + 8;
   const midZ = (trayZ + W) / 2;
 
@@ -245,9 +247,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     for (const [y0, y1] of [[0, R], [H - R, H]] as const) box(x, x + R, y0, y1, R, W - R - cut, atFront ? frameTrim : shell);
   }
   // Far side panel, bottom, motherboard tray
-  box(R, D - R, R, H - R, 0, t, shell);
+  box(R, D - R, R, H - R, 0, t, LK.bk === 'mesh' ? perfFor(D, H) : shell);
   box(R, D - R, H - t, H, R, W - R, shell);
-  box(R, D - R, R, H - R, trayZ - 2, trayZ, inner);
+  // The tray stops short of a graphics card standing upright on the shroud at the front (SUP 01), which has the full
+  // width of the case to itself.
+  const upright = C.gm?.find((m) => m.kind === 'upright');
+  // It also stops at a side bracket beside the board, which is set into it.
+  const trayBracket = C.zones.filter((z) => z.tray).map((z) => z.x - 4);
+  const trayEnd = Math.min(upright?.x !== undefined && upright.y !== undefined && upright.y <= H - 96 ? upright.x - 6 : D - R, ...trayBracket);
+  box(R, trayEnd, R, H - R, trayZ - 2, trayZ, inner);
 
   // Top panel
   const topM = LK.tp === 'glass' ? glass : LK.tp === 'solid' ? shell : perf;
@@ -361,7 +369,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     } else {
       const ph = atx ? 86 : 64;
       const pw = atx ? 150 : 125;
-      box(px, px + len, H - 9 - ph, H - 9, midZ - pw / 2, midZ + pw / 2, psuMat);
+      // Centred in the main chamber, but kept inside the glass where the tray sits far over (SUP 01).
+      const pz = Math.min(midZ, W - t - 4 - pw / 2);
+      box(px, px + len, H - 9 - ph, H - 9, pz - pw / 2, pz + pw / 2, psuMat);
     }
   }
   void bl;
@@ -427,70 +437,54 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   }
 
   // ----- fans -----
-  const fanGeo = new Map<number, { frame: THREE.BufferGeometry; blade: THREE.BufferGeometry; hub: THREE.BufferGeometry; ring: THREE.BufferGeometry }>();
-  const fanParts = (size: number) => {
-    let f = fanGeo.get(size);
+  const fanGeo = new Map<string, FanGeometry>();
+  const fanParts = (size: number, bare: boolean) => {
+    const key = `${size}:${bare ? 1 : 0}`;
+    let f = fanGeo.get(key);
     if (f) return f;
-    const h = size / 2;
-    const r = h - 3;
-    const sh = new THREE.Shape();
-    sh.moveTo(-h, -h);
-    sh.lineTo(h, -h);
-    sh.lineTo(h, h);
-    sh.lineTo(-h, h);
-    sh.lineTo(-h, -h);
-    const hole = new THREE.Path();
-    hole.absarc(0, 0, r, 0, Math.PI * 2, true);
-    sh.holes.push(hole);
-    const frame = new THREE.ExtrudeGeometry(sh, { depth: 25, bevelEnabled: false, curveSegments: 40 });
-    frame.translate(0, 0, -12.5);
-    const bs = new THREE.Shape();
-    bs.moveTo(r * 0.28, -6);
-    bs.quadraticCurveTo(r * 0.7, -r * 0.25, r * 0.97, r * 0.05);
-    bs.quadraticCurveTo(r * 0.75, r * 0.38, r * 0.28, 10);
-    bs.lineTo(r * 0.28, -6);
-    const blade = new THREE.ExtrudeGeometry(bs, { depth: 2, bevelEnabled: false });
-    blade.translate(0, 0, -1);
-    const hub = new THREE.CylinderGeometry(r * 0.3, r * 0.3, 18, 32);
-    hub.rotateX(Math.PI / 2);
-    const ring = new THREE.TorusGeometry(r + 0.5, 2.2, 8, 48);
-    f = { frame, blade, hub, ring };
-    for (const g of Object.values(f)) geos.add(g);
-    fanGeo.set(size, f);
+    f = fanGeometry(size, 25, bare);
+    for (const g of [f.frame, f.stator, f.blade, f.hub, f.ring]) geos.add(g);
+    fanGeo.set(key, f);
     return f;
   };
 
-  /** A fan facing along its local z axis, placed with its centre at the case-frame point and its axis along `axis`. */
-  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, axis: 'x' | 'y' | 'z', blowDir: 1 | -1, frameColor?: string) => {
-    const f = fanParts(size);
-    const fc = frameColor ?? FAN_COLORS[slot.color];
-    const frameM = mat({ color: fc, roughness: 0.55, metalness: 0.1 });
-    const bladeM = slot.rgb === 'none' ? frameM : mat({ color: slot.color === 'Black' ? '#2a2d35' : fc, roughness: 0.4, transparent: true, opacity: 0.85 });
+  /**
+   * A fan centred on a case-frame point, blowing along `flow` (model space). The open blade side faces where the air
+   * comes from and the struts sit on the outlet side, as on a real fan. `bare` leaves out the square frame (fans in a
+   * graphics card shroud).
+   */
+  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bare?: boolean } = {}) => {
+    const f = fanParts(size, !!o.bare);
+    const fc = o.frameColor ?? FAN_COLORS[slot.color];
+    const frameM = mat({ color: fc, roughness: 0.55, metalness: 0.1, side: THREE.DoubleSide });
+    const lit = slot.rgb !== 'none';
+    // Black blades are a shade lighter than the frame so their shape reads; RGB fans have milky see-through blades.
+    const bladeM = lit
+      ? mat({ color: slot.color === 'Black' ? '#30343d' : fc, roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.DoubleSide })
+      : mat({ color: slot.color === 'Black' ? '#262931' : fc, roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide });
     const g = new THREE.Group();
     const fm = new THREE.Mesh(f.frame, frameM);
     fm.castShadow = true;
-    g.add(fm);
+    g.add(fm, new THREE.Mesh(f.stator, frameM));
     const rotor = new THREE.Group();
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < f.blades; i++) {
       const bm = new THREE.Mesh(f.blade, bladeM);
-      bm.rotation.z = (i * Math.PI * 2) / 9;
-      bm.rotation.x = 0.35;
+      bm.rotation.z = (i * Math.PI * 2) / f.blades;
       rotor.add(bm);
     }
-    rotor.add(new THREE.Mesh(f.hub, frameM));
-    rotor.userData.dir = blowDir;
+    rotor.add(new THREE.Mesh(f.hub, lit ? glow(slot.glow, slot.rgb) : frameM));
+    rotor.userData.dir = 1;
     rotors.push(rotor);
     g.add(rotor);
-    if (slot.rgb !== 'none') {
+    if (lit) {
       const gm = glow(slot.glow, slot.rgb);
-      for (const zz of [-11, 11]) {
+      for (const zz of [-f.depth / 2 + 3, f.depth / 2 - 3]) {
         const ring = new THREE.Mesh(f.ring, gm);
         ring.position.z = zz;
         g.add(ring);
       }
     }
-    if (axis === 'x') g.rotation.y = Math.PI / 2;
-    if (axis === 'y') g.rotation.x = Math.PI / 2;
+    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), flow.clone().normalize());
     g.position.copy(P(x, y, z));
     group.add(g);
   };
@@ -512,28 +506,50 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     group.add(a);
   };
 
-  const fanZ = (z: Zone, size: number) => {
-    // Fans on the edges sit across the main chamber; side-panel fans sit just inside the glass.
-    if (z.back) return Math.max(t + 14, trayZ - 16);
-    if (z.ax === 'fh' || z.ax === 'fv') return W - t - 16;
+  // The radiator, if any: it takes the spot against the case wall (or bracket) and its fans move to its inner side.
+  const L = s.cool;
+  const rp = s.radPos;
+  const rz: Zone | null = L && L.type === 'AIO' && L.specs.r && rp && s.fans[rp] ? (C.zones.find((q) => q.id === rp) ?? null) : null;
+  const radT = L?.specs.t ?? 27;
+  const radCount = rz && L?.specs.r ? radFans(L.specs.r) : 0;
+  /** A position that only exists with another side panel (the North's mesh-panel bracket) is left empty. */
+  const hidden = (z: Zone) => z.need === 'mesh' && sidePanel !== 'mesh';
+
+  /** Depth across the case (z, mm) of the centre of a fan in this zone. */
+  const fanZ = (z: Zone, size: number, withRad: boolean) => {
+    const r = withRad ? radT + 1 : 0;
+    // Behind the tray: against the far side panel, or in front of a radiator mounted there.
+    if (z.back) return t + 1 + r + 12.5;
+    // Bracket beside the board, set just behind the tray plane (so a long graphics card clears it): fans face the
+    // glass with any radiator behind them.
+    if (z.tray) return trayZ - 2 - 12.5;
+    // Brackets just inside a side panel.
+    if (z.ax === 'fh' || z.ax === 'fv') return W - t - 1 - r - 12.5;
+    // Edge mounts (front, top, rear, bottom) sit across the main chamber.
     return Math.min(W - t - size / 2 - 2, Math.max(trayZ + size / 2 + 2, midZ));
+  };
+  /** Unit vector (model space) pointing into the case from this zone's mount. */
+  const inwardOf = (z: Zone) => {
+    if (z.ax[0] !== 'f') return new THREE.Vector3(z.inw[0], -z.inw[1], 0);
+    // Fans behind the tray, and tray brackets, draw from the far side; side-panel brackets from the panel.
+    return new THREE.Vector3(0, 0, z.back || z.tray ? 1 : -1);
   };
 
   for (const z of C.zones) {
     const zs = s.fans[z.id];
-    if (!zs) continue;
+    if (!zs || hidden(z)) continue;
+    const off = z === rz ? radFanOffset(z, radT) : { dx: 0, dy: 0 };
     zs.slots.forEach((f, i) => {
       if (!f.on) return;
+      const withRad = z === rz && i < radCount;
       const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
-      const cx = g.x + g.w / 2;
-      const cy = g.y + g.h / 2;
-      const cz = fanZ(z, zs.size);
-      const axis = z.ax === 'v' ? 'x' : z.ax === 'h' ? 'y' : 'z';
-      const inward = new THREE.Vector3(z.inw[0], -z.inw[1], z.ax[0] === 'f' ? -1 : 0);
-      if (z.ax[0] === 'f') inward.set(0, 0, z.back ? 1 : -1);
+      const cx = g.x + g.w / 2 + (withRad ? off.dx : 0);
+      const cy = g.y + g.h / 2 + (withRad ? off.dy : 0);
+      const cz = fanZ(z, zs.size, withRad);
+      const inward = inwardOf(z);
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
-      addFan(zs.size, f, cx, cy, cz, axis, (axis === 'x' ? flow.x : axis === 'y' ? flow.y : flow.z) >= 0 ? 1 : -1);
+      addFan(zs.size, f, cx, cy, cz, flow);
       if (opt.airflow) {
         const c = P(cx, cy, cz);
         const start = zs.dir === 'in' ? c.clone().addScaledVector(inward, -55) : c.clone().addScaledVector(inward, -20);
@@ -542,38 +558,62 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     });
   }
 
-  // ----- radiator and AIO tubes -----
-  const L = s.cool;
-  const rp = s.radPos;
-  let rr: SlotRect | null = null;
-  let rz: Zone | null = null;
-  let rad: { z0: number; z1: number } | null = null;
-  if (L && L.type === 'AIO' && L.specs.r && rp && s.fans[rp]) {
-    rz = C.zones.find((q) => q.id === rp) ?? null;
-    if (rz) {
-      const fz = s.fans[rp]!;
-      rr = radiatorRect(rz, L.specs.r, fz.size, fz.slots.length, fz.shift, L.specs.t ?? 27);
-      const face = rz.ax[0] === 'f';
-      const cz = fanZ(rz, fz.size);
-      rad = face && rz.back ? { z0: cz + 12.5 + 1, z1: cz + 12.5 + 28 } : face ? { z0: cz - 12.5 - 28, z1: cz - 12.5 - 1 } : { z0: cz - fz.size / 2 - 2, z1: cz + fz.size / 2 + 2 };
-      const ftx = fins('black').clone();
-      textures.add(ftx);
-      const long = rr.w > rr.h;
-      ftx.repeat.set(long ? rr.w / 6 : 1, long ? 1 : rr.h / 6);
-      if (!long) ftx.rotation = Math.PI / 2;
-      const core = mat({ map: ftx, metalness: 0.3, roughness: 0.7 });
-      const tank = mat({ color: '#15171d', metalness: 0.4, roughness: 0.5 });
-      const tk = 14;
-      if (long) {
-        box(rr.x + tk, rr.x + rr.w - tk, rr.y, rr.y + rr.h, rad.z0, rad.z1, core);
-        box(rr.x, rr.x + tk, rr.y, rr.y + rr.h, rad.z0, rad.z1, tank);
-        box(rr.x + rr.w - tk, rr.x + rr.w, rr.y, rr.y + rr.h, rad.z0, rad.z1, tank);
-      } else {
-        box(rr.x, rr.x + rr.w, rr.y + tk, rr.y + rr.h - tk, rad.z0, rad.z1, core);
-        box(rr.x, rr.x + rr.w, rr.y, rr.y + tk, rad.z0, rad.z1, tank);
-        box(rr.x, rr.x + rr.w, rr.y + rr.h - tk, rr.y + rr.h, rad.z0, rad.z1, tank);
-      }
+  // ----- radiator -----
+  /** Where the radiator's core and end tanks are drawn, and where the tubes leave it. */
+  let radTube: { at: THREE.Vector3; dir: THREE.Vector3 } | null = null;
+  if (rz && L?.specs.r && !hidden(rz)) {
+    const fz = s.fans[rz.id]!;
+    const rr = radiatorRect(rz, L.specs.r, fz.size, fz.slots.length, fz.shift, radT);
+    const face = rz.ax[0] === 'f';
+    let z0: number;
+    let z1: number;
+    if (rz.back) [z0, z1] = [t + 1, t + 1 + radT];
+    else if (rz.tray) [z0, z1] = [Math.max(t + 1, trayZ - 2 - 25 - 1 - radT), trayZ - 2 - 25 - 1];
+    else if (face) [z0, z1] = [W - t - 1 - radT, W - t - 1];
+    else {
+      const cz = fanZ(rz, fz.size, true);
+      [z0, z1] = [cz - fz.size / 2 - 2, cz + fz.size / 2 + 2];
     }
+    // The fins cover the fan row; the end tanks stick out past it at both ends (about 18 mm each on real radiators),
+    // where the case has room, so the tubes leave clear of the fans.
+    const long = rr.w > rr.h;
+    const [a0, a1] = long ? [rr.x, rr.x + rr.w] : [rr.y, rr.y + rr.h];
+    const [lo, hi] = long ? [R + 1, D - R - 1] : [R + 1, H - R - 1];
+    const tk = 18;
+    const t0: [number, number] = a0 - lo >= 8 ? [Math.max(lo, a0 - tk), a0] : [a0, a0 + tk];
+    const t1: [number, number] = hi - a1 >= 8 ? [a1, Math.min(hi, a1 + tk)] : [a1 - tk, a1];
+    const ftx = fins('black').clone();
+    textures.add(ftx);
+    ftx.repeat.set(long ? rr.w / 6 : 1, long ? 1 : rr.h / 6);
+    if (!long) ftx.rotation = Math.PI / 2;
+    const core = mat({ map: ftx, metalness: 0.3, roughness: 0.7 });
+    const tank = mat({ color: '#15171d', metalness: 0.4, roughness: 0.5 });
+    const span = (p: [number, number], m: THREE.Material) =>
+      long ? box(p[0], p[1], rr.y, rr.y + rr.h, z0, z1, m) : box(rr.x, rr.x + rr.w, p[0], p[1], z0, z1, m);
+    span([t0[1], t1[0]], core);
+    span(t0, tank);
+    span(t1, tank);
+
+    // Tubes leave the end tank the user picked (or the recommended one), from the face towards the inside of the case.
+    const end = effectiveTubeEnd(rz, s.radTubes);
+    const atFar = end === 'bottom' || end === 'front';
+    const along = ((atFar ? t1 : t0)[0] + (atFar ? t1 : t0)[1]) / 2;
+    let px: number;
+    let py: number;
+    let pz: number;
+    let dir: THREE.Vector3;
+    if (rz.ax === 'v') {
+      [px, py, pz] = [rz.inw[0] < 0 ? rr.x : rr.x + rr.w, along, (z0 + z1) / 2];
+      dir = new THREE.Vector3(Math.sign(rz.inw[0]) || -1, 0, 0);
+    } else if (rz.ax === 'h') {
+      [px, py, pz] = [along, rz.inw[1] > 0 ? rr.y + rr.h : rr.y, (z0 + z1) / 2];
+      dir = new THREE.Vector3(0, rz.inw[1] > 0 ? -1 : 1, 0);
+    } else {
+      const toward = rz.back || rz.tray ? 1 : -1;
+      [px, py, pz] = long ? [along, rr.y + rr.h / 2, toward > 0 ? z1 : z0] : [rr.x + rr.w / 2, along, toward > 0 ? z1 : z0];
+      dir = new THREE.Vector3(0, 0, toward);
+    }
+    radTube = { at: P(px, py, pz), dir };
   }
 
   // ----- CPU cooler -----
@@ -583,7 +623,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const cu = mat({ color: '#c27a4a', metalness: 0.9, roughness: 0.3 });
     if (h <= 70) {
       box(sx - 50, sx + 50, sy - 50, sy + 50, boardZ + 8, boardZ + h - 15, alu);
-      addFan(92, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx, sy, boardZ + h - 12, 'z', -1);
+      addFan(92, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx, sy, boardZ + h - 12, new THREE.Vector3(0, 0, -1));
     } else {
       // Single tower: fins across the board, heat pipes rising from the base, fan on the intake (front) side.
       const ftx = fins().clone();
@@ -602,7 +642,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
       box(sx - 38, sx + 12, sy - 62, sy + 63, boardZ + 40, boardZ + h - 2, finM);
       box(sx - 38, sx + 12, sy - 62, sy + 63, boardZ + h - 4, boardZ + h, alu);
-      addFan(120, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx + 25, sy, boardZ + 40 + (h - 42) / 2, 'x', -1);
+      addFan(120, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx + 25, sy, boardZ + 40 + (h - 42) / 2, new THREE.Vector3(-1, 0, 0));
     }
   }
 
@@ -642,7 +682,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       box(gx + len * 0.55, gx + len * 0.93, gy0 + 12, gy0 + 17, z0 + ht, z0 + ht + 1.5, glow('#ff2d95', 'rainbow'));
       for (let i = 0; i < n; i++) {
         const cx = gx + 12 + (len - 24) * ((i + 0.5) / n);
-        addFan(fs, black, cx, gy0 + th - 12.5, z0 + ht / 2, 'y', -1, '#1d2027');
+        addFan(fs, black, cx, gy0 + th - 12.5, z0 + ht / 2, new THREE.Vector3(0, 1, 0), { frameColor: '#1d2027', bare: true });
       }
     } else if (p.mount === 'vertical') {
       // Fans face the glass, about 20 mm behind it; the backplate faces the board.
@@ -657,7 +697,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       box(p.x + 10, p.x + len * 0.5, p.y + 1, p.y + 5, zf - 1, zf + 0.5, glow('#ff2d95', 'rainbow'));
       for (let i = 0; i < n; i++) {
         const cx = p.x + 12 + (len - 24) * ((i + 0.5) / n);
-        addFan(Math.round(Math.min(fs, p.h - 20)), black, cx, p.y + p.h / 2, zf - 10, 'z', -1, '#1d2027');
+        addFan(Math.round(Math.min(fs, p.h - 20)), black, cx, p.y + p.h / 2, zf - 10, new THREE.Vector3(0, 0, -1), { frameColor: '#1d2027', bare: true });
       }
       if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
     } else {
@@ -677,7 +717,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       box(p.x + 8, p.x + 12, p.y + p.h * 0.1, p.y + p.h * 0.5, z0 + ht, z0 + ht + 1.5, glow('#ff2d95', 'rainbow'));
       for (let i = 0; i < n; i++) {
         const cy = p.y + 12 + (len - 24) * ((i + 0.5) / n);
-        addFan(fs, black, p.x + th - 12.5, cy, z0 + ht / 2, 'x', 1, '#1d2027');
+        addFan(fs, black, p.x + th - 12.5, cy, z0 + ht / 2, new THREE.Vector3(-1, 0, 0), { frameColor: '#1d2027', bare: true });
       }
       if (slotAt) riser(slotAt, P(p.x + th / 2, p.y + p.h - 10, z0 + ht / 2));
     }
@@ -753,41 +793,29 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       capM.position.copy(P(sx, sy, z1 + 1));
       group.add(capM);
     }
-    if (rr && rz && rad) addTubes(rz, rr, effectiveTubeEnd(rz, s.radTubes), rad, P(sx, sy, z0 + pb.h * 0.45), pb.w / 2 + 2);
+    if (radTube) addTubes(radTube.at, radTube.dir, P(sx, sy, z0 + pb.h * 0.45), pb.w / 2 + 2);
   }
 
-  function addTubes(z: Zone, r: SlotRect, end: TubeEnd, rd: { z0: number; z1: number }, pumpAt: THREE.Vector3, reach: number) {
+  /**
+   * The two tubes, from the radiator's end tank to the pump. They leave the tank square to its face, then bend round to
+   * come into the side of the pump that faces the radiator, as real AIO tubes do.
+   */
+  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, reach: number) {
     const tubeM = mat({ color: '#121318', roughness: 0.75 });
-    let px: number;
-    let py: number;
-    let pz: number;
-    let d: THREE.Vector3;
-    if (z.ax === 'v') {
-      px = z.inw[0] < 0 ? r.x : r.x + r.w;
-      py = end === 'top' ? r.y + 7 : r.y + r.h - 7;
-      pz = (rd.z0 + rd.z1) / 2;
-      d = new THREE.Vector3(Math.sign(z.inw[0]) || -1, 0, 0);
-    } else if (z.ax === 'h') {
-      px = end === 'front' ? r.x + r.w - 7 : r.x + 7;
-      py = z.inw[1] > 0 ? r.y + r.h : r.y;
-      pz = (rd.z0 + rd.z1) / 2;
-      d = new THREE.Vector3(0, -(Math.sign(z.inw[1]) || 1), 0);
-    } else {
-      // Side-panel radiator: tubes leave the inner face, towards the board.
-      px = z.ax === 'fv' ? r.x + r.w / 2 : end === 'front' ? r.x + r.w - 7 : r.x + 7;
-      py = z.ax === 'fv' ? (end === 'top' ? r.y + 7 : r.y + r.h - 7) : r.y + r.h / 2;
-      pz = z.back ? rd.z1 : rd.z0;
-      d = new THREE.Vector3(0, 0, z.back ? 1 : -1);
-    }
-    const a0 = P(px, py, pz);
-    const arm = Math.max(30, Math.min(90, a0.distanceTo(pumpAt) * 0.35));
-    const side = Math.sign(a0.x - pumpAt.x) || 1;
+    const dist = a0.distanceTo(pumpAt);
+    const arm = Math.max(30, Math.min(110, dist * 0.4));
+    // Enter the pump on the side the tubes come from: from the rear or front for most mounts, from above or below
+    // when the radiator is straight above or below the pump.
+    const dx = a0.x - pumpAt.x;
+    const dy = a0.y - pumpAt.y;
+    const side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
     for (const o of [-9, 9]) {
-      const off = new THREE.Vector3(0, 0, o);
-      if (d.z !== 0) off.set(0, o, 0);
+      // Spread the pair across the direction they leave the tank, and across the way they come into the pump.
+      const off = d.z !== 0 ? new THREE.Vector3(0, o, 0) : new THREE.Vector3(0, 0, o);
+      const pOff = side.x !== 0 ? new THREE.Vector3(0, o * 0.8, 0) : new THREE.Vector3(o * 0.8, 0, 0);
       const a = a0.clone().add(off);
-      const e = pumpAt.clone().add(new THREE.Vector3(side * reach, o * 0.8, 0));
-      const curve = new THREE.CubicBezierCurve3(a, a.clone().addScaledVector(d, arm), e.clone().add(new THREE.Vector3(side * arm, 0, 0)), e);
+      const e = pumpAt.clone().addScaledVector(side, reach).add(pOff);
+      const curve = new THREE.CubicBezierCurve3(a, a.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e);
       const tg = new THREE.TubeGeometry(curve, 48, 6, 12, false);
       geos.add(tg);
       const tube = new THREE.Mesh(tg, tubeM);
