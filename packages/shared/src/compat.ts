@@ -100,6 +100,13 @@ export const radiatorStack = (cooler: Part<CoolSpecs>): number => (cooler.specs.
 /** The most radiator-plus-fan thickness this position takes for a radiator of this length, if the maker says. */
 export const zoneThickness = (z: Zone, len: number): number | undefined => z.th?.[String(radBase(len))];
 
+/**
+ * Height of an air cooler once its front fan is slid up to clear this memory (see CoolSpecs.rc). The fan then sticks
+ * up above the heatsink by the difference.
+ */
+export const airCoolerHeight = (cooler: Part<CoolSpecs>, ram?: Part<RamSpecs> | null): number =>
+  (cooler.specs.h ?? 0) + (cooler.specs.rc && ram?.specs.ht ? Math.max(0, Math.ceil(ram.specs.ht - cooler.specs.rc)) : 0);
+
 /** True when the case maker's thickness limit for this position is less than the radiator and its fans. */
 export function radiatorTooThick(z: Zone, cooler: Part<CoolSpecs>): boolean {
   const lim = cooler.specs.r ? zoneThickness(z, cooler.specs.r) : undefined;
@@ -205,7 +212,11 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     const m = G ? effectiveGpuMount(C, b.gpuMount) : 'flat';
     const vcc = gpuMountSpec(C, m)?.cc;
     const cc = vcc ? Math.min(vcc, C.specs.cc) : C.specs.cc;
-    if ((L.specs.h ?? 0) > cc) bad(['case', 'cool'], `Cooler is ${L.specs.h} mm tall, this case allows ${cc} mm${cc < C.specs.cc ? ` with the card mounted ${m === 'vertical' ? 'vertically' : 'upright'}` : ''}`);
+    const h = airCoolerHeight(L, R);
+    if (h > cc) {
+      const raised = h > (L.specs.h ?? 0) ? ` with its front fan raised ${h - (L.specs.h ?? 0)} mm to clear the memory` : '';
+      bad(raised ? ['case', 'cool', 'ram'] : ['case', 'cool'], `Cooler is ${h} mm tall${raised}, this case allows ${cc} mm${cc < C.specs.cc ? ` with the card mounted ${m === 'vertical' ? 'vertically' : 'upright'}` : ''}`);
+    }
   }
   if (C && L && isAio(L) && radiatorOptions(C, L).length === 0) {
     bad(['case', 'cool'], `This case has no mount for a ${L.specs.r} mm radiator`);
@@ -263,6 +274,10 @@ export function buildNotes(b: ResolvedBuild): string[] {
   }
   if (G?.specs.psu && W && W.specs.w < G.specs.psu) {
     notes.push(`The video card's maker recommends at least a ${G.specs.psu} W power supply`);
+  }
+  if (L && !isAio(L) && L.specs.rc && b.ram?.specs.ht && b.ram.specs.ht > L.specs.rc) {
+    const up = Math.ceil(b.ram.specs.ht - L.specs.rc);
+    notes.push(`The memory is ${b.ram.specs.ht} mm tall and the cooler's front fan clears ${L.specs.rc} mm. Slide the fan up ${up} mm, which makes the cooler ${airCoolerHeight(L, b.ram)} mm tall, or pick lower memory`);
   }
   if (!C) return notes;
   const rp = effectiveRadPos(b);

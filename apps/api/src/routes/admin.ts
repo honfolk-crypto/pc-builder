@@ -78,7 +78,7 @@ export const specSchemas = {
     base: num(0.1, 10).optional(), boost: num(0.1, 10).optional(), l3: num(1, 1024).optional(), igpu: flag.optional(),
   }),
   cool: z
-    .object({ h: num(1, 300).optional(), r: num(100, 600).optional(), t: num(10, 80).optional(), ft: num(10, 40).optional(), tdp: num(1, 1000).optional(), sk: z.array(z.string().min(1)).min(1).optional() })
+    .object({ h: num(1, 300).optional(), r: num(100, 600).optional(), t: num(10, 80).optional(), ft: num(10, 40).optional(), rc: num(20, 100).optional(), tdp: num(1, 1000).optional(), sk: z.array(z.string().min(1)).min(1).optional() })
     .refine((v) => (v.h == null) !== (v.r == null), 'Set exactly one of h (air cooler height, mm) or r (radiator length, mm)'),
   ram: z.object({
     gb: num(1, 1024), k: z.number().int().min(1).max(8), c: z.string().min(1), rgb: flag, mem: z.string().min(1),
