@@ -147,5 +147,24 @@ export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift
 }
 
 export const fanCount = (s: FanState) => Object.values(s).reduce((t, z) => t + z.slots.filter((f) => f.on).length, 0);
-export const fanTotalCents = (s: FanState) =>
-  Object.values(s).reduce((t, z) => t + z.slots.filter((f) => f.on).reduce((a, f) => a + fanPriceCents(f), 0), 0);
+/**
+ * Fans in each zone that come in a box already: the case's verified stock fans, or the fans that ship with the AIO
+ * whose radiator sits there (those replace the stock fans, so the larger count wins). Only counted at the size they
+ * come in.
+ */
+export function freeFans(s: FanState, c?: CaseSpecs | null, cooler?: Part<CoolSpecs> | null, radPos?: string | null): Record<string, number> {
+  const free: Record<string, number> = {};
+  if (c?.sv) for (const [id, n, size] of c.stock) if (s[id]?.size === size) free[id] = (free[id] ?? 0) + n;
+  if (cooler?.type === 'AIO' && cooler.specs.r && radPos && s[radPos]?.size === radBase(cooler.specs.r))
+    free[radPos] = Math.max(free[radPos] ?? 0, radFans(cooler.specs.r));
+  return free;
+}
+
+/** Price of the fans turned on, leaving out the ones that come with the case or the AIO (see freeFans). */
+export function fanTotalCents(s: FanState, c?: CaseSpecs | null, cooler?: Part<CoolSpecs> | null, radPos?: string | null) {
+  const free = freeFans(s, c, cooler, radPos);
+  return Object.entries(s).reduce(
+    (t, [id, z]) => t + z.slots.filter((f) => f.on).reduce((a, f, i) => a + (i < (free[id] ?? 0) ? 0 : fanPriceCents(f)), 0),
+    0,
+  );
+}

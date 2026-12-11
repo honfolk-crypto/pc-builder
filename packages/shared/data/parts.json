@@ -24116,7 +24116,7 @@
      140
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "inc": "3×140 mm front + 2×120 mm bottom + 1×140 mm rear",
    "notes": [
     "The bottom mount here is the top of the PSU shroud. There is also a floor mount for 2 × 120/140 mm fans or a 240 mm radiator.",
@@ -24271,8 +24271,8 @@
      120
     ]
    ],
-   "sv": 0,
-   "inc": "2×140 mm front + 1×120 mm rear",
+   "sv": 1,
+   "inc": "2×140 mm side + 1×120 mm rear",
    "notes": [
     "Extra side mount for 2 × 120 mm fans or a 240 mm radiator.",
     "Optional vertical GPU kit: top mode leaves 60 mm and room for two 120 mm fans underneath; bottom mode leaves 20 mm and no fans."
@@ -24537,7 +24537,7 @@
      140
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "inc": "1×140 mm rear",
    "notes": [
     "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
@@ -24814,8 +24814,8 @@
      120
     ]
    ],
-   "sv": 0,
-   "inc": "3×120 mm front + 1×120 mm rear",
+   "sv": 1,
+   "inc": "3×120 mm side + 1×120 mm rear",
    "notes": [
     "The side intake (3 × 120 mm) sits beside the motherboard; the three included Light Wings LX fans are reversed-blade.",
     "The case can be built in the normal or the inverted (mirrored) layout.",
@@ -25076,8 +25076,8 @@
      140
     ]
    ],
-   "sv": 0,
-   "inc": "3×140 mm front",
+   "sv": 1,
+   "inc": "3×140 mm side",
    "notes": [
     "The graphics card can only be mounted vertically; the mount and a PCIe 4.0 riser cable come in the box.",
     "The side intake (3 × 140 mm included, as one 420 mm unit) sits beside the motherboard.",
@@ -25233,8 +25233,8 @@
      120
     ]
    ],
-   "sv": 0,
-   "inc": "2×140 mm front + 1×120 mm rear",
+   "sv": 1,
+   "inc": "2×140 mm side + 1×120 mm rear",
    "notes": [
     "The side intake (2 × 140 mm reverse-blade fans included) sits beside the motherboard.",
     "No radiator mount on the bottom.",
@@ -25243,6 +25243,407 @@
    "src": [
     "TechPowerUp Montech King 65 Pro review spec table",
     "https://techpowerup.com/review/montech-king-65-pro"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-nzxt-h9-flow-2023",
+  "name": "H9 Flow (2023)",
+  "brand": "NZXT",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://techpowerup.com/review/nzxt-h9-flow",
+  "specs": {
+   "D": 495,
+   "W": 290,
+   "H": 466,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 435,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 468,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 425,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 439,
+     "w": 425,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280,
+      360
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3×120 mm side + 1×120 mm rear",
+   "notes": [
+    "The side intake (3 × 120 mm fans included) sits beside the motherboard.",
+    "The bottom takes a 360 mm radiator.",
+    "Vertical graphics card mounting isn't listed."
+   ],
+   "src": [
+    "TechPowerUp NZXT H9 Flow review spec table",
+    "https://techpowerup.com/review/nzxt-h9-flow"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-lancool-205-mesh",
+  "name": "Lancool 205 Mesh",
+  "brand": "Lian Li",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.windowscentral.com/lian-li-lancool-205-mesh-review",
+  "specs": {
+   "D": 485,
+   "W": 205,
+   "H": 415,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 350,
+   "cc": 160,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 165,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 458,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 415,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 0,
+   "inc": "2×140 mm front + 1×120 mm rear",
+   "notes": [
+    "Radiators up to 280 mm, front or top. No 360 mm support.",
+    "Vertical graphics card mounting isn't listed."
+   ],
+   "src": [
+    "Windows Central Lian Li Lancool 205 Mesh review spec table",
+    "https://www.windowscentral.com/lian-li-lancool-205-mesh-review"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-fractal-pop-air-rgb",
+  "name": "Pop Air RGB",
+  "brand": "Fractal Design",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://techpowerup.com/review/fractal-design-pop-air-rgb",
+  "specs": {
+   "D": 474,
+   "W": 215,
+   "H": 454,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 405,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 170,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 447,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 404,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2×120 mm front + 1×120 mm rear",
+   "notes": [
+    "Top takes a 240 mm radiator at most.",
+    "Vertical graphics card mounting isn't listed."
+   ],
+   "src": [
+    "TechPowerUp Fractal Design Pop Air RGB review spec table",
+    "https://techpowerup.com/review/fractal-design-pop-air-rgb"
    ]
   }
  }

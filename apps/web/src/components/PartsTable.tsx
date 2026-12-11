@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, fanTotalCents, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, fanTotalCents, freeFans, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine } from '../format';
 import { PartImage } from './PartImage';
 import { caseOf, typed, type BuilderState } from '../store';
@@ -24,6 +24,8 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
   const radZone = c && state.radPos ? c.specs.zones.find((z) => z.id === state.radPos) ?? null : null;
   const tubes = radZone ? effectiveTubeEnd(radZone, state.radTubes) : null;
   const fans = fanCount(state.fans);
+  const free = freeFans(state.fans, c?.specs, cool, state.radPos);
+  const freeCount = Object.entries(state.fans).reduce((t, [id, z]) => t + Math.min(free[id] ?? 0, z.slots.filter((f) => f.on).length), 0);
   const mounts = gpuMounts(c);
   const mount = effectiveGpuMount(c, state.gpuMount);
   return (
@@ -144,7 +146,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
               <span className="hint">Choose a case to see its fan positions</span>
             )}
           </td>
-          <td className="pr">{fans > 0 && !state.parts.fan && formatPrice(fanTotalCents(state.fans))}{fans > 0 && state.parts.fan && <div className="hint">priced under Case Fans</div>}</td>
+          <td className="pr">{fans > 0 && !state.parts.fan && formatPrice(fanTotalCents(state.fans, c?.specs, cool, state.radPos))}{fans > 0 && !state.parts.fan && freeCount > 0 && <div className="hint">{freeCount} in the box, not charged</div>}{fans > 0 && state.parts.fan && <div className="hint">priced under Case Fans</div>}</td>
           <td className="ac">{c && <button onClick={onEditFans}>Edit fans</button>}</td>
         </tr>
       </tbody>
