@@ -9,6 +9,7 @@ import { BuildsDialog } from './components/BuildsDialog';
 import { CaseDetails } from './components/CaseDetails';
 import { Compat } from './components/Compat';
 import { FanEditor } from './components/FanEditor';
+import { ThemeToggle } from './components/ThemeToggle';
 import { PartsTable } from './components/PartsTable';
 import { Picker } from './components/Picker';
 import { PriceCompare } from './components/PriceCompare';
@@ -143,9 +144,14 @@ export function Builder() {
 
   return (
     <>
-      <header>
-        <h1>PC Part Builder</h1>
-        <div className="row">
+      <header className="top">
+        <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
+          <span className="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" /><circle cx="12" cy="14" r="3.2" /><path d="M9 6h6" /></svg>
+          </span>
+          <span><h1>PC Part Builder</h1><small>Pick parts · check fit · compare prices</small></span>
+        </a>
+        <div className="actions">
           <input className="name" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
           <button className="pri" onClick={save}>{saved?.owned ? 'Update build' : 'Save build'}</button>
           {saved && <button onClick={copyLink}>Copy link</button>}
@@ -170,6 +176,7 @@ export function Builder() {
           ) : (
             <button onClick={() => setDialog({ kind: 'auth' })}>Log in</button>
           )}
+          <ThemeToggle />
         </div>
       </header>
       {(message || loading) && (
@@ -222,7 +229,7 @@ export function Builder() {
           />
         </div>
       </main>
-      <footer>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures from the makers via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> where available.</footer>
+      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures from the makers via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> where available.</p></footer>
       {dialog?.kind === 'pick' && (
         <Picker
           cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} onPick={pick} onClose={() => setDialog(null)}
