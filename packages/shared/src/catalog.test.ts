@@ -34,6 +34,7 @@ function problems(p: Part<any>): string[] {
       need(optNum(s.m2, 0, 10), 'm2');
       need(optFlag(s.wifi), 'wifi');
       need(s.pcie === undefined || (Number.isInteger(s.pcie) && s.pcie >= 1 && s.pcie <= MAX_SLOTS[s.ff as FormFactor]), 'pcie (slot position)');
+      need(optNum(s.sd, 60, 160), 'sd (socket to slot distance)');
       need(s.chipset === undefined || /^[ABHXZ]\d{3}[ES]?$/.test(s.chipset), 'chipset');
       break;
     case 'cpu':

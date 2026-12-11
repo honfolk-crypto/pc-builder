@@ -13,6 +13,7 @@ import {
   FAN_COLORS,
   SLOT1_MM,
   SLOT_PITCH_MM,
+  SOCKET_TO_SLOT_MM,
   effectiveGpuMount,
   effectiveTubeEnd,
   radiatorRect,
@@ -225,7 +226,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
     b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? 40 : 0), w: bw, h: bh };
     sx = b.x + b.w * 0.4;
-    sy = b.y + Math.min(62, b.h * 0.3);
+    // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
+    sy = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
     box(b.x, b.x + b.w, b.y, b.y + b.h, boardZ - 2, boardZ, mat({ color: '#15181f', roughness: 0.7 }));
     // Rear I/O cover and VRM heatsinks
     box(b.x + 2, b.x + 30, b.y + 6, b.y + Math.min(120, b.h * 0.45), boardZ, boardZ + 24, mat({ color: '#30353f', metalness: 0.7, roughness: 0.35 }));
