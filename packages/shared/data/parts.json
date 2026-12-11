@@ -10602,6 +10602,106 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-msi-meg-z890-ace",
+  "name": "MEG Z890 Ace",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 5,
+   "wifi": 1,
+   "sd": 96
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-meg-x870e-ace-max",
+  "name": "MEG X870E Ace Max",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X870E",
+   "m2": 5,
+   "wifi": 1,
+   "sd": 91
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-x670e-tomahawk-wifi",
+  "name": "MAG X670E Tomahawk WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "X670E",
+   "m2": 4,
+   "wifi": 1,
+   "sd": 91
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-z790-a-gaming-wifi-ii",
+  "name": "ROG Strix Z790-A Gaming WiFi II",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z790",
+   "m2": 5,
+   "wifi": 1,
+   "sd": 96
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-b760m-gaming-plus-wifi",
+  "name": "B760M Gaming Plus WiFi",
+  "brand": "MSI",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B760",
+   "m2": 2,
+   "wifi": 1,
+   "sd": 83
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
