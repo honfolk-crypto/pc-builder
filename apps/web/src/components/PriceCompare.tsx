@@ -38,7 +38,7 @@ export function PriceCompare({ parts }: { parts: Parts }) {
   return (
     <div className="card">
       <h2>Price comparison</h2>
-      {withData.length === 0 && <div className="hint">No retailer prices loaded for your selected parts yet.</div>}
+      {withData.length === 0 && <div className="hint">{chosen.length ? 'No retailer prices loaded for your selected parts yet, so the total uses sample prices.' : 'Choose parts to compare prices from Australian retailers.'}</div>}
       {withData.map(({ key: k, label }) => {
         const p = parts[k]!;
         const list = offers[p.slug] as Offer[];
@@ -48,7 +48,7 @@ export function PriceCompare({ parts }: { parts: Parts }) {
         return (
           <div key={k}>
             <h2 style={{ marginTop: 12 }}>{label}: {p.name}</h2>
-            <table className="zt">
+            <div className="tw"><table className="zt">
               <thead><tr><th>Retailer</th><th>Price (AUD)</th><th>Stock</th><th>Delivery</th></tr></thead>
               <tbody>
                 {list.map((o) => (
@@ -60,7 +60,7 @@ export function PriceCompare({ parts }: { parts: Parts }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             <div className="hint">
               Last checked {new Date(newest).toLocaleDateString('en-AU')} ({age} day{age === 1 ? '' : 's'} ago)
               {age > 3 && <> · <span className="chk bad inline">may be out of date</span></>}
@@ -68,7 +68,7 @@ export function PriceCompare({ parts }: { parts: Parts }) {
           </div>
         );
       })}
-      {without.length > 0 && <div className="hint" style={{ marginTop: 10 }}>No retailer prices yet for: {without.map((o) => o.label).join(', ')}. These use sample prices.</div>}
+      {without.length > 0 && withData.length > 0 && <div className="hint" style={{ marginTop: 10 }}>No retailer prices yet for: {without.map((o) => o.label).join(', ')}. These use sample prices.</div>}
       <div className="hint" style={{ marginTop: 6 }}>
         {live.length ? `Retailers with prices so far: ${live.join(', ')}.` : 'No retailer has price data yet.'} Prices are in AUD and may have changed since they were checked; always confirm at the retailer.
       </div>

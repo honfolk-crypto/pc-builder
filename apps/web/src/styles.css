@@ -149,7 +149,15 @@ header.top .actions{flex-wrap:nowrap}
    Layout
    ========================================================================== */
 main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:20px;padding:20px;max-width:1440px;margin:0 auto;align-items:start}
-@media(max-width:900px){main{grid-template-columns:1fr}.side{position:static!important}}
+@media(max-width:900px){
+  /* One column: the build list, then the preview, then the rest */
+  main{display:flex;flex-direction:column}
+  main>.col{display:contents}
+  main>.col>*{order:3;min-width:0;max-width:100%}
+  main>.col>.hero{order:0}
+  main>.col>#parts{order:1}
+  main>.col.side>*{order:2}
+}
 .col{display:flex;flex-direction:column;gap:20px;min-width:0}
 .side{position:sticky;top:calc(var(--header-h) + var(--subnav-h) + 16px)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
@@ -178,7 +186,7 @@ footer p{margin:0;max-width:900px}
 .notes{margin:10px 0 6px;padding-left:18px}
 .tag{display:inline-block;font-size:11px;font-weight:600;line-height:18px;padding:0 7px;border-radius:999px;border:1px solid var(--warn);color:var(--warn);background:var(--warn-soft);margin-left:6px;vertical-align:1px;white-space:nowrap}
 .tag.model{border-color:transparent;color:var(--ok);background:var(--ok-soft)}
-.tag.nomodel{border-color:var(--line);color:var(--muted);background:transparent}
+.tag.nomodel{border-color:var(--line);color:var(--muted);background:transparent;font-weight:500}
 .swatch{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #fff6;flex:none}
 
 /* ==========================================================================
@@ -406,3 +414,12 @@ main .col>*:nth-child(4){animation-delay:.12s}
 .steps li{display:flex;align-items:center;gap:8px}
 .steps span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700}
 @media(max-width:640px){.hero h2.hero-title{font-size:20px}.steps{flex-direction:column}}
+
+/* AI photo */
+.ai-photo{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ai-title{font-weight:600;color:var(--text);margin-bottom:8px}
+.ai-off{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel-2);font-size:13.5px}
+.ai-off summary{cursor:pointer;font-weight:550;color:var(--muted)}
+.ai-off summary:hover{color:var(--text)}
+.ai-off p{margin:8px 0 0}
+.spinner.light{margin:0;border-color:color-mix(in srgb,var(--on-accent) 35%,transparent);border-top-color:var(--on-accent)}

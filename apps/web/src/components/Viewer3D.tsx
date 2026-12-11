@@ -300,7 +300,7 @@ export default function Viewer3D({ scene }: Props) {
         {VIEWS.map((v) => (
           <button key={v.id} onClick={() => go(v)}>{v.label}</button>
         ))}
-        <button className={turn ? 'on' : ''} onClick={() => setTurn((t) => !t)}>Turntable: {turn ? 'on' : 'off'}</button>
+        <button className={turn ? 'on' : ''} aria-pressed={turn} onClick={() => setTurn((t) => !t)} title="Slowly turn the build">Turntable</button>
       </div>
       <div className="row scroll" style={{ marginTop: 6 }}>
         {L?.col.map(([name, hex], i) => (
@@ -315,15 +315,21 @@ export default function Viewer3D({ scene }: Props) {
               {sd === 'glass' ? 'Glass side' : sd === 'mesh' ? 'Mesh side' : 'Solid side'}
             </button>
           ))}
-        <button className={airflow ? 'on' : ''} onClick={() => setAirflow((a) => !a)}>Airflow arrows</button>
+        <button className={airflow ? 'on' : ''} aria-pressed={airflow} onClick={() => setAirflow((a) => !a)}>Airflow arrows</button>
         <button onClick={savePicture}>Save picture</button>
       </div>
       <p className="hint" style={{ margin: '8px 0 0' }}>
         Drag to turn the build, scroll or pinch to zoom. Built to scale from published sizes; parts makers don't publish (card height, cooler fins) use typical sizes.
       </p>
-      <div className="ai-photo" style={{ marginTop: 10 }}>
-        {aiStatus && !aiStatus.ready && <p className="hint" style={{ margin: '0 0 6px' }}>{aiMessage(aiStatus.problem ?? 'ai_not_configured')}</p>}
-        <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
+      {aiStatus && !aiStatus.ready ? (
+        <details className="ai-off">
+          <summary>✨ AI photos are not set up yet</summary>
+          <p className="hint">{aiMessage(aiStatus.problem ?? 'ai_not_configured')}</p>
+        </details>
+      ) : (
+      <div className="ai-photo">
+        <div className="hint ai-title">✨ AI photo of this view</div>
+        <div className="seg">
           <button className={quality === 'fast' ? 'on' : ''} onClick={() => setQuality('fast')} title="FLUX.2 klein 4B: quick, about 85 free photos a day">
             Standard detail{left ? ` (${left.fast} left today)` : ''}
           </button>
@@ -332,9 +338,10 @@ export default function Viewer3D({ scene }: Props) {
           </button>
         </div>
         <button className="pri" style={{ marginTop: 8, width: '100%' }} disabled={ai.busy || !scene.case || aiStatus?.ready === false} onClick={() => aiPhoto(false)}>
+          {ai.busy && <span className="spinner light" aria-hidden="true" />}
           {ai.busy
-            ? `Making an AI photo of this view… ${Math.round((Date.now() - (ai.started ?? Date.now())) / 1000)} s (usually 5–30 s)`
-            : '✨ Make a realistic AI photo of this view'}
+            ? `Making an AI photo… ${Math.round((Date.now() - (ai.started ?? Date.now())) / 1000)} s (usually 5–30 s)`
+            : 'Make a realistic AI photo'}
         </button>
         {ai.error && <p className="chk bad" style={{ marginTop: 8 }}>{ai.error}</p>}
         {ai.note && <p className="hint" style={{ marginTop: 8 }}>{ai.note}</p>}
@@ -359,6 +366,7 @@ export default function Viewer3D({ scene }: Props) {
           </figure>
         )}
       </div>
+      )}
     </div>
   );
 }
