@@ -49,6 +49,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
   const all = [...chosen.map(({ key }) => p[key]!), ...state.extra];
   const total = all.reduce((t, part) => t + (priceOf(part)?.cents ?? 0), 0) + (p.fan ? 0 : fanTotalCents(state.fans));
   const live = all.filter((part) => part.best).length;
+  const unpriced = all.filter((part) => !priceOf(part)).length;
 
   let intake = 0;
   let exhaust = 0;
@@ -90,7 +91,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
         <div>
           <div className="hint">Estimated parts total</div>
           <div className="tot">{formatPrice(Math.round(total / 100) * 100)}</div>
-          <div className="hint small">{live} of {all.length} parts use the lowest retailer price (out-of-stock excluded); the rest use sample prices.</div>
+          <div className="hint small">{live} of {all.length} parts use the lowest retailer price (out-of-stock excluded); the rest use sample prices.{unpriced > 0 && ` ${unpriced} ${unpriced === 1 ? 'part has' : 'parts have'} no price yet and ${unpriced === 1 ? "isn't" : "aren't"} counted.`}</div>
         </div>
         <div className="row">
           <button onClick={() => onPreset('starter')}>{c && c.specs.sv ? 'Included fans' : 'Typical layout'}</button>
