@@ -34,7 +34,7 @@ export const SLOT_PITCH_MM = 20.32;
 export const SLOT1_MM = 165;
 /**
  * Typical socket-centre to first-x16-slot distance (mm) on current boards whose first x16 slot is at position 1:
- * HWCooling measured 89 to 96 mm on AM5, LGA 1700 and LGA 1851 boards, ITX included.
+ * HWCooling measured 80 to 96 mm (most 89 to 94) on AM5, LGA 1700 and LGA 1851 boards, ITX included.
  */
 export const SOCKET_TO_SLOT_MM = 92;
 export const MAX_SLOTS: Record<FormFactor, number> = { EATX: 7, ATX: 7, mATX: 4, ITX: 1 };
