@@ -27,7 +27,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Flat plan drawing | `apps/web/src/lib/renderSvg.ts`, `components/Preview.tsx` |
 | 3D view | `apps/web/src/lib/scene3d.ts` (scene), `components/Viewer3D.tsx`, `lib/fanModel.ts`, `lib/gpuPlace.ts` |
 | 3D overlap test | `apps/web/src/lib/scene3d.test.ts` |
-| Maker CAD models (real fan models etc.) | `apps/web/public/models/`, `apps/web/src/lib/cadModels.ts`; converter in `tools/cad/`; sources and licences in `docs/CAD_MODELS.md` |
+| Maker CAD models (real fan models etc.) | `apps/web/public/models/`, `apps/web/src/lib/cadList.ts` (which parts have one), `cadModels.ts` (loader); converter in `tools/cad/`; sources and licences in `docs/CAD_MODELS.md` |
 | AIO pump screens | `apps/web/src/lib/pumpScreen.ts`, `packages/shared/src/pump.ts` |
 | Case from photos | `apps/api/src/caseVision.ts`, `apps/api/src/routes/cases.ts`, `apps/web/src/components/AddCaseDialog.tsx`, `packages/shared/src/caseTemplate.ts`; docs in `docs/CASE_UPLOADS.md` |
 | AI photo | `apps/api/src/routes/render.ts`; docs in `docs/AI_RENDER.md` |

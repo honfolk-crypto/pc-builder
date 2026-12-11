@@ -11,7 +11,7 @@ const slot = z.object({
   rgb: z.enum(['none', 'static', 'rainbow']),
   glow: z.string().regex(/^#[0-9a-fA-F]{6}$/),
 });
-const zoneState = z.object({ size: z.number().int().min(40).max(250), dir: z.enum(['in', 'out']), slots: z.array(slot).max(12), shift: z.number().min(0).max(1).optional() });
+const zoneState = z.object({ size: z.number().int().min(40).max(250), dir: z.enum(['in', 'out']), slots: z.array(slot).max(12), shift: z.number().min(0).max(1).optional(), model: z.string().max(120).regex(/^[a-z0-9-]+$/).optional() });
 
 /** What the AIO pump screen shows. The picture is a small JPEG the browser has already shrunk (about 20 KB). */
 const lcdSchema = z.object({

@@ -161,6 +161,15 @@ describe('accounts and saved builds', () => {
     expect((await app.inject({ method: 'POST', url: '/api/builds', payload: notDrive })).statusCode).toBe(400);
   });
 
+  it('keeps the 3D fan model chosen for each fan position', async () => {
+    const fans = { front: { size: 140, dir: 'in', model: 'fan-noctua-nf-a14x25-g2-pwm', slots: [{ on: true, color: 'Black', rgb: 'none', glow: '#00e5ff' }] } };
+    const saved = await app.inject({ method: 'POST', url: '/api/builds', payload: build({ fans }) });
+    expect(saved.statusCode).toBe(201);
+    expect(json(await app.inject(`/api/builds/${json(saved).slug}`)).data.fans.front.model).toBe('fan-noctua-nf-a14x25-g2-pwm');
+    const bad = build({ fans: { front: { ...fans.front, model: '<script>' } } });
+    expect((await app.inject({ method: 'POST', url: '/api/builds', payload: bad })).statusCode).toBe(400);
+  });
+
   it('counts extra M.2 drives in the compatibility check', async () => {
     const res = json(await app.inject({ method: 'POST', url: '/api/compat/check', payload: { parts: { mobo: 'mobo-msi-pro-a620m-e', stor: 'stor-samsung-990-pro-2tb' }, extraStor: ['stor-wd-black-sn850x-2tb'] } }));
     expect(res.problems.map((p: any) => p.message)).toContain('The build has 2 M.2 drives but this board has 1 M.2 slot');

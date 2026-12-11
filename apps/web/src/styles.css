@@ -110,6 +110,7 @@ label.tick{display:inline-flex;gap:5px;align-items:center;margin:0 8px 0 0;color
 .aires.likely{border-left-color:var(--accent)}.aires.unsure{border-left-color:var(--warn)}
 .foot{border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
 .tag{display:inline-block;font-size:11.5px;padding:0 6px;border-radius:6px;border:1px solid var(--warn);color:var(--warn);margin-left:6px;vertical-align:1px}
+.tag.model{border-color:var(--ok);color:var(--ok)}.tag.nomodel{border-color:var(--muted);color:var(--muted)}
 .modal-note{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:11;margin:0;max-width:min(560px,92vw)}
 .stage.three{overflow:hidden;cursor:grab;touch-action:none;min-height:200px}
 .stage.three:active{cursor:grabbing}

@@ -2,6 +2,10 @@ import { CATEGORIES, checkCompat, type Category, type GpuMountKind, type PartDto
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
+import { hasCadModel } from '../lib/cadList';
+
+/** Parts the 3D view draws, so they can have a detailed model (or not yet). */
+const IN_3D = new Set<Category>(['case', 'mobo', 'cpu', 'cool', 'ram', 'gpu', 'stor', 'psu', 'fan']);
 
 /** Other versions (colour, lighting, factory overclock) that this one listing stands for. */
 const alsoSoldAs = (p: PartDto): string | undefined => ((p.specs as { notes?: string[] }).notes ?? []).find((n) => n.startsWith('Also sold as '));
@@ -39,6 +43,8 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [sort, setSort] = useState<Sort | null>(null);
   const [okOnly, setOkOnly] = useState(true);
+  const [model, setModel] = useState<'' | 'yes' | 'no'>('');
+  const in3d = IN_3D.has(cat);
   const [cmp, setCmp] = useState<string[]>([]);
   const search = useRef<HTMLInputElement>(null);
 
@@ -83,14 +89,15 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
         (!needle || `${p.name} ${p.brand} ${specLine(p)}`.toLowerCase().includes(needle)) &&
         (!brand || p.brand === brand) &&
         FACETS[cat].every((f) => !picked[f.label] || f.get(p) === picked[f.label]) &&
-        (!okOnly || !problem),
+        (!okOnly || !problem) &&
+        (!model || hasCadModel(p.slug) === (model === 'yes')),
     );
     const price = (p: PartDto, none: number) => priceOf(p)?.cents ?? none;
     out.sort((a, b) =>
       specSort ? compareBySpec(specSort, a.p, b.p) : sortBy === 'name' ? `${a.p.brand}${a.p.name}`.localeCompare(`${b.p.brand}${b.p.name}`) : sortBy === 'priceDesc' ? price(b.p, 0) - price(a.p, 0) : price(a.p, 1e12) - price(b.p, 1e12),
     );
     return out;
-  }, [items, q, brand, picked, sortBy, specSort, okOnly, parts, extra, extraDrive, radPos, gpuMount, cat]);
+  }, [items, q, brand, picked, sortBy, specSort, okOnly, model, parts, extra, extraDrive, radPos, gpuMount, cat]);
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -122,6 +129,13 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
             {anyPriced && <option value="priceDesc">Price: high to low</option>}
             {SORTS[cat].map((s, i) => <option key={s.label} value={`spec:${i}`}>{s.label}</option>)}
           </select>
+          {in3d && (
+            <select value={model} onChange={(e) => setModel(e.target.value as typeof model)} aria-label="3D model">
+              <option value="">3D model: any</option>
+              <option value="yes">Has detailed 3D model</option>
+              <option value="no">No model yet</option>
+            </select>
+          )}
           <label><input type="checkbox" checked={okOnly} onChange={(e) => setOkOnly(e.target.checked)} /> Compatible only</label>
           {items && <span className="hint">{rows.length === items.length ? `${items.length} parts` : `${rows.length} of ${items.length} parts`}</span>}
         </div>
@@ -156,6 +170,12 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                     <td>
                       <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
                       {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
+                      {in3d &&
+                        (hasCadModel(p.slug) ? (
+                          <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span>
+                        ) : (
+                          <span className="tag nomodel" title="The 3D view draws this part from simple shapes. No detailed model yet.">No model</span>
+                        ))}
                       <div className="hint">{specLine(p)}</div>
                       {alsoSoldAs(p) && <div className="hint">{alsoSoldAs(p)}</div>}
                     </td>

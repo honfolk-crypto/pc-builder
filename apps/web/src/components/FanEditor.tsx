@@ -1,5 +1,6 @@
 import { FAN_COLORS, radBase, railSlack, setZoneSize, type CaseSpecs, type CoolSpecs, type FanColor, type FanRgb, type FanSlot, type FanState, type Part } from '@pcbuilder/shared';
 import { caseOf, typed, type BuilderState } from '../store';
+import { CAD_MODELS, cadFanForSize, cadFansOfSize } from '../lib/cadList';
 
 interface Props {
   state: BuilderState;
@@ -29,6 +30,24 @@ export function FanEditor({ state, onFans, onSelect }: Props) {
     const next: FanState = {};
     for (const [id, zone] of Object.entries(state.fans)) {
       next[id] = everywhere || id === zid ? { ...zone, slots: zone.slots.map((s) => (s.on ? { ...s, ...style } : s)) } : zone;
+    }
+    onFans(next);
+  };
+
+  // The model these fans show: the one chosen here, else the picked case fans when they come in this size.
+  const picked = state.parts.fan?.slug;
+  const autoSlug = picked && CAD_MODELS[picked]?.size === zs.size ? picked : null;
+  const autoName = autoSlug ? CAD_MODELS[autoSlug]!.name : null;
+  const modelHere = zs.model === 'none' ? null : (zs.model ?? autoSlug);
+  const modelName = modelHere ? CAD_MODELS[modelHere]!.name : '';
+  const missing = modelHere
+    ? [...new Set(Object.values(state.fans).map((q) => q.size))].filter((n) => !cadFanForSize(modelHere, n))
+    : [];
+  const useEverywhere = () => {
+    const next: FanState = {};
+    for (const [id, zone] of Object.entries(state.fans)) {
+      const m = cadFanForSize(modelHere, zone.size);
+      next[id] = m ? { ...zone, model: m } : zone;
     }
     onFans(next);
   };
@@ -65,6 +84,27 @@ export function FanEditor({ state, onFans, onSelect }: Props) {
         <button onClick={() => setAll((s) => ({ ...s, on: true }))}>Fill position</button>
         <button onClick={() => setAll((s) => ({ ...s, on: false }))}>Clear position</button>
       </div>
+      <label htmlFor="fan-model">Fan model shown in 3D ({z.label.replace(/ \(.*\)/, '').toLowerCase()}, {zs.size} mm)</label>
+      <div className="row" style={{ alignItems: 'center' }}>
+        <select
+          id="fan-model"
+          value={zs.model ?? ''}
+          onChange={(e) => {
+            const { model: _old, ...rest } = zs;
+            onFans({ ...state.fans, [zid]: e.target.value ? { ...rest, model: e.target.value } : rest });
+          }}
+        >
+          <option value="">{autoName ? `Same as Case Fans: ${autoName}` : 'Same as Case Fans (drawn fan)'}</option>
+          <option value="none">Drawn fan (no detailed model)</option>
+          {cadFansOfSize(zs.size).map((m) => <option key={m.slug} value={m.slug}>{m.name}</option>)}
+        </select>
+        {modelHere && (
+          <button onClick={useEverywhere} title="Also uses the matching 120 or 140 mm fan of the same line where the size differs">
+            Use in every position
+          </button>
+        )}
+      </div>
+      {modelHere && missing.length > 0 && <div className="hint">No {modelName} model in {missing.join(', ')} mm, so those positions keep their own choice.</div>}
       {railSlack(z, zs.size, zs.slots.length) > 0 && (
         <>
           <label htmlFor="shift">Slide along the rail{radHere ? ' (moves the radiator too)' : ''}</label>
@@ -95,6 +135,7 @@ export function FanEditor({ state, onFans, onSelect }: Props) {
         <button className={f.on ? 'on' : ''} onClick={() => setSlot({ on: !f.on })}>{f.on ? 'Installed' : 'Empty – click to add'}</button>
       </div>
       <div style={{ opacity: f.on ? 1 : 0.4, pointerEvents: f.on ? 'auto' : 'none' }}>
+        {modelHere && <div className="hint" style={{ marginTop: 8 }}>The 3D view shows {modelName} in its real colours. Frame colour and lighting apply to the drawn fan and the flat plan.</div>}
         <label>Frame colour</label>
         <div className="row">
           {(Object.keys(FAN_COLORS) as FanColor[]).map((col) => (

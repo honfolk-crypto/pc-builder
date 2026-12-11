@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, fanTotalCents, freeFans, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine } from '../format';
 import { PartImage } from './PartImage';
+import { hasCadModel } from '../lib/cadList';
 import { caseOf, typed, type BuilderState } from '../store';
 
 interface Props {
@@ -47,6 +48,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   <PartImage key={p.slug} part={p} />
                   <div>
                     <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
+                    {key !== 'os' && key !== 'mon' && (hasCadModel(p.slug) ? <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span> : <span className="tag nomodel" title="The 3D view draws this part from simple shapes. No detailed model yet.">No model</span>)}
                     <div className="hint">{specLine(p)}</div>
                     <PartLinks part={p} />
                     {mine.map((m) => <div key={m.message} className="chk bad">{m.message}</div>)}
