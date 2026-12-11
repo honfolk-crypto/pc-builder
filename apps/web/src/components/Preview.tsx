@@ -1,8 +1,9 @@
-import { CATEGORIES, fanCount, fanTotalCents, formatPrice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, fanCount, fanTotalCents, formatPrice, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
 import { lazy, Suspense, useMemo, useState, type MouseEvent } from 'react';
 import { priceOf } from '../format';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
 import { caseOf, typed, type BuilderState } from '../store';
+import { PumpScreenControls } from './PumpScreen';
 
 // three.js is large, so the 3D view loads only when it is first shown.
 const Viewer3D = lazy(() => import('./Viewer3D'));
@@ -13,9 +14,10 @@ interface Props {
   onSelect: (id: string) => void;
   onPreset: (p: FanPreset) => void;
   onSpin: () => void;
+  onLcd: (lcd: LcdChoice) => void;
 }
 
-export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) {
+export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd }: Props) {
   const c = caseOf(state);
   const p = state.parts;
   const scene = useMemo<SceneInput>(
@@ -32,10 +34,11 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
         radTubes: state.radTubes,
         gpuMount: state.gpuMount,
         fans: state.fans,
+        lcd: state.lcd,
         selected: state.sel,
         spin: state.spin,
       }),
-    [c, p, state.radPos, state.radTubes, state.gpuMount, state.fans, state.sel, state.spin],
+    [c, p, state.radPos, state.radTubes, state.gpuMount, state.fans, state.lcd, state.sel, state.spin],
   );
   const svg = useMemo(() => renderScene(scene), [scene]);
   const [mode, setMode] = useState<'3d' | 'flat'>('3d');
@@ -87,6 +90,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
           <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan slot to edit it.</p>
         </>
       )}
+      {scene.cool?.type === 'AIO' && scene.cool.specs.lcd && <PumpScreenControls name={`${scene.cool.brand} ${scene.cool.name}`} screen={scene.cool.specs.lcd} lcd={state.lcd} onLcd={onLcd} />}
       <div className="between">
         <div>
           <div className="hint">Estimated parts total</div>

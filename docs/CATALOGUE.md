@@ -21,7 +21,7 @@ Required fields are **bold**. Everything else is optional and only used for disp
 | --- | --- |
 | CPU (`cpu`) | **`sk`** socket (`AM4`, `AM5`, `LGA1700`, `LGA1851`), **`tdp`** watts, `cores`, `threads`, `base` / `boost` GHz, `l3` MB, `igpu` (1 = built-in graphics) |
 | Motherboard (`mobo`) | **`ff`** (`EATX`, `ATX`, `mATX`, `ITX`), **`sk`**, **`mem`** (`DDR4`/`DDR5`), **`ram`** slot count, `chipset`, `m2` slot count, `wifi` (1/0) |
-| CPU cooler (`cool`) | `type` `Air` with **`h`** height mm, or `AIO` with **`r`** radiator mm; `tdp` rated watts (only if the maker publishes one; many don't); `sk` list of sockets the maker lists |
+| CPU cooler (`cool`) | `type` `Air` with **`h`** height mm, or `AIO` with **`r`** radiator mm; `tdp` rated watts (only if the maker publishes one; many don't); `sk` list of sockets the maker lists; AIOs with a pump screen: `lcd` `{sh: round/square/rect, in: quoted inches (diameter or diagonal), px: [w, h]}`; AIO pump block `pump` `{sh: round/square, w, d, h}` mm |
 | Memory (`ram`) | **`gb`** total, **`k`** sticks, **`mem`**, **`rgb`** (1/0), **`c`** colour hex, `speed` MT/s, `cas` |
 | Video card (`gpu`) | **`l`** length mm, **`tdp`** board power watts, **`c`** colour hex, `chip`, `vram` GB, `psu` maker's recommended PSU watts |
 | Storage (`stor`) | **`cap`** (e.g. `2TB`), **`m`** (1 = M.2 NVMe, 0 = SATA), `if` (`PCIe 4.0`, `PCIe 5.0`, `SATA`) |

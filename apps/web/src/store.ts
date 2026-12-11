@@ -13,6 +13,7 @@ import {
   type FanPreset,
   type FanState,
   type GpuMountKind,
+  type LcdChoice,
   type PartDto,
   type TubeEnd,
   type Part,
@@ -31,11 +32,13 @@ export interface BuilderState {
   /** Requested graphics card mount; null means the case's usual one. */
   gpuMount: GpuMountKind | null;
   fans: FanState;
+  /** What the AIO pump screen shows; null means the default (a temperature readout). */
+  lcd: LcdChoice | null;
   sel: string | null;
   spin: boolean;
 }
 
-export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, radTubes: null, gpuMount: null, fans: {}, sel: null, spin: true };
+export const initialState: BuilderState = { parts: {}, extra: [], radPos: null, radTubes: null, gpuMount: null, fans: {}, lcd: null, sel: null, spin: true };
 
 export type Action =
   | { type: 'setPart'; cat: Category; part: PartDto | null }
@@ -45,10 +48,11 @@ export type Action =
   | { type: 'setRadTubes'; end: TubeEnd }
   | { type: 'setGpuMount'; mount: GpuMountKind }
   | { type: 'setFans'; fans: FanState }
+  | { type: 'setLcd'; lcd: LcdChoice }
   | { type: 'select'; id: string }
   | { type: 'preset'; preset: FanPreset }
   | { type: 'spin' }
-  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; radTubes?: TubeEnd | null; gpuMount?: GpuMountKind | null; fans?: BuildData['fans'] }
+  | { type: 'load'; parts: Parts; extra?: PartDto[]; radPos: string | null; radTubes?: TubeEnd | null; gpuMount?: GpuMountKind | null; fans?: BuildData['fans']; lcd?: LcdChoice | null }
   | { type: 'clear' };
 
 export const toResolved = (parts: Parts, radPos: string | null, extra: PartDto[] = [], gpuMount: GpuMountKind | null = null): ResolvedBuild =>
@@ -98,6 +102,8 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
       return { ...s, gpuMount: a.mount };
     case 'setFans':
       return { ...s, fans: a.fans };
+    case 'setLcd':
+      return { ...s, lcd: a.lcd };
     case 'select':
       return { ...s, sel: a.id };
     case 'preset': {
@@ -119,7 +125,7 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
           fans = { ...fans, [z.id]: { size: saved.size, dir: saved.dir, slots: Array.from({ length: n }, (_, i) => saved.slots[i] ?? newSlot()), ...(saved.shift !== undefined ? { shift: saved.shift } : {}) } };
         }
       }
-      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, gpuMount: a.gpuMount ?? null, fans };
+      const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, gpuMount: a.gpuMount ?? null, lcd: a.lcd ?? null, fans };
       // A saved layout already includes radiator fans, so only fix selection and radiator position.
       const rp = effectiveRadPos(toResolved(next.parts, next.radPos));
       const out = fixSelection({ ...next, radPos: rp });
@@ -135,7 +141,7 @@ export function toBuildData(s: BuilderState): BuildData {
   for (const { key } of CATEGORIES) parts[key] = s.parts[key]?.slug ?? null;
   const fans: BuildData['fans'] = {};
   for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })), ...(z.shift !== undefined ? { shift: z.shift } : {}) };
-  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), ...(s.gpuMount ? { gpuMount: s.gpuMount } : {}), fans };
+  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), ...(s.gpuMount ? { gpuMount: s.gpuMount } : {}), fans, ...(s.lcd ? { lcd: s.lcd } : {}) };
 }
 
 export { setZoneSize };

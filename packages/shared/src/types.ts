@@ -231,6 +231,40 @@ export interface CoolSpecs {
    * the maker says it never covers the memory, or hasn't been checked.
    */
   rc?: number;
+  /** AIOs with a screen on the pump: its shape, size and pixels, from the maker. Left out when there is no screen. */
+  lcd?: PumpScreen;
+  /** The AIO pump block as seen from the glass side, from the maker's dimensions. Left out when not checked. */
+  pump?: PumpBlock;
+}
+
+/**
+ * A screen on an AIO pump. sh: 'round' (NZXT Kraken, HydroShift LCD-C), 'square' (Galahad II LCD, HydroShift LCD-S) or
+ * 'rect' (a wider-than-tall panel, as on the Thermalright Frozen Warframe). in: the size the maker quotes in inches,
+ * which is the diameter of a round screen and the diagonal of a square or rectangular one. px: [width, height] pixels.
+ */
+export interface PumpScreen {
+  sh: 'round' | 'square' | 'rect';
+  in: number;
+  px: [number, number];
+}
+
+/** An AIO pump block: round or square, w mm across (and d mm the other way on a square block), h mm tall off the CPU. */
+export interface PumpBlock {
+  sh: 'round' | 'square';
+  w: number;
+  d?: number;
+  h?: number;
+}
+
+/** What the pump screen shows in the preview. Saved with the build. */
+export interface LcdChoice {
+  show: 'temp' | 'image' | 'text' | 'off';
+  /** Accent colour for the temperature gauge and text. */
+  color: string;
+  /** A small picture (JPEG data URL) when show is 'image'. */
+  image?: string;
+  /** Up to 14 characters when show is 'text'. */
+  text?: string;
 }
 export interface RamSpecs {
   gb: number;
@@ -398,4 +432,6 @@ export interface BuildData {
   /** How the graphics card is mounted. Older saved builds don't have it (the case's default is used). */
   gpuMount?: GpuMountKind | null;
   fans: Record<string, SavedFanZone>;
+  /** What the AIO pump screen shows. Older saved builds don't have it. */
+  lcd?: LcdChoice;
 }
