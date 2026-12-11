@@ -1705,6 +1705,13 @@
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/lancool-207/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Lian Li Vertical GPU Kit VG4-4-V2X / V2W"
+    }
    ]
   }
  },
@@ -3322,6 +3329,13 @@
    "src": [
     "Lian Li product page",
     "https://lian-li.com/product/lancool-217/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "PCIe 4.0 riser cable (the slot bracket turns 90°)"
+    }
    ]
   }
  },
@@ -3380,6 +3394,9 @@
      ],
      "opts": {
       "120": 3
+     },
+     "th": {
+      "120": 62
      }
     },
     {
@@ -3403,6 +3420,9 @@
      ],
      "opts": {
       "120": 3
+     },
+     "th": {
+      "120": 62
      }
     },
     {
@@ -3455,6 +3475,14 @@
    "src": [
     "Phanteks product page",
     "https://phanteks.com/product/nv5-mk2-black/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket with riser"
+    }
    ]
   }
  },
