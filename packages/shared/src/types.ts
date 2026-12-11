@@ -33,6 +33,13 @@ export const FORM_FACTOR_LABEL: Record<FormFactor, string> = {
 export const SLOT_PITCH_MM = 20.32;
 export const SLOT1_MM = 165;
 /**
+ * A Mini-ITX board's one slot sits about 15 mm above its bottom edge (155 mm below its top). In an ATX case that slot
+ * lines up with the case's first slot opening, so the board sits SLOT1_MM - ITX_SLOT_MM below the ATX top edge.
+ */
+export const ITX_SLOT_MM = 155;
+/** Distance from a board's top edge to its first x16 slot position. */
+export const slotFromTop = (ff: FormFactor) => (ff === 'ITX' ? ITX_SLOT_MM : SLOT1_MM);
+/**
  * Typical socket-centre to first-x16-slot distance (mm) on current boards whose first x16 slot is at position 1:
  * HWCooling measured 80 to 105 mm (most 89 to 96) on AM5, LGA 1700 and LGA 1851 boards, ITX included.
  */
@@ -171,7 +178,20 @@ export interface CaseSpecs {
   noFlat?: 1;
   /** Max CPU air cooler height (mm). */
   cc: number;
-  psu: { t: string[]; len: number; sfx?: number; pos: string };
+  psu: {
+    t: string[];
+    len: number;
+    sfx?: number;
+    pos: string;
+    /**
+     * Where the preview draws the power supply when it isn't at the bottom rear (under a shroud or behind the tray):
+     * 'front' lies flat at the bottom front with no shroud (ASUS AP201); 'front-up' stands against the front panel,
+     * above the graphics card (Lian Li A3-mATX).
+     */
+    at?: 'front' | 'front-up';
+    /** For 'front-up': how far below the case top the power supply starts (mm); 60 when left out. */
+    y?: number;
+  };
   lay: 'std' | 'dual' | 'itx';
   bd: { x: number; y: number };
   /**

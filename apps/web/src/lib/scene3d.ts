@@ -12,12 +12,18 @@ import {
   BOARD_SIZE,
   FAN_COLORS,
   SLOT1_MM,
+  ITX_SLOT_MM,
+  slotFromTop,
   SLOT_PITCH_MM,
   SOCKET_TO_SLOT_MM,
   describeLcdContent,
   describeScreen,
   effectiveGpuMount,
   effectiveTubeEnd,
+  hasShroud,
+  GPU_REAR_X,
+  trayDepth,
+  PSU_UP_Y,
   radiatorRect,
   radFanOffset,
   radFans,
@@ -167,7 +173,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const itx = C.lay === 'itx';
   const dual = C.lay === 'dual';
   /** The motherboard tray. Dual-chamber cases keep the power supply and cables in a chamber behind it. */
-  const trayZ = C.tz ?? (dual ? Math.max(30, W - 195) : itx ? 18 : Math.min(28, W * 0.12));
+  const trayZ = trayDepth(C);
+  /** Power supply under a shroud in the main chamber (rather than behind the tray). */
+  const shrouded = hasShroud(C);
   const boardZ = trayZ + 8;
   const midZ = (trayZ + W) / 2;
 
@@ -184,6 +192,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   };
   /** Case-frame point to model space. */
   const P = (x: number, y: number, z: number) => new THREE.Vector3(x - D / 2, H / 2 - y, z - W / 2);
+  /** Labels everything added since the last call with the part it belongs to (userData.part), for the overlap tests. */
+  let marked = 0;
+  const mark = (part: string) => {
+    for (let i = marked; i < group.children.length; i++) group.children[i]!.userData.part ??= part;
+    marked = group.children.length;
+  };
 
   // ----- case shell -----
   // Panels, colour and corners follow the case's own look (from the catalogue); cases without one get a generic look.
@@ -352,16 +366,26 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // Feet
   for (const x of [30, D - 60]) for (const z of [20, W - 50]) box(x, x + 30, H, H + 10, z, z + 30, mat({ color: '#0b0c10', roughness: 0.9 }));
 
+  mark('case');
+
   // ----- PSU shroud and power supply -----
   const W_ = s.psu;
   const bl = C.psu.len;
-  if (C.lay === 'std') box(R, shroudEnd(C), H - 96, H - t, trayZ, W - t - 2, shell);
+  if (shrouded) box(R, shroudEnd(C), H - 96, H - t, trayZ, W - t - 2, shell);
+  mark('shroud');
   if (W_) {
     const atx = W_.specs.ff === 'ATX';
     const len = W_.specs.len;
-    const px = itx ? D - 9 - len : 9;
+    const px = itx || C.psu.at === 'front' ? D - 9 - len : 9;
     const psuMat = mat({ color: '#2a2e38', metalness: 0.6, roughness: 0.4 });
-    if (dual) {
+    if (C.psu.at === 'front-up') {
+      // Standing against the front panel, above the graphics card, its length across the case.
+      const ph = atx ? 86 : 64;
+      const pw = atx ? 150 : 125;
+      // In front of the tray, clear of a side fan bracket set into it.
+      const l = Math.min(len, W - t - 4 - (trayZ + 2));
+      box(D - 9 - ph, D - 9, C.psu.y ?? PSU_UP_Y, (C.psu.y ?? PSU_UP_Y) + pw, W - t - 4 - l, W - t - 4, psuMat);
+    } else if (dual && !shrouded) {
       // On its side in the rear chamber.
       const th = atx ? 86 : 64;
       const z0 = Math.max(3, (trayZ - th) / 2);
@@ -375,21 +399,22 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     }
   }
   void bl;
+  mark('psu');
 
   // ----- motherboard and what sits on it -----
   const M = s.mobo;
   let sx = 0;
   let sy = 0;
   let gy = C.bd.y + (itx ? 100 : 92);
-  const gx = C.bd.x - 4;
+  const gx = GPU_REAR_X;
   let b: SlotRect | null = null;
   let slotAt: THREE.Vector3 | null = null;
   if (M) {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
-    b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? 40 : 0), w: bw, h: bh };
+    b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), w: bw, h: bh };
     sx = b.x + b.w * 0.4;
     // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
-    sy = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
+    sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
     box(b.x, b.x + b.w, b.y, b.y + b.h, boardZ - 2, boardZ, mat({ color: '#15181f', roughness: 0.7 }));
     // Rear I/O cover and VRM heatsinks
     box(b.x + 2, b.x + 30, b.y + 6, b.y + Math.min(120, b.h * 0.45), boardZ, boardZ + 24, mat({ color: '#30353f', metalness: 0.7, roughness: 0.35 }));
@@ -401,11 +426,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // 24-pin power connector
     box(b.x + b.w - 14, b.x + b.w - 4, b.y + b.h * 0.3, b.y + b.h * 0.3 + 52, boardZ, boardZ + 14, mat({ color: '#1b1b1b' }));
 
+    mark('board');
     // Memory: sticks 133 mm long.
     const Rm = s.ram;
     const slots = M.specs.ram ?? 4;
+    // Memory slots start about 62% across a full-width board; on Mini-ITX they sit by the right-hand edge.
+    const ramX = (i: number) => (M.specs.ff === 'ITX' ? b!.x + b!.w - 18 - (slots - i) * 9 : b!.x + b!.w * 0.62 + i * 9);
     for (let i = 0; i < slots; i++) {
-      const x = b.x + b.w * 0.62 + i * 9;
+      const x = ramX(i);
       box(x, x + 6, b.y + 14, b.y + 14 + Math.min(133, b.h * 0.6), boardZ, boardZ + 4, mat({ color: '#2c313c' }));
     }
     if (Rm) {
@@ -414,7 +442,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const ramMat = mat({ color: Rm.specs.c, metalness: 0.5, roughness: 0.4 });
       const len = Math.min(133, b.h * 0.6);
       for (const i of order) {
-        const x = b.x + b.w * 0.62 + i * 9 - 0.5;
+        const x = ramX(i) - 0.5;
         // Height off the board from the maker where known; typical sticks are 34 mm, or 44 mm with a light bar.
         const ht = Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34);
         const bar = Rm.specs.rgb ? Math.min(8, ht * 0.2) : 0;
@@ -422,19 +450,22 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         if (Rm.specs.rgb) box(x + 1, x + 6, b.y + 15, b.y + 13 + len, boardZ + ht - bar, boardZ + ht, glow('#ff2d95', 'rainbow'));
       }
     }
+    mark('ram');
     // M.2 drive
     if (s.stor?.specs.m) box(b.x + 30, b.x + 110, b.y + b.h * 0.47, b.y + b.h * 0.47 + 22, boardZ, boardZ + 3, mat({ color: '#244', roughness: 0.6 }));
-    if (!itx) {
-      const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
-      gy = Math.round(slotY - 6);
-      box(b.x + 50, b.x + 50 + Math.min(90, b.w * 0.37), slotY - 3, slotY + 3, boardZ, boardZ + 10, mat({ color: '#0b0d12' }));
-      slotAt = P(b.x + 50 + Math.min(90, b.w * 0.37) / 2, slotY, boardZ + 10);
-    }
+    // The card plugs into the first x16 slot, below the socket, in small cases too (it used to be drawn at a fixed
+    // height there, which put it through the CPU cooler).
+    const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+    gy = Math.round(slotY - 6);
+    box(b.x + 50, b.x + 50 + Math.min(90, b.w * 0.37), slotY - 3, slotY + 3, boardZ, boardZ + 10, mat({ color: '#0b0d12' }));
+    slotAt = P(b.x + 50 + Math.min(90, b.w * 0.37) / 2, slotY, boardZ + 10);
   }
+  mark('board');
   if (s.stor && !s.stor.specs.m) {
     // 2.5"/3.5" drive cage under the shroud, at the front.
     box(D - 150, D - 40, H - 80, H - 54, midZ - 50, midZ + 50, mat({ color: '#3a3f4a', metalness: 0.6, roughness: 0.4 }));
   }
+  mark('drive');
 
   // ----- fans -----
   const fanGeo = new Map<string, FanGeometry>();
@@ -550,6 +581,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
       addFan(zs.size, f, cx, cy, cz, flow);
+      group.children[group.children.length - 1]!.userData.zone = z.id;
       if (opt.airflow) {
         const c = P(cx, cy, cz);
         const start = zs.dir === 'in' ? c.clone().addScaledVector(inward, -55) : c.clone().addScaledVector(inward, -20);
@@ -557,6 +589,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
     });
   }
+
+  mark('fans');
 
   // ----- radiator -----
   /** Where the radiator's core and end tanks are drawn, and where the tubes leave it. */
@@ -616,6 +650,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     radTube = { at: P(px, py, pz), dir };
   }
 
+  mark('radiator');
+
   // ----- CPU cooler -----
   if (b && L && L.type === 'Air') {
     const h = Math.min(L.specs.h ?? 155, W - boardZ - 8);
@@ -645,6 +681,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       addFan(120, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx + 25, sy, boardZ + 40 + (h - 42) / 2, new THREE.Vector3(-1, 0, 0));
     }
   }
+
+  mark('cooler');
 
   // ----- graphics card -----
   const G = s.gpu;
@@ -730,8 +768,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     geos.add(tg);
     const m = new THREE.Mesh(tg, mat({ color: '#2a2d35', roughness: 0.7 }));
     m.scale.set(1, 1, 1);
+    m.userData.part = 'riser';
     group.add(m);
   }
+
+  mark('gpu');
 
   // ----- AIO pump and tubes -----
   // The block is drawn at the size and shape the maker gives (a 64 mm round cap where not checked). Pumps with a screen
@@ -793,8 +834,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       capM.position.copy(P(sx, sy, z1 + 1));
       group.add(capM);
     }
+    mark('pump');
     if (radTube) addTubes(radTube.at, radTube.dir, P(sx, sy, z0 + pb.h * 0.45), pb.w / 2 + 2);
   }
+  mark('tubes');
 
   /**
    * The two tubes, from the radiator's end tank to the pump. They leave the tank square to its face, then bend round to

@@ -85,11 +85,14 @@ const caseLookSchema = z.object({
   ref: z.string().max(300),
 });
 
+/** Short notes shown with a part, such as the other versions it is also sold as. */
+const notes = z.array(z.string().min(1).max(400)).max(10).optional();
+
 export const specSchemas = {
   mobo: z.object({
     ff, sk: z.string().min(1), mem: z.string().min(1), ram: z.number().int().min(1).max(8),
     chipset: z.string().min(1).max(10).optional(), m2: z.number().int().min(0).max(10).optional(), wifi: flag.optional(),
-    pcie: z.number().int().min(1).max(7).optional(), sd: z.number().min(60).max(160).optional(),
+    pcie: z.number().int().min(1).max(7).optional(), sd: z.number().min(60).max(160).optional(), notes,
   }),
   cpu: z.object({
     tdp: num(1, 500), sk: z.string().min(1),
@@ -99,15 +102,15 @@ export const specSchemas = {
   cool: z
     .object({ h: num(1, 300).optional(), r: num(100, 600).optional(), t: num(10, 80).optional(), ft: num(10, 40).optional(), rc: num(20, 100).optional(), tdp: num(1, 1000).optional(), sk: z.array(z.string().min(1)).min(1).optional(),
       lcd: z.object({ sh: z.enum(['round', 'square', 'rect']), in: num(1, 7), px: z.tuple([z.number().int().min(64).max(2000), z.number().int().min(64).max(2000)]) }).optional(),
-      pump: z.object({ sh: z.enum(['round', 'square']), w: num(40, 120), d: num(40, 120).optional(), h: num(25, 90).optional() }).optional() })
+      pump: z.object({ sh: z.enum(['round', 'square']), w: num(40, 120), d: num(40, 120).optional(), h: num(25, 90).optional() }).optional(), notes })
     .refine((v) => (v.h == null) !== (v.r == null), 'Set exactly one of h (air cooler height, mm) or r (radiator length, mm)'),
   ram: z.object({
     gb: num(1, 1024), k: z.number().int().min(1).max(8), c: z.string().min(1), rgb: flag, mem: z.string().min(1),
-    speed: num(800, 20000).optional(), cas: num(1, 100).optional(), ht: num(25, 80).optional(),
+    speed: num(800, 20000).optional(), cas: num(1, 100).optional(), ht: num(25, 80).optional(), notes,
   }),
   gpu: z.object({
     l: num(50, 500), tdp: num(1, 1000), c: z.string().min(1),
-    chip: z.string().min(1).max(60).optional(), vram: num(1, 256).optional(), psu: num(100, 3000).optional(), th: num(15, 120).optional(), h: num(60, 200).optional(),
+    chip: z.string().min(1).max(60).optional(), vram: num(1, 256).optional(), psu: num(100, 3000).optional(), th: num(15, 120).optional(), h: num(60, 200).optional(), notes,
   }),
   stor: z.object({ cap: z.string().min(1), m: flag, if: z.string().min(1).max(20).optional() }),
   psu: z.object({
@@ -127,7 +130,7 @@ export const specSchemas = {
     D: num(100, 800), W: num(100, 800), H: num(100, 900),
     ff: z.array(ff).min(1),
     gp: num(50, 600), gpRad: z.record(z.number()).optional(), gm: z.array(gpuMountSchema).max(3).optional(), noFlat: z.literal(1).optional(), cc: num(30, 300),
-    psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string() }),
+    psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string(), at: z.enum(['front', 'front-up']).optional(), y: num(0, 400).optional() }),
     lay: z.enum(['std', 'dual', 'itx']),
     bd: z.object({ x: z.number(), y: z.number() }),
     tz: num(10, 200).optional(),
