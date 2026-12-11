@@ -1,5 +1,5 @@
 import { useMemo, type KeyboardEvent } from 'react';
-import { FAN_COLORS, fanBill, fillPack, radBase, railSlack, setZoneSize, zoneFanSlug, type CaseSpecs, type CoolSpecs, type FanColor, type FanRgb, type FanSlot, type FanSpecs, type FanState, type PartDto, type Part } from '@pcbuilder/shared';
+import { fanBill, fillPack, radBase, railSlack, setZoneSize, zoneFanSlug, type CaseSpecs, type CoolSpecs, type FanRgb, type FanSlot, type FanSpecs, type FanState, type PartDto, type Part } from '@pcbuilder/shared';
 import { caseOf, typed, type BuilderState } from '../store';
 import { CAD_MODELS, cadFanForSize, hasCadModel } from '../lib/cadList';
 import { asFan, useFanCatalog } from '../lib/fanCatalog';
@@ -67,7 +67,7 @@ export function FanEditor({ state, onFans, onSelect }: Props) {
   const setSlot = (patch: Partial<FanSlot>) => setZone({ slots: zs.slots.map((s, i) => (i === idx ? { ...s, ...patch } : s)) });
   const setAll = (fn: (s: FanSlot) => FanSlot) => setZone({ slots: zs.slots.map(fn) });
   const copyStyle = (everywhere: boolean) => {
-    const style = { color: f.color, rgb: f.rgb, glow: f.glow };
+    const style = { rgb: f.rgb, glow: f.glow };
     const next: FanState = {};
     for (const [id, zone] of Object.entries(state.fans)) {
       next[id] = everywhere || id === zid ? { ...zone, slots: zone.slots.map((s) => (s.on ? { ...s, ...style } : s)) } : zone;
@@ -224,19 +224,12 @@ export function FanEditor({ state, onFans, onSelect }: Props) {
           <button className={f.on ? 'on' : ''} onClick={() => setSlot({ on: !f.on })}>{f.on ? 'Installed' : 'Empty – click to add'}</button>
         </div>
         <div style={{ opacity: f.on ? 1 : 0.4, pointerEvents: f.on ? 'auto' : 'none' }}>
-          {cadShown && <div className="hint" style={{ marginTop: 8 }}>The 3D view shows {CAD_MODELS[cadShown]!.name} in its real colours. Frame colour and lighting apply to the drawn fan and the flat plan.</div>}
-          <label>Frame colour</label>
-          <div className="row">
-            {(Object.keys(FAN_COLORS) as FanColor[]).map((col) => (
-              <button
-                key={col}
-                className="sw"
-                title={col}
-                aria-label={col}
-                style={{ background: FAN_COLORS[col], outline: f.color === col ? '3px solid var(--accent)' : '1px solid var(--line)' }}
-                onClick={() => setSlot({ color: col })}
-              />
-            ))}
+          <div className="hint" style={{ marginTop: 8 }}>
+            {cadShown
+              ? `The 3D view shows ${CAD_MODELS[cadShown]!.name} in its real colours.`
+              : partHere
+                ? `Colour comes from the fan model (${fullName(partHere)}).`
+                : 'Pick a fan model above to show its colours.'}
           </div>
           <label>RGB lighting</label>
           <div className="row">
@@ -247,8 +240,8 @@ export function FanEditor({ state, onFans, onSelect }: Props) {
           </div>
           <label>Bulk</label>
           <div className="row">
-            <button onClick={() => copyStyle(false)}>Copy style to this position</button>
-            <button onClick={() => copyStyle(true)}>Copy style to all fans</button>
+            <button onClick={() => copyStyle(false)}>Copy lighting to this position</button>
+            <button onClick={() => copyStyle(true)}>Copy lighting to all fans</button>
           </div>
         </div>
       </section>
