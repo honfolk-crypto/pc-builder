@@ -19,7 +19,7 @@ function factsOf(p: Part<CaseSpecs>): CaseFacts {
     included: [], notes: [], source: null,
   };
 }
-const byId = (s: CaseSpecs) => [...s.zones].sort((a, b) => a.id.localeCompare(b.id)).map(({ rn: _rn, ...z }) => z);
+const byId = (s: CaseSpecs) => [...s.zones].sort((a, b) => a.id.localeCompare(b.id)).map(({ rn: _rn, th: _th, rh: _rh, ...z }) => z);
 
 describe('case template from facts', () => {
   it('places the positions exactly where the hand-made single-chamber cases have them', () => {

@@ -204,7 +204,7 @@ export function renderScene(s: SceneInput): string {
   if (L && L.type === 'AIO' && L.specs.r && rp && s.fans[rp]) {
     rz = C.zones.find((q) => q.id === rp) ?? null;
     if (rz) {
-      rr = radiatorRect(rz, L.specs.r, s.fans[rp]!.size, s.fans[rp]!.slots.length, s.fans[rp]!.shift);
+      rr = radiatorRect(rz, L.specs.r, s.fans[rp]!.size, s.fans[rp]!.slots.length, s.fans[rp]!.shift, L.specs.t ?? 27);
       const before = h;
       if (rz.back) h = `<g opacity=".4">`;
       h += `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${rr.h}" rx="4" fill="#262b38" stroke="#0009"/>`;

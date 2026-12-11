@@ -68,6 +68,13 @@ export interface Zone {
   rad: number[];
   /** Per radiator length warnings, e.g. memory clearance. */
   rn?: Record<string, string>;
+  /**
+   * Thickest radiator plus fans (mm) the maker lists for this position, keyed by fan size ("120" or "140"),
+   * because some cases allow more with 120 mm radiators than with 140 mm ones.
+   */
+  th?: Record<string, number>;
+  /** Tallest memory (mm) that clears a radiator of this length here, keyed by radiator length, where the maker says. */
+  rh?: Record<string, number>;
   /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */
   back?: 1;
 }
@@ -163,6 +170,10 @@ export interface CpuSpecs {
 export interface CoolSpecs {
   h?: number;
   r?: number;
+  /** AIO radiator thickness (mm), from the maker. Most are 27 mm; left out when not checked. */
+  t?: number;
+  /** Thickness of the AIO's own fans (mm) when not the usual 25 mm. */
+  ft?: number;
   /** Heat the maker says it can handle, in watts. Left out when the maker doesn't publish one. */
   tdp?: number;
   /** CPU sockets the maker lists. LGA1851 uses the same mounting as LGA1700. Left out if not checked. */
@@ -179,6 +190,8 @@ export interface RamSpecs {
   speed?: number;
   /** CAS latency, e.g. 30. */
   cas?: number;
+  /** Height of a stick off the board (mm), from the maker or a measured review. Matters under top radiators and big air coolers. */
+  ht?: number;
 }
 export interface GpuSpecs {
   /** Length in mm. */

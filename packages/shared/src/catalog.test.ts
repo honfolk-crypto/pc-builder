@@ -49,6 +49,7 @@ function problems(p: Part<any>): string[] {
       need(p.type === 'Air' || p.type === 'AIO', 'type Air/AIO');
       need(p.type === 'Air' ? num(s.h, 20, 200) : [120, 140, 240, 280, 360, 420].includes(s.r), 'h or r');
       need(optNum(s.tdp, 30, 400), 'tdp');
+      need(optNum(s.t, 10, 80) && optNum(s.ft, 10, 40), 't / ft (radiator and fan thickness)');
       need(s.sk === undefined || (Array.isArray(s.sk) && s.sk.length > 0 && s.sk.every((k: string) => SOCKETS.includes(k))), 'sk (sockets)');
       break;
     case 'ram':
@@ -57,6 +58,7 @@ function problems(p: Part<any>): string[] {
       need(flag(s.rgb), 'rgb');
       need(typeof s.c === 'string' && /^#[0-9a-f]{6}$/i.test(s.c), 'c (colour)');
       need(optNum(s.speed, 1600, 12000) && optNum(s.cas, 10, 60), 'speed / cas');
+      need(optNum(s.ht, 25, 80), 'ht (height)');
       break;
     case 'gpu':
       need(num(s.l, 100, 400), 'l (length)');

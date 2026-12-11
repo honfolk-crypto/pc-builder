@@ -136,14 +136,14 @@ export function tubeEnds(z: Zone): TubeEnd[] {
 /** The tube end actually used: the requested one if this zone allows it, else the recommended one. */
 export const effectiveTubeEnd = (z: Zone, t: TubeEnd | null | undefined): TubeEnd => (t && tubeEnds(z).includes(t) ? t : tubeEnds(z)[0]!);
 
-/** Rectangle (case mm) of a radiator of length len mounted in a zone. */
-export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift?: number): SlotRect {
+/** Rectangle (case mm) of a radiator of length len and thickness t mounted in a zone, on the inner side of its fans. */
+export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift?: number, t = 27): SlotRect {
   if (z.ax === 'fh') return { x: z.x - 5, y: z.y - 5, w: len + 10, h: fanSize + 10 };
   if (z.ax === 'fv') return { x: z.x - 5, y: z.y - 5, w: fanSize + 10, h: len + 10 };
-  if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x - 28 : z.x + (z.w ?? 25) + 1, y: z.y, w: 27, h: len };
+  if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x - t - 1 : z.x + (z.w ?? 25) + 1, y: z.y, w: t, h: len };
   // Lined up with the first fans of the row, which are the ones the radiator uses.
   const x0 = rowStart(z, fanSize, n, shift);
-  return { x: z.from === 'f' ? x0 + fanSize * n - len : x0, y: z.inw[1] > 0 ? z.y + (z.h ?? 25) + 1 : z.y - 28, w: len, h: 27 };
+  return { x: z.from === 'f' ? x0 + fanSize * n - len : x0, y: z.inw[1] > 0 ? z.y + (z.h ?? 25) + 1 : z.y - t - 1, w: len, h: t };
 }
 
 export const fanCount = (s: FanState) => Object.values(s).reduce((t, z) => t + z.slots.filter((f) => f.on).length, 0);
