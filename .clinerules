@@ -1,0 +1,5 @@
+# Project rules for Cline
+
+Read AGENTS.md in the repo root before doing anything else, and follow it.
+It explains the project layout, how to run and test it, how to add parts, and the rules:
+the site stays private, secrets never go into git, and all work goes on a branch with a pull request.
