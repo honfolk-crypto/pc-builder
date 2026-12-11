@@ -26,6 +26,10 @@ export interface User { id: number; email: string }
 export interface SavedBuild { slug: string; name: string; data: BuildData; createdAt: string; updatedAt: string; owned: boolean }
 export interface RetailerInfo { slug: string; name: string; website: string | null; enabled: boolean; hasFeed: boolean; lastSuccessfulIngest: string | null; offerCount: number }
 
+export interface AiLeft { fast: number; best: number }
+export interface AiStatus { ready: boolean; problem: string | null; left: AiLeft; resetsAt: string }
+export interface AiPhoto { image: string; quality: 'fast' | 'best'; downgraded?: boolean; cached?: boolean; left: AiLeft; resetsAt: string }
+
 export interface Photo { mime: 'image/jpeg' | 'image/png' | 'image/webp'; data: string }
 export interface CaseAnalysis {
   identified: { brand: string | null; model: string | null; confidence: 'exact' | 'likely' | 'unsure' };
@@ -56,5 +60,7 @@ export const api = {
   checkCompat: (parts: BuildData['parts'], radPos: string | null) =>
     request<{ problems: Problem[]; notes: string[]; radiatorPosition: string | null }>('POST', '/api/compat/check', { parts, radPos }),
   /** Redraw a picture of the 3D model as a realistic photo. image is a JPEG data URL under 512 × 512. */
-  aiRender: (image: string, description: string, aspect: number) => request<{ image: string }>('POST', '/api/render', { image, description, aspect }),
+  aiRenderStatus: () => request<AiStatus>('GET', '/api/render/status'),
+  aiRender: (image: string, description: string, aspect: number, quality: 'fast' | 'best' = 'fast', seed?: number) =>
+    request<AiPhoto>('POST', '/api/render', { image, description, aspect, quality, seed }),
 };

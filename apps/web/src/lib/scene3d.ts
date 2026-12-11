@@ -28,6 +28,7 @@ import {
   radFanOffset,
   radFans,
   pumpBlock,
+  colourWord,
   screenMm,
   slotRect,
   type FanSlot,
@@ -534,6 +535,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     a.add(m1, m2);
     a.position.copy(from);
     a.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    // Guides, not parts: hidden when the view is sent for an AI photo.
+    a.userData.guide = true;
     group.add(a);
   };
 
@@ -889,7 +892,9 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
       const zs = s.fans[z.id];
       const l = zs?.slots.filter((f) => f.on) ?? [];
       if (!zs || !l.length) continue;
-      const styles = [...new Set(l.map((f) => `${f.color.toLowerCase()}${f.rgb === 'none' ? '' : ' ' + (f.rgb === 'rainbow' ? 'rainbow' : 'glowing') + ' RGB'}`))].join('/');
+      const styles = [
+        ...new Set(l.map((f) => `${f.color.toLowerCase()}${f.rgb === 'none' ? ' unlit' : f.rgb === 'rainbow' ? ' rainbow RGB' : ` ${colourWord(f.glow)} glowing RGB`}`)),
+      ].join('/');
       fs.push(`${l.length} ${z.label.replace(/ \(.*\)/, '').toLowerCase()} ${zs.size} mm ${styles} fan${l.length > 1 ? 's' : ''}`);
     }
   }
@@ -906,7 +911,10 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
     const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
     parts.push(`${s.gpu.name} graphics card${how}`);
   }
-  return `${c ? describeCase(c, opt) : 'black mid-tower PC case with a tempered glass side panel'}. Parts: ${parts.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}.`;
+  const size = c
+    ? ` (${c.specs.lay === 'itx' || c.specs.H < 380 ? 'compact small form factor case' : c.specs.H >= 500 ? 'full tower' : 'mid tower'}, ${Math.round(c.specs.H)} mm tall, ${Math.round(c.specs.W)} mm wide, ${Math.round(c.specs.D)} mm deep)`
+    : '';
+  return `${c ? describeCase(c, opt) : 'black mid-tower PC case with a tempered glass side panel'}${size}. Parts: ${parts.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}.`;
 }
 
 const PANEL_WORDS: Record<string, string> = { mesh: 'perforated mesh', glass: 'tempered glass', solid: 'solid', wood: 'wooden slat' };

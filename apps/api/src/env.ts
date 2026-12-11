@@ -1,5 +1,11 @@
 import { z } from 'zod';
 
+/** Trim spaces, line breaks and wrapping quotes from a pasted secret; empty means unset. */
+export function tidySecret(v: string | undefined): string | undefined {
+  const t = (v ?? '').trim().replace(/^(['"`])(.*)\1$/s, '$2').trim();
+  return t || undefined;
+}
+
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
@@ -24,8 +30,18 @@ const schema = z.object({
   /** Live Google Search for spec pages: 'auto' uses it when the key is allowed it (free keys usually aren't). */
   GEMINI_SEARCH: z.enum(['auto', 'on', 'off']).default('auto'),
   /** Optional: Cloudflare account id and Workers AI token for AI photos of the 3D view (docs/AI_RENDER.md). */
-  CF_ACCOUNT_ID: z.string().regex(/^[a-f0-9]{32}$/i, 'CF_ACCOUNT_ID must be the 32-character account id').optional().or(z.literal('').transform(() => undefined)),
-  CF_AI_TOKEN: z.string().min(20).optional().or(z.literal('').transform(() => undefined)),
+  /**
+   * Values pasted into a hosting dashboard often carry spaces, quotes or a "Bearer " prefix; those are tidied here,
+   * and a value that still looks wrong is kept as typed so /api/render/status can say which one to fix. A bad value
+   * never stops the site from starting.
+   */
+  CF_ACCOUNT_ID: z.string().optional().transform(tidySecret),
+  CF_AI_TOKEN: z.string().optional().transform((v) => tidySecret(v)?.replace(/^bearer\s+/i, '') || undefined),
+  /**
+   * Most Workers AI "neurons" the AI photo button may use in one UTC day. The free plan gives 10,000 a day; the
+   * default keeps a little spare so the free allowance is never exceeded.
+   */
+  AI_DAILY_NEURONS: z.coerce.number().int().min(0).default(9500),
   /**
    * Private preview: when set, every page and API call needs this password first (one login per device),
    * and search engines are told not to index the site. Leave unset for a public site.

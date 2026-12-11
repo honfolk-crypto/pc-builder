@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { api, ApiError } from '../api';
+import { api, ApiError, type AiStatus } from '../api';
 import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
 
@@ -45,7 +45,27 @@ export default function Viewer3D({ scene }: Props) {
   const [airflow, setAirflow] = useState(false);
   const [turn, setTurn] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [ai, setAi] = useState<{ busy: boolean; image?: string; error?: string }>({ busy: false });
+  const [ai, setAi] = useState<{ busy: boolean; started?: number; error?: string; note?: string }>({ busy: false });
+  const [photos, setPhotos] = useState<{ image: string; quality: AiQuality; at: number }[]>([]);
+  const [shown, setShown] = useState(0);
+  const [quality, setQuality] = useState<AiQuality>('fast');
+  const [aiStatus, setAiStatus] = useState<AiStatus | null>(null);
+  const [, tickClock] = useState(0);
+
+  // Ask once whether AI photos are switched on, so the button can say so before anyone waits for it.
+  useEffect(() => {
+    let live = true;
+    api.aiRenderStatus().then((s) => live && setAiStatus(s), () => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  // Count the seconds while a photo is being made.
+  useEffect(() => {
+    if (!ai.busy) return;
+    const t = setInterval(() => tickClock((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, [ai.busy]);
 
   // Set up the renderer once.
   useEffect(() => {
@@ -204,32 +224,49 @@ export default function Viewer3D({ scene }: Props) {
     a.click();
   };
 
-  /** Send a small copy of the current view to the AI image model, which redraws it as a photo. */
-  const aiPhoto = async () => {
+  /**
+   * Send a small copy of the current view to the AI image model, which redraws it as a photo. Guides such as the
+   * airflow arrows are hidden for the copy so the model doesn't draw them as parts.
+   */
+  const aiPhoto = async (another = false) => {
     const c = ctx.current;
-    if (!c || !scene.case) return;
-    setAi({ busy: true });
+    if (!c || !scene.case || ai.busy) return;
+    setAi({ busy: true, started: Date.now() });
     try {
+      const guides: THREE.Object3D[] = [];
+      c.model?.group.traverse((o) => {
+        if (o.userData.guide && o.visible) guides.push(o);
+      });
+      guides.forEach((o) => (o.visible = false));
       c.renderer.render(c.root, c.camera);
       const src = c.renderer.domElement;
       // The model takes reference images under 512 × 512.
-      const k = 500 / Math.max(src.width, src.height);
+      const k = 504 / Math.max(src.width, src.height);
       const cv = document.createElement('canvas');
       cv.width = Math.round(src.width * k);
       cv.height = Math.round(src.height * k);
-      cv.getContext('2d')!.drawImage(src, 0, 0, cv.width, cv.height);
-      const res = await api.aiRender(cv.toDataURL('image/jpeg', 0.9), describeBuild(scene, finish), src.width / src.height);
-      setAi({ busy: false, image: res.image });
+      const g = cv.getContext('2d')!;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(src, 0, 0, cv.width, cv.height);
+      guides.forEach((o) => (o.visible = true));
+      const seed = another ? Math.floor(Math.random() * 2_000_000_000) : undefined;
+      const res = await api.aiRender(cv.toDataURL('image/jpeg', 0.92), describeBuild(scene, finish), src.width / src.height, quality, seed);
+      setPhotos((p) => [{ image: res.image, quality: res.quality, at: Date.now() }, ...p].slice(0, 6));
+      setShown(0);
+      setAiStatus((s) => (s ? { ...s, left: res.left, resetsAt: res.resetsAt } : s));
+      setAi({
+        busy: false,
+        note: res.downgraded ? "Today's best-detail photos are used up, so this one was made at standard detail." : undefined,
+      });
     } catch (e) {
-      const msg =
-        e instanceof ApiError && e.status === 503
-          ? 'AI photos are not switched on for this site yet. The site owner needs to add a free Cloudflare key (see docs/AI_RENDER.md).'
-          : e instanceof ApiError && e.status === 429
-            ? 'Too many AI photos in a short time. Please wait a minute and try again.'
-            : 'The AI photo could not be made just now. Please try again in a minute.';
-      setAi({ busy: false, error: msg });
+      const code = e instanceof ApiError ? e.message : '';
+      if (code === 'ai_daily_limit') setAiStatus((s) => (s ? { ...s, left: { fast: 0, best: 0 } } : s));
+      setAi({ busy: false, error: aiMessage(code, aiStatus?.resetsAt) });
     }
   };
+
+  const left = aiStatus?.ready ? aiStatus.left : null;
+  const photo = photos[shown];
 
   if (failed) return <p className="hint">This browser can't show 3D graphics (WebGL is turned off or not supported). The flat view still works.</p>;
 
@@ -261,18 +298,79 @@ export default function Viewer3D({ scene }: Props) {
       <p className="hint" style={{ margin: '8px 0 0' }}>
         Drag to turn the build, scroll or pinch to zoom. Built to scale from published sizes; parts makers don't publish (card height, cooler fins) use typical sizes.
       </p>
-      <button className="pri" style={{ marginTop: 10, width: '100%' }} disabled={ai.busy || !scene.case} onClick={aiPhoto}>
-        {ai.busy ? 'Making an AI photo of this view…' : '✨ Make a realistic AI photo of this view'}
-      </button>
-      {ai.error && <p className="chk bad" style={{ marginTop: 8 }}>{ai.error}</p>}
-      {ai.image && (
-        <figure style={{ margin: '10px 0 0' }}>
-          <img src={ai.image} alt="AI-generated photo of the build from the current angle" style={{ width: '100%', borderRadius: 10 }} />
-          <figcaption className="hint small">
-            AI impression of the view above. It can get small details wrong, so the 3D model is the one to trust for fit. <a href={ai.image} download="my-pc-build-ai.jpg">Download</a>
-          </figcaption>
-        </figure>
-      )}
+      <div className="ai-photo" style={{ marginTop: 10 }}>
+        {aiStatus && !aiStatus.ready && <p className="hint" style={{ margin: '0 0 6px' }}>{aiMessage(aiStatus.problem ?? 'ai_not_configured')}</p>}
+        <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
+          <button className={quality === 'fast' ? 'on' : ''} onClick={() => setQuality('fast')} title="FLUX.2 klein 4B: quick, about 85 free photos a day">
+            Standard detail{left ? ` (${left.fast} left today)` : ''}
+          </button>
+          <button className={quality === 'best' ? 'on' : ''} onClick={() => setQuality('best')} title="FLUX.2 klein 9B: sharper materials and lighting, about 6 free photos a day">
+            Best detail{left ? ` (${left.best} left today)` : ''}
+          </button>
+        </div>
+        <button className="pri" style={{ marginTop: 8, width: '100%' }} disabled={ai.busy || !scene.case || aiStatus?.ready === false} onClick={() => aiPhoto(false)}>
+          {ai.busy
+            ? `Making an AI photo of this view… ${Math.round((Date.now() - (ai.started ?? Date.now())) / 1000)} s (usually 5–30 s)`
+            : '✨ Make a realistic AI photo of this view'}
+        </button>
+        {ai.error && <p className="chk bad" style={{ marginTop: 8 }}>{ai.error}</p>}
+        {ai.note && <p className="hint" style={{ marginTop: 8 }}>{ai.note}</p>}
+        {photo && (
+          <figure style={{ margin: '10px 0 0' }}>
+            <img src={photo.image} alt="AI-generated photo of the build from the current angle" style={{ width: '100%', borderRadius: 10 }} />
+            <figcaption className="hint small">
+              AI impression of the view above ({photo.quality === 'best' ? 'best' : 'standard'} detail). It can get small details wrong, so the 3D model is the one to trust for fit.{' '}
+              <a href={photo.image} download={`my-pc-build-ai-${photo.at}.${photo.image.startsWith('data:image/png') ? 'png' : 'jpg'}`}>Download</a>
+              {' · '}
+              <button className="link" disabled={ai.busy} onClick={() => aiPhoto(true)}>Make another version</button>
+            </figcaption>
+            {photos.length > 1 && (
+              <div className="row" style={{ marginTop: 6, gap: 6, flexWrap: 'wrap' }} aria-label="Earlier AI photos">
+                {photos.map((p, i) => (
+                  <button key={p.at} className={i === shown ? 'on' : ''} onClick={() => setShown(i)} style={{ padding: 2 }} title={`AI photo ${photos.length - i}`}>
+                    <img src={p.image} alt={`AI photo ${photos.length - i}`} style={{ width: 64, height: 54, objectFit: 'cover', borderRadius: 6, display: 'block' }} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </figure>
+        )}
+      </div>
     </div>
   );
+}
+
+type AiQuality = 'fast' | 'best';
+
+/** The local time the free allowance comes back, e.g. "11:00 am". */
+const resetTime = (iso?: string) => {
+  const d = iso ? new Date(iso) : null;
+  return d && !Number.isNaN(d.getTime()) ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'midnight UTC';
+};
+
+/** A plain-English message for each AI photo error the server can send. */
+export function aiMessage(code: string, resetsAt?: string): string {
+  if (/rate limit|too many/i.test(code)) code = 'ai_busy';
+  switch (code) {
+    case 'ai_not_configured':
+      return 'AI photos are not switched on for this site yet. The site owner needs to add a free Cloudflare key (CF_ACCOUNT_ID and CF_AI_TOKEN on Render, see docs/AI_RENDER.md).';
+    case 'ai_bad_account_id':
+      return "AI photos are set up, but the Cloudflare account ID on Render doesn't look right. It should be 32 letters and numbers (CF_ACCOUNT_ID).";
+    case 'ai_bad_token':
+      return "AI photos are set up, but the Cloudflare API token on Render looks incomplete (CF_AI_TOKEN). Copy the whole token again.";
+    case 'ai_key_rejected':
+      return 'Cloudflare turned down the API token. The site owner should make a new token from the "Workers AI" template and put it in CF_AI_TOKEN on Render.';
+    case 'ai_daily_limit':
+      return `Today's free AI photos are used up. They come back at ${resetTime(resetsAt)}.`;
+    case 'ai_busy':
+      return 'Too many AI photos in a short time. Please wait a minute and try again.';
+    case 'ai_timeout':
+      return 'The AI took too long to answer. Please try again, or pick standard detail.';
+    case 'ai_refused':
+      return "The AI service wouldn't make this picture. Try another angle, or change the pump screen picture.";
+    case 'image_too_big':
+      return 'The view picture was too big for the AI. Please reload the page and try again.';
+    default:
+      return 'The AI photo could not be made just now. Please try again in a minute.';
+  }
 }

@@ -16,6 +16,11 @@ services:
         sync: false
       - key: GEMINI_API_KEY
         sync: false
+      # Optional: free Cloudflare Workers AI keys for AI photos (docs/AI_RENDER.md).
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_AI_TOKEN
+        sync: false
       # Random values Render generates once.
       - key: JWT_SECRET
         generateValue: true

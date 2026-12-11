@@ -23,6 +23,10 @@ const env = loadEnv({
   GEMINI_API_KEY: process.env.GEMINI_API_KEY,
   GEMINI_MODEL: process.env.GEMINI_MODEL,
   GEMINI_SEARCH: process.env.GEMINI_SEARCH,
+  // Optional: AI photos of the 3D view (see docs/AI_RENDER.md).
+  CF_ACCOUNT_ID: process.env.CF_ACCOUNT_ID,
+  CF_AI_TOKEN: process.env.CF_AI_TOKEN,
+  AI_DAILY_NEURONS: process.env.AI_DAILY_NEURONS,
 } as NodeJS.ProcessEnv);
 const app = await buildApp({ db, env });
 await app.listen({ port: env.PORT, host: '127.0.0.1' });
