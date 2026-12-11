@@ -1,0 +1,96 @@
+# Guide for AI coding assistants
+
+Read this file first, before anything else in the repo. Keep it open as your map.
+
+## What the site is
+
+A private PC part builder for Australia. People pick parts, the site checks that they fit together, shows the
+build in a to-scale flat plan and a 3D view, and compares prices. Cases not in the catalogue can be added from
+photos (Google Gemini reads them). An optional "AI photo" button turns the 3D view into a realistic picture
+(Cloudflare Workers AI).
+
+Stack: TypeScript everywhere. React + Vite for the web app, Fastify + PostgreSQL for the API, three.js for 3D,
+Vitest for tests. npm workspaces, Node 20 or newer.
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| Parts catalogue (all ~860 parts) | `packages/shared/data/parts.json` |
+| Sample prices | `packages/shared/data/prices.csv` |
+| Field rules per part type | `docs/CATALOGUE.md` (read before adding parts) |
+| Part types and spec fields | `packages/shared/src/types.ts` |
+| Compatibility checks | `packages/shared/src/compat.ts` (tests: `compat.test.ts`) |
+| Fans and radiator mounts | `packages/shared/src/fans.ts`, `radiator.test.ts` |
+| Catalogue tests (duplicates, sizes) | `packages/shared/src/catalog.test.ts` |
+| Main builder page | `apps/web/src/Builder.tsx`, state in `apps/web/src/store.ts` |
+| Flat plan drawing | `apps/web/src/lib/renderSvg.ts`, `components/Preview.tsx` |
+| 3D view | `apps/web/src/lib/scene3d.ts` (scene), `components/Viewer3D.tsx`, `lib/fanModel.ts`, `lib/gpuPlace.ts` |
+| 3D overlap test | `apps/web/src/lib/scene3d.test.ts` |
+| AIO pump screens | `apps/web/src/lib/pumpScreen.ts`, `packages/shared/src/pump.ts` |
+| Case from photos | `apps/api/src/caseVision.ts`, `apps/api/src/routes/cases.ts`, `apps/web/src/components/AddCaseDialog.tsx`, `packages/shared/src/caseTemplate.ts`; docs in `docs/CASE_UPLOADS.md` |
+| AI photo | `apps/api/src/routes/render.ts`; docs in `docs/AI_RENDER.md` |
+| API server and routes | `apps/api/src/app.ts`, `apps/api/src/routes/` |
+| Password lock for the private site | `apps/api/src/siteGate.ts` |
+| Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |
+| Hosting | `render.yaml`, `deploy/`, `docs/PREVIEW_HOSTING.md` |
+
+## Saving context (you have a small window)
+
+- **Never open `parts.json` whole.** It is over 500 KB. Search it for a slug or name (for example
+  `case-lian-li-lancool-216`) and read only the lines around the match. Copy the shape of a similar part.
+- `scene3d.ts`, `compat.ts` and `admin.ts` are long. Search for the function you need and read that part only.
+- Don't read `package-lock.json`, `node_modules/` or `dist/`.
+
+## Run it and test it
+
+```bash
+npm install
+npm run dev:memory        # API on port 3001, in-memory database, no setup needed
+npm run dev:web           # second terminal, then open http://localhost:5173
+npm test                  # every test in every workspace
+npm run typecheck         # TypeScript errors
+```
+
+Run one test file from the repo root, for example:
+
+```bash
+npx vitest run packages/shared/src/catalog.test.ts
+cd apps/web && npx vitest run src/lib/scene3d.test.ts    # 3D overlap test, takes about 30 s
+```
+
+Before saying a change is done, `npm test` and `npm run typecheck` must both pass. Never delete, skip or weaken
+a test to make it pass. Fix the code or the data instead.
+
+## Adding or changing parts
+
+1. Read `docs/CATALOGUE.md` for the fields each part type needs.
+2. Use real, current products only. Take every size from the maker's own spec page and put that page in
+   `makerUrl`. If a number is not published, leave the optional field out. Never guess a size.
+3. Search `parts.json` for the name and maker part number first. **No duplicates:** colour, RGB or factory
+   overclock versions of the same product are one entry, with the others listed in its `notes`
+   ("Also sold as ...").
+4. The `slug` is the category plus the name in lowercase with dashes, for example `gpu-...`, and must be unique.
+5. Run the catalogue test and the 3D overlap test (commands above), then `npm test`.
+
+## Standing rules
+
+- **The site stays private.** Don't remove or weaken the `SITE_PASSWORD` lock in `siteGate.ts`, the
+  search-engine blocking, or `render.yaml`'s private setup. Don't add public links, analytics or sharing.
+- **Secrets never go into git.** Keys live only in `.env` (which git ignores) or in Render's settings. That covers
+  `GEMINI_API_KEY`, `CF_AI_TOKEN`, `JWT_SECRET`, `ADMIN_API_KEY`, database passwords and `SITE_PASSWORD`. Never
+  write a real key into code, tests, docs or `.env.example`. If you see one in a file, stop and tell the user.
+- **Work on a branch and open a pull request.** Never commit straight to `main`. Every merge to `main` redeploys
+  the live private site.
+
+  ```bash
+  git checkout main && git pull
+  git checkout -b fix/short-description
+  # make the change, run the tests
+  git add -A && git commit -m "Say what changed"
+  git push -u origin fix/short-description
+  ```
+
+  Then open the pull request on GitHub and describe what changed and how it was tested.
+- Keep changes small and focused on what the user asked. Ask the user before big rewrites, new dependencies, or
+  anything that changes how the 3D view or compatibility checks work across all parts.
