@@ -25097,5 +25097,153 @@
    ],
    "noFlat": 1
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-montech-king-65-pro",
+  "name": "King 65 Pro",
+  "brand": "Montech",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://techpowerup.com/review/montech-king-65-pro",
+  "specs": {
+   "D": 475,
+   "W": 300,
+   "H": 442,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 175,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 185,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 448,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 405,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 415,
+     "w": 405,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": []
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     2,
+     140
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 0,
+   "inc": "2×140 mm front + 1×120 mm rear",
+   "notes": [
+    "The side intake (2 × 140 mm reverse-blade fans included) sits beside the motherboard.",
+    "No radiator mount on the bottom.",
+    "Vertical graphics card mounting isn't listed."
+   ],
+   "src": [
+    "TechPowerUp Montech King 65 Pro review spec table",
+    "https://techpowerup.com/review/montech-king-65-pro"
+   ]
+  }
  }
 ]
