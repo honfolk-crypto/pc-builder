@@ -83,7 +83,7 @@ export default function Viewer3D({ scene }: Props) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     el.appendChild(renderer.domElement);
 
     const root = new THREE.Scene();
@@ -295,7 +295,7 @@ export default function Viewer3D({ scene }: Props) {
 
   return (
     <div>
-      <div ref={host} className="stage three" aria-label="3D model of the build. Drag to turn it, scroll or pinch to zoom." />
+      <div ref={host} className="stage three" role="img" aria-label="3D model of the build. Drag to turn it, scroll or pinch to zoom." />
       <div className="row views scroll" style={{ marginTop: 10 }}>
         {VIEWS.map((v) => (
           <button key={v.id} onClick={() => go(v)}>{v.label}</button>

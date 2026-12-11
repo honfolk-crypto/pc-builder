@@ -32,7 +32,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
   return (
     <table className="parts">
       <thead>
-        <tr><th>Component</th><th>Selection</th><th>Price</th><th /></tr>
+        <tr><th>Component</th><th>Selection</th><th>Price</th><th><span className="sr-only">Actions</span></th></tr>
       </thead>
       <tbody>
         {CATEGORIES.map(({ key, label }) => {

@@ -8,20 +8,33 @@ export function SectionNav({ items, total }: { items: NavItem[]; total: number |
   const [active, setActive] = useState(items[0]?.id ?? '');
   const ids = items.map((i) => i.id).join(',');
   useEffect(() => {
-    const els = ids.split(',').map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
-    if (!('IntersectionObserver' in window) || !els.length) return;
-    const seen = new Map<string, number>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
-        // The topmost section that is at least partly in the reading band wins.
-        const first = window.scrollY < 40 ? els[0] : els.find((el) => (seen.get(el.id) ?? 0) > 0);
-        if (first) setActive(first.id);
-      },
-      { rootMargin: '-120px 0px -45% 0px', threshold: [0, 0.01, 0.25] },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const els = ids.split(',').map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+      // A pinned column (the preview on wide screens) is always on screen, so it only wins when reached by tapping.
+      const flow = els
+        .filter((el) => getComputedStyle(el).position !== 'sticky')
+        .map((el) => ({ el, top: el.getBoundingClientRect().top }))
+        .sort((a, b) => a.top - b.top);
+      if (!flow.length) return;
+      const doc = document.documentElement;
+      if (window.scrollY < 40) return setActive(flow[0]!.el.id);
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) return setActive(flow[flow.length - 1]!.el.id);
+      const line = 140;
+      let current = flow[0]!.el;
+      for (const f of flow) if (f.top <= line) current = f.el;
+      setActive(current.id);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, [ids]);
 
   const go = (id: string) => {

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { useDialog } from '../lib/useDialog';
 import { Link } from 'react-router-dom';
 import { api, type SavedBuild } from '../api';
 
@@ -18,15 +19,12 @@ export function BuildsDialog({ onClose }: { onClose: () => void }) {
     }
   };
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useDialog(boxRef, onClose);
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="box narrow" role="dialog" aria-label="My builds">
+      <div ref={boxRef} className="box narrow" role="dialog" aria-modal="true" aria-label="My builds">
         <div className="mh"><h2 style={{ margin: 0 }}>My builds</h2><button className="ghost icon" onClick={onClose} aria-label="Close" title="Close"><svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button></div>
         {error && <div className="chk bad">{error}</div>}
         {!builds ? <div className="hint">Loading…</div> : builds.length === 0 ? <div className="hint">No saved builds yet. Use Save build while logged in.</div> : (

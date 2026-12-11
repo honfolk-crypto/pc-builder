@@ -11,7 +11,8 @@ import {
   type Part,
   type PartDto,
 } from '@pcbuilder/shared';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode, useRef } from 'react';
+import { useDialog } from '../lib/useDialog';
 import { api, type CaseAnalysis, type Photo } from '../api';
 import { renderScene } from '../lib/renderSvg';
 
@@ -108,11 +109,8 @@ export function AddCaseDialog({ onAdded, onClose }: Props) {
   const [f, setF] = useState<CaseFacts>(BLANK);
 
   useEffect(() => { api.caseAi().then((r) => setAi(r.available), () => setAi(false)); }, []);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !busy && onClose();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose, busy]);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useDialog(boxRef, onClose, !!busy);
 
   const est = (k: string) => !!analysis?.estimated.includes(k);
   const set = <K extends keyof CaseFacts>(k: K, v: CaseFacts[K]) => setF((x) => ({ ...x, [k]: v }));
@@ -180,7 +178,7 @@ export function AddCaseDialog({ onAdded, onClose }: Props) {
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose()}>
-      <div className="box addcase sheet" role="dialog" aria-label="Add a case">
+      <div ref={boxRef} className="box addcase sheet" role="dialog" aria-modal="true" aria-label="Add a case">
         <div className="mh">
           <h2 style={{ margin: 0 }}>Add a case that isn't listed</h2>
           <button className="ghost icon" onClick={onClose} disabled={!!busy} aria-label="Close" title="Close"><svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>

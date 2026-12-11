@@ -125,7 +125,7 @@ header.top{position:sticky;top:0;z-index:20;height:var(--header-h);padding:10px 
 .chip{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:550;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .chip:hover{color:var(--text);background:var(--btn-hover)}
 .chip.on{color:var(--accent-strong);background:var(--accent-soft)}
-.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--line);color:var(--muted);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--line);color:var(--text);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
 .badge.ok{background:var(--ok-soft);color:var(--ok)}
 .badge.bad{background:var(--warn-soft);color:var(--warn)}
 .subtotal{flex:none;font-size:14px;font-variant-numeric:tabular-nums}
@@ -153,7 +153,7 @@ header.top .actions{flex-wrap:nowrap}
 main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:20px;padding:20px;max-width:1440px;margin:0 auto;align-items:start}
 @media(max-width:900px){
   /* One column: the build list, then the preview, then the rest */
-  main{display:flex;flex-direction:column}
+  main{display:flex;flex-direction:column;align-items:stretch}
   main>.col{display:contents}
   main>.col>*{order:3;min-width:0;max-width:100%}
   main>.col>.hero{order:0}
@@ -229,7 +229,10 @@ tr.clk{cursor:pointer}
 .mh h2{font-size:16px;text-transform:none;letter-spacing:-.01em;color:var(--text);font-weight:700}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .filters label{margin:0;display:flex;gap:6px;align-items:center;color:var(--text);font-weight:500}
+.box>*{flex:none}
+.box>.tw{flex:1 1 auto;min-height:0}
 .tw{overflow:auto;margin:0 -6px;padding:0 6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .modal-note{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:31;margin:0;max-width:min(560px,92vw);width:auto}
 
 /* ==========================================================================
@@ -246,9 +249,9 @@ td.st .chk.ok{white-space:nowrap}
 .plinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;font-size:13px}
 .plinks a{text-decoration:none}.plinks a:hover{text-decoration:underline}
 .plinks a.buy{font-weight:600}
-.cmp{overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:10px;max-height:45vh}
+.cmp{flex:none;overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:10px;max-height:45vh}
 .cmp table{width:100%}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:6px 10px;font-size:13.5px}
-.cmp thead th{font-weight:650}.cmp tbody th{color:var(--muted);font-weight:500;white-space:nowrap;text-transform:none;letter-spacing:0;font-size:13px}
+.cmp thead th{font-weight:650;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--text);min-width:140px;position:sticky;top:0;background:var(--panel);z-index:1}.cmp tbody th{color:var(--muted);font-weight:500;white-space:nowrap;text-transform:none;letter-spacing:0;font-size:13px}
 .cmp tr.diff td{font-weight:600}.cmp .row{display:flex;gap:6px;margin-top:4px}.cmp .row button{min-height:28px;padding:3px 8px;font-size:12.5px}
 .guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .guide{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;padding:12px 14px;height:100%;border-radius:12px}
@@ -328,27 +331,8 @@ button.choose span{font-size:17px;line-height:1}
   footer{padding:4px 14px 28px}
   .tot{font-size:24px}
 
-  /* The parts table becomes one card per part */
-  table.parts thead{display:none}
-  table.parts,table.parts tbody{display:block}
-  table.parts tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat ac" "sel sel" "pr pr";column-gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
-  table.parts tbody tr:last-child{border-bottom:0}
-  table.parts tr:hover{background:none}
-  table.parts td{display:block;border:0;padding:0}
-  table.parts td.cat{grid-area:cat;width:auto;align-self:center;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-  table.parts td.sel{grid-area:sel;margin-top:8px}
-  table.parts td.pr{grid-area:pr;padding-left:62px;margin-top:4px;display:flex;gap:8px;align-items:baseline}
-  table.parts td.pr:empty{display:none}
-  table.parts td.ac{grid-area:ac;align-self:center}
-  table.parts td.ac:empty,table.parts td.blank{display:none}
-  table.parts td.sel>button.choose{width:100%}
-  table.parts tr:has(td.blank){grid-template-areas:"sel sel";padding-top:0}
-  table.parts tr:has(td.blank) td.sel{margin-top:0}
-  table.parts .psel .pimg{width:50px!important;height:50px!important}
-
   /* Price and case tables scroll sideways inside their card */
-  .zt{display:block;overflow-x:auto;white-space:nowrap}
-  .zt td{white-space:normal;min-width:90px}
+  .zt td,.zt th{min-width:90px}
 
   /* Dialogs fill the screen */
   .modal:has(.sheet){padding:0;align-items:stretch}
@@ -381,20 +365,20 @@ button.choose span{font-size:17px;line-height:1}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes spinner{to{transform:rotate(360deg)}}
-main .col>*{animation:fadeUp .35s var(--ease) both}
+main .col>*{animation:fadeUp .35s var(--ease) backwards}
 main .col>*:nth-child(2){animation-delay:.04s}
 main .col>*:nth-child(3){animation-delay:.08s}
 main .col>*:nth-child(4){animation-delay:.12s}
-.psel.fresh{animation:fadeUp .3s var(--ease) both}
-.modal{animation:fadeIn .16s ease-out both}
-.modal .box{animation:fadeUp .22s var(--ease) both}
+.psel.fresh{animation:fadeUp .3s var(--ease) backwards}
+.modal{animation:fadeIn .16s ease-out backwards}
+.modal .box{animation:fadeUp .22s var(--ease) backwards}
 .guide{transition:transform .15s var(--ease),box-shadow .15s var(--ease),border-color .15s var(--ease)}
 .guide:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--shadow)}
 .card{transition:border-color .2s var(--ease)}
 
 /* Toast messages */
 .toasts{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
-.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;max-width:min(620px,100%);padding:10px 8px 10px 14px;background:var(--text);color:var(--bg);border-radius:14px;box-shadow:var(--shadow-lg);font-size:14px;animation:fadeUp .25s var(--ease) both;overflow-wrap:anywhere}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;max-width:min(620px,100%);padding:10px 8px 10px 14px;background:var(--text);color:var(--bg);border-radius:14px;box-shadow:var(--shadow-lg);font-size:14px;animation:fadeUp .25s var(--ease) backwards;overflow-wrap:anywhere}
 .toast .toast-text{padding-top:6px;flex:1}
 .toast-dot{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:5px;border-radius:50%;background:var(--ok);color:#fff;font-size:12px;font-weight:800}
 .toast.bad .toast-dot{background:var(--warn)}
@@ -432,4 +416,28 @@ main .col>*:nth-child(4){animation-delay:.12s}
   header.top{position:static}
   .subnav{top:0}
   html{scroll-padding-top:calc(var(--subnav-h) + 8px)}
+}
+
+/* Long drop-downs (radiator position, GPU mounting) must not widen the parts table */
+table.parts td.sel select{width:100%;max-width:420px}
+#parts{overflow-x:auto;container:parts / inline-size}
+/* When the parts card is narrow (phones, and laptops where it shares the row with the preview), each part becomes its own card */
+@container parts (max-width:620px){
+  table.parts thead{display:none}
+  table.parts,table.parts tbody{display:block}
+  table.parts tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat ac" "sel sel" "pr pr";column-gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+  table.parts tbody tr:last-child{border-bottom:0}
+  table.parts tr:hover{background:none}
+  table.parts td{display:block;border:0;padding:0}
+  table.parts td.cat{grid-area:cat;width:auto;align-self:center;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  table.parts td.sel{grid-area:sel;margin-top:8px}
+  table.parts td.pr{grid-area:pr;padding-left:62px;margin-top:4px;display:flex;gap:8px;align-items:baseline}
+  table.parts td.pr:empty{display:none}
+  table.parts td.ac{grid-area:ac;align-self:center}
+  table.parts td.ac:empty,table.parts td.blank{display:none}
+  table.parts td.sel>button.choose{width:100%}
+  table.parts tr:has(td.blank){grid-template-areas:"sel sel";padding-top:0}
+  table.parts tr:has(td.blank) td.sel{margin-top:0}
+  table.parts .psel .pimg{width:50px!important;height:50px!important}
+
 }

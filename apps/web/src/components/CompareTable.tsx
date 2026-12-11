@@ -12,11 +12,11 @@ interface Props {
 export function CompareTable({ cat, parts, onRemove, onPick }: Props) {
   const show = (v: unknown) => (v == null || v === '' ? '-' : String(v));
   return (
-    <div className="cmp">
+    <div className="cmp" tabIndex={0} role="region" aria-label="Comparison">
       <table>
         <thead>
           <tr>
-            <th />
+            <th><span className="sr-only">Spec</span></th>
             {parts.map((p) => (
               <th key={p.slug}>
                 {p.name} <span className="hint">{p.brand}</span>
