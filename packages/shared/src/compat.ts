@@ -120,7 +120,8 @@ export const ramLimit = (z: Zone, len: number): number | undefined => z.rh?.[Str
 /** Max GPU length for this case and mount, lowered if the chosen radiator position reduces it. */
 export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, radPos?: string | null, mount: GpuMountKind = effectiveGpuMount(c)): number {
   const spec = gpuMountSpec(c, mount);
-  let limit = spec?.len ?? c.specs.gp;
+  // An upright card with no maker figure must at least fit the case's inside height.
+  let limit = spec?.len ?? (mount === 'upright' ? Math.min(c.specs.gp, c.specs.H - 40) : c.specs.gp);
   // An upright card stands away from the front and top radiator spots, so radiators don't shorten it.
   if (mount !== 'upright' && c.specs.gpRad && cooler && isAio(cooler) && radPos) {
     // A shorter radiator than the maker lists sits in the same spot, so use the listed one's clearance.
