@@ -15648,6 +15648,126 @@
   }
  },
  {
+  "category": "ram",
+  "slug": "ram-patriot-viper-venom-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Viper Venom 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "Patriot",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "PVV532G600C30K",
+  "makerUrl": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30,
+   "ht": 43
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-crucial-pro-overclocking-32gb-2-16gb-ddr5-6000-cl36-white",
+  "name": "Pro Overclocking 32GB (2×16GB) DDR5-6000 CL36 White",
+  "brand": "Crucial",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CP2K16G60C36U5W",
+  "makerUrl": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#e6e8ee",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 36,
+   "ht": 35
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-crucial-pro-overclocking-32gb-2-16gb-ddr5-6000-cl36",
+  "name": "Pro Overclocking 32GB (2×16GB) DDR5-6000 CL36",
+  "brand": "Crucial",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": "CP2K16G60C36U5B",
+  "makerUrl": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 36,
+   "ht": 35
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-xpg-lancer-blade-rgb-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Lancer Blade RGB 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "XPG",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30,
+   "ht": 40
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-xpg-lancer-blade-32gb-2-16gb-ddr5-6000-cl30",
+  "name": "Lancer Blade 32GB (2×16GB) DDR5-6000 CL30",
+  "brand": "XPG",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 0,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 30,
+   "ht": 33.8
+  }
+ },
+ {
+  "category": "ram",
+  "slug": "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34",
+  "name": "ARES RGB 32GB (2×16GB) DDR5-6000 CL34",
+  "brand": "Lexar",
+  "type": "DDR5",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "gb": 32,
+   "k": 2,
+   "c": "#1b1d22",
+   "rgb": 1,
+   "mem": "DDR5",
+   "speed": 6000,
+   "cas": 34,
+   "ht": 44.5
+  }
+ },
+ {
   "category": "gpu",
   "slug": "gpu-msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus",
   "name": "GeForce RTX 5060 Ti 16G Ventus 2X OC Plus",
@@ -19979,6 +20099,74 @@
    "w": 1350,
    "len": 182,
    "eff": "Platinum",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-asus-tuf-gaming-850w-gold",
+  "name": "TUF Gaming 850W Gold",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-850g/techspec/",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 150,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-asus-rog-strix-1000w-gold-aura",
+  "name": "ROG Strix 1000W Gold Aura Edition",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://rog.asus.com/au/power-supply-units/rog-strix/rog-strix-1000g-aura-gaming-model/spec/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 180,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-gigabyte-ud850gm-pg5-v2",
+  "name": "UD850GM PG5 V2",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "GP-UD850GM PG5 V2",
+  "makerUrl": "https://www.gigabyte.com/Power-Supply/GP-UD850GM-PG5-V2/sp",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-super-flower-leadex-iii-gold-850w-white",
+  "name": "Leadex III Gold 850W White",
+  "brand": "Super Flower",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": "SF-850F14HG (WH)",
+  "makerUrl": "https://www.super-flower.com.tw/en/products/leadex-iii-gold-850w-wh",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 160,
+   "eff": "Gold",
    "mod": "Full"
   }
  },
