@@ -66,22 +66,25 @@ function perforation(): THREE.Texture {
   return meshTex;
 }
 
-let finTex: THREE.Texture | null = null;
-/** Fine stripes for radiator and heatsink fins. */
-function fins(): THREE.Texture {
-  if (finTex) return finTex;
+const finTex: Record<'alu' | 'black', THREE.Texture | null> = { alu: null, black: null };
+/** Fine stripes for fins: bare aluminium for heatsinks, black-painted for radiators (as nearly all AIO radiators are). */
+function fins(kind: 'alu' | 'black' = 'alu'): THREE.Texture {
+  const cached = finTex[kind];
+  if (cached) return cached;
   const c = document.createElement('canvas');
   c.width = 64;
   c.height = 8;
   const g = c.getContext('2d')!;
+  const [a, b] = kind === 'alu' ? ['#9aa1ad', '#596070'] : ['#2c3038', '#16181d'];
   for (let x = 0; x < 64; x += 4) {
-    g.fillStyle = x % 8 ? '#9aa1ad' : '#596070';
+    g.fillStyle = x % 8 ? a : b;
     g.fillRect(x, 0, 4, 8);
   }
-  finTex = new THREE.CanvasTexture(c);
-  finTex.colorSpace = THREE.SRGBColorSpace;
-  finTex.wrapS = finTex.wrapT = THREE.RepeatWrapping;
-  return finTex;
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  finTex[kind] = t;
+  return t;
 }
 
 // ---------- builder ----------
@@ -135,8 +138,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // ----- case shell -----
   const white = opt.finish === 'white';
   const shellCol = white ? '#e7e9ee' : '#1a1d24';
-  const shell = mat({ color: shellCol, metalness: 0.55, roughness: 0.45 });
-  const inner = mat({ color: white ? '#d6d9df' : '#14161c', metalness: 0.4, roughness: 0.6 });
+  // Powder-coated steel: mostly matte, so the inside of a black case reads as black through the glass rather than
+  // mirroring the room.
+  const shell = mat({ color: shellCol, metalness: white ? 0.2 : 0.25, roughness: 0.62 });
+  const inner = mat({ color: white ? '#d6d9df' : '#101217', metalness: 0.08, roughness: 0.85 });
   const perfTex = perforation().clone();
   textures.add(perfTex);
   perfTex.repeat.set(D / 9, W / 9);
@@ -396,12 +401,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const face = rz.ax[0] === 'f';
       const cz = fanZ(rz, fz.size);
       rad = face && rz.back ? { z0: cz + 12.5 + 1, z1: cz + 12.5 + 28 } : face ? { z0: cz - 12.5 - 28, z1: cz - 12.5 - 1 } : { z0: cz - fz.size / 2 - 2, z1: cz + fz.size / 2 + 2 };
-      const ftx = fins().clone();
+      const ftx = fins('black').clone();
       textures.add(ftx);
-      const long = face ? rr.w > rr.h : rr.w > rr.h;
+      const long = rr.w > rr.h;
       ftx.repeat.set(long ? rr.w / 6 : 1, long ? 1 : rr.h / 6);
       if (!long) ftx.rotation = Math.PI / 2;
-      const core = mat({ map: ftx, metalness: 0.6, roughness: 0.5 });
+      const core = mat({ map: ftx, metalness: 0.3, roughness: 0.7 });
       const tank = mat({ color: '#15171d', metalness: 0.4, roughness: 0.5 });
       const tk = 14;
       if (long) {

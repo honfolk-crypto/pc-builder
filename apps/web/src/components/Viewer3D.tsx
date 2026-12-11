@@ -62,6 +62,8 @@ export default function Viewer3D({ scene }: Props) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     root.environment = envTex;
+    // The room light is soft fill only, so dark parts stay dark and lit parts and RGB stand out, as in a photo.
+    root.environmentIntensity = 0.4;
     root.add(new THREE.HemisphereLight('#dfe6ff', '#1a1c22', 0.6));
     const key = new THREE.DirectionalLight('#ffffff', 2.2);
     key.position.set(500, 900, 700);
