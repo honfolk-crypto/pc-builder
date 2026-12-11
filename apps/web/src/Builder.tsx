@@ -259,7 +259,11 @@ export function Builder() {
           <Preview
             state={state}
             problems={problems}
-            onSelect={(id) => dispatch({ type: 'select', id })}
+            onSelect={(id) => {
+              dispatch({ type: 'select', id });
+              // In one column the fan editor is far below the preview, so bring it into view.
+              if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
             onPreset={(preset) => dispatch({ type: 'preset', preset })}
             onSpin={() => dispatch({ type: 'spin' })}
             onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })}
