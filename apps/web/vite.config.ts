@@ -5,4 +5,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [react()],
   server: { port: 5173, proxy: { '/api': 'http://localhost:3001' } },
+  // The 3D view (three.js, ~600 kB) is its own chunk and loads only when it is first shown.
+  build: { chunkSizeWarningLimit: 700 },
 });

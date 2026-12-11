@@ -112,3 +112,7 @@ one from `GET /api/parts/<slug>` as a template. Specs are validated and rejected
 - Login and registration are rate limited per IP. Behind a proxy, make sure it sets `X-Forwarded-For`
   (the bundled nginx config does).
 - The sample secrets in `.env.example` and the dev keys in `dev-memory.ts` are for local use only.
+
+## 3D view and AI photos
+
+The preview shows the build as a 3D model you can turn to any angle. An optional button turns the current view into a realistic AI photo using Cloudflare's free tier. See [docs/AI_RENDER.md](docs/AI_RENDER.md).

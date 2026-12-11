@@ -15,6 +15,9 @@ const schema = z.object({
     .enum(['true', 'false'])
     .default('true')
     .transform((v) => v === 'true'),
+  /** Optional: Cloudflare account id and Workers AI token for AI photos of the 3D view (docs/AI_RENDER.md). */
+  CF_ACCOUNT_ID: z.string().regex(/^[a-f0-9]{32}$/i, 'CF_ACCOUNT_ID must be the 32-character account id').optional().or(z.literal('').transform(() => undefined)),
+  CF_AI_TOKEN: z.string().min(20).optional().or(z.literal('').transform(() => undefined)),
   INGEST_CRON: z.string().default('0 */6 * * *'),
   INGEST_ON_START: z
     .enum(['true', 'false'])

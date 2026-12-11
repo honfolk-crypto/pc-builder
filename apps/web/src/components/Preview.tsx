@@ -1,8 +1,11 @@
 import { CATEGORIES, fanCount, fanTotalCents, formatPrice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
-import { useMemo, useState, type MouseEvent } from 'react';
+import { lazy, Suspense, useMemo, useState, type MouseEvent } from 'react';
 import { priceOf } from '../format';
-import { renderScene } from '../lib/renderSvg';
+import { renderScene, type SceneInput } from '../lib/renderSvg';
 import { caseOf, typed, type BuilderState } from '../store';
+
+// three.js is large, so the 3D view loads only when it is first shown.
+const Viewer3D = lazy(() => import('./Viewer3D'));
 
 interface Props {
   state: BuilderState;
@@ -15,9 +18,8 @@ interface Props {
 export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) {
   const c = caseOf(state);
   const p = state.parts;
-  const svg = useMemo(
-    () =>
-      renderScene({
+  const scene = useMemo<SceneInput>(
+    () => ({
         case: c,
         mobo: typed<MoboSpecs>(p.mobo),
         cpu: p.cpu ?? null,
@@ -34,7 +36,8 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
       }),
     [c, p, state.radPos, state.radTubes, state.fans, state.sel, state.spin],
   );
-  const [showPrompt, setShowPrompt] = useState(false);
+  const svg = useMemo(() => renderScene(scene), [scene]);
+  const [mode, setMode] = useState<'3d' | 'flat'>('3d');
 
   const click = (e: MouseEvent) => {
     const el = (e.target as Element).closest('[data-id]');
@@ -59,27 +62,29 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
     }
   }
 
-  const prompt = (() => {
-    const fs: string[] = [];
-    if (c) {
-      for (const z of c.specs.zones) {
-        const zs = state.fans[z.id];
-        const l = zs?.slots.filter((f) => f.on) ?? [];
-        if (!zs || !l.length) continue;
-        const styles = [...new Set(l.map((f) => `${zs.size} mm ${f.color.toLowerCase()}${f.rgb === 'none' ? '' : ' ' + (f.rgb === 'rainbow' ? 'rainbow' : f.glow) + ' RGB'}`))].join('/');
-        fs.push(`${l.length} ${z.label.replace(/ \(.*\)/, '').toLowerCase()} ${styles} ${zs.dir === 'in' ? 'intake' : 'exhaust'} fan${l.length > 1 ? 's' : ''}`);
-      }
-    }
-    const names = (['mobo', 'cool', 'ram', 'gpu'] as const).map((k) => p[k]?.name).filter(Boolean);
-    return `Photorealistic photo of a gaming PC in a ${c ? `${c.brand} ${c.name}` : 'mid tower'} case with a tempered glass side panel, viewed straight on from the glass side. Parts: ${names.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}. Keep the layout, part positions and fan counts exactly as in the reference image. Add realistic lighting, glass reflections and RGB glow. Do not add or remove any parts.`;
-  })();
 
   return (
     <div className="card">
-      <div className={`stage${state.spin ? '' : ' paused'}`}>
-        <svg viewBox="0 0 580 580" aria-label="Schematic of the selected case, seen from the glass side panel" onClick={click} dangerouslySetInnerHTML={{ __html: svg }} />
+      <div className="row" role="tablist" aria-label="Preview style" style={{ marginBottom: 8 }}>
+        <button role="tab" aria-selected={mode === '3d'} className={mode === '3d' ? 'on' : ''} onClick={() => setMode('3d')}>3D view</button>
+        <button role="tab" aria-selected={mode === 'flat'} className={mode === 'flat' ? 'on' : ''} onClick={() => setMode('flat')}>Flat plan</button>
       </div>
-      <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan slot to edit it.</p>
+      {mode === '3d' ? (
+        c ? (
+          <Suspense fallback={<div className="stage three loading">Loading 3D view…</div>}>
+            <Viewer3D scene={scene} />
+          </Suspense>
+        ) : (
+          <p className="hint">Choose a case to see your build in 3D.</p>
+        )
+      ) : (
+        <>
+          <div className={`stage${state.spin ? '' : ' paused'}`}>
+            <svg viewBox="0 0 580 580" aria-label="Schematic of the selected case, seen from the glass side panel" onClick={click} dangerouslySetInnerHTML={{ __html: svg }} />
+          </div>
+          <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan slot to edit it.</p>
+        </>
+      )}
       <div className="between">
         <div>
           <div className="hint">Estimated parts total</div>
@@ -99,8 +104,6 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin }: Props) 
         {problems.length > 0 && <> · <span className="chk bad inline">{problems.length} issue{problems.length > 1 ? 's' : ''}</span></>}
         {lines.map((l) => <div key={l}>{l}</div>)}
       </div>
-      <button style={{ marginTop: 10, width: '100%' }} onClick={() => setShowPrompt((v) => !v)}>✨ Enhance with AI (preview prompt)</button>
-      {showPrompt && <pre>{prompt}</pre>}
     </div>
   );
 }

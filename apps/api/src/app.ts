@@ -11,6 +11,7 @@ import { authRoutes } from './routes/auth';
 import { buildRoutes } from './routes/builds';
 import { compatRoutes } from './routes/compat';
 import { partRoutes } from './routes/parts';
+import { renderRoutes } from './routes/render';
 
 export interface AppDeps {
   db: Db;
@@ -62,5 +63,6 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(authRoutes, deps);
   await app.register(buildRoutes, deps);
   await app.register(adminRoutes, deps);
+  await app.register(renderRoutes, deps);
   return app;
 }
