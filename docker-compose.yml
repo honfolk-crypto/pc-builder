@@ -30,7 +30,8 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       # Optional: free Gemini key for reading case photos (see .env.example).
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      GEMINI_SEARCH: ${GEMINI_SEARCH:-auto}
       PORT: 3001
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]

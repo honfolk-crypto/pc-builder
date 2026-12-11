@@ -5,10 +5,11 @@
 import { PGlite } from '@electric-sql/pglite';
 import { buildApp } from './app';
 import { wrapPglite } from './db';
-import { loadEnv } from './env';
+import { loadDotEnv, loadEnv } from './env';
 import { runMigrations } from './migrate';
 import { seedDatabase } from './seed';
 
+loadDotEnv(); // picks up GEMINI_API_KEY from .env, if set
 const db = wrapPglite(new PGlite() as any);
 await runMigrations(db);
 await seedDatabase(db);
@@ -18,6 +19,10 @@ const env = loadEnv({
   JWT_SECRET: 'dev-only-secret-dev-only-secret-dev-only',
   ADMIN_API_KEY: process.env.ADMIN_API_KEY ?? 'dev-admin-key-change-me',
   PORT: process.env.PORT ?? '3001',
+  // Optional: read case photos with Gemini (see docs/CASE_UPLOADS.md).
+  GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+  GEMINI_MODEL: process.env.GEMINI_MODEL,
+  GEMINI_SEARCH: process.env.GEMINI_SEARCH,
 } as NodeJS.ProcessEnv);
 const app = await buildApp({ db, env });
 await app.listen({ port: env.PORT, host: '127.0.0.1' });

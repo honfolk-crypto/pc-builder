@@ -76,7 +76,7 @@ browser ── nginx (web) ──/api──► Fastify API ──► PostgreSQL
 - **Compatibility** (`packages/shared/src/compat.ts`): board size, GPU length (including radiator-dependent limits),
   cooler height, radiator mounts, PSU size and length, CPU socket, memory type and slots, cooler and PSU wattage.
 - **Cases added from photos:** a logged-in user uploads photos of a case that isn't listed; Gemini (free tier) identifies
-  it, looks up its specs and fills a form the user checks. It stays "not checked" until an admin approves it. See
+  it, gives its specs and fills a form the user checks. It stays "not checked" until an admin approves it. See
   [docs/CASE_UPLOADS.md](docs/CASE_UPLOADS.md).
 - **Accounts and builds:** anyone can save a build and share `/b/<code>`; logging in lists builds under your account and
   lets you edit and delete them. Sessions are a signed httpOnly cookie; passwords use scrypt.

@@ -58,7 +58,7 @@ const needLogin = (userId: number | null): number => {
  */
 export const caseRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env, analyseCase }) => {
   const analyse =
-    analyseCase ?? (env.GEMINI_API_KEY ? (input: z.infer<typeof analyseBody>) => analyseCasePhotos(input, { apiKey: env.GEMINI_API_KEY!, model: env.GEMINI_MODEL }) : null);
+    analyseCase ?? (env.GEMINI_API_KEY ? (input: z.infer<typeof analyseBody>) => analyseCasePhotos(input, { apiKey: env.GEMINI_API_KEY!, model: env.GEMINI_MODEL, search: env.GEMINI_SEARCH }) : null);
 
   app.get('/api/cases/ai', async () => ({ available: !!analyse }));
 

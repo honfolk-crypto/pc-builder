@@ -4,8 +4,8 @@ import { caseFactsSchema } from './caseFacts';
 /**
  * Reads photos of a PC case with Google's Gemini (free tier) and works out which case it is and its specs.
  *
- * Gemini looks at the photos, names the make and model when it can, and uses Google Search (included free on
- * gemini-2.5-flash, within a daily allowance) to find the maker's spec page. When it can't name the exact case it
+ * Gemini looks at the photos, names the make and model when it can, and gives the maker's published figures: from a
+ * live Google Search where the key allows it, otherwise from what the model already knows. When it can't name the exact case it
  * estimates the size from the photos, using the user's own measurement for scale if they gave one, and says which
  * numbers are guesses.
  *
@@ -41,6 +41,11 @@ export interface CaseAnalysis {
 export interface VisionConfig {
   apiKey: string;
   model: string;
+  /**
+   * Live Google Search lookups. 'auto' tries with search and, if Google refuses it (new free-tier keys don't get
+   * search on current models), carries on without it from then on. The model then uses what it already knows.
+   */
+  search?: 'auto' | 'on' | 'off';
   fetchImpl?: typeof fetch;
 }
 
@@ -77,11 +82,13 @@ const FIELD_HELP = `{
   }
 }`;
 
-function prompt(input: AnalyseInput): string {
+function prompt(input: AnalyseInput, search: boolean): string {
   return [
     'You are helping someone add a PC case to a PC part picker website. The attached photos all show the same PC case.',
     '1. Identify the exact make and model. Look for logos, the front panel pattern, the I/O ports, the glass, feet, labels and any box art.',
-    '2. Use Google Search to find the maker\'s official specification page for that exact model (and variant, e.g. RGB or non-RGB) and copy the published figures. Prefer the maker\'s site over shops and reviews.',
+    search
+      ? '2. Use Google Search to find the maker\'s official specification page for that exact model (and variant, e.g. RGB or non-RGB) and copy the published figures. Prefer the maker\'s site over shops and reviews.'
+      : '2. Give the figures the maker publishes for that exact model (and variant, e.g. RGB or non-RGB), from what you know of its specification page. Only treat a figure as published if you are confident of it; otherwise estimate it and list it in "estimated".',
     '3. If you cannot identify it with confidence, estimate every figure from the photos: judge proportions against standard parts you can see (a 120 mm fan is 120 mm square, PCIe slot covers are 20.32 mm apart, an ATX board is 305 x 244 mm).',
     input.heightMm ? `   The user measured the case at ${Math.round(input.heightMm)} mm tall. Use that for scale.` : '',
     input.hint ? `The user says: "${input.hint.replace(/"/g, "'")}"` : '',
@@ -162,14 +169,46 @@ export function parseAnalysis(text: string, sources: { title: string; url: strin
   };
 }
 
+/** Set once Google refuses search for this key, so later requests don't pay for a refused try first. */
+let searchRefused = false;
+export const resetSearchMemo = () => { searchRefused = false; };
+
 /** Ask Gemini about the photos. Throws VisionError with a message that can be shown to the user. */
 export async function analyseCasePhotos(input: AnalyseInput, cfg: VisionConfig): Promise<CaseAnalysis> {
+  const mode = cfg.search ?? 'auto';
+  const useSearch = mode === 'on' || (mode === 'auto' && !searchRefused);
+  try {
+    return await callGemini(input, cfg, useSearch);
+  } catch (err) {
+    // Free-tier keys are refused search with a quota error (429) or a bad request (400). Try once without it.
+    if (mode === 'auto' && useSearch && err instanceof SearchRefused) {
+      searchRefused = true;
+      return callGemini(input, cfg, false);
+    }
+    if (err instanceof SearchRefused) throw new VisionError(err.httpStatus === 429 ? 429 : 502, err.message);
+    throw err;
+  }
+}
+
+class SearchRefused extends VisionError {
+  constructor(public httpStatus: number) {
+    super(502, httpStatus === 429 ? 'The free AI allowance is used up for now. Try again later, or fill in the form yourself.' : `The AI service returned an error (${httpStatus}). Try again, or fill in the form yourself.`);
+  }
+}
+
+async function callGemini(input: AnalyseInput, cfg: VisionConfig, search: boolean): Promise<CaseAnalysis> {
   const doFetch = cfg.fetchImpl ?? fetch;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`;
   const body = {
-    contents: [{ role: 'user', parts: [{ text: prompt(input) }, ...input.photos.map((p) => ({ inline_data: { mime_type: p.mime, data: p.data } }))] }],
-    tools: [{ google_search: {} }],
-    generationConfig: { temperature: 0.2 },
+    contents: [{ role: 'user', parts: [{ text: prompt(input, search) }, ...input.photos.map((p) => ({ inline_data: { mime_type: p.mime, data: p.data } }))] }],
+    ...(search ? { tools: [{ google_search: {} }] } : {}),
+    // Without tools Gemini can be told to answer in JSON only. With search it can't, so the reply is parsed leniently.
+    generationConfig: {
+      temperature: 0.2,
+      // Gemini 3 models think at length by default, which took over a minute per case in testing. Low is about 30 s.
+      ...(/^gemini-3/.test(cfg.model) ? { thinkingConfig: { thinkingLevel: 'low' } } : {}),
+      ...(search ? {} : { responseMimeType: 'application/json' }),
+    },
   };
   let res: Response;
   try {
@@ -177,16 +216,18 @@ export async function analyseCasePhotos(input: AnalyseInput, cfg: VisionConfig):
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': cfg.apiKey },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(90_000),
+      signal: AbortSignal.timeout(100_000),
     });
   } catch {
     throw new VisionError(502, 'Could not reach the AI service. Try again in a minute.');
   }
+  if (search && (res.status === 429 || res.status === 400)) throw new SearchRefused(res.status);
   if (res.status === 429) throw new VisionError(429, 'The free AI allowance is used up for now. Try again later, or fill in the form yourself.');
+  if (res.status === 404) throw new VisionError(502, `The AI model "${cfg.model}" is not available to this key. Set GEMINI_MODEL to a current model.`);
   if (!res.ok) throw new VisionError(502, `The AI service returned an error (${res.status}). Try again, or fill in the form yourself.`);
   const data = (await res.json()) as any;
   const cand = data?.candidates?.[0];
-  const text: string = (cand?.content?.parts ?? []).map((p: any) => (typeof p?.text === 'string' ? p.text : '')).join('');
+  const text: string = (cand?.content?.parts ?? []).map((p: any) => (typeof p?.text === 'string' && !p.thought ? p.text : '')).join('');
   if (!text) throw new VisionError(502, cand?.finishReason === 'SAFETY' ? 'The AI would not read these photos. Try different ones.' : 'The AI gave no answer. Try again, or fill in the form yourself.');
   const sources: { title: string; url: string }[] = [];
   for (const ch of cand?.groundingMetadata?.groundingChunks ?? []) {

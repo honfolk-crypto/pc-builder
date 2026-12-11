@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { analyseCasePhotos, parseAnalysis, type AnalyseInput, type CaseAnalysis } from '../src/caseVision';
+import { analyseCasePhotos, parseAnalysis, resetSearchMemo, type AnalyseInput, type CaseAnalysis } from '../src/caseVision';
 import type { Db } from '../src/db';
 import { ADMIN_KEY, createTestApp, sessionCookie } from './helpers';
 
@@ -85,7 +85,32 @@ describe('calling Gemini', () => {
 
   it('explains when the free allowance has run out', async () => {
     const fake = (async () => new Response('{}', { status: 429 })) as unknown as typeof fetch;
-    await expect(analyseCasePhotos(input, { apiKey: 'k', model: 'm', fetchImpl: fake })).rejects.toThrow(/allowance/);
+    await expect(analyseCasePhotos(input, { apiKey: 'k', model: 'm', search: 'off', fetchImpl: fake })).rejects.toThrow(/allowance/);
+    await expect(analyseCasePhotos(input, { apiKey: 'k', model: 'm', search: 'on', fetchImpl: fake })).rejects.toThrow(/allowance/);
+  });
+
+  it('carries on without Google Search when the key is refused it, and stops asking for it', async () => {
+    resetSearchMemo();
+    const bodies: any[] = [];
+    const fake = (async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body));
+      bodies.push(body);
+      if (body.tools) return new Response('{"error":{"code":429}}', { status: 429 });
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: REPLY }] } }] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const cfg = { apiKey: 'k', model: 'm', fetchImpl: fake };
+    expect((await analyseCasePhotos(input, cfg)).facts.gp).toBe(392);
+    expect(bodies.map((b) => !!b.tools)).toEqual([true, false]);
+    expect(bodies[1].generationConfig.responseMimeType).toBe('application/json');
+    expect(bodies[1].contents[0].parts[0].text).not.toContain('Google Search');
+    await analyseCasePhotos(input, cfg);
+    expect(bodies.map((b) => !!b.tools)).toEqual([true, false, false]);
+    resetSearchMemo();
+  });
+
+  it('names the setting to change when the model is retired', async () => {
+    const fake = (async () => new Response('{}', { status: 404 })) as unknown as typeof fetch;
+    await expect(analyseCasePhotos(input, { apiKey: 'k', model: 'old', search: 'off', fetchImpl: fake })).rejects.toThrow(/GEMINI_MODEL/);
   });
 });
 

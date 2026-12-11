@@ -20,7 +20,9 @@ const schema = z.object({
    * users fill in the add-a-case form themselves.
    */
   GEMINI_API_KEY: z.string().trim().optional().transform((v) => v || undefined),
-  GEMINI_MODEL: z.string().trim().min(1).default('gemini-2.5-flash'),
+  GEMINI_MODEL: z.string().trim().min(1).default('gemini-3.8-flash'),
+  /** Live Google Search for spec pages: 'auto' uses it when the key is allowed it (free keys usually aren't). */
+  GEMINI_SEARCH: z.enum(['auto', 'on', 'off']).default('auto'),
   INGEST_CRON: z.string().default('0 */6 * * *'),
   INGEST_ON_START: z
     .enum(['true', 'false'])
