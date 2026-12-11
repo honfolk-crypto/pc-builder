@@ -188,6 +188,8 @@ footer p{margin:0;max-width:900px}
 .notes{margin:10px 0 6px;padding-left:18px}
 .tag{display:inline-block;font-size:11px;font-weight:600;line-height:18px;padding:0 7px;border-radius:999px;border:1px solid var(--warn);color:var(--warn);background:var(--warn-soft);margin-left:6px;vertical-align:1px;white-space:nowrap}
 .tag.model{border-color:transparent;color:var(--ok);background:var(--ok-soft)}
+.tag.rev{border-color:transparent;color:#fff;background:var(--accent)}
+.tag.std,.tag.pack{border-color:var(--line);color:var(--text);background:transparent;font-weight:500}
 .tag.nomodel{border-color:var(--line);color:var(--muted);background:transparent;font-weight:500}
 .swatch{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #fff6;flex:none}
 
@@ -442,3 +444,16 @@ table.parts td.sel select{width:100%;max-width:420px}
   table.parts .psel .pimg{width:50px!important;height:50px!important}
 
 }
+
+/* Fan editor: position tabs, previous / next fan, and sections for the position and the single fan. */
+.fe-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.fe-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:96px;flex:none;line-height:1.25;padding:6px 10px}
+.fe-tabs button .hint{font-size:11px}
+.fe-tabs button.on .hint{color:inherit;opacity:.85}
+.fe-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px;padding:6px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel-2);position:sticky;top:calc(var(--header-h,0px) + var(--subnav-h,0px) + 6px);z-index:2}
+.fe-where{text-align:center;flex:1;min-width:0}
+.fe-sec{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.fe-sec h3{font-size:14px;margin:8px 0 0}
+.fe-model{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px}
+.fe-model .tag:first-child{margin-left:0}
+#fan-model{max-width:100%}

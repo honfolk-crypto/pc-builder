@@ -1,8 +1,10 @@
 import { Fragment } from 'react';
-import { CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, fanTotalCents, freeFans, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine } from '../format';
 import { PartImage } from './PartImage';
 import { hasCadModel } from '../lib/cadList';
+import { pricedFanBill, useFanCatalog } from '../lib/fanCatalog';
+import { FanTags } from './FanTags';
 import { caseOf, typed, type BuilderState } from '../store';
 
 interface Props {
@@ -25,8 +27,15 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
   const radZone = c && state.radPos ? c.specs.zones.find((z) => z.id === state.radPos) ?? null : null;
   const tubes = radZone ? effectiveTubeEnd(radZone, state.radTubes) : null;
   const fans = fanCount(state.fans);
-  const free = freeFans(state.fans, c?.specs, cool, state.radPos);
-  const freeCount = Object.entries(state.fans).reduce((t, [id, z]) => t + Math.min(free[id] ?? 0, z.slots.filter((f) => f.on).length), 0);
+  const fanCat = useFanCatalog();
+  const bill = pricedFanBill(state, fanCat);
+  const freeCount = bill.free;
+  const caseFanLine = state.parts.fan ? bill.lines.find((l) => l.slug === state.parts.fan!.slug) : undefined;
+  // Fan products picked for single positions in the fan editor, priced on the fan layout row.
+  const otherLines = bill.lines.filter((l) => l !== caseFanLine);
+  const zoneName = (id: string) => c?.specs.zones.find((z) => z.id === id)?.label.replace(/ \(.*\)/, '').toLowerCase() ?? id;
+  const fanName = (slug: string) => { const p = fanCat.get(slug); return p ? `${p.brand} ${p.name}` : slug; };
+  const layoutCents = bill.cents - (caseFanLine && state.parts.fan && priceOf(state.parts.fan) ? priceOf(state.parts.fan)!.cents * caseFanLine.packs : 0);
   const mounts = gpuMounts(c);
   const mount = effectiveGpuMount(c, state.gpuMount);
   return (
@@ -48,9 +57,11 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   <PartImage key={p.slug} part={p} />
                   <div>
                     <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
+                    {key === 'fan' && <FanTags part={p} />}
                     {key !== 'os' && key !== 'mon' && (hasCadModel(p.slug) ? <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span> : <span className="tag nomodel" title="The 3D view draws this part from simple shapes. No detailed model yet.">No model</span>)}
                     <div className="hint">{specLine(p)}</div>
                     <PartLinks part={p} />
+                    {key === 'fan' && caseFanLine && <PackNote line={caseFanLine} />}
                     {mine.map((m) => <div key={m.message} className="chk bad">{m.message}</div>)}
                     {key === 'cool' && cool?.type === 'AIO' && c && radOptions.length > 0 && (
                       <>
@@ -100,7 +111,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   <button className="choose" onClick={() => onChoose(key)}><span aria-hidden="true">+</span> Choose {label}</button>
                 )}
               </td>
-              <td className="pr">{p && priceText(p)}{p && (() => { const x = priceOf(p); return !x ? <div className="hint">no price yet</div> : !x.live && x.cents > 0 && <div className="hint">sample</div>; })()}</td>
+              <td className="pr">{p && key === 'fan' && caseFanLine && caseFanLine.packs > 1 ? <>{caseFanLine.packs} × {priceText(p)}</> : p && priceText(p)}{p && (() => { const x = priceOf(p); return !x ? <div className="hint">no price yet</div> : !x.live && x.cents > 0 && <div className="hint">sample</div>; })()}</td>
               <td className="ac">
                 {p && (
                   <>
@@ -143,12 +154,18 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
               <>
                 <b>{fans} fans installed</b>
                 <div className="hint">{c.specs.zones.length} mounting positions · click a fan in the preview or use the editor below</div>
+                {otherLines.map((l) => (
+                  <div key={l.slug} className="hint">
+                    {l.fans} × {fanName(l.slug)} ({l.zones.map(zoneName).join(', ')}){l.perPack > 1 ? ` · ${l.packs} pack${l.packs > 1 ? 's' : ''} of ${l.perPack}` : ''}{l.spare > 0 ? ` · ${l.spare} spare` : ''}
+                  </div>
+                ))}
+                {bill.plain.fans > 0 && (otherLines.length > 0 || state.parts.fan) && <div className="hint">{bill.plain.fans} plain fan{bill.plain.fans > 1 ? 's' : ''} with no model picked (sample price)</div>}
               </>
             ) : (
               <span className="hint">Choose a case to see its fan positions</span>
             )}
           </td>
-          <td className="pr">{fans > 0 && !state.parts.fan && formatPrice(fanTotalCents(state.fans, c?.specs, cool, state.radPos))}{fans > 0 && !state.parts.fan && freeCount > 0 && <div className="hint">{freeCount} in the box, not charged</div>}{fans > 0 && state.parts.fan && <div className="hint">priced under Case Fans</div>}</td>
+          <td className="pr">{fans > 0 && layoutCents > 0 && formatPrice(layoutCents)}{fans > 0 && freeCount > 0 && <div className="hint">{freeCount} in the box, not charged</div>}{caseFanLine && caseFanLine.fans > 0 && <div className="hint">{caseFanLine.fans} priced under Case Fans</div>}</td>
           <td className="ac">{c && <button onClick={onEditFans}>Edit fans</button>}</td>
         </tr>
       </tbody>
@@ -156,6 +173,18 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
   );
 }
 
+
+/** How many fans of the Case Fans pick are installed, and how many boxes that takes. */
+function PackNote({ line }: { line: { fans: number; perPack: number; packs: number; spare: number } }) {
+  if (line.perPack === 1 && line.packs <= 1 && line.fans <= 1) return null;
+  return (
+    <div className="hint">
+      {line.fans} fan{line.fans === 1 ? '' : 's'} installed
+      {line.perPack > 1 ? ` · ${line.packs} pack${line.packs > 1 ? 's' : ''} of ${line.perPack}` : ` · ${line.packs} to buy`}
+      {line.spare > 0 ? ` · ${line.spare} spare: add ${line.spare === 1 ? 'it' : 'them'} in the fan editor` : ''}
+    </div>
+  );
+}
 
 /** "Buy at <store>" for the cheapest offer that has a link, and the maker's page. */
 function PartLinks({ part }: { part: PartDto }) {

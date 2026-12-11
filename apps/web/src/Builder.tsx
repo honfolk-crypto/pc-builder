@@ -1,4 +1,4 @@
-import { buildNotes, CATEGORIES, checkCompat, estimatedWattage, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
+import { buildNotes, CATEGORIES, fanCount, checkCompat, estimatedWattage, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
@@ -14,6 +14,7 @@ import { Menu } from './components/Menu';
 import { Toast } from './components/Toast';
 import { SectionNav, type NavItem } from './components/SectionNav';
 import { buildTotal } from './lib/total';
+import { useFanCatalog } from './lib/fanCatalog';
 import { PartsTable } from './components/PartsTable';
 import { Picker } from './components/Picker';
 import { PriceCompare } from './components/PriceCompare';
@@ -144,14 +145,15 @@ export function Builder() {
   const dismiss = useCallback(() => setMessage(null), []);
   const clearAll = () => { dispatch({ type: 'clear' }); setSaved(null); setName('My build'); navigate('/'); };
 
-  const total = useMemo(() => buildTotal(state), [state]);
+  const fanCat = useFanCatalog();
+  const total = useMemo(() => buildTotal(state, fanCat), [state, fanCat]);
   const navItems: NavItem[] = [
     { id: 'parts', label: 'Parts', badge: partCount ? `${partCount}/${CATEGORIES.length}` : undefined },
     { id: 'preview', label: 'Preview' },
     { id: 'checks', label: 'Checks', badge: partCount < 2 ? undefined : problems.length ? String(problems.length) : '✓', tone: problems.length ? 'bad' : 'ok' },
     { id: 'prices', label: 'Prices' },
     { id: 'case', label: 'Case' },
-    { id: 'fan-editor', label: 'Fans' },
+    { id: 'fan-editor', label: 'Fans', badge: state.parts.case ? String(fanCount(state.fans)) : undefined },
   ];
 
   const pick = (p: PartDto) => {

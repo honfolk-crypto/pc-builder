@@ -1,0 +1,36 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { fanBill, type CaseSpecs, type PartDto } from '@pcbuilder/shared';
+import { initialState, reducer } from './store';
+import { renderScene, type SceneInput } from './lib/renderSvg';
+
+const parts: PartDto[] = JSON.parse(readFileSync(new URL('../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
+const by = (slug: string) => ({ ...parts.find((p) => p.slug === slug)!, best: null, offerCount: 0 }) as PartDto;
+
+describe('picking a fan pack', () => {
+  it('turns on one fan for every fan in the box, beyond the ones that come with the case', () => {
+    let s = reducer(initialState, { type: 'setPart', cat: 'case', part: by('case-lian-li-lancool-216') });
+    const c = s.parts.case!.specs as unknown as CaseSpecs;
+    const pack = by('fan-arctic-p12-pro-reverse-3-pack');
+    s = reducer(s, { type: 'setPart', cat: 'fan', part: pack });
+    const bill = fanBill(s.fans, { c, caseFan: pack as never });
+    expect(bill.lines.find((l) => l.slug === pack.slug)).toMatchObject({ fans: 3, packs: 1 });
+  });
+});
+
+describe('flat plan airflow', () => {
+  const scene = (reverse: boolean): SceneInput => {
+    let s = reducer(initialState, { type: 'setPart', cat: 'case', part: by('case-lian-li-lancool-216') });
+    s = reducer(s, { type: 'preset', preset: 'airflow' });
+    return { case: s.parts.case as never, mobo: null, cpu: null, cool: null, ram: null, gpu: null, stor: null, psu: null, radPos: null, fans: s.fans, reverse: reverse ? Object.fromEntries(Object.keys(s.fans).map((k) => [k, true])) : {}, selected: null, spin: false };
+  };
+  it('labels reverse-blade fans and moves their struts to the upstream side', () => {
+    const std = renderScene(scene(false));
+    const rev = renderScene(scene(true));
+    expect(std).not.toContain('reverse blade');
+    expect(rev).toContain('reverse blade');
+    const struts = (svg: string) => [...svg.matchAll(/class="struts" x="([\d.]+)" y="([\d.]+)"/g)].map((m) => `${m[1]},${m[2]}`);
+    expect(struts(std).length).toBeGreaterThan(0);
+    expect(struts(rev)).not.toEqual(struts(std));
+  });
+});

@@ -3,6 +3,7 @@ import {
   buildFanState,
   CATEGORIES,
   effectiveRadPos,
+  fillPack,
   newSlot,
   presetFanState,
   setZoneSize,
@@ -11,6 +12,7 @@ import {
   type CoolSpecs,
   type Category,
   type FanPreset,
+  type FanProduct,
   type FanState,
   type GpuMountKind,
   type LcdChoice,
@@ -83,6 +85,16 @@ function normalize(s: BuilderState, prev?: BuilderState): BuilderState {
   return fixSelection({ ...s, radPos: rp, fans });
 }
 
+/**
+ * After picking a fan pack under Case Fans, turn on enough empty slots for every fan in the box (a 3-pack fills three),
+ * where the fans are that size. Fans that come with the case or AIO don't count towards it.
+ */
+function withPack(s: BuilderState, fan: FanProduct): BuilderState {
+  const c = caseOf(s);
+  if (!c) return s;
+  return { ...s, fans: fillPack(s.fans, fan.slug, fan.specs.n, { c: c.specs, cooler: typed<CoolSpecs>(s.parts.cool), radPos: s.radPos, caseFan: fan }) };
+}
+
 export function reducer(s: BuilderState, a: Action): BuilderState {
   switch (a.type) {
     case 'setPart': {
@@ -92,7 +104,9 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
         const c = typed<CaseSpecs>(a.part);
         next = { ...next, fans: c ? presetFanState(c.specs, 'starter') : {}, sel: null };
       }
-      return normalize(next, s);
+      const out = normalize(next, s);
+      if (a.cat === 'fan' && a.part) return withPack(out, a.part as unknown as FanProduct);
+      return out;
     }
     case 'addDrive':
       return { ...s, extra: [...s.extra, a.part] };

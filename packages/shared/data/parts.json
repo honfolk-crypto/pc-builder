@@ -21832,6 +21832,7 @@
   "mpn": "ACFAN00331A",
   "makerUrl": "https://www.arctic.de/media/0b/42/45/1759131338/Spec_Sheet_P12_Pro_Reverse_EN.pdf",
   "specs": {
+   "rev": 1,
    "size": 120,
    "n": 1,
    "t": 27,
@@ -21850,6 +21851,7 @@
   "mpn": "ACFAN00332A",
   "makerUrl": "https://www.arctic.de/media/0b/42/45/1759131338/Spec_Sheet_P12_Pro_Reverse_EN.pdf",
   "specs": {
+   "rev": 1,
    "size": 120,
    "n": 3,
    "t": 27,
@@ -21868,6 +21870,7 @@
   "mpn": "UF-RSLIN120-1B",
   "makerUrl": "https://lian-li.com/product/uni-fan-sl-infinity-reverse-blade/",
   "specs": {
+   "rev": 1,
    "size": 120,
    "n": 1,
    "t": 25,
