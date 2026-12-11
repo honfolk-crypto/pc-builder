@@ -157,7 +157,25 @@
      "riser": 0,
      "kit": "Lian Li PCIe 4.0 x16 riser cable (PW-PCI-420); the slot panel rotates, so no bracket is needed"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -319,7 +337,25 @@
      "riser": 0,
      "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -458,7 +494,25 @@
      "th": 42,
      "kit": "Corsair PCIe extension cable (sold separately); the two vertical slots take a 2-slot card"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -604,7 +658,28 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/north/north/chalk-white/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Charcoal Black",
+      "#2a2b2e",
+      "#6b4426"
+     ],
+     [
+      "Chalk White",
+      "#ebe8e1",
+      "#c79e6e"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass",
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
+   }
   }
  },
  {
@@ -724,7 +799,25 @@
    "src": [
     "TechPowerUp review (spec table)",
     "https://techpowerup.com/review/phanteks-eclipse-g360a"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -890,7 +983,26 @@
      "riser": 0,
      "kit": "Lian Li O11D EVO Vertical GPU Kit"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -1042,7 +1154,30 @@
      "riser": 1
     }
    ],
-   "noFlat": 1
+   "noFlat": 1,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "Snow White",
+      "#f3f3f1"
+     ],
+     [
+      "Red",
+      "#9b1b20"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "angle",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -1191,7 +1326,27 @@
      "kit": "PCIe 4.0 riser cable for the NR200P's vertical bracket",
      "cc": 76
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "solid",
+    "gap": 1,
+    "sd": [
+     "glass",
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos; comes with both a glass and a vented side panel"
+   }
   }
  },
  {
@@ -1308,7 +1463,25 @@
    "src": [
     "Fractal Design product sheet",
     "https://www.fractal-design.com/app/uploads/2026/01/Pop-2-Air_Product-Sheet_EN.pdf"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -1453,7 +1626,26 @@
      "riser": 0,
      "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -1598,7 +1790,25 @@
    "src": [
     "Montech product page",
     "https://montechpc.com/air-903-max"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -1742,7 +1952,25 @@
      "riser": 0,
      "kit": "Lian Li Vertical GPU Kit VG4-4-V2X / V2W"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -1908,7 +2136,25 @@
      "riser": 0,
      "kit": "Lian Li O11D EVO Vertical GPU Kit (O11DE-1X / O11DE-1W)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -2065,7 +2311,25 @@
      "th": 61,
      "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -2213,7 +2477,25 @@
    "src": [
     "DeepCool product page",
     "https://www.deepcool.com/products/Cases/fulltowercases/CH560-New-Generation-of-Airflow-Case/2023/17101.shtml"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -2367,7 +2649,26 @@
      "riser": 0,
      "kit": "a vertical GPU bracket and riser cable (Antec says the slot covers come out to fit one)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -2534,7 +2835,25 @@
      "th": 80,
      "kit": "PCIe 4.0 x16 riser cable (sold separately); the slot bracket rotates, up to 4-slot cards"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -2692,7 +3011,26 @@
      "riser": 0,
      "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -2843,7 +3181,28 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/north/north-xl/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Charcoal Black",
+      "#2a2b2e",
+      "#6b4426"
+     ],
+     [
+      "Chalk White",
+      "#ebe8e1",
+      "#c79e6e"
+     ]
+    ],
+    "fr": "wood",
+    "sd": [
+     "glass",
+     "mesh"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
+   }
   }
  },
  {
@@ -2999,7 +3358,26 @@
      "th": 105
     }
    ],
-   "noFlat": 1
+   "noFlat": 1,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "Snow White",
+      "#f3f3f1"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "angle",
+    "ref": "TechPowerUp review: glass front with a 45° corner like the Y60"
+   }
   }
  },
  {
@@ -3094,7 +3472,26 @@
    "src": [
     "ASUS tech specs",
     "https://www.asus.com/us/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "mesh",
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos; mesh side as standard, glass side on the TG edition"
+   }
   }
  },
  {
@@ -3232,7 +3629,26 @@
    "src": [
     "Montech product page",
     "https://www.montechpc.com/xr"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos; the XR Wood version has a mesh and wood front instead"
+   }
   }
  },
  {
@@ -3386,7 +3802,28 @@
      "riser": 0,
      "kit": "PCIe 4.0 riser cable (the slot bracket turns 90°)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24",
+      "#5a3a22"
+     ],
+     [
+      "White",
+      "#e7e9ee",
+      "#c9a57a"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "Tom's Hardware hands-on: mesh front, wood trim round front and top",
+    "trim": 1
+   }
   }
  },
  {
@@ -3533,7 +3970,26 @@
      "th": 61,
      "kit": "Phanteks Premium Vertical GPU Bracket with riser"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -3686,7 +4142,30 @@
    "src": [
     "Montech product page",
     "https://www.montechpc.com/king-95-pro"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ],
+     [
+      "Red",
+      "#a3171d"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "curve",
+    "ref": "TechPowerUp review: curved front glass; sold in black, white and red"
+   }
   }
  },
  {
@@ -3842,7 +4321,25 @@
      "riser": 0,
      "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -3986,7 +4483,27 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/meshify-series/meshify-2-compact/meshify-2-compact-black-tg/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass",
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos",
+    "fold": 1
+   }
   }
  },
  {
@@ -4119,7 +4636,26 @@
    "src": [
     "Lian Li product page",
     "https://lian-li.com/product/o11-vision-compact/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -4274,7 +4810,26 @@
    "src": [
     "Antec product page",
     "https://antec.com/product/case/c5"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -4393,7 +4948,25 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/pop/pop-mini-air/black-tg-clear-tint/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -4537,7 +5110,25 @@
      "th": 42,
      "kit": "Corsair PCIe extension cable (sold separately); the two vertical slots take a 2-slot card"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -4663,7 +5254,25 @@
    "src": [
     "DeepCool product page",
     "https://deepcool.com/products/Cases/CC560-V2-Mid-Tower-Airflow-Case/2023/17782.shtml"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -4793,7 +5402,26 @@
      "riser": 0,
      "kit": "PCIe riser cable (sold separately); the slot plate rotates"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -4914,7 +5542,25 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/meshify/meshify-3/black-rgb-tg-light-tint/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -5039,7 +5685,25 @@
    "src": [
     "Montech product page",
     "https://www.montechpc.com/air-100-ARGB"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -5167,7 +5831,25 @@
    "src": [
     "be quiet! product page",
     "https://www.bequiet.com/en/case/5322"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -5287,7 +5969,25 @@
    "src": [
     "Phanteks product page",
     "https://phanteks.com/product/xt-pro/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -5415,7 +6115,26 @@
      "riser": 0,
      "kit": "Montech vertical graphics card mounting kit (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -5530,7 +6249,25 @@
    "src": [
     "Corsair 3000D Airflow manual",
     "https://www.corsair.com/explorer/diy-builder/cases/3000d-airflow-mid-tower-case/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -5658,7 +6395,25 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/pop/pop-xl-air/rgb-white-tg-clear/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -5811,7 +6566,25 @@
      "th": 61,
      "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -5931,7 +6704,26 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/epoch/epoch/black-solid/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass",
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "Club386 review: flat mesh front, glass or solid steel side"
+   }
   }
  },
  {
@@ -6071,7 +6863,26 @@
    "src": [
     "Fractal Design product sheet",
     "https://assets.fractal-design.com/files/uxzbxy2o/production/8a13731754d395764b440f1eaa4317e7e464a2e9.pdf"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -6213,7 +7024,27 @@
    "src": [
     "Lian Li product page",
     "https://lian-li.com/product/o11d-evo-rgb/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos",
+    "led": "edges"
+   }
   }
  },
  {
@@ -6338,7 +7169,26 @@
      "th": 81,
      "kit": "Lian Li VG4-5 vertical GPU bracket (VG4-5-V4X / VG4-5-V4W), which includes a PCIe 5.0 riser"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "cn": "pano",
+    "ref": "maker product page photos; glass front, side and top with no pillars"
+   }
   }
  },
  {
@@ -6471,7 +7321,26 @@
    "src": [
     "be quiet! product page",
     "https://www.bequiet.com/en/case/5753"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos",
+    "led": "edges"
+   }
   }
  },
  {
@@ -6628,7 +7497,27 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/meshify/meshify-2/black-tg-dark-tint"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass",
+     "solid"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos",
+    "fold": 1
+   }
   }
  },
  {
@@ -6751,7 +7640,25 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/focus-series/focus-2/focus-2-black-solid/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -6908,7 +7815,27 @@
    "src": [
     "Fractal Design product page",
     "https://www.fractal-design.com/products/cases/define-series/define-7/black/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass",
+     "solid"
+    ],
+    "tp": "solid",
+    "gap": 1,
+    "ref": "maker product page photos; sold with a glass or a solid steel side"
+   }
   }
  },
  {
@@ -7038,7 +7965,27 @@
    "src": [
     "Fractal Design product sheet",
     "https://assets.fractal-design.com/files/uxzbxy2o/production/9469a1a218e61563c36ec487d1401fc21f583103.pdf"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass",
+     "solid"
+    ],
+    "tp": "solid",
+    "gap": 1,
+    "ref": "maker product page photos; sold with a glass or a solid steel side"
+   }
   }
  },
  {
@@ -7200,7 +8147,27 @@
    "src": [
     "Fractal Design product sheet",
     "https://assets.fractal-design.com/files/uxzbxy2o/production/5132765576dd5fff6c58e2e7fe06d7ff98f78ef7.pdf"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "glass",
+     "solid"
+    ],
+    "tp": "solid",
+    "gap": 1,
+    "ref": "maker product page photos; sold with a glass or a solid steel side"
+   }
   }
  },
  {
@@ -7367,7 +8334,26 @@
      "riser": 0,
      "kit": "Lian Li O11D EVO XL Upright GPU Kit (O11DEXL-1X / 1W) with the 900 mm PW-PCIV-4-90X riser"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -7512,7 +8498,25 @@
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/vector-v100/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "Lian Li product page: 4 mm glass front and side"
+   }
   }
  },
  {
@@ -7674,7 +8678,25 @@
      "riser": 0,
      "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -7819,7 +8841,26 @@
      "riser": 0,
      "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   },
   "mpn": "CC-H61FB-R1"
  },
@@ -7947,7 +8988,25 @@
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/vector-v100-mini/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "Lian Li product page: glass front and side"
+   }
   }
  },
  {
@@ -8085,7 +9144,25 @@
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/vector-v100-mini/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "Lian Li product page: glass front and side"
+   }
   }
  },
  {
@@ -23263,7 +24340,26 @@
    "src": [
     "Lian Li spec page",
     "https://lian-li.com/product/sup-01/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "ThinkComputers review: mesh front and glass side over a closed band at the bottom",
+    "base": 100
+   }
   }
  },
  {
@@ -23418,7 +24514,30 @@
    "src": [
     "Guru3D review spec table",
     "https://www.guru3d.com/articles-pages/hyte-y40-chassis-review,2.html"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "Snow White",
+      "#f3f3f1"
+     ],
+     [
+      "Red",
+      "#9b1b20"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "angle",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -23566,7 +24685,26 @@
      "th": 80,
      "kit": "Corsair Vertical GPU Mount Kit (sold separately), up to 4-slot cards"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -23716,7 +24854,26 @@
      "th": 61,
      "kit": "PCIe 4.0 riser cable (Phanteks or similar)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -23852,7 +25009,26 @@
    "src": [
     "Corsair 2500 Series spec table",
     "https://www.corsair.com/eu/ro/explorer/diy-builder/cases/corsair-2500-series-cases-everything-you-need-to-know/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -23989,7 +25165,26 @@
    "src": [
     "NZXT spec page",
     "https://nzxt.com/products/h9-elite"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "glass",
+    "cn": "pano",
+    "ref": "maker product page photos; glass front, side and top"
+   }
   }
  },
  {
@@ -24114,7 +25309,25 @@
    "src": [
     "Guru3D review spec table",
     "https://www.guru3d.com/articles-pages/deepcool-ch510-chassis-review,1.html"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -24284,7 +25497,25 @@
      "riser": 0,
      "kit": "Vertical GPU bracket and PCIe riser cable (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -24438,7 +25669,25 @@
      "riser": 0,
      "kit": "Lian Li O11 Air Mini vertical GPU kit (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -24561,7 +25810,26 @@
      "th": 60,
      "kit": "PCIe 4.0 riser cable (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -24698,7 +25966,26 @@
    "src": [
     "Thermaltake Australia View 270 TG ARGB spec page",
     "https://www.thermaltake.com.au/view-270-tg-argb-mid-tower-chassis.html"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -24827,7 +26114,26 @@
    "src": [
     "Lian Li O11 Dynamic Mini V2 spec page",
     "https://lian-li.com/product/o11-dynamic-mini-v2/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -24983,7 +26289,27 @@
      "th": 80,
      "kit": "PCIe riser cable (not listed in the box)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos",
+    "led": "base"
+   }
   }
  },
  {
@@ -25098,7 +26424,26 @@
      "riser": 0,
      "kit": "PCIe riser cable (sold separately)"
     }
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "solid",
+    "led": "edges",
+    "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
+   }
   }
  },
  {
@@ -25246,7 +26591,26 @@
      "kit": "DeepCool vertical mount with PCIe 4.0 riser (included)"
     }
    ],
-   "noFlat": 1
+   "noFlat": 1,
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "HWCooling review: glass front and side, perforated top"
+   }
   }
  },
  {
@@ -25394,7 +26758,26 @@
    "src": [
     "TechPowerUp Montech King 65 Pro review spec table",
     "https://techpowerup.com/review/montech-king-65-pro"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -25543,7 +26926,26 @@
    "src": [
     "TechPowerUp NZXT H9 Flow review spec table",
     "https://techpowerup.com/review/nzxt-h9-flow"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "glass",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "cn": "pano",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -25670,7 +27072,25 @@
    "src": [
     "Windows Central Lian Li Lancool 205 Mesh review spec table",
     "https://www.windowscentral.com/lian-li-lancool-205-mesh-review"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -25795,7 +27215,25 @@
    "src": [
     "TechPowerUp Fractal Design Pop Air RGB review spec table",
     "https://techpowerup.com/review/fractal-design-pop-air-rgb"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos"
+   }
   }
  },
  {
@@ -25921,7 +27359,26 @@
    "src": [
     "KitGuru Cooler Master MasterBox TD500 Mesh V2 review spec list",
     "https://www.kitguru.net/components/cases/james-dawson/cooler-master-masterbox-td500-mesh-v2-case-review/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "ref": "maker product page photos",
+    "fold": 1
+   }
   }
  },
  {
@@ -26060,7 +27517,26 @@
    "src": [
     "KitGuru Lian Li x Dan Cases A3-mATX review spec list",
     "https://www.kitguru.net/components/cases/james-dawson/lian-li-x-dan-cases-a3-matx-case-review/"
-   ]
+   ],
+   "look": {
+    "col": [
+     [
+      "Black",
+      "#1a1d24"
+     ],
+     [
+      "White",
+      "#e7e9ee"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "mesh",
+     "glass"
+    ],
+    "tp": "solid",
+    "ref": "Tom's Hardware hands-on: closed plastic front, mesh sides, glass side sold separately"
+   }
   }
  }
 ]

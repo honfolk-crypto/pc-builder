@@ -66,6 +66,22 @@ const gpuMountSchema = z.object({
   y: z.number().optional(),
 });
 /** Spec shape each category must have; the compatibility checker and the preview depend on these fields. */
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+/** How a case looks from outside, for the 3D model (see CaseLook in packages/shared). */
+const caseLookSchema = z.object({
+  col: z.array(z.tuple([z.string().min(1).max(40), hex]).rest(hex)).min(1).max(8),
+  fr: z.enum(['mesh', 'glass', 'solid', 'wood']),
+  sd: z.array(z.enum(['glass', 'mesh', 'solid'])).min(1).max(3),
+  tp: z.enum(['mesh', 'solid', 'glass']),
+  cn: z.enum(['pano', 'angle', 'curve']).optional(),
+  gap: z.literal(1).optional(),
+  fold: z.literal(1).optional(),
+  trim: z.literal(1).optional(),
+  led: z.enum(['edges', 'base']).optional(),
+  base: num(1, 200).optional(),
+  ref: z.string().max(300),
+});
+
 export const specSchemas = {
   mobo: z.object({
     ff, sk: z.string().min(1), mem: z.string().min(1), ram: z.number().int().min(1).max(8),
@@ -115,6 +131,7 @@ export const specSchemas = {
     inc: z.string(),
     notes: z.array(z.string()),
     src: z.tuple([z.string(), z.string()]),
+    look: caseLookSchema.optional(),
   }),
 } as const;
 

@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { api, ApiError } from '../api';
 import type { SceneInput } from '../lib/renderSvg';
-import { buildPcModel, describeBuild, type CaseFinish, type PcModel } from '../lib/scene3d';
+import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
 
 type View = 'three-quarter' | 'glass' | 'front' | 'back' | 'top' | 'other-side';
 const VIEWS: { id: View; label: string; dir: [number, number, number] }[] = [
@@ -33,7 +33,12 @@ export default function Viewer3D({ scene }: Props) {
     spin: boolean;
     dist: number;
   } | null>(null);
-  const [finish, setFinish] = useState<CaseFinish>('black');
+  // Colour and side panel of the chosen case, picked from the ones it is sold with. Reset when the case changes.
+  const [look, setLook] = useState<{ slug?: string; colour: number; side?: Scene3dOptions['side'] }>({ colour: 0 });
+  const caseSlug = scene.case?.slug;
+  const finish: Pick<Scene3dOptions, 'colour' | 'side'> = look.slug === caseSlug ? { colour: look.colour, side: look.side } : { colour: 0 };
+  const L = scene.case ? caseLook(scene.case) : null;
+  const shownSide = L && (finish.side && L.sd.includes(finish.side) ? finish.side : L.sd[0]);
   const [airflow, setAirflow] = useState(false);
   const [turn, setTurn] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -154,7 +159,7 @@ export default function Viewer3D({ scene }: Props) {
       c.root.remove(c.model.group);
       c.model.dispose();
     }
-    const m = buildPcModel(scene, { finish, airflow });
+    const m = buildPcModel(scene, { ...finish, airflow });
     c.model = m;
     c.root.add(m.group);
     const [D, H, W] = m.size;
@@ -168,7 +173,7 @@ export default function Viewer3D({ scene }: Props) {
       const v = VIEWS[0]!.dir;
       c.camera.position.set(v[0], v[1], v[2]).normalize().multiplyScalar(c.dist);
     }
-  }, [scene, finish, airflow]);
+  }, [scene, finish.colour, finish.side, airflow]);
 
   useEffect(() => {
     if (ctx.current) ctx.current.spin = scene.spin;
@@ -235,8 +240,18 @@ export default function Viewer3D({ scene }: Props) {
         <button className={turn ? 'on' : ''} onClick={() => setTurn((t) => !t)}>Turntable: {turn ? 'on' : 'off'}</button>
       </div>
       <div className="row" style={{ marginTop: 6, flexWrap: 'wrap' }}>
-        <button className={finish === 'black' ? 'on' : ''} onClick={() => setFinish('black')}>Black case</button>
-        <button className={finish === 'white' ? 'on' : ''} onClick={() => setFinish('white')}>White case</button>
+        {L?.col.map(([name, hex], i) => (
+          <button key={name} className={(finish.colour ?? 0) === i ? 'on' : ''} title={`Show the ${name.toLowerCase()} version`} onClick={() => setLook({ slug: caseSlug, colour: i, side: finish.side })}>
+            <span className="swatch" style={{ background: hex }} aria-hidden="true" />
+            {name}
+          </button>
+        ))}
+        {L && L.sd.length > 1 &&
+          L.sd.map((sd) => (
+            <button key={sd} className={shownSide === sd ? 'on' : ''} onClick={() => setLook({ slug: caseSlug, colour: finish.colour ?? 0, side: sd })}>
+              {sd === 'glass' ? 'Glass side' : sd === 'mesh' ? 'Mesh side' : 'Solid side'}
+            </button>
+          ))}
         <button className={airflow ? 'on' : ''} onClick={() => setAirflow((a) => !a)}>Airflow arrows</button>
         <button onClick={savePicture}>Save picture</button>
       </div>

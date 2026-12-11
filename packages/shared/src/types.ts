@@ -109,7 +109,44 @@ export interface GpuMountSpec {
   y?: number;
 }
 
+/** What a case's outside panels are made of, for drawing it. */
+export type CasePanel = 'mesh' | 'glass' | 'solid' | 'wood';
+
+/**
+ * How a case looks from outside, so the 3D model can resemble the real one. Read from the maker's product photos and
+ * reviews. Cases without it are drawn the generic way (mesh front, or glass front on dual-chamber cases).
+ */
+export interface CaseLook {
+  /** Colours it is sold in: [name, panel colour, wood colour where the front has wood]. The first is shown first. */
+  col: [string, string, string?][];
+  /** Front panel. 'wood': wooden slats over mesh. 'solid': a closed panel (see gap). */
+  fr: CasePanel;
+  /** Side panels sold for the main (window) side, the usual one first. */
+  sd: ('glass' | 'mesh' | 'solid')[];
+  /** Top panel. */
+  tp: 'mesh' | 'solid' | 'glass';
+  /**
+   * Where a glass front meets the glass side: 'pano' with no pillar, 'angle' with a narrow 45° glass strip (HYTE),
+   * 'curve' with bent glass. Left out when there is a normal frame corner.
+   */
+  cn?: 'pano' | 'angle' | 'curve';
+  /** 1 if a closed front breathes through slots down its edges (Define, NR200). */
+  gap?: 1;
+  /** 1 if the mesh front is folded into angled facets (Meshify). */
+  fold?: 1;
+  /** Wood trim round the front and top edges, in the colours from col. */
+  trim?: 1;
+  /** Built-in lighting: strips down the front edges, or along the base. */
+  led?: 'edges' | 'base';
+  /** Height (mm) of a closed band across the bottom of the front and side (SUP 01). */
+  base?: number;
+  /** Where this was checked. */
+  ref: string;
+}
+
 export interface CaseSpecs {
+  /** Outside appearance, for the 3D model. */
+  look?: CaseLook;
   D: number;
   W: number;
   H: number;
