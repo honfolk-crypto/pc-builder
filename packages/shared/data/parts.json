@@ -23591,5 +23591,128 @@
     }
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-asus-tuf-gaming-gt502",
+  "name": "TUF Gaming GT502",
+  "brand": "ASUS",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/",
+  "specs": {
+   "D": 450,
+   "W": 285,
+   "H": 446,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 163,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 423,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      240,
+      360
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None listed",
+   "notes": [
+    "No fans included.",
+    "No bottom fan or radiator mount.",
+    "Vertical mounting uses the three vertical slots and needs a riser cable bought separately."
+   ],
+   "src": [
+    "ASUS TUF Gaming GT502 tech specs and TechPowerUp review",
+    "https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 60,
+     "kit": "PCIe 4.0 riser cable (sold separately)"
+    }
+   ]
+  }
  }
 ]
