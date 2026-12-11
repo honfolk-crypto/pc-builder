@@ -86,7 +86,7 @@ export const specSchemas = {
   }),
   gpu: z.object({
     l: num(50, 500), tdp: num(1, 1000), c: z.string().min(1),
-    chip: z.string().min(1).max(60).optional(), vram: num(1, 256).optional(), psu: num(100, 3000).optional(), th: num(15, 120).optional(),
+    chip: z.string().min(1).max(60).optional(), vram: num(1, 256).optional(), psu: num(100, 3000).optional(), th: num(15, 120).optional(), h: num(60, 200).optional(),
   }),
   stor: z.object({ cap: z.string().min(1), m: flag, if: z.string().min(1).max(20).optional() }),
   psu: z.object({

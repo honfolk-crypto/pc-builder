@@ -16,8 +16,8 @@ export interface GpuPlace {
   lim: number;
 }
 
-/** Typical card height across the slot: about 125 mm, 140 mm for long cards. */
-export const gpuCardHeight = (g: Part<GpuSpecs>) => (g.specs.l >= 300 ? 140 : 125);
+/** Card height across the slot: the maker's figure, or typically about 125 mm, 140 mm for long cards. */
+export const gpuCardHeight = (g: Part<GpuSpecs>) => g.specs.h ?? (g.specs.l >= 300 ? 140 : 125);
 
 /**
  * Place the card. flatY is the top of the card when it plugs into the board (just above the x16 slot line).
