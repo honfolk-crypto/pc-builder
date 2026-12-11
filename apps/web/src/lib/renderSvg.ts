@@ -3,8 +3,13 @@ import { screenSvg } from './pumpScreen';
 import {
   BOARD_SIZE,
   effectiveGpuMount,
+  hasShroud,
+  GPU_REAR_X,
+  PSU_UP_Y,
   gpuThickness,
   SLOT1_MM,
+  ITX_SLOT_MM,
+  slotFromTop,
   SLOT_PITCH_MM,
   SOCKET_TO_SLOT_MM,
   FAN_COLORS,
@@ -166,36 +171,44 @@ export function renderScene(s: SceneInput): string {
 
   // PSU bay and PSU
   const bl = C.psu.len;
-  const bx = itx ? D - 9 - bl : 9;
+  const up = C.psu.at === 'front-up';
+  const bx = itx || C.psu.at === 'front' ? D - 9 - bl : 9;
   const pH = W && W.specs.ff === 'ATX' ? 86 : 64;
-  if (C.lay === 'std') h += `<rect x="4" y="${H - 96}" width="${shroudEnd(C) - 4}" height="92" fill="var(--shroud)" stroke="#0007"/>`;
+  if (hasShroud(C)) h += `<rect x="4" y="${H - 96}" width="${shroudEnd(C) - 4}" height="92" fill="var(--shroud)" stroke="#0007"/>`;
   // In a dual-chamber case the power supply sits behind the motherboard tray, so it is drawn faintly.
-  const dualPsu = C.lay === 'dual';
+  const dualPsu = C.lay === 'dual' && !hasShroud(C);
   if (dualPsu) h += `<g opacity=".35">`;
-  h += `<rect x="${bx}" y="${H - 95}" width="${bl}" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
-  if (W) {
-    const px = itx ? D - 9 - W.specs.len : 9;
-    h += `<rect x="${px}" y="${H - 9 - pH}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${H - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+  if (up) {
+    // Standing against the front panel, above the graphics card.
+    const pw = W && W.specs.ff !== 'ATX' ? 125 : 150;
+    h += `<rect x="${D - 9 - 86}" y="${C.psu.y ?? PSU_UP_Y}" width="86" height="150" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) h += `<rect x="${D - 9 - pH}" y="${C.psu.y ?? PSU_UP_Y}" width="${pH}" height="${pw}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${D - 9 - pH + 6}" y="${(C.psu.y ?? PSU_UP_Y) + 16}" fill="#cfd5e3" font-size="11">PSU</text>`;
+  } else {
+    h += `<rect x="${bx}" y="${H - 95}" width="${bl}" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (W) {
+      const px = itx || C.psu.at === 'front' ? D - 9 - W.specs.len : 9;
+      h += `<rect x="${px}" y="${H - 9 - pH}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${H - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
+    }
   }
   if (dualPsu) h += `</g>`;
 
   // Motherboard, memory, storage, CPU
   let gy = C.bd.y + (itx ? 100 : 92);
-  const gx = C.bd.x - 4;
+  const gx = GPU_REAR_X;
   let b: { x: number; y: number; w: number; h: number } | null = null;
   let sx = 0;
   let sy = 0;
   let slot: { x: number; y: number } | null = null;
   if (M) {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
-    b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? 40 : 0), w: bw, h: bh };
+    b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? SLOT1_MM - ITX_SLOT_MM : 0), w: bw, h: bh };
     sx = b.x + b.w * 0.4;
     // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
-    sy = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
+    sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
     h += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="var(--board)" stroke="#2c3346"/><rect x="${b.x + 6}" y="${b.y + 8}" width="52" height="${Math.min(100, b.h * 0.4)}" rx="3" fill="#232a3c"/>`;
     if (R) {
       for (let i = 0; i < R.specs.k; i++) {
-        const x = b.x + b.w * 0.62 + i * 11;
+        const x = M.specs.ff === 'ITX' ? b.x + b.w - 20 - (R.specs.k - i) * 11 : b.x + b.w * 0.62 + i * 11;
         h += `<rect x="${x}" y="${b.y + 14}" width="8" height="${Math.min(80, b.h * 0.4)}" rx="2" fill="${R.specs.c}" stroke="#0006"/>`;
         if (R.specs.rgb) h += `<rect class="rgbr" x="${x + 2}" y="${b.y + 16}" width="4" height="${Math.min(80, b.h * 0.4) - 4}" fill="#ff2d95"/>`;
       }
@@ -203,8 +216,8 @@ export function renderScene(s: SceneInput): string {
     if (ST && ST.specs.m) h += `<rect x="${b.x + 12}" y="${b.y + b.h * 0.45}" width="62" height="14" rx="2" fill="#3b4663" stroke="#788"/>`;
     if (U) h += `<rect x="${sx - 14}" y="${sy - 14}" width="28" height="28" rx="3" fill="#7d8597"/>`;
     // The card plugs into the board's first x16 slot. Its backplate sits just above the slot line and the cooler hangs below.
-    if (!itx) {
-      const slotY = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
+    {
+      const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
       gy = Math.round(slotY - 6);
       h += `<rect x="${b.x + 50}" y="${slotY - 3}" width="${Math.min(90, b.w * 0.37)}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
       slot = { x: b.x + 50 + Math.min(90, b.w * 0.37) / 2, y: slotY };

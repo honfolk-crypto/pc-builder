@@ -1205,7 +1205,9 @@
      "SFX-L"
     ],
     "len": 130,
-    "pos": "front of the case"
+    "pos": "front of the case",
+    "at": "front-up",
+    "y": 30
    },
    "lay": "itx",
    "bd": {
@@ -1615,7 +1617,8 @@
    "inc": "3 × F120Q Airflow fans at the angled front (H6 Flow RGB: 3 × F120 RGB Core)",
    "notes": [
     "The three intake fans sit in the angled front-right corner.",
-    "NZXT lists top radiators up to 360 mm; front and bottom radiators are not listed."
+    "NZXT lists top radiators up to 360 mm; front and bottom radiators are not listed.",
+    "Also sold as H6 Flow RGB (same size and specs; colour, lighting or factory overclock differs)."
    ],
    "src": [
     "NZXT spec article",
@@ -3408,7 +3411,9 @@
     ],
     "len": 180,
     "sfx": 1,
-    "pos": "bottom front"
+    "pos": "front, standing behind the front cover plate (three heights)",
+    "at": "front-up",
+    "y": 191
    },
    "lay": "std",
    "bd": {
@@ -8708,171 +8713,6 @@
  },
  {
   "category": "case",
-  "slug": "case-nzxt-h6-flow-rgb",
-  "name": "H6 Flow RGB",
-  "brand": "NZXT",
-  "type": "Dual chamber",
-  "samplePriceCents": null,
-  "makerUrl": "https://nzxt.com/en-intl/products/h6-flow-rgb",
-  "specs": {
-   "D": 415,
-   "W": 287,
-   "H": 435,
-   "ff": [
-    "ATX",
-    "mATX",
-    "ITX"
-   ],
-   "gp": 365,
-   "cc": 163,
-   "psu": {
-    "t": [
-     "ATX"
-    ],
-    "len": 200,
-    "sfx": 1,
-    "pos": "rear chamber, behind the motherboard tray"
-   },
-   "lay": "dual",
-   "bd": {
-    "x": 46,
-    "y": 66
-   },
-   "zones": [
-    {
-     "id": "side",
-     "label": "Side (beside the motherboard)",
-     "ax": "fv",
-     "x": 287,
-     "y": 26,
-     "from": "t",
-     "inw": [
-      0,
-      0
-     ],
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "120": 3
-     },
-     "tray": 1
-    },
-    {
-     "id": "top",
-     "label": "Top",
-     "ax": "h",
-     "x": 47,
-     "y": 2,
-     "w": 360,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      1
-     ],
-     "dir": "out",
-     "rad": [
-      120,
-      240,
-      360
-     ],
-     "opts": {
-      "120": 3,
-      "140": 2
-     },
-     "th": {
-      "120": 60,
-      "140": 60
-     }
-    },
-    {
-     "id": "rear",
-     "label": "Rear",
-     "ax": "v",
-     "x": 2,
-     "y": 44,
-     "w": 25,
-     "from": "t",
-     "inw": [
-      1,
-      0
-     ],
-     "dir": "out",
-     "rad": [
-      120
-     ],
-     "opts": {
-      "120": 1
-     }
-    },
-    {
-     "id": "bottom",
-     "label": "Bottom",
-     "ax": "h",
-     "x": 60,
-     "y": 408,
-     "w": 345,
-     "h": 25,
-     "from": "f",
-     "inw": [
-      0,
-      -1
-     ],
-     "dir": "in",
-     "rad": [],
-     "opts": {
-      "140": 2
-     }
-    }
-   ],
-   "stock": [
-    [
-     "side",
-     3,
-     120
-    ]
-   ],
-   "sv": 1,
-   "inc": "3 × F120 RGB Core at the angled front",
-   "notes": [
-    "The three intake fans sit in the angled front-right corner.",
-    "NZXT lists top radiators up to 360 mm; front and bottom radiators are not listed."
-   ],
-   "src": [
-    "NZXT product page",
-    "https://nzxt.com/en-intl/products/h6-flow-rgb"
-   ],
-   "gm": [
-    {
-     "kind": "vertical",
-     "riser": 0,
-     "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
-    }
-   ],
-   "look": {
-    "col": [
-     [
-      "Black",
-      "#1a1d24"
-     ],
-     [
-      "White",
-      "#e7e9ee"
-     ]
-    ],
-    "fr": "glass",
-    "sd": [
-     "glass"
-    ],
-    "tp": "mesh",
-    "cn": "pano",
-    "ref": "maker product page photos"
-   }
-  },
-  "mpn": "CC-H61FB-R1"
- },
- {
-  "category": "case",
   "slug": "case-lian-li-vector-v100-mini",
   "name": "Vector V100 Mini",
   "brand": "Lian Li",
@@ -9208,7 +9048,10 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "notes": [
+    "Also sold as B650 Aorus Elite AX ICE (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -10964,7 +10807,10 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 2,
-   "wifi": 0
+   "wifi": 0,
+   "notes": [
+    "Also sold as B850M DS3H ICE (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -11240,24 +11086,6 @@
  },
  {
   "category": "mobo",
-  "slug": "mobo-gigabyte-b650-aorus-elite-ax-ice",
-  "name": "B650 Aorus Elite AX ICE",
-  "brand": "Gigabyte",
-  "type": "ATX",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-ICE/sp",
-  "specs": {
-   "ff": "ATX",
-   "sk": "AM5",
-   "mem": "DDR5",
-   "ram": 4,
-   "chipset": "B650",
-   "m2": 3,
-   "wifi": 1
-  }
- },
- {
-  "category": "mobo",
   "slug": "mobo-gigabyte-z890-eagle",
   "name": "Z890 Eagle",
   "brand": "Gigabyte",
@@ -11271,24 +11099,6 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 4
-  }
- },
- {
-  "category": "mobo",
-  "slug": "mobo-gigabyte-b850m-ds3h-ice",
-  "name": "B850M DS3H ICE",
-  "brand": "Gigabyte",
-  "type": "mATX",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.gigabyte.com/Motherboard/B850M-DS3H-ICE-rev-10/sp",
-  "specs": {
-   "ff": "mATX",
-   "sk": "AM5",
-   "mem": "DDR5",
-   "ram": 4,
-   "chipset": "B850",
-   "m2": 2,
-   "wifi": 0
   }
  },
  {
@@ -13914,6 +13724,9 @@
    "h": 37,
    "sk": [
     "AM5"
+   ],
+   "notes": [
+    "Also sold as NH-L9a-AM5 chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -13944,6 +13757,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as Phantom Spirit 120 SE ARGB (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -13962,6 +13778,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as Peerless Assassin 120 SE ARGB and Peerless Assassin 120 SE White ARGB (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -14063,7 +13882,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 38
+   "t": 38,
+   "notes": [
+    "Also sold as Liquid Freezer III 360 A-RGB (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -14230,6 +14052,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as Freezer 36 A-RGB White (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -14287,26 +14112,6 @@
     "LGA1700",
     "LGA1851"
    ]
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-corsair-nautilus-360-rs-argb",
-  "name": "Nautilus 360 RS ARGB",
-  "brand": "Corsair",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "mpn": "CW-9060093-WW",
-  "makerUrl": "https://www.corsair.com/ww/en/p/cpu-coolers/CW-9060093-WW/nautilus-360-rs-argb-liquid-cpu-cooler-cw-9060093-ww",
-  "specs": {
-   "r": 360,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 27
   }
  },
  {
@@ -14399,7 +14204,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32
+   "t": 32,
+   "notes": [
+    "Also sold as Galahad II Trinity 360 White (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -14424,24 +14232,6 @@
  },
  {
   "category": "cool",
-  "slug": "cool-thermalright-peerless-assassin-120-digital-white",
-  "name": "Peerless Assassin 120 Digital White",
-  "brand": "Thermalright",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://thermalright.com/product/peerless-assassin-120-digital-white/",
-  "specs": {
-   "h": 162,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
   "slug": "cool-noctua-nh-u12a",
   "name": "NH-U12A",
   "brand": "Noctua",
@@ -14455,6 +14245,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as NH-U12A chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -14491,6 +14284,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as NH-U9S chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -14695,7 +14491,10 @@
     "sh": "round",
     "w": 73,
     "h": 56
-   }
+   },
+   "notes": [
+    "Also sold as Kraken Plus 240 RGB (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -14754,7 +14553,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "notes": [
+    "Also sold as Nautilus 240 RS ARGB (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -14774,26 +14576,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-corsair-nautilus-240-rs-argb",
-  "name": "Nautilus 240 RS ARGB",
-  "brand": "Corsair",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/",
-  "specs": {
-   "r": 240,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 27
+   "t": 27,
+   "notes": [
+    "Also sold as Nautilus 360 RS ARGB (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -14812,24 +14598,9 @@
     "LGA1700",
     "LGA1851"
    ],
-   "rc": 66
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-noctua-nh-u12s-chromax-black",
-  "name": "NH-U12S chromax.black",
-  "brand": "Noctua",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://noctua.at/en/nh-u12s-chromax-black/specification",
-  "specs": {
-   "h": 158,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
+   "rc": 66,
+   "notes": [
+    "Also sold as NH-D15S chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -14854,44 +14625,6 @@
  },
  {
   "category": "cool",
-  "slug": "cool-arctic-liquid-freezer-iii-360-a-rgb",
-  "name": "Liquid Freezer III 360 A-RGB",
-  "brand": "Arctic",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "mpn": "ACFRE00144A",
-  "makerUrl": "https://arctic.de/en/liquid-freezer-III-360-a-rgb",
-  "specs": {
-   "r": 360,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 38
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-thermalright-peerless-assassin-120-se-argb",
-  "name": "Peerless Assassin 120 SE ARGB",
-  "brand": "Thermalright",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-120-se-argb/",
-  "specs": {
-   "h": 155,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
   "slug": "cool-thermalright-aqua-elite-360-v3",
   "name": "Aqua Elite 360 V3",
   "brand": "Thermalright",
@@ -14906,7 +14639,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "notes": [
+    "Also sold as Aqua Elite 360 White V3 (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -14943,25 +14679,6 @@
  },
  {
   "category": "cool",
-  "slug": "cool-arctic-freezer-36-a-rgb-white",
-  "name": "Freezer 36 A-RGB White",
-  "brand": "Arctic",
-  "type": "Air",
-  "samplePriceCents": null,
-  "mpn": "ACFRE00125A",
-  "makerUrl": "https://arctic.de/Freezer-36-A-RGB-White/ACFRE00125A",
-  "specs": {
-   "h": 159,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
   "slug": "cool-thermalright-royal-pretor-130",
   "name": "Royal Pretor 130",
   "brand": "Thermalright",
@@ -14975,6 +14692,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as Royal Pretor 130 Ultra Black and Royal Pretor 130 Ultra White (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -14988,24 +14708,6 @@
   "makerUrl": "https://www.thermalright.com/product/phantom-spirit-120-digital-evo/",
   "specs": {
    "h": 160,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-noctua-nh-u12a-chromax-black",
-  "name": "NH-U12A chromax.black",
-  "brand": "Noctua",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.noctua.at/en/products/nh-u12a-chromax-black/specifications",
-  "specs": {
-   "h": 158,
    "sk": [
     "AM4",
     "AM5",
@@ -15031,47 +14733,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 38
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-arctic-liquid-freezer-iii-pro-360-a-rgb",
-  "name": "Liquid Freezer III Pro 360 A-RGB",
-  "brand": "Arctic",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "mpn": "ACFRE00184A",
-  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-Pro-360-A-RGB/ACFRE00184A",
-  "specs": {
-   "r": 360,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 38
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-arctic-liquid-freezer-iii-pro-360-a-rgb-white",
-  "name": "Liquid Freezer III Pro 360 A-RGB White",
-  "brand": "Arctic",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "mpn": "ACFRE00188A",
-  "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-Pro-360-ARGB-White/ACFRE00188A",
-  "specs": {
-   "r": 360,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 38
+   "t": 38,
+   "notes": [
+    "Also sold as Liquid Freezer III Pro 360 A-RGB and Liquid Freezer III Pro 360 A-RGB White (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -15195,24 +14860,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-noctua-nh-d12l-chromax-black",
-  "name": "NH-D12L chromax.black",
-  "brand": "Noctua",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.noctua.at/en/products/nh-d12l-chromax-black/specifications",
-  "specs": {
-   "h": 145,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
+   ],
+   "notes": [
+    "Also sold as NH-D12L chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -15307,6 +14957,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as Royal Pretor 130 Digital White (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -15396,7 +15049,10 @@
     "sh": "round",
     "w": 93.5,
     "h": 65
-   }
+   },
+   "notes": [
+    "Also sold as Kraken Elite 240 RGB (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -15420,24 +15076,6 @@
  },
  {
   "category": "cool",
-  "slug": "cool-thermalright-royal-pretor-130-ultra-black",
-  "name": "Royal Pretor 130 Ultra Black",
-  "brand": "Thermalright",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.thermalright.com/product/royal-pretor-130-ultra-black/",
-  "specs": {
-   "h": 158,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
   "slug": "cool-thermalright-phantom-spirit-120-vision-evo",
   "name": "Phantom Spirit 120 Vision EVO",
   "brand": "Thermalright",
@@ -15452,72 +15090,6 @@
     "LGA1700",
     "LGA1851"
    ]
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-nzxt-kraken-elite-240-rgb",
-  "name": "Kraken Elite 240 RGB",
-  "brand": "NZXT",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "mpn": "RL-KR24E-B2",
-  "makerUrl": "https://nzxt.com/products/kraken-240-elite-rgb",
-  "specs": {
-   "r": 240,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 27,
-   "lcd": {
-    "sh": "round",
-    "in": 2.72,
-    "px": [
-     640,
-     640
-    ]
-   },
-   "pump": {
-    "sh": "round",
-    "w": 93.5,
-    "h": 65
-   }
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-nzxt-kraken-plus-240-rgb",
-  "name": "Kraken Plus 240 RGB",
-  "brand": "NZXT",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "mpn": "RL-KR240-B2",
-  "makerUrl": "https://nzxt.com/en-intl/products/kraken-plus-240-rgb",
-  "specs": {
-   "r": 240,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 27,
-   "lcd": {
-    "sh": "round",
-    "in": 1.54,
-    "px": [
-     240,
-     240
-    ]
-   },
-   "pump": {
-    "sh": "round",
-    "w": 73,
-    "h": 56
-   }
   }
  },
  {
@@ -15561,42 +15133,6 @@
  },
  {
   "category": "cool",
-  "slug": "cool-thermalright-royal-pretor-130-digital-white",
-  "name": "Royal Pretor 130 Digital White",
-  "brand": "Thermalright",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.thermalright.com/product/royal-pretor-130-digital-white/",
-  "specs": {
-   "h": 165,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-thermalright-royal-pretor-130-ultra-white",
-  "name": "Royal Pretor 130 Ultra White",
-  "brand": "Thermalright",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.thermalright.com/product/royal-pretor-130-ultra-white/",
-  "specs": {
-   "h": 158,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
   "slug": "cool-noctua-nh-u12s",
   "name": "NH-U12S",
   "brand": "Noctua",
@@ -15611,6 +15147,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as NH-U12S chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -15628,6 +15167,9 @@
    "sk": [
     "LGA1700",
     "LGA1851"
+   ],
+   "notes": [
+    "Also sold as NH-L9i-17xx chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -15690,24 +15232,6 @@
  },
  {
   "category": "cool",
-  "slug": "cool-thermalright-peerless-assassin-120-se-white-argb",
-  "name": "Peerless Assassin 120 SE White ARGB",
-  "brand": "Thermalright",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.thermalright.com/product/peerless-assassin-120-se-white/",
-  "specs": {
-   "h": 155,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
   "slug": "cool-thermalright-assassin-spirit-120-evo-dark",
   "name": "Assassin Spirit 120 EVO Dark",
   "brand": "Thermalright",
@@ -15740,7 +15264,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 27
+   "t": 27,
+   "notes": [
+    "Also sold as Aqua Elite 240 White V3 (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -15881,27 +15408,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "rc": 32
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-noctua-nh-d15-chromax-black",
-  "name": "NH-D15 chromax.black",
-  "brand": "Noctua",
-  "type": "Air",
-  "samplePriceCents": null,
-  "mpn": "NH-D15 chromax.black",
-  "makerUrl": "https://www.noctua.at/en/products/nh-d15-chromax-black/specifications",
-  "specs": {
-   "h": 168,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "rc": 32
+   "rc": 32,
+   "notes": [
+    "Also sold as NH-D15 chromax.black (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -15934,25 +15444,6 @@
   "makerUrl": "https://www.noctua.at/en/products/nh-d9l/specifications",
   "specs": {
    "h": 110,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-noctua-nh-u9s-chromax-black",
-  "name": "NH-U9S chromax.black",
-  "brand": "Noctua",
-  "type": "Air",
-  "samplePriceCents": null,
-  "mpn": "NH-U9S chromax.black",
-  "makerUrl": "https://www.noctua.at/en/products/nh-u9s-chromax-black/specifications",
-  "specs": {
-   "h": 125,
    "sk": [
     "AM4",
     "AM5",
@@ -16012,24 +15503,9 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-thermalright-phantom-spirit-120-se-argb",
-  "name": "Phantom Spirit 120 SE ARGB",
-  "brand": "Thermalright",
-  "type": "Air",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.thermalright.com/product/phantom-spirit-120-se-argb/",
-  "specs": {
-   "h": 154,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
+   ],
+   "notes": [
+    "Also sold as Peerless Assassin 120 Digital White (same size and specs; colour, lighting or factory overclock differs)."
    ]
   }
  },
@@ -16063,97 +15539,6 @@
     "w": 69,
     "h": 60
    }
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-thermalright-aqua-elite-360-white-v3",
-  "name": "Aqua Elite 360 White V3",
-  "brand": "Thermalright",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.thermalright.com/product/aqua-elite-360-white-v3/",
-  "specs": {
-   "r": 360,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 27
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-thermalright-aqua-elite-240-white-v3",
-  "name": "Aqua Elite 240 White V3",
-  "brand": "Thermalright",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.thermalright.com/product/aqua-elite-240-white-v3/",
-  "specs": {
-   "r": 240,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 27
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-noctua-nh-d15s-chromax-black",
-  "name": "NH-D15S chromax.black",
-  "brand": "Noctua",
-  "type": "Air",
-  "samplePriceCents": null,
-  "mpn": "NH-D15S chromax.black",
-  "makerUrl": "https://www.noctua.at/en/products/nh-d15s-chromax-black/specifications",
-  "specs": {
-   "h": 160,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "rc": 66
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-noctua-nh-l9a-am5-chromax-black",
-  "name": "NH-L9a-AM5 chromax.black",
-  "brand": "Noctua",
-  "type": "Air",
-  "samplePriceCents": null,
-  "mpn": "NH-L9a-AM5 chromax.black",
-  "makerUrl": "https://www.noctua.at/en/products/nh-l9a-am5-chromax-black/specifications",
-  "specs": {
-   "h": 37,
-   "sk": [
-    "AM5"
-   ]
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-noctua-nh-l9i-17xx-chromax-black",
-  "name": "NH-L9i-17xx chromax.black",
-  "brand": "Noctua",
-  "type": "Air",
-  "samplePriceCents": null,
-  "mpn": "NH-L9i-17xx chromax.black",
-  "makerUrl": "https://www.noctua.at/en/products/nh-l9i-17xx-chromax-black/specifications",
-  "specs": {
-   "h": 37,
-   "sk": [
-    "LGA1700",
-    "LGA1851"
-   ]
   }
  },
  {
@@ -16249,26 +15634,6 @@
  },
  {
   "category": "cool",
-  "slug": "cool-lian-li-galahad-ii-trinity-360-white",
-  "name": "Galahad II Trinity 360 White",
-  "brand": "Lian Li",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "mpn": "GA2T36W",
-  "makerUrl": "https://lian-li.com/product/galahad-ii-trinity/",
-  "specs": {
-   "r": 360,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 32
-  }
- },
- {
-  "category": "cool",
   "slug": "cool-lian-li-galahad-ii-trinity-360-sl-inf",
   "name": "Galahad II Trinity 360 SL-INF",
   "brand": "Lian Li",
@@ -16284,27 +15649,10 @@
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32
-  }
- },
- {
-  "category": "cool",
-  "slug": "cool-lian-li-galahad-ii-trinity-360-sl-inf-white",
-  "name": "Galahad II Trinity 360 SL-INF White",
-  "brand": "Lian Li",
-  "type": "AIO",
-  "samplePriceCents": null,
-  "mpn": "GA2T36INW",
-  "makerUrl": "https://lian-li.com/product/galahad-ii-trinity/",
-  "specs": {
-   "r": 360,
-   "sk": [
-    "AM4",
-    "AM5",
-    "LGA1700",
-    "LGA1851"
-   ],
-   "t": 32
+   "t": 32,
+   "notes": [
+    "Also sold as Galahad II Trinity 360 SL-INF White (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -17272,26 +16620,6 @@
  },
  {
   "category": "ram",
-  "slug": "ram-g-skill-trident-z5-rgb-64gb-2-32gb-ddr5-6000-cl30-white",
-  "name": "Trident Z5 RGB 64GB (2×32GB) DDR5-6000 CL30 White",
-  "brand": "G.Skill",
-  "type": "DDR5",
-  "samplePriceCents": null,
-  "mpn": "F5-6000J3040G32GX2-TZ5RW",
-  "makerUrl": "https://www.gskill.com/specification/165/374/1688607694/F5-6000J3040G32GX2-TZ5RW-Specification",
-  "specs": {
-   "gb": 64,
-   "k": 2,
-   "c": "#e6e8ee",
-   "rgb": 1,
-   "mem": "DDR5",
-   "speed": 6000,
-   "cas": 30,
-   "ht": 43
-  }
- },
- {
-  "category": "ram",
   "slug": "ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6400-cl32",
   "name": "Vengeance RGB 32GB (2×16GB) DDR5-6400 CL32",
   "brand": "Corsair",
@@ -17427,7 +16755,10 @@
    "mem": "DDR5",
    "speed": 6000,
    "cas": 30,
-   "ht": 43
+   "ht": 43,
+   "notes": [
+    "Also sold as Trident Z5 RGB 64GB (2×32GB) DDR5-6000 CL30 White (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -17452,26 +16783,6 @@
  },
  {
   "category": "ram",
-  "slug": "ram-crucial-pro-overclocking-32gb-2-16gb-ddr5-6000-cl36-white",
-  "name": "Pro Overclocking 32GB (2×16GB) DDR5-6000 CL36 White",
-  "brand": "Crucial",
-  "type": "DDR5",
-  "samplePriceCents": null,
-  "mpn": "CP2K16G60C36U5W",
-  "makerUrl": null,
-  "specs": {
-   "gb": 32,
-   "k": 2,
-   "c": "#e6e8ee",
-   "rgb": 0,
-   "mem": "DDR5",
-   "speed": 6000,
-   "cas": 36,
-   "ht": 35
-  }
- },
- {
-  "category": "ram",
   "slug": "ram-crucial-pro-overclocking-32gb-2-16gb-ddr5-6000-cl36",
   "name": "Pro Overclocking 32GB (2×16GB) DDR5-6000 CL36",
   "brand": "Crucial",
@@ -17487,7 +16798,10 @@
    "mem": "DDR5",
    "speed": 6000,
    "cas": 36,
-   "ht": 35
+   "ht": 35,
+   "notes": [
+    "Also sold as Pro Overclocking 32GB (2×16GB) DDR5-6000 CL36 White (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -18782,27 +18096,10 @@
    "vram": 16,
    "psu": 750,
    "th": 41.6,
-   "h": 115.8
-  }
- },
- {
-  "category": "gpu",
-  "slug": "gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff-oc",
-  "name": "GAMING GeForce RTX 5070 Ti SOLID SFF OC",
-  "brand": "ZOTAC",
-  "type": "High",
-  "samplePriceCents": null,
-  "mpn": "ZT-B50710J3-10P",
-  "makerUrl": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5070Ti/Brochure/ZT-B50710J3-10P-brochure.pdf",
-  "specs": {
-   "l": 305,
-   "tdp": 300,
-   "c": "#2b2f3a",
-   "chip": "GeForce RTX 5070 Ti",
-   "vram": 16,
-   "psu": 750,
-   "th": 41.6,
-   "h": 115.8
+   "h": 115.8,
+   "notes": [
+    "Also sold as GAMING GeForce RTX 5070 Ti SOLID SFF OC (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -19300,66 +18597,6 @@
  },
  {
   "category": "gpu",
-  "slug": "gpu-gigabyte-geforce-rtx-5090-gaming-oc-32g",
-  "name": "GeForce RTX 5090 GAMING OC 32G",
-  "brand": "Gigabyte",
-  "type": "Flagship",
-  "samplePriceCents": null,
-  "mpn": "GV-N5090GAMING-OC-32GD",
-  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5090GAMING-OC-32GD/sp",
-  "specs": {
-   "l": 342,
-   "tdp": 575,
-   "c": "#2b2f3a",
-   "chip": "GeForce RTX 5090",
-   "vram": 32,
-   "psu": 1000,
-   "th": 70,
-   "h": 152
-  }
- },
- {
-  "category": "gpu",
-  "slug": "gpu-gigabyte-geforce-rtx-5090-windforce-oc-32g",
-  "name": "GeForce RTX 5090 WINDFORCE OC 32G",
-  "brand": "Gigabyte",
-  "type": "Flagship",
-  "samplePriceCents": null,
-  "mpn": "GV-N5090WF3OC-32GD",
-  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N5090WF3OC-32GD/sp",
-  "specs": {
-   "l": 342,
-   "tdp": 575,
-   "c": "#2b2f3a",
-   "chip": "GeForce RTX 5090",
-   "vram": 32,
-   "psu": 1000,
-   "th": 65,
-   "h": 150
-  }
- },
- {
-  "category": "gpu",
-  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-eagle-oc-sff-16g",
-  "name": "GeForce RTX 5070 Ti EAGLE OC SFF 16G",
-  "brand": "Gigabyte",
-  "type": "High",
-  "samplePriceCents": null,
-  "mpn": "GV-N507TEAGLE-OC-16GD",
-  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N507TEAGLE-OC-16GD/sp",
-  "specs": {
-   "l": 304,
-   "tdp": 300,
-   "c": "#2b2f3a",
-   "chip": "GeForce RTX 5070 Ti",
-   "vram": 16,
-   "psu": 750,
-   "th": 50,
-   "h": 126
-  }
- },
- {
-  "category": "gpu",
   "slug": "gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc",
   "name": "GeForce RTX 5090 32G Gaming Trio OC",
   "brand": "MSI",
@@ -19375,25 +18612,6 @@
    "psu": 1000,
    "th": 70,
    "h": 149
-  }
- },
- {
-  "category": "gpu",
-  "slug": "gpu-msi-geforce-rtx-5080-16g-ventus-3x-oc",
-  "name": "GeForce RTX 5080 16G Ventus 3X OC",
-  "brand": "MSI",
-  "type": "High",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X-OC/Specification",
-  "specs": {
-   "l": 303,
-   "tdp": 360,
-   "c": "#2b2f3a",
-   "chip": "GeForce RTX 5080",
-   "vram": 16,
-   "psu": 850,
-   "th": 49,
-   "h": 121
   }
  },
  {
@@ -19518,26 +18736,6 @@
  },
  {
   "category": "gpu",
-  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-gaming-oc-16g",
-  "name": "GeForce RTX 5070 Ti GAMING OC 16G",
-  "brand": "Gigabyte",
-  "type": "High",
-  "samplePriceCents": null,
-  "mpn": "GV-N507TGAMING-OC-16GD",
-  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N507TGAMING-OC-16GD/sp",
-  "specs": {
-   "l": 342,
-   "tdp": 300,
-   "c": "#2b2f3a",
-   "chip": "GeForce RTX 5070 Ti",
-   "vram": 16,
-   "psu": 750,
-   "th": 70,
-   "h": 142
-  }
- },
- {
-  "category": "gpu",
   "slug": "gpu-gigabyte-aorus-geforce-rtx-5090-master-32g",
   "name": "AORUS GeForce RTX 5090 MASTER 32G",
   "brand": "Gigabyte",
@@ -19558,26 +18756,6 @@
  },
  {
   "category": "gpu",
-  "slug": "gpu-gigabyte-geforce-rtx-5070-ti-eagle-oc-ice-sff-16g",
-  "name": "GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G",
-  "brand": "Gigabyte",
-  "type": "High",
-  "samplePriceCents": null,
-  "mpn": "GV-N507TEAGLEOC-ICE-16GD",
-  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-N507TEAGLEOC-ICE-16GD/sp",
-  "specs": {
-   "l": 304,
-   "tdp": 300,
-   "c": "#e6e8ee",
-   "chip": "GeForce RTX 5070 Ti",
-   "vram": 16,
-   "psu": 750,
-   "th": 50,
-   "h": 126
-  }
- },
- {
-  "category": "gpu",
   "slug": "gpu-gigabyte-geforce-rtx-5090-windforce-32g",
   "name": "GeForce RTX 5090 WINDFORCE 32G",
   "brand": "Gigabyte",
@@ -19593,26 +18771,10 @@
    "vram": 32,
    "psu": 1000,
    "th": 65,
-   "h": 150
-  }
- },
- {
-  "category": "gpu",
-  "slug": "gpu-msi-geforce-rtx-5080-16g-ventus-3x-oc-white",
-  "name": "GeForce RTX 5080 16G Ventus 3X OC White",
-  "brand": "MSI",
-  "type": "High",
-  "samplePriceCents": null,
-  "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X-OC-WHITE/Specification",
-  "specs": {
-   "l": 303,
-   "tdp": 360,
-   "c": "#e6e8ee",
-   "chip": "GeForce RTX 5080",
-   "vram": 16,
-   "psu": 850,
-   "th": 49,
-   "h": 121
+   "h": 150,
+   "notes": [
+    "Also sold as GeForce RTX 5090 WINDFORCE OC 32G (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -19632,7 +18794,10 @@
    "vram": 32,
    "psu": 1000,
    "th": 70,
-   "h": 152
+   "h": 152,
+   "notes": [
+    "Also sold as GeForce RTX 5090 GAMING OC 32G (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -19672,7 +18837,10 @@
    "vram": 16,
    "psu": 750,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "notes": [
+    "Also sold as GeForce RTX 5070 Ti EAGLE OC SFF 16G and GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -19692,7 +18860,10 @@
    "vram": 16,
    "psu": 750,
    "th": 70,
-   "h": 142
+   "h": 142,
+   "notes": [
+    "Also sold as GeForce RTX 5070 Ti GAMING OC 16G (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -19711,7 +18882,10 @@
    "vram": 16,
    "psu": 850,
    "th": 49,
-   "h": 121
+   "h": 121,
+   "notes": [
+    "Also sold as GeForce RTX 5080 16G Ventus 3X OC and GeForce RTX 5080 16G Ventus 3X OC White (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -26344,7 +25518,8 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 90
   }
  },
  {
@@ -27618,7 +26793,9 @@
      "SFX-L"
     ],
     "len": 220,
-    "pos": "rear chamber, behind the motherboard tray"
+    "pos": "front, against the front panel (five heights), or on a bracket at the front side",
+    "at": "front-up",
+    "y": 70
    },
    "lay": "dual",
    "bd": {
@@ -27721,7 +26898,7 @@
    "inc": "None listed",
    "notes": [
     "The side fan and radiator mount sits beside the motherboard.",
-    "The PSU bracket moves to the front or the side of the case, so the drawing shows it in the back chamber as a stand-in.",
+    "The PSU bracket moves to the front or the side of the case; the drawing shows it standing against the front panel, above the graphics card.",
     "No fans come in the box.",
     "A vertical graphics card kit is sold separately."
    ],

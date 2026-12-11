@@ -152,6 +152,33 @@ export function effectiveRadPos(b: ResolvedBuild): string | null {
 export const ramLimit = (z: Zone, len: number): number | undefined => z.rh?.[String(basisLength(z, len))];
 
 /** Max GPU length for this case and mount, lowered if the chosen radiator position reduces it. */
+/**
+ * Depth (mm, from the far side panel) of the motherboard tray in the preview: the maker's figure where known, else a
+ * typical value. Dual-chamber cases keep the power supply and cables behind it.
+ */
+export function trayDepth(C: CaseSpecs): number {
+  return C.tz ?? (C.lay === 'dual' ? Math.max(30, C.W - 195) : C.lay === 'itx' ? 18 : Math.min(28, C.W * 0.12));
+}
+
+/** An ATX power supply on its side is 86 mm tall; a rear chamber narrower than this can't hold one. */
+const PSU_ON_SIDE_MM = 90;
+
+/**
+ * Whether the power supply sits under a shroud at the bottom of the main chamber. True for ordinary towers, and for
+ * "dual-chamber" style cases whose space behind the tray is too narrow for a power supply (panoramic-glass cases such
+ * as the 3500X or Sky Two put it under a shroud).
+ */
+export const hasShroud = (C: CaseSpecs) => !C.psu.at && (C.lay === 'std' || (C.lay === 'dual' && trayDepth(C) < PSU_ON_SIDE_MM));
+
+/**
+ * Where a graphics card's rear end sits (mm from the rear panel's inside face). Makers measure the longest card from
+ * the expansion-slot bracket at the rear panel, so the card starts there, not at the motherboard's edge.
+ */
+export const GPU_REAR_X = 5;
+
+/** Top (mm from the case top) of a power supply standing against the front panel ('front-up'). */
+export const PSU_UP_Y = 60;
+
 export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, radPos?: string | null, mount: GpuMountKind = effectiveGpuMount(c)): number {
   const spec = gpuMountSpec(c, mount);
   // An upright card with no maker figure must at least fit the case's inside height.

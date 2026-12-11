@@ -2,6 +2,9 @@ import { CATEGORIES, checkCompat, type Category, type GpuMountKind, type PartDto
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
+
+/** Other versions (colour, lighting, factory overclock) that this one listing stands for. */
+const alsoSoldAs = (p: PartDto): string | undefined => ((p.specs as { notes?: string[] }).notes ?? []).find((n) => n.startsWith('Also sold as '));
 import { CompareTable } from './CompareTable';
 import { PartImage } from './PartImage';
 import { toResolved, type Parts } from '../store';
@@ -154,6 +157,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
                       {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
                       <div className="hint">{specLine(p)}</div>
+                      {alsoSoldAs(p) && <div className="hint">{alsoSoldAs(p)}</div>}
                     </td>
                     <td>{problem ? <span className="chk bad">{problem}</span> : <span className="chk ok">Compatible</span>}</td>
                     <td className="pr">

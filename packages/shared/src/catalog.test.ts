@@ -153,6 +153,47 @@ describe('parts.json', () => {
     expect(bad).toEqual([]);
   });
 
+  it('lists each product once: no two parts share a name, a maker part number, or the same specs under a colour/RGB/OC variant name', () => {
+    // Variants that differ only in colour, lighting or a factory overclock are one listing, with the others named in
+    // its notes ("Also sold as ...").
+    const VARIANT = /(?<![\w.-])(?:chromax\.black|ultra black|ultra white|black|white|snow|ice|a-rgb|argb|rgb|oc)(?![\w.-])/gi;
+    const IGNORE = new Set(['src', 'notes', 'look', 'img', 'c', 'inc', 'col']);
+    const baseName = (n: string) => n.replace(VARIANT, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    const specKey = (p: Part<any>) => JSON.stringify(Object.keys(p.specs).filter((k) => !IGNORE.has(k)).sort().map((k) => [k, p.specs[k]]));
+    const bad: string[] = [];
+    const seen = new Map<string, string>();
+    const note = (key: string, slug: string, why: string) => {
+      const other = seen.get(key);
+      if (other) bad.push(`${slug} and ${other}: ${why}`);
+      else seen.set(key, slug);
+    };
+    for (const p of parts) {
+      const brand = p.brand.toLowerCase();
+      note(`name|${p.category}|${brand}|${p.name.toLowerCase().replace(/[^a-z0-9]/g, '')}`, p.slug, 'same name');
+      if (p.mpn) note(`mpn|${p.mpn.toLowerCase().replace(/[^a-z0-9]/g, '')}`, p.slug, 'same maker part number');
+      note(`variant|${p.category}|${brand}|${baseName(p.name)}|${specKey(p)}`, p.slug, 'same specs, name differs only by colour/RGB/OC');
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('has sizes that fit together physically', () => {
+    const bad: string[] = [];
+    const chk = (ok: boolean, p: Part<any>, why: string) => ok || bad.push(`${p.slug}: ${why}`);
+    for (const p of parts) {
+      const s = p.specs;
+      if (p.category === 'case') {
+        chk(s.gp <= s.D, p, `longest card ${s.gp} mm is longer than the case (${s.D} mm deep)`);
+        chk(s.cc <= s.W - 15, p, `cooler height ${s.cc} mm leaves no room for the board in a ${s.W} mm wide case`);
+        chk(s.psu.len <= s.D, p, 'PSU length exceeds case depth');
+        chk(s.bd.y + 170 < s.H, p, 'the board would not fit under the top panel');
+      }
+      if (p.category === 'gpu' && s.th !== undefined && s.h !== undefined) chk(s.th < s.h && s.h < s.l, p, `thickness ${s.th} / height ${s.h} / length ${s.l} out of order (check the axes)`);
+      if (p.category === 'psu') chk(s.ff === 'SFX' ? s.len <= 130 : s.len >= 120, p, `${s.ff} power supply ${s.len} mm long`);
+      if (p.category === 'cool' && p.type === 'Air') chk(s.h === undefined || s.h >= 30, p, 'air cooler shorter than 30 mm');
+    }
+    expect(bad).toEqual([]);
+  });
+
   it('only uses known categories and has a name and brand for every part', () => {
     const cats = CATEGORIES.map((c) => c.key as string);
     const bad = parts.filter((p) => !cats.includes(p.category) || !p.name?.trim() || !p.brand?.trim()).map((p) => p.slug);

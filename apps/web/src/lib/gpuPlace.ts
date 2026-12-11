@@ -1,4 +1,4 @@
-import { effectiveGpuMount, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part } from '@pcbuilder/shared';
+import { effectiveGpuMount, GPU_REAR_X, hasShroud, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part } from '@pcbuilder/shared';
 
 /** Where the graphics card sits, in case mm (x rear to front, y top to bottom), as seen through the glass. */
 export interface GpuPlace {
@@ -30,11 +30,11 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
   const lim = gpuLimit(c, cool, radPos, mount);
   const th = gpuThickness(g);
   const cardH = gpuCardHeight(g);
-  const gx = C.bd.x - 4;
+  const gx = GPU_REAR_X;
   if (mount === 'vertical') {
     // Lowest thing the card must clear: the PSU shroud in a standard case, else the bottom fans.
     const bottomFans = C.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0).map((z) => z.y);
-    const floor = C.lay === 'std' ? C.H - 96 : Math.min(C.H - 12, ...bottomFans);
+    const floor = hasShroud(C) ? C.H - 96 : Math.min(C.H - 12, ...bottomFans);
     const y = spec?.y ?? Math.max(C.bd.y + 120, floor - 8 - cardH);
     return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };
   }
