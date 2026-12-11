@@ -13,8 +13,13 @@ We never use models taken from other builder sites (BuildCores' FAQ forbids reus
 - `apps/web/src/lib/cadModels.ts` maps catalogue slugs to files. `Viewer3D.tsx` loads the model in the background and
   rebuilds the scene when it arrives; `scene3d.ts` uses it only if it is already loaded, so tests and the first frame
   are unchanged.
-- Case fans: when a fan from the list below is picked under Case Fans, every case fan position of the same size
-  (120 or 140 mm) shows the maker's model, with its real colours. The impeller spins.
+- Case fans: each fan position (front, top, rear, bottom, side brackets) has a "Fan model shown in 3D" choice in the
+  fan editor. Left on "Same as Case Fans", it shows the fans picked under Case Fans when they come in that position's
+  size. "Use in every position" copies the choice everywhere, using the same line's 120 or 140 mm fan where the size
+  differs (pairs are in `cadList.ts`). The choice is saved with the build (`model` on each fan zone).
+- The parts picker and the build's parts list tag every part the 3D view draws as "3D model" or "No model", and the
+  picker can filter on it, so it is easy to see what still needs a model. The list of parts with models is
+  `apps/web/src/lib/cadList.ts` (kept free of three.js so the picker stays light).
 
 ## Models in use
 
@@ -55,4 +60,5 @@ non-commercial web 3D viewer (the file is sent to the browser, so say that it is
    The script finds the fan's axis, turns it to the 3D view's frame (axis z, air towards +z, centred), keeps about
    20% of the triangles, and compresses it with meshopt (no extra decoder download beyond three.js's own). Aim for
    under 150 KB per file.
-3. Add the slug and file to `CAD_MODELS` in `apps/web/src/lib/cadModels.ts`.
+3. Add the slug, file, size and name to `CAD_MODELS` in `apps/web/src/lib/cadList.ts` (and its 120/140 mm partner to
+   `PAIRS` if there is one).

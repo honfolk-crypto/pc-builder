@@ -174,19 +174,24 @@ export default function Viewer3D({ scene }: Props) {
     };
   }, []);
 
-  // Fetch the maker's 3D model of the picked parts in the background, then rebuild with it.
+  // Fetch the maker's 3D models the build uses in the background, then rebuild with them.
   const [cadReady, setCadReady] = useState(0);
-  const fanSlug = scene.fan?.slug;
+  const cadKey = [scene.fan?.slug, ...Object.values(scene.fans ?? {}).map((z) => z.model)]
+    .filter((x): x is string => !!x && needsCadLoad(x))
+    .sort()
+    .join(',');
   useEffect(() => {
-    if (!needsCadLoad(fanSlug)) return;
+    if (!cadKey) return;
     let live = true;
-    loadCadModel(fanSlug).then((g) => {
-      if (g && live) setCadReady((n) => n + 1);
-    });
+    for (const slug of new Set(cadKey.split(','))) {
+      loadCadModel(slug).then((g) => {
+        if (g && live) setCadReady((n) => n + 1);
+      });
+    }
     return () => {
       live = false;
     };
-  }, [fanSlug]);
+  }, [cadKey]);
 
   // Rebuild the model when the build changes.
   useEffect(() => {

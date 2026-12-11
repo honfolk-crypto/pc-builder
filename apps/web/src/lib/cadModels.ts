@@ -10,39 +10,9 @@
  */
 import * as THREE from 'three';
 
-export interface CadEntry {
-  /** File under public/models/. */
-  file: string;
-  /** Nominal fan size in mm (the mount it fits). */
-  size: number;
-}
+import { CAD_MODELS } from './cadList';
 
-/** Catalogue slug -> model. Colour and pack versions of one fan share the maker's model for that look. */
-export const CAD_MODELS: Record<string, CadEntry> = {
-  'fan-noctua-nf-a12x25-pwm': { file: 'fans/noctua-nf-a12x25.glb', size: 120 },
-  'fan-noctua-nf-a12x25-pwm-chromax-black-swap': { file: 'fans/noctua-nf-a12x25-chromax.glb', size: 120 },
-  'fan-noctua-nf-a12x25-g2-pwm': { file: 'fans/noctua-nf-a12x25-g2.glb', size: 120 },
-  'fan-noctua-nf-a12x25-g2-pwm-sx2-pp-2-pack': { file: 'fans/noctua-nf-a12x25-g2.glb', size: 120 },
-  'fan-noctua-nf-a12x25-g2-pwm-chromax-black': { file: 'fans/noctua-nf-a12x25-g2-chromax.glb', size: 120 },
-  'fan-noctua-nf-a12x15-pwm': { file: 'fans/noctua-nf-a12x15.glb', size: 120 },
-  'fan-noctua-nf-a12x15-pwm-chromax-black-swap': { file: 'fans/noctua-nf-a12x15-chromax.glb', size: 120 },
-  'fan-noctua-nf-a14-pwm': { file: 'fans/noctua-nf-a14.glb', size: 140 },
-  'fan-noctua-nf-a14-pwm-chromax-black-swap': { file: 'fans/noctua-nf-a14-chromax.glb', size: 140 },
-  'fan-noctua-nf-a14-industrialppc-3000-pwm': { file: 'fans/noctua-nf-a14-ippc.glb', size: 140 },
-  'fan-noctua-nf-a14x25-g2-pwm': { file: 'fans/noctua-nf-a14x25-g2.glb', size: 140 },
-  'fan-noctua-nf-a14x25-g2-pwm-sx2-pp-2-pack': { file: 'fans/noctua-nf-a14x25-g2.glb', size: 140 },
-  'fan-noctua-nf-a14x25-g2-pwm-chromax-black': { file: 'fans/noctua-nf-a14x25-g2-chromax.glb', size: 140 },
-  'fan-noctua-nf-a15-pwm': { file: 'fans/noctua-nf-a15.glb', size: 140 },
-  'fan-noctua-nf-f12-pwm': { file: 'fans/noctua-nf-f12.glb', size: 120 },
-  'fan-noctua-nf-f12-pwm-chromax-black-swap': { file: 'fans/noctua-nf-f12-chromax.glb', size: 120 },
-  'fan-noctua-nf-f12-industrialppc-3000-pwm': { file: 'fans/noctua-nf-f12-ippc.glb', size: 120 },
-  'fan-noctua-nf-p12-redux-1300-pwm': { file: 'fans/noctua-nf-p12-redux.glb', size: 120 },
-  'fan-noctua-nf-p12-redux-1700-pwm': { file: 'fans/noctua-nf-p12-redux.glb', size: 120 },
-  'fan-noctua-nf-p14s-redux-1200-pwm': { file: 'fans/noctua-nf-p14s-redux.glb', size: 140 },
-  'fan-noctua-nf-p14s-redux-1500-pwm': { file: 'fans/noctua-nf-p14s-redux.glb', size: 140 },
-  'fan-noctua-nf-s12a-pwm': { file: 'fans/noctua-nf-s12a.glb', size: 120 },
-  'fan-noctua-nf-s12a-pwm-chromax-black-swap': { file: 'fans/noctua-nf-s12a-chromax.glb', size: 120 },
-};
+export { CAD_MODELS } from './cadList';
 
 const loaded = new Map<string, THREE.Group>();
 const pending = new Map<string, Promise<THREE.Group | null>>();

@@ -32,6 +32,7 @@ import {
   screenMm,
   slotRect,
   type FanSlot,
+  type FanZoneState,
   type SlotRect,
   type CaseLook,
   type CaseSpecs,
@@ -486,13 +487,18 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * comes from and the struts sit on the outlet side, as on a real fan. `bare` leaves out the square frame (fans in a
    * graphics card shroud).
    */
-  // The picked case fans, drawn from the maker's CAD model once it has loaded (the viewer loads it and rebuilds).
-  const cadFan = cadSize(s.fan?.slug) ? cadModel(s.fan?.slug) : null;
-  const cadFanSize = cadSize(s.fan?.slug);
-  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bare?: boolean; caseFan?: boolean } = {}) => {
-    if (o.caseFan && cadFan && cadFanSize === size) {
+  /**
+   * The maker's model to draw for a case fan position, once it has loaded (the viewer loads it and rebuilds): the one
+   * chosen for that position, else the fans picked under Case Fans when they come in that size.
+   */
+  const cadFor = (zs: FanZoneState): THREE.Group | null => {
+    const slug = zs.model === 'none' ? null : (zs.model ?? s.fan?.slug);
+    return slug && cadSize(slug) === zs.size ? cadModel(slug) : null;
+  };
+  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bare?: boolean; cad?: THREE.Group | null } = {}) => {
+    if (o.cad) {
       // Geometry and materials belong to the shared model cache, so they are not added to geos/mats for disposal.
-      const g = cadFan.clone(true);
+      const g = o.cad.clone(true);
       const rotor = g.getObjectByName('rotor');
       if (rotor) {
         rotor.userData.dir = 1;
@@ -600,7 +606,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const inward = inwardOf(z);
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
-      addFan(zs.size, f, cx, cy, cz, flow, { caseFan: true });
+      addFan(zs.size, f, cx, cy, cz, flow, { cad: cadFor(zs) });
       group.children[group.children.length - 1]!.userData.zone = z.id;
       if (opt.airflow) {
         const c = P(cx, cy, cz);

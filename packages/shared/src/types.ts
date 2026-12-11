@@ -454,7 +454,7 @@ export interface PartDto extends Part {
 
 /** The fan layout stored with a saved build. */
 export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
-export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFanSlot[]; shift?: number }
+export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFanSlot[]; shift?: number; model?: string }
 
 /** The document stored for a saved build. */
 export interface BuildData {

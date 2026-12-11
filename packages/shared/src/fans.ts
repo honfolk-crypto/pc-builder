@@ -19,6 +19,11 @@ export interface FanZoneState {
    * Left out means centred.
    */
   shift?: number;
+  /**
+   * Which fan's detailed 3D model these fans show: a catalogue fan slug, or 'none' for the drawn fan. Left out means
+   * the fans picked under Case Fans, when they have a model of this size.
+   */
+  model?: string;
 }
 /** Fan configuration keyed by zone id. */
 export type FanState = Record<string, FanZoneState>;
@@ -45,6 +50,7 @@ export function buildFanState(c: CaseSpecs | undefined, prev: FanState = {}): Fa
       dir: old ? old.dir : z.dir,
       slots: Array.from({ length: n }, (_, i) => old?.slots[i] ?? newSlot()),
       ...(old?.shift !== undefined ? { shift: old.shift } : {}),
+      ...(old?.model ? { model: old.model } : {}),
     };
   }
   return next;
