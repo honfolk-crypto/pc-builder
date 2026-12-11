@@ -23714,5 +23714,142 @@
     }
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-view-270-tg-argb",
+  "name": "View 270 TG ARGB",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-1Y7-00M1WN-00",
+  "makerUrl": "https://www.thermaltake.com.au/view-270-tg-argb-mid-tower-chassis.html",
+  "specs": {
+   "D": 454,
+   "W": 230,
+   "H": 456,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 420,
+   "cc": 180,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 427,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": []
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 384,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 338,
+     "w": 324,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": []
+    }
+   ],
+   "stock": [
+    [
+     "rear",
+     1,
+     140
+    ]
+   ],
+   "sv": 0,
+   "inc": "1×140 mm rear",
+   "notes": [
+    "Glass front and left side. The front fan mount is a 2 × 120 mm intake on the right side panel, next to the motherboard; Thermaltake lists no radiator there.",
+    "The bottom mount is the PSU cover (3 × 120 mm fans, no radiator listed).",
+    "Vertical graphics card mounting isn't mentioned by Thermaltake."
+   ],
+   "src": [
+    "Thermaltake Australia View 270 TG ARGB spec page",
+    "https://www.thermaltake.com.au/view-270-tg-argb-mid-tower-chassis.html"
+   ]
+  }
  }
 ]
