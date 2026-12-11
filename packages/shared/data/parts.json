@@ -18533,6 +18533,46 @@
   }
  },
  {
+  "category": "gpu",
+  "slug": "gpu-asus-rog-astral-geforce-rtx-5080-oc",
+  "name": "ROG Astral GeForce RTX 5080 OC",
+  "brand": "ASUS",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "ROG-ASTRAL-RTX5080-O16G-GAMING",
+  "makerUrl": "https://rog.asus.com/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5080-o16g-gaming/spec/",
+  "specs": {
+   "l": 358,
+   "tdp": 360,
+   "c": "#171a22",
+   "chip": "GeForce RTX 5080",
+   "vram": 16,
+   "psu": 850,
+   "th": 76,
+   "h": 149.3
+  }
+ },
+ {
+  "category": "gpu",
+  "slug": "gpu-gigabyte-aorus-radeon-rx-9070-xt-elite-16g",
+  "name": "AORUS Radeon RX 9070 XT ELITE 16G",
+  "brand": "Gigabyte",
+  "type": "High",
+  "samplePriceCents": null,
+  "mpn": "GV-R9070XTAORUS E-16GD",
+  "makerUrl": "https://www.gigabyte.com/Graphics-Card/GV-R9070XTAORUS-E-16GD/sp",
+  "specs": {
+   "l": 339,
+   "tdp": 304,
+   "c": "#2b2f3a",
+   "chip": "Radeon RX 9070 XT",
+   "vram": 16,
+   "psu": 850,
+   "th": 59,
+   "h": 136
+  }
+ },
+ {
   "category": "stor",
   "slug": "stor-samsung-990-evo-plus-1tb",
   "name": "990 EVO Plus 1TB",
@@ -20655,6 +20695,40 @@
    "w": 850,
    "len": 160,
    "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-deepcool-pn850m",
+  "name": "PN850M",
+  "brand": "DeepCool",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://deepcool.com/products/PowerSupplyUnits/powersupplyunits/PN850M-ATX3.1-Modular-Power-Supply/2023/17874.shtml",
+  "specs": {
+   "ff": "ATX",
+   "w": 850,
+   "len": 140,
+   "eff": "Gold",
+   "mod": "Full"
+  }
+ },
+ {
+  "category": "psu",
+  "slug": "psu-corsair-hx1000i-shift-crystal",
+  "name": "HX1000i Shift Crystal",
+  "brand": "Corsair",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
+  "specs": {
+   "ff": "ATX",
+   "w": 1000,
+   "len": 200,
+   "eff": "Platinum",
    "mod": "Full"
   }
  },
