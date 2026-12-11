@@ -231,7 +231,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // 24-pin power connector
     box(b.x + b.w - 14, b.x + b.w - 4, b.y + b.h * 0.3, b.y + b.h * 0.3 + 52, boardZ, boardZ + 14, mat({ color: '#1b1b1b' }));
 
-    // Memory: sticks 133 mm long, standing 32 mm off the board (44 mm with a light bar).
+    // Memory: sticks 133 mm long.
     const Rm = s.ram;
     const slots = M.specs.ram ?? 4;
     for (let i = 0; i < slots; i++) {
@@ -245,8 +245,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const len = Math.min(133, b.h * 0.6);
       for (const i of order) {
         const x = b.x + b.w * 0.62 + i * 9 - 0.5;
-        box(x, x + 7, b.y + 14, b.y + 14 + len, boardZ + 4, boardZ + 36, ramMat);
-        if (Rm.specs.rgb) box(x + 1, x + 6, b.y + 15, b.y + 13 + len, boardZ + 36, boardZ + 44, glow('#ff2d95', 'rainbow'));
+        // Height off the board from the maker where known; typical sticks are 34 mm, or 44 mm with a light bar.
+        const ht = Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34);
+        const bar = Rm.specs.rgb ? Math.min(8, ht * 0.2) : 0;
+        box(x, x + 7, b.y + 14, b.y + 14 + len, boardZ + 4, boardZ + ht - bar, ramMat);
+        if (Rm.specs.rgb) box(x + 1, x + 6, b.y + 15, b.y + 13 + len, boardZ + ht - bar, boardZ + ht, glow('#ff2d95', 'rainbow'));
       }
     }
     // M.2 drive
@@ -389,7 +392,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     rz = C.zones.find((q) => q.id === rp) ?? null;
     if (rz) {
       const fz = s.fans[rp]!;
-      rr = radiatorRect(rz, L.specs.r, fz.size, fz.slots.length, fz.shift);
+      rr = radiatorRect(rz, L.specs.r, fz.size, fz.slots.length, fz.shift, L.specs.t ?? 27);
       const face = rz.ax[0] === 'f';
       const cz = fanZ(rz, fz.size);
       rad = face && rz.back ? { z0: cz + 12.5 + 1, z1: cz + 12.5 + 28 } : face ? { z0: cz - 12.5 - 28, z1: cz - 12.5 - 1 } : { z0: cz - fz.size / 2 - 2, z1: cz + fz.size / 2 + 2 };

@@ -94,11 +94,28 @@ export function radiatorOptions(c?: Part<CaseSpecs> | null, cooler?: Part<CoolSp
   return c.specs.zones.filter((z) => radiatorFit(z, len)).map((z) => z.id);
 }
 
-/** The radiator position actually used: the requested one if valid, else the first valid position. */
+/** Thickness of an AIO's radiator plus its fans (mm). Radiators without a maker figure count as the usual 27 mm. */
+export const radiatorStack = (cooler: Part<CoolSpecs>): number => (cooler.specs.t ?? 27) + (cooler.specs.ft ?? 25);
+
+/** The most radiator-plus-fan thickness this position takes for a radiator of this length, if the maker says. */
+export const zoneThickness = (z: Zone, len: number): number | undefined => z.th?.[String(radBase(len))];
+
+/** True when the case maker's thickness limit for this position is less than the radiator and its fans. */
+export function radiatorTooThick(z: Zone, cooler: Part<CoolSpecs>): boolean {
+  const lim = cooler.specs.r ? zoneThickness(z, cooler.specs.r) : undefined;
+  return lim !== undefined && radiatorStack(cooler) > lim;
+}
+
+/** The radiator position actually used: the requested one if valid, else the first position it fits, thickness included. */
 export function effectiveRadPos(b: ResolvedBuild): string | null {
   const opts = radiatorOptions(b.case, b.cool);
-  return b.radPos && opts.includes(b.radPos) ? b.radPos : (opts[0] ?? null);
+  if (b.radPos && opts.includes(b.radPos)) return b.radPos;
+  const roomy = opts.find((id) => !radiatorTooThick(b.case!.specs.zones.find((z) => z.id === id)!, b.cool!));
+  return roomy ?? opts[0] ?? null;
 }
+
+/** Tallest memory that clears this radiator in this position, where the case maker says. */
+export const ramLimit = (z: Zone, len: number): number | undefined => z.rh?.[String(basisLength(z, len))];
 
 /** Max GPU length for this case and mount, lowered if the chosen radiator position reduces it. */
 export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, radPos?: string | null, mount: GpuMountKind = effectiveGpuMount(c)): number {
@@ -192,6 +209,16 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   if (C && L && isAio(L) && radiatorOptions(C, L).length === 0) {
     bad(['case', 'cool'], `This case has no mount for a ${L.specs.r} mm radiator`);
   }
+  const rz = C && rp ? C.specs.zones.find((z) => z.id === rp) : undefined;
+  if (rz && L && isAio(L) && L.specs.r) {
+    if (radiatorTooThick(rz, L)) {
+      bad(['case', 'cool'], `The radiator and its fans are ${radiatorStack(L)} mm thick; the ${rz.label.toLowerCase()} position takes ${zoneThickness(rz, L.specs.r)} mm`);
+    }
+    const rl = ramLimit(rz, L.specs.r);
+    if (R?.specs.ht && rl !== undefined && R.specs.ht > rl) {
+      bad(['case', 'cool', 'ram'], `Memory is ${R.specs.ht} mm tall; with a ${L.specs.r} mm radiator at the ${rz.label.toLowerCase()} this case clears ${rl} mm`);
+    }
+  }
   if (C && W) {
     const fits = C.specs.psu.t.includes(W.specs.ff) || (C.specs.psu.sfx && (W.specs.ff === 'SFX' || W.specs.ff === 'SFX-L'));
     if (!fits) {
@@ -246,6 +273,14 @@ export function buildNotes(b: ResolvedBuild): string[] {
     }
     const rn = zone.rn?.[String(basisLength(zone, L.specs.r!))];
     if (rn) notes.push(rn);
+    const top = zone.ax === 'h' && zone.inw[1] > 0;
+    const R = b.ram;
+    if (top && R && ramLimit(zone, L.specs.r!) === undefined && (R.specs.ht ?? 0) >= 44) {
+      notes.push(`The memory is ${R.specs.ht} mm tall and the radiator is on top. The case maker doesn't give a memory clearance there, so check reviews of this case, or mount the radiator at the front`);
+    }
+    if (zoneThickness(zone, L.specs.r!) !== undefined && !radiatorTooThick(zone, L)) {
+      notes.push(`Radiator and fans: ${radiatorStack(L)} mm thick${L.specs.t ? '' : ' (typical size; the maker figure is not in our list)'}, within the ${zoneThickness(zone, L.specs.r!)} mm this position takes`);
+    }
   }
   if (G) {
     const mount = effectiveGpuMount(C, b.gpuMount);

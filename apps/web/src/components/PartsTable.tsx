@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { CATEGORIES, GPU_MOUNT_LABEL, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, fanTotalCents, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, fanTotalCents, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine } from '../format';
 import { PartImage } from './PartImage';
 import { caseOf, typed, type BuilderState } from '../store';
@@ -56,6 +56,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                             <option key={id} value={id}>
                               {(c as Part<CaseSpecs>).specs.zones.find((z) => z.id === id)!.label} · {cool.specs.r} mm
                               {radiatorFit((c as Part<CaseSpecs>).specs.zones.find((z) => z.id === id)!, cool.specs.r!) === 'inferred' ? ' (not listed by the maker)' : ''}
+                              {radiatorTooThick((c as Part<CaseSpecs>).specs.zones.find((z) => z.id === id)!, cool) ? ' (too thick to fit)' : ''}
                             </option>
                           ))}
                         </select>

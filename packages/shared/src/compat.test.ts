@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { allDrives, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
+import { allDrives, radiatorStack, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -234,5 +234,38 @@ describe('graphics card mounts', () => {
   it('flags a card thicker than the mount allows, when the thickness is known', () => {
     const fat = { ...gpu320, specs: { ...gpu320.specs, th: 110 } };
     expect(checkCompat({ case: y70, gpu: fat }).map((p) => p.message)).toEqual(['GPU is 110 mm thick, this case allows 105 mm when mounted vertically']);
+  });
+});
+
+describe('radiator thickness and memory clearance', () => {
+  const lancool3 = by('case-lian-li-lancool-iii');
+  const h9 = by('case-nzxt-h9-flow-2025');
+  const lf280 = by('cool-arctic-liquid-freezer-iii-280');
+  const lf420 = by('cool-arctic-liquid-freezer-iii-420');
+  const tall = by('ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6000-cl30');
+  const low = by('ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl30');
+  it('adds the radiator and fan thickness', () => {
+    expect(radiatorStack(aio360)).toBe(63);
+    expect(radiatorStack(by('cool-lian-li-galahad-ii-trinity-performance-360'))).toBe(60);
+  });
+  it('flags a radiator too thick for the chosen position', () => {
+    // H9 Flow top: 62 mm with 140 mm-based radiators; the Arctic 420 is 38 + 25 mm.
+    const p = checkCompat({ case: h9, cool: lf420, radPos: 'top' });
+    expect(p.map((x) => x.message)).toEqual(['The radiator and its fans are 63 mm thick; the top position takes 62 mm']);
+  });
+  it('picks a roomy position by default', () => {
+    expect(effectiveRadPos({ case: h9, cool: lf420 })).not.toBe('top');
+  });
+  it('flags memory too tall under a top radiator where the maker gives a limit', () => {
+    expect(checkCompat({ case: lancool3, cool: lf280, ram: tall, radPos: 'top' })).toEqual([]);
+    const taller = { ...tall, specs: { ...tall.specs, ht: 51 } };
+    expect(checkCompat({ case: lancool3, cool: lf280, ram: taller, radPos: 'top' }).map((x) => x.message)).toEqual([
+      'Memory is 51 mm tall; with a 280 mm radiator at the top this case clears 44 mm',
+    ]);
+    expect(checkCompat({ case: lancool3, cool: lf280, ram: low, radPos: 'top' })).toEqual([]);
+  });
+  it('warns about tall memory under a top radiator when the maker gives no figure', () => {
+    expect(buildNotes({ case: lancool, cool: aio360, ram: tall, radPos: 'top' }).join(' ')).toMatch(/memory is 44 mm tall/i);
+    expect(buildNotes({ case: lancool, cool: aio360, ram: low, radPos: 'top' }).join(' ')).not.toMatch(/memory is/i);
   });
 });

@@ -24,15 +24,15 @@ export function specLine(p: PartDto): string {
     }
     case 'cool': {
       const c = s as CoolSpecs;
-      return [p.type, c.r ? `${c.r} mm radiator` : `${c.h} mm tall`, c.tdp ? `rated ${c.tdp} W` : 'no maker heat rating'].join(' · ');
+      return [p.type, c.r ? `${c.r} mm radiator${c.t ? `, ${c.t} mm thick` : ''}` : `${c.h} mm tall`, c.tdp ? `rated ${c.tdp} W` : 'no maker heat rating'].join(' · ');
     }
     case 'ram': {
       const r = s as RamSpecs;
-      return [`${r.gb} GB (${r.k}×${r.gb / r.k} GB)`, r.speed ? `${r.mem}-${r.speed}` : r.mem, r.cas && `CL${r.cas}`, r.rgb ? 'RGB' : null].filter(Boolean).join(' · ');
+      return [`${r.gb} GB (${r.k}×${r.gb / r.k} GB)`, r.speed ? `${r.mem}-${r.speed}` : r.mem, r.cas && `CL${r.cas}`, r.rgb ? 'RGB' : null, r.ht && `${r.ht} mm tall`].filter(Boolean).join(' · ');
     }
     case 'gpu': {
       const g = s as GpuSpecs;
-      return [g.chip, g.vram && `${g.vram} GB`, `${g.l} mm long`, `${g.tdp} W`].filter(Boolean).join(' · ');
+      return [g.chip, g.vram && `${g.vram} GB`, `${g.l} mm long`, g.th && `${g.th} mm thick`, `${g.tdp} W`].filter(Boolean).join(' · ');
     }
     case 'stor': {
       const t = s as StorSpecs;
