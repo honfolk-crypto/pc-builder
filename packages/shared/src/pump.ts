@@ -1,3 +1,4 @@
+import { colourWord } from './colour';
 import type { CoolSpecs, LcdChoice, Part, PumpBlock, PumpScreen } from './types';
 
 /** The pump drawn for AIOs whose block hasn't been checked: a 64 mm round cap standing 44 mm off the CPU. */
@@ -55,4 +56,4 @@ export const LCD_COLOURS: [string, string][] = [
   ['White', '#f1f5f9'],
 ];
 
-const colourName = (hex: string) => (LCD_COLOURS.find(([, h]) => h.toLowerCase() === hex.toLowerCase())?.[0] ?? 'coloured').toLowerCase();
+const colourName = (hex: string) => (LCD_COLOURS.find(([, h]) => h.toLowerCase() === hex.toLowerCase())?.[0] ?? colourWord(hex)).toLowerCase();

@@ -14,31 +14,69 @@ the one that shows the exact clearances.
 
 ## AI photo of the current view (optional, free tier)
 
-The **Make a realistic AI photo of this view** button sends a small (500 px) picture of the current 3D view and a
-short description of the chosen parts to an image model, which redraws it as a studio photo from the same angle.
-The 3D model is the reference, so the photo keeps the layout; AI can still get small details wrong.
+The **Make a realistic AI photo of this view** button sends a small (under 512 px) picture of the current 3D view and
+a description of the chosen parts to an image model, which redraws it as a studio photo from the same angle. The 3D
+model is the reference, so the photo keeps the layout; AI can still get small details wrong. Guides such as the
+airflow arrows are hidden in the picture that is sent.
 
-It uses [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) with the FLUX.2 [klein] 4B model.
-Cloudflare's free plan includes 10,000 "neurons" a day, which is roughly 100 photos a day at this size. Beyond that
-Cloudflare charges, or the button reports that it is busy until the allowance resets (00:00 UTC).
+The description names the case (maker, model, colour, panels, size class and outside size in mm), the board, cooler
+(and its pump screen), memory, graphics card and how it is mounted, and every fan row with its frame colour and its
+lighting (unlit, rainbow, or the RGB colour picked, in words such as "blue"). The prompt asks for real materials,
+softbox lighting and a dark studio backdrop, keeps RGB glow only when the build has RGB, and asks for no text.
+
+It uses [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) with two FLUX.2 [klein] models:
+
+| Choice on the page | Model | Cost per photo | Free photos a day |
+| --- | --- | --- | --- |
+| Standard detail (default) | `@cf/black-forest-labs/flux-2-klein-4b` | about 110 neurons | about 85 |
+| Best detail | `@cf/black-forest-labs/flux-2-klein-9b` | about 1,400 neurons | about 6 |
+
+Cloudflare's free plan includes 10,000 neurons a day, reset at 00:00 UTC (11 am in Sydney during daylight saving).
+The server counts what it has used today and stops at `AI_DAILY_NEURONS` (9,500 by default) so the free allowance
+is never exceeded. When best detail no longer fits, the photo is made at standard detail and the page says so. When
+nothing fits, the page says when photos come back. Each choice shows how many photos are left today. If Cloudflare
+itself says the day's allowance is used up, the server stops asking until the next day. The same view asked for twice
+is answered from memory without using the allowance again, and **Make another version** asks for a different take.
+
+`GET /api/render/status` tells the page whether AI photos are switched on, what is wrong with the settings if not, and
+how many photos are left today.
 
 ### Switching it on
 
 1. Make a free Cloudflare account at <https://dash.cloudflare.com/sign-up>.
-2. Copy your **Account ID** (on the account home page, or Workers & Pages overview).
+2. Copy your **Account ID** (Workers & Pages overview, on the right; or search the dashboard for "Account ID").
 3. Create an API token: My Profile → API Tokens → Create Token → use the **Workers AI** template.
-4. Put both in `.env` (never commit this file):
+4. Add both where the site runs (never commit them):
+   - **Render:** the `pc-builder-preview` service → Environment → add `CF_ACCOUNT_ID` and `CF_AI_TOKEN` → Save,
+     rebuild and deploy.
+   - **Docker or local:** put them in `.env` and restart the API (`docker compose up -d` or `npm run dev:api`):
 
-   ```
-   CF_ACCOUNT_ID=your-32-character-account-id
-   CF_AI_TOKEN=your-token
-   ```
+     ```
+     CF_ACCOUNT_ID=your-32-character-account-id
+     CF_AI_TOKEN=your-token
+     ```
 
-5. Restart the API (`docker compose up -d` or `npm run dev:api`).
+Spaces, line breaks, quotes or a leading `Bearer ` pasted with either value are removed. A value that still looks
+wrong never stops the site from starting: the AI photo button says which setting to fix instead, and so does the
+server log at start-up ("AI photos: ...").
 
-Without these the button shows "AI photos are not switched on for this site yet" and everything else works.
+| What the page says | What to do |
+| --- | --- |
+| AI photos are not switched on | Add `CF_ACCOUNT_ID` and `CF_AI_TOKEN`. |
+| The Cloudflare account ID doesn't look right | It must be the 32-character Account ID, not your email or account name. |
+| The API token looks incomplete | Copy the whole token again (it is only shown once; make a new one if needed). |
+| Cloudflare turned down the API token | Make a new token from the **Workers AI** template and replace `CF_AI_TOKEN`. |
+| Today's free AI photos are used up | Wait for the time shown, or raise `AI_DAILY_NEURONS` on a paid Workers plan. |
+
 The key stays on the server: the browser only talks to `/api/render`, which is limited to 4 requests a minute per
-visitor so the free allowance can't be used up by one person.
+visitor.
+
+### Why there is no second provider
+
+Other image services were checked as a fallback for when Cloudflare isn't set up. Google's Gemini image models have
+no free API tier (a paid key is needed), and free no-key services take the reference picture only as a public web
+link, which would put pictures of this private site on the open internet. Cloudflare's free plan needs no card, so it
+stays the only provider.
 
 ## AIO pump screens
 
