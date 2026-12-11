@@ -10482,6 +10482,126 @@
   }
  },
  {
+  "category": "mobo",
+  "slug": "mobo-msi-b650-gaming-plus-wifi",
+  "name": "B650 Gaming Plus WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650",
+   "m2": 2,
+   "wifi": 1,
+   "sd": 105
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b850-f-gaming-wifi",
+  "name": "ROG Strix B850-F Gaming WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B850",
+   "m2": 4,
+   "wifi": 1,
+   "sd": 91
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-z890-f-gaming-wifi",
+  "name": "ROG Strix Z890-F Gaming WiFi",
+  "brand": "ASUS",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z890",
+   "m2": 5,
+   "wifi": 1,
+   "sd": 96
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-asus-rog-strix-b860-g-gaming-wifi",
+  "name": "ROG Strix B860-G Gaming WiFi",
+  "brand": "ASUS",
+  "type": "mATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "mATX",
+   "sk": "LGA1851",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B860",
+   "m2": 4,
+   "wifi": 1,
+   "sd": 83
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-gigabyte-b650e-aorus-pro-x-usb4",
+  "name": "B650E Aorus Pro X USB4",
+  "brand": "Gigabyte",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "AM5",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "B650E",
+   "m2": 4,
+   "wifi": 1,
+   "sd": 89
+  }
+ },
+ {
+  "category": "mobo",
+  "slug": "mobo-msi-mag-z790-tomahawk-max-wifi",
+  "name": "MAG Z790 Tomahawk Max WiFi",
+  "brand": "MSI",
+  "type": "ATX",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "ff": "ATX",
+   "sk": "LGA1700",
+   "mem": "DDR5",
+   "ram": 4,
+   "chipset": "Z790",
+   "m2": 4,
+   "wifi": 1,
+   "sd": 94
+  }
+ },
+ {
   "category": "cpu",
   "slug": "cpu-amd-ryzen-5-7600",
   "name": "Ryzen 5 7600",
