@@ -49,6 +49,7 @@ function problems(p: Part<any>): string[] {
     case 'cool':
       need(p.type === 'Air' || p.type === 'AIO', 'type Air/AIO');
       need(p.type === 'Air' ? num(s.h, 20, 200) : [120, 140, 240, 280, 360, 420].includes(s.r), 'h or r');
+      need(optNum(s.rc, 20, 100) && (s.rc === undefined || p.type === 'Air'), 'rc (memory clearance, air coolers only)');
       need(optNum(s.tdp, 30, 400), 'tdp');
       need(optNum(s.t, 10, 80) && optNum(s.ft, 10, 40), 't / ft (radiator and fan thickness)');
       need(s.sk === undefined || (Array.isArray(s.sk) && s.sk.length > 0 && s.sk.every((k: string) => SOCKETS.includes(k))), 'sk (sockets)');

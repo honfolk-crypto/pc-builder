@@ -188,6 +188,12 @@ export interface CoolSpecs {
   tdp?: number;
   /** CPU sockets the maker lists. LGA1851 uses the same mounting as LGA1700. Left out if not checked. */
   sk?: string[];
+  /**
+   * Air coolers whose front fan hangs over the memory slots: the tallest memory (mm) it clears in its standard
+   * position. Taller memory means sliding the fan up, which makes the cooler taller by the difference. Left out when
+   * the maker says it never covers the memory, or hasn't been checked.
+   */
+  rc?: number;
 }
 export interface RamSpecs {
   gb: number;

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { allDrives, radiatorStack, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
+import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -92,6 +92,24 @@ describe('radiators and fans', () => {
       }
       expect(fanCount(presetFanState(c.specs, 'airflow'))).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('air cooler memory clearance', () => {
+  const tall = parts.find((x) => x.category === 'ram' && (x.specs.ht ?? 0) >= 44)!;
+  it('raises the front fan over tall memory and counts the extra height', () => {
+    const up = Math.ceil(tall.specs.ht - air168.specs.rc);
+    expect(airCoolerHeight(air168 as any, tall as any)).toBe(168 + up);
+    expect(buildNotes({ cool: air168, ram: tall }).some((n) => n.includes(`Slide the fan up ${up} mm`))).toBe(true);
+  });
+  it('flags a cooler that only fits the case before its fan is raised', () => {
+    const c = parts.find((x) => x.category === 'case' && x.specs.cc >= 168 && x.specs.cc < 168 + Math.ceil(tall.specs.ht - 32))!;
+    expect(checkCompat({ case: c, cool: air168 })).toEqual([]);
+    expect(checkCompat({ case: c, cool: air168, ram: tall })[0]?.message).toMatch(/front fan raised/);
+  });
+  it('leaves coolers without a memory overhang alone', () => {
+    const u12a = by('cool-noctua-nh-u12a');
+    expect(airCoolerHeight(u12a as any, tall as any)).toBe(u12a.specs.h);
   });
 });
 
