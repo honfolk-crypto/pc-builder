@@ -13,6 +13,29 @@ const optNum = (v: unknown, min: number, max: number) => v === undefined || num(
 const flag = (v: unknown) => v === 0 || v === 1;
 const optFlag = (v: unknown) => v === undefined || flag(v);
 
+const HEX = /^#[0-9a-f]{6}$/i;
+/** Every catalogue case says how it looks, so the 3D model can resemble it. */
+function lookOk(l: any): boolean {
+  if (!l || typeof l !== 'object') return false;
+  const colsOk =
+    Array.isArray(l.col) &&
+    l.col.length > 0 &&
+    l.col.every((c: unknown[]) => Array.isArray(c) && typeof c[0] === 'string' && HEX.test(String(c[1])) && (c[2] === undefined || HEX.test(String(c[2]))));
+  const woodOk = l.fr !== 'wood' && !l.trim ? true : l.col.every((c: unknown[]) => c[2] !== undefined);
+  return (
+    colsOk &&
+    woodOk &&
+    ['mesh', 'glass', 'solid', 'wood'].includes(l.fr) &&
+    Array.isArray(l.sd) && l.sd.length > 0 && l.sd.every((x: string) => ['glass', 'mesh', 'solid'].includes(x)) &&
+    ['mesh', 'solid', 'glass'].includes(l.tp) &&
+    (l.cn === undefined || (l.fr === 'glass' && ['pano', 'angle', 'curve'].includes(l.cn))) &&
+    optFlag(l.gap) && optFlag(l.fold) && optFlag(l.trim) &&
+    (l.led === undefined || ['edges', 'base'].includes(l.led)) &&
+    optNum(l.base, 1, 200) &&
+    typeof l.ref === 'string' && l.ref.length > 0
+  );
+}
+
 /** Returns a list of problems with one part's specs (empty if fine). */
 function problems(p: Part<any>): string[] {
   const s = p.specs ?? {};
@@ -25,6 +48,7 @@ function problems(p: Part<any>): string[] {
       need(num(s.cc, 20, 250), 'cc (max cooler height)');
       need(Array.isArray(s.psu?.t) && num(s.psu?.len, 50, 400), 'psu');
       need(Array.isArray(s.zones), 'zones');
+      need(lookOk(s.look), 'look (outside appearance)');
       break;
     case 'mobo':
       need(FF.includes(s.ff), 'ff');

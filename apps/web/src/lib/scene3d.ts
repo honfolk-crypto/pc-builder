@@ -21,15 +21,19 @@ import {
   type FanSlot,
   type SlotRect,
   type TubeEnd,
+  type CaseLook,
+  type CaseSpecs,
+  type Part,
   type Zone,
 } from '@pcbuilder/shared';
 import type { SceneInput } from './renderSvg';
 import { placeGpu, shroudEnd } from './gpuPlace';
 
-export type CaseFinish = 'black' | 'white';
-
 export interface Scene3dOptions {
-  finish: CaseFinish;
+  /** Which of the case's colours to show (index into its look's col). */
+  colour?: number;
+  /** Which side panel to show, when the case is sold with more than one. */
+  side?: CaseLook['sd'][number];
   /** Draw arrows showing which way each fan blows. */
   airflow: boolean;
 }
@@ -89,6 +93,43 @@ function fins(kind: 'alu' | 'black' = 'alu'): THREE.Texture {
   return t;
 }
 
+let grainTex: THREE.Texture | null = null;
+/** Wood grain: light streaks running along the slats, tinted by the material colour. */
+function grain(): THREE.Texture {
+  if (grainTex) return grainTex;
+  const c = document.createElement('canvas');
+  c.width = 16;
+  c.height = 128;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, 16, 128);
+  for (let x = 0; x < 16; x++) {
+    const v = 200 + Math.round(40 * Math.sin(x * 1.7) * Math.cos(x * 0.6));
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.fillRect(x, 0, 1, 128);
+  }
+  grainTex = new THREE.CanvasTexture(c);
+  grainTex.colorSpace = THREE.SRGBColorSpace;
+  grainTex.wrapS = grainTex.wrapT = THREE.RepeatWrapping;
+  return grainTex;
+}
+
+/** The look used for cases the catalogue has no look for (cases added from photos, older entries). */
+export function caseLook(c: Part<CaseSpecs>): CaseLook {
+  return (
+    c.specs.look ?? {
+      col: [
+        ['Black', '#1a1d24'],
+        ['White', '#e7e9ee'],
+      ],
+      fr: c.specs.lay === 'dual' ? 'glass' : 'mesh',
+      sd: ['glass'],
+      tp: 'mesh',
+      ref: '',
+    }
+  );
+}
+
 // ---------- builder ----------
 
 export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
@@ -138,8 +179,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const P = (x: number, y: number, z: number) => new THREE.Vector3(x - D / 2, H / 2 - y, z - W / 2);
 
   // ----- case shell -----
-  const white = opt.finish === 'white';
-  const shellCol = white ? '#e7e9ee' : '#1a1d24';
+  // Panels, colour and corners follow the case's own look (from the catalogue); cases without one get a generic look.
+  const LK = caseLook(cp);
+  const colour = LK.col[Math.min(LK.col.length - 1, Math.max(0, opt.colour ?? 0))]!;
+  const sidePanel = opt.side && LK.sd.includes(opt.side) ? opt.side : LK.sd[0]!;
+  const shellCol = colour[1];
+  const white = new THREE.Color(shellCol).getHSL({ h: 0, s: 0, l: 0 }).l > 0.5;
   // Powder-coated steel: mostly matte, so the inside of a black case reads as black through the glass rather than
   // mirroring the room.
   const shell = mat({ color: shellCol, metalness: white ? 0.2 : 0.25, roughness: 0.62 });
@@ -147,46 +192,148 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const perfTex = perforation().clone();
   textures.add(perfTex);
   perfTex.repeat.set(D / 9, W / 9);
-  const perf = mat({ color: shellCol, metalness: 0.5, roughness: 0.5, alphaMap: perfTex, alphaTest: 0.5, side: THREE.DoubleSide });
-  const perfFront = perf.clone();
-  mats.add(perfFront);
-  const ft = perfTex.clone();
-  textures.add(ft);
-  ft.repeat.set(W / 9, H / 9);
-  perfFront.alphaMap = ft;
+  const perf = mat({ color: shellCol, metalness: 0.5, roughness: 0.5, alphaMap: perfTex, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide });
+  /** A perforated material whose holes repeat every 9 mm over a panel of the given size. */
+  const perfFor = (a: number, b: number) => {
+    const m = perf.clone();
+    mats.add(m);
+    const tx = perfTex.clone();
+    textures.add(tx);
+    tx.repeat.set(a / 9, b / 9);
+    m.alphaMap = tx;
+    return m;
+  };
   const glass = new THREE.MeshPhysicalMaterial({ color: '#dfe8f5', metalness: 0, roughness: 0.03, transparent: true, opacity: 0.07, envMapIntensity: 0.5, side: THREE.DoubleSide, depthWrite: false });
   mats.add(glass);
+  const wood = colour[2] ? mat({ color: colour[2], roughness: 0.75, metalness: 0, map: grain() }) : shell;
   const t = 3; // panel thickness
   const R = 6; // frame bar size
+  /** A thin panel centred on a case-frame point, turned about the vertical axis by `ry` (radians). */
+  const panel = (cx: number, cy: number, cz: number, sx: number, sy: number, sz: number, ry: number, m: THREE.Material) => {
+    const g = new THREE.BoxGeometry(sx, sy, sz);
+    geos.add(g);
+    const mesh = new THREE.Mesh(g, m);
+    mesh.position.copy(P(cx, cy, cz));
+    mesh.rotation.y = ry;
+    mesh.castShadow = m !== glass;
+    group.add(mesh);
+    return mesh;
+  };
 
-  // Frame edges
+  // Where the front meets the glass side. 'pano' drops the corner pillar; 'angle' and 'curve' cut the corner back.
+  const glassFront = LK.fr === 'glass';
+  const cut = glassFront && LK.cn === 'angle' ? 45 : glassFront && LK.cn === 'curve' ? 38 : 0;
+  const pillar = !(glassFront && LK.cn);
+  const frameTrim = LK.trim ? wood : shell;
+  const band = LK.base ?? 0;
+
+  // Frame edges. The bars along the glass side stop where a cut corner begins.
   for (const [y0, y1] of [[0, R], [H - R, H]] as const) {
-    for (const [z0, z1] of [[0, R], [W - R, W]] as const) box(0, D, y0, y1, z0, z1, shell);
+    const top = y0 === 0;
+    box(0, D, y0, y1, 0, R, top ? frameTrim : shell);
+    box(0, D - cut, y0, y1, W - R, W, top ? frameTrim : shell);
   }
   for (const x of [0, D - R]) {
-    for (const [z0, z1] of [[0, R], [W - R, W]] as const) box(x, x + R, R, H - R, z0, z1, shell);
-    for (const [y0, y1] of [[0, R], [H - R, H]] as const) box(x, x + R, y0, y1, R, W - R, shell);
+    const atFront = x > 0;
+    box(x, x + R, R, H - R, 0, R, atFront ? frameTrim : shell);
+    if (!atFront || pillar) box(x, x + R, R, H - R, W - R, W, atFront ? frameTrim : shell);
+    for (const [y0, y1] of [[0, R], [H - R, H]] as const) box(x, x + R, y0, y1, R, W - R - cut, atFront ? frameTrim : shell);
   }
   // Far side panel, bottom, motherboard tray
   box(R, D - R, R, H - R, 0, t, shell);
   box(R, D - R, H - t, H, R, W - R, shell);
   box(R, D - R, R, H - R, trayZ - 2, trayZ, inner);
-  // Top and rear: perforated mesh. Front: mesh, or glass on dual-chamber showcase cases.
-  const top = box(R, D - R, 0, t, R, W - R, perf);
-  top.castShadow = false;
-  const rearPerf = perf.clone();
-  mats.add(rearPerf);
-  const rt = perfTex.clone();
-  textures.add(rt);
-  rt.repeat.set(W / 9, H / 9);
-  rearPerf.alphaMap = rt;
-  box(0, t, R, H - R, R, W - R, rearPerf);
-  const front = box(D - t, D, R, H - R, R, W - R, dual ? glass : perfFront);
-  front.castShadow = false;
-  // Glass side panel
-  const side = box(R, D - R, R, H - R, W - t, W, glass);
-  side.castShadow = false;
+
+  // Top panel
+  const topM = LK.tp === 'glass' ? glass : LK.tp === 'solid' ? shell : perf;
+  const top = box(R, D - R, 0, t, R, W - R, topM);
+  top.castShadow = LK.tp === 'solid';
+  if (LK.tp === 'solid') {
+    // Closed tops still breathe: a vent slot along each long edge.
+    box(R + 20, D - R - 20, -0.5, t + 0.5, R + 4, R + 14, perfFor(D, 10));
+    box(R + 20, D - R - 20, -0.5, t + 0.5, W - R - 14, W - R - 4, perfFor(D, 10));
+  }
+  // Rear: perforated around the slots, as on nearly every case.
+  box(0, t, R, H - R, R, W - R, perfFor(W, H));
+
+  // Front panel
+  const fz0 = R;
+  const fz1 = W - R - cut;
+  const fy1 = H - R - band;
+  if (band) box(D - t, D, fy1, H - R, R, W - R, shell);
+  if (LK.fr === 'glass') {
+    const f = box(D - t, D, R, fy1, fz0, fz1 + (pillar ? 0 : R), glass);
+    f.castShadow = false;
+  } else if (LK.fr === 'solid') {
+    // A closed panel standing a little proud, with intake slots down its edges when it has them.
+    const g = LK.gap ? 12 : 0;
+    box(D - t, D + 4, R, fy1, fz0 + g, fz1 - g, shell);
+    if (g) {
+      const dark = perfFor(g, H);
+      dark.color.set('#0c0d10');
+      box(D - t, D, R, fy1, fz0, fz0 + g, dark);
+      box(D - t, D, R, fy1, fz1 - g, fz1, dark);
+    }
+  } else if (LK.fr === 'wood') {
+    // Wooden slats in front of a dark mesh.
+    const m = perfFor(W, H);
+    m.color.set(white ? '#c8ccd3' : '#141619');
+    box(D - t - 8, D - 8, R, fy1, fz0, fz1, m);
+    const n = Math.max(5, Math.round((fz1 - fz0) / 19));
+    const pitch = (fz1 - fz0) / n;
+    for (let i = 0; i < n; i++) {
+      const z0 = fz0 + i * pitch + 3;
+      box(D - 8, D, R + 4, fy1 - 4, z0, z0 + pitch - 6, wood);
+    }
+  } else if (LK.fold) {
+    // Two mesh facets meeting in a ridge 16 mm proud of the frame (Meshify).
+    const half = (fz1 - fz0) / 2;
+    const ridge = 16;
+    const len = Math.hypot(half, ridge);
+    const ang = Math.atan2(ridge, half);
+    for (const sgn of [-1, 1]) {
+      const cz = (fz0 + fz1) / 2 + (sgn * half) / 2;
+      panel(D - t / 2 + ridge / 2, (R + fy1) / 2, cz, t, fy1 - R, len, -sgn * ang, perfFor(len, H));
+    }
+  } else {
+    const f = box(D - t, D, R, fy1, fz0, fz1, perfFor(W, H));
+    f.castShadow = false;
+  }
+  // Cut corners: one strip of glass at 45°, or a bend in four steps.
+  if (cut) {
+    const steps = LK.cn === 'curve' ? 4 : 1;
+    for (let i = 0; i < steps; i++) {
+      const a0 = (i / steps) * (Math.PI / 2);
+      const a1 = ((i + 1) / steps) * (Math.PI / 2);
+      // Arc centre sits `cut` in from both faces; a0 = 0 is the front face, π/2 the side face.
+      const p0 = [D - cut + Math.cos(a0) * cut, W - cut + Math.sin(a0) * cut] as const;
+      const p1 = [D - cut + Math.cos(a1) * cut, W - cut + Math.sin(a1) * cut] as const;
+      const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+      const mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2] as const;
+      const g = panel(mid[0], (R + fy1) / 2, mid[1], len, fy1 - R, t, -Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), glass);
+      g.renderOrder = 2;
+      if (steps === 1) {
+        // Thin bars top and bottom of the angled strip.
+        for (const y of [R / 2, H - R / 2]) panel(mid[0], y, mid[1], len, R, R, -Math.atan2(p1[1] - p0[1], p1[0] - p0[0]), shell);
+      }
+    }
+  }
+
+  // Main side panel: glass, mesh or solid steel.
+  const sx1 = D - (pillar ? R : 0) - cut;
+  const sideM = sidePanel === 'glass' ? glass : sidePanel === 'mesh' ? perfFor(D, H) : shell;
+  const side = box(R, sx1, R, H - R - band, W - t, W, sideM);
+  side.castShadow = sidePanel === 'solid';
   side.renderOrder = 2;
+  if (band) box(R, D - R, H - R - band, H - R, W - t, W, shell);
+
+  // Built-in lighting.
+  if (LK.led === 'edges') {
+    for (const z of [R + 1, W - R - cut - 3]) box(D - 1, D + 1.5, R + 10, H - R - 10, z, z + 2, glow('#ff2d95', 'rainbow'));
+  } else if (LK.led === 'base') {
+    box(R, D, H - R - 6, H - R - 2, W - 1, W + 1, glow('#ff2d95', 'rainbow'));
+    box(D - 1, D + 1, H - R - 6, H - R - 2, R, W - R, glow('#ff2d95', 'rainbow'));
+  }
   // Rear expansion-slot covers
   for (let i = 0; i < 7; i++) box(0.5, t + 1, SLOT1_MM + C.bd.y - 8 + i * SLOT_PITCH_MM, SLOT1_MM + C.bd.y + 6 + i * SLOT_PITCH_MM, midZ - 55, midZ + 15, inner);
   // Feet
@@ -613,7 +760,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 }
 
 /** A short description of the build for an image model, written from the chosen parts and fans. */
-export function describeBuild(s: SceneInput, finish: CaseFinish): string {
+export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' | 'side'> = {}): string {
   const c = s.case;
   const fs: string[] = [];
   if (c) {
@@ -634,5 +781,21 @@ export function describeBuild(s: SceneInput, finish: CaseFinish): string {
     const how = m === 'vertical' ? ', mounted vertically on a riser with its fans facing the glass' : m === 'upright' ? ', standing upright at the front of the case on a riser' : '';
     parts.push(`${s.gpu.name} graphics card${how}`);
   }
-  return `${finish} ${c ? `${c.brand} ${c.name}` : 'mid-tower'} PC case with a tempered glass side panel. Parts: ${parts.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}.`;
+  return `${c ? describeCase(c, opt) : 'black mid-tower PC case with a tempered glass side panel'}. Parts: ${parts.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}.`;
+}
+
+const PANEL_WORDS: Record<string, string> = { mesh: 'perforated mesh', glass: 'tempered glass', solid: 'solid', wood: 'wooden slat' };
+
+/** The case's colour and panels in words, e.g. "white Lian Li Lancool 216 PC case with a perforated mesh front ...". */
+export function describeCase(c: Part<CaseSpecs>, opt: Pick<Scene3dOptions, 'colour' | 'side'> = {}): string {
+  const L = caseLook(c);
+  const col = L.col[Math.min(L.col.length - 1, Math.max(0, opt.colour ?? 0))]!;
+  const side = opt.side && L.sd.includes(opt.side) ? opt.side : L.sd[0]!;
+  const bits = [`a ${PANEL_WORDS[L.fr]} front${L.fold ? ' folded into angled facets' : ''}${L.gap ? ' with intake slots down its edges' : ''}`, `a ${PANEL_WORDS[side]} side panel`, `a ${PANEL_WORDS[L.tp]} top`];
+  if (L.cn === 'pano') bits.push('front and side glass meeting with no corner pillar');
+  if (L.cn === 'angle') bits.push('a 45 degree angled glass strip at the front corner');
+  if (L.cn === 'curve') bits.push('curved glass wrapping round the front corner');
+  if (L.trim && col[2]) bits.push('wood trim round the front and top');
+  if (L.led) bits.push(L.led === 'edges' ? 'RGB light strips down the front edges' : 'an RGB light strip along the base');
+  return `${col[0].toLowerCase()} ${c.brand} ${c.name} PC case with ${bits.slice(0, -1).join(', ')} and ${bits[bits.length - 1]}`;
 }
