@@ -25736,5 +25736,270 @@
     "https://techpowerup.com/review/fractal-design-pop-air-rgb"
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-cooler-master-td500-mesh-v2",
+  "name": "MasterBox TD500 Mesh V2",
+  "brand": "Cooler Master",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.kitguru.net/components/cases/james-dawson/cooler-master-masterbox-td500-mesh-v2-case-review/",
+  "specs": {
+   "D": 499,
+   "W": 210,
+   "H": 500,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 410,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 472,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 429,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     3,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "3×120 mm front",
+   "notes": [
+    "3 × 120 mm ARGB fans come in the front.",
+    "PSU bay fits 200 mm, but KitGuru suggests 170 mm or shorter for easier cabling.",
+    "Vertical graphics card mounting isn't listed."
+   ],
+   "src": [
+    "KitGuru Cooler Master MasterBox TD500 Mesh V2 review spec list",
+    "https://www.kitguru.net/components/cases/james-dawson/cooler-master-masterbox-td500-mesh-v2-case-review/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-lian-li-a3-matx",
+  "name": "A3-mATX",
+  "brand": "Lian Li",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.kitguru.net/components/cases/james-dawson/lian-li-x-dan-cases-a3-matx-case-review/",
+  "specs": {
+   "D": 443,
+   "W": 194,
+   "H": 322,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 415,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX",
+     "SFX",
+     "SFX-L"
+    ],
+    "len": 220,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 416,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 373,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 295,
+     "w": 373,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      240,
+      280
+     ]
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None listed",
+   "notes": [
+    "The side fan and radiator mount sits beside the motherboard.",
+    "The PSU bracket moves to the front or the side of the case, so the drawing shows it in the back chamber as a stand-in.",
+    "No fans come in the box.",
+    "A vertical graphics card kit is sold separately."
+   ],
+   "src": [
+    "KitGuru Lian Li x Dan Cases A3-mATX review spec list",
+    "https://www.kitguru.net/components/cases/james-dawson/lian-li-x-dan-cases-a3-matx-case-review/"
+   ]
+  }
  }
 ]
