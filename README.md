@@ -32,6 +32,11 @@ npm run dev:web
 `DATABASE_URL` in `.env` must point at the database (the example matches the compose `db` service on localhost:5432,
 which you would need to publish with a `ports:` entry in a local override).
 
+## Private preview on Render (free)
+
+`render.yaml` deploys the whole site as one free Render web service, locked with `SITE_PASSWORD`, hidden from
+search engines and redeployed on every merge to `main`. See [docs/PREVIEW_HOSTING.md](docs/PREVIEW_HOSTING.md).
+
 ## Deploy on a VPS
 
 ```bash

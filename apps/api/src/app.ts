@@ -14,6 +14,8 @@ import { caseRoutes } from './routes/cases';
 import { compatRoutes } from './routes/compat';
 import { partRoutes } from './routes/parts';
 import { renderRoutes } from './routes/render';
+import { installSiteGate } from './siteGate';
+import { installWebApp, wantsWebApp } from './webApp';
 
 export interface AppDeps {
   db: Db;
@@ -40,6 +42,9 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(cookie);
   await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
 
+  // Private-preview password (only when SITE_PASSWORD is set); runs before anything else is served.
+  installSiteGate(app, env);
+
   app.decorateRequest('userId', null);
   app.addHook('onRequest', async (req) => {
     req.userId = await verifySession(req.cookies[SESSION_COOKIE], env.JWT_SECRET);
@@ -55,7 +60,10 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     req.log.error(err);
     return reply.status(500).send({ error: 'internal_error' });
   });
-  app.setNotFoundHandler((_req, reply) => reply.status(404).send({ error: 'not_found' }));
+  app.setNotFoundHandler((req, reply) => {
+    if (wantsWebApp(env, req.method, req.url)) return reply.header('Cache-Control', 'no-cache').sendFile('index.html');
+    return reply.status(404).send({ error: 'not_found' });
+  });
 
   app.get('/api/health', async () => {
     await db.query('select 1');
@@ -69,5 +77,6 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(caseRoutes, deps);
   await app.register(adminRoutes, deps);
   await app.register(renderRoutes, deps);
+  await installWebApp(app, env);
   return app;
 }

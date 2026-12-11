@@ -26,6 +26,13 @@ const schema = z.object({
   /** Optional: Cloudflare account id and Workers AI token for AI photos of the 3D view (docs/AI_RENDER.md). */
   CF_ACCOUNT_ID: z.string().regex(/^[a-f0-9]{32}$/i, 'CF_ACCOUNT_ID must be the 32-character account id').optional().or(z.literal('').transform(() => undefined)),
   CF_AI_TOKEN: z.string().min(20).optional().or(z.literal('').transform(() => undefined)),
+  /**
+   * Private preview: when set, every page and API call needs this password first (one login per device),
+   * and search engines are told not to index the site. Leave unset for a public site.
+   */
+  SITE_PASSWORD: z.string().trim().optional().transform((v) => v || undefined),
+  /** Folder with the built web app (apps/web/dist). When set, the API also serves the website itself. */
+  WEB_DIST: z.string().trim().optional().transform((v) => v || undefined),
   INGEST_CRON: z.string().default('0 */6 * * *'),
   INGEST_ON_START: z
     .enum(['true', 'false'])

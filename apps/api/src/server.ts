@@ -1,5 +1,5 @@
 import { buildApp } from './app';
-import { createPgDb } from './db';
+import { createPgDb, wrapPglite, type Db } from './db';
 import { loadDotEnv, loadEnv } from './env';
 import { runMigrations } from './migrate';
 import { seedDatabase } from './seed';
@@ -7,7 +7,8 @@ import { seedDatabase } from './seed';
 async function main() {
   loadDotEnv();
   const env = loadEnv();
-  const db = createPgDb(env.DATABASE_URL);
+  // DATABASE_URL=memory runs on an in-memory Postgres: nothing is kept across restarts (free preview hosting).
+  const db: Db = env.DATABASE_URL === 'memory' ? await createMemoryDb() : createPgDb(env.DATABASE_URL);
   if (env.AUTO_MIGRATE) {
     const applied = await runMigrations(db);
     if (applied.length) console.log('Applied migrations:', applied.join(', '));
@@ -25,6 +26,11 @@ async function main() {
   };
   process.on('SIGTERM', stop);
   process.on('SIGINT', stop);
+}
+
+async function createMemoryDb(): Promise<Db> {
+  const { PGlite } = await import('@electric-sql/pglite');
+  return wrapPglite(new PGlite() as any);
 }
 
 main().catch((err) => {
