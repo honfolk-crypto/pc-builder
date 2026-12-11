@@ -2526,6 +2526,14 @@
    "src": [
     "Corsair spec article",
     "https://www.corsair.com/ca/en/explorer/diy-builder/cases/frame-4000d-series-everything-you-need-to-know/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 80,
+     "kit": "PCIe 4.0 x16 riser cable (sold separately); the slot bracket rotates, up to 4-slot cards"
+    }
    ]
   }
  },
@@ -5400,6 +5408,13 @@
    "src": [
     "Montech product page",
     "https://www.montechpc.com/sky-two"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "Montech vertical graphics card mounting kit (sold separately)"
+    }
    ]
   }
  },
@@ -7413,6 +7428,10 @@
      "opts": {
       "120": 3,
       "140": 2
+     },
+     "th": {
+      "120": 60,
+      "140": 60
      }
     },
     {
