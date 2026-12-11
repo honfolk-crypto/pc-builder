@@ -1,5 +1,6 @@
 import { CATEGORIES, checkCompat, type Category, type GpuMountKind, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDialog } from '../lib/useDialog';
 import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
 import { hasCadModel } from '../lib/cadList';
@@ -59,11 +60,8 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
     getCategory(cat).then(setItems, (e) => setError(e instanceof Error ? e.message : 'Could not load parts'));
     search.current?.focus();
   }, [cat]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useDialog(boxRef, onClose);
 
   const brands = useMemo(() => [...new Set((items ?? []).map((p) => p.brand))].sort(), [items]);
   const facets = useMemo(
@@ -103,7 +101,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="box sheet" role="dialog" aria-modal="true" aria-label={`Choose ${label}`}>
+      <div ref={boxRef} className="box sheet" role="dialog" aria-modal="true" aria-label={`Choose ${label}`}>
         <div className="mh">
           <h2 style={{ margin: 0 }}>{extraDrive ? 'Add another drive' : `Choose ${label}`}</h2>
           <div className="row">

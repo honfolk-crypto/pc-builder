@@ -48,7 +48,7 @@ export function PriceCompare({ parts }: { parts: Parts }) {
         return (
           <div key={k}>
             <h2 style={{ marginTop: 12 }}>{label}: {p.name}</h2>
-            <div className="tw"><table className="zt">
+            <div className="tw" tabIndex={0} role="region" aria-label={`${label} prices`}><table className="zt">
               <thead><tr><th>Retailer</th><th>Price (AUD)</th><th>Stock</th><th>Delivery</th></tr></thead>
               <tbody>
                 {list.map((o) => (

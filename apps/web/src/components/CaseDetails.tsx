@@ -33,19 +33,19 @@ export function CaseDetails({ state, onZone }: { state: BuilderState; onZone: (i
         <dt>Power supply</dt><dd>{s.psu.t.join(' / ')}, up to {s.psu.len} mm long · {s.psu.pos}{s.psu.sfx ? ' · SFX with an adapter bracket' : ''}</dd>
         <dt>Included fans</dt><dd>{s.inc}</dd>
       </dl>
-      <table className="zt">
-        <thead><tr><th>Position</th><th>Fan options</th><th>Radiators</th><th /></tr></thead>
+      <div className="tw" tabIndex={0} role="region" aria-label="Fan and radiator positions"><table className="zt">
+        <thead><tr><th>Position</th><th>Fan options</th><th>Radiators</th><th>Fans fitted</th></tr></thead>
         <tbody>
           {s.zones.map((z) => (
             <tr key={z.id} className="clk" onClick={() => onZone(z.id)}>
               <td><b>{z.label}</b></td>
               <td>{Object.entries(z.opts).map(([size, n]) => `${n}×${size} mm`).join(' or ')}</td>
               <td>{z.rad.length ? `${radList(z).join(' / ')} mm` : <span className="hint">none</span>}</td>
-              <td>{state.fans[z.id]?.slots.filter((f) => f.on).length ?? 0} on</td>
+              <td>{state.fans[z.id]?.slots.filter((f) => f.on).length ?? 0}</td>
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       {s.zones.some((z) => radList(z).some((r) => r.endsWith('*'))) && (
         <div className="hint">* Not listed by the maker. A shorter radiator with the same fan size bolts to the same fan holes as the longer one listed.</div>
       )}
