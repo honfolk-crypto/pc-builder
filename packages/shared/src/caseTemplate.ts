@@ -101,10 +101,19 @@ export function buildCaseTemplate(f: CaseFacts): CaseSpecs {
     zones.push({ id, label, ...z, opts, rad });
   };
   add('front', { ax: 'v', x: D - 27, y: 26, w: 25, from: 't', inw: [-1, 0], dir: 'in' }, H - 30);
-  add('top', { ax: 'h', x: 60, y: 2, w: D - 70, h: 25, from: 'f', inw: [0, 1], dir: 'out' }, D - 70);
+  // Top and bottom rails start past the rear fan, but run further forward when the maker lists a longer fan row
+  // (a 360 mm top on a short case), staying inside the case.
+  const rail = (key: MountKey, start: number, usual: number) => {
+    const m = f.mounts[key];
+    const row = m ? Math.max(0, ...Object.entries(m.fans).map(([k, n]) => Number(k) * Math.round(n))) : 0;
+    const w = Math.min(Math.max(usual, row), D - 16);
+    return { x: Math.min(start, D - 8 - w), w };
+  };
+  const top = rail('top', 60, D - 70);
+  add('top', { ax: 'h', x: top.x, y: 2, w: top.w, h: 25, from: 'f', inw: [0, 1], dir: 'out' }, top.w);
   add('rear', { ax: 'v', x: 2, y: 44, w: 25, from: 't', inw: [1, 0], dir: 'out' }, Math.min(H - 60, 290));
-  if (dual) add('bottom', { ax: 'h', x: 60, y: H - 27, w: D - 70, h: 25, from: 'f', inw: [0, -1], dir: 'in' }, D - 70);
-  else add('bottom', { ax: 'h', x: 60, y: H - SHROUD, w: D - 130, h: 25, from: 'f', inw: [0, -1], dir: 'in' }, D - 130);
+  const bottom = rail('bottom', 60, dual ? D - 70 : D - 130);
+  add('bottom', { ax: 'h', x: bottom.x, y: dual ? H - 27 : H - SHROUD, w: bottom.w, h: 25, from: 'f', inw: [0, -1], dir: 'in' }, bottom.w);
   add('sidepanel', { ax: 'fv', x: Math.round(D / 2 + 33), y: 60, from: 't', inw: [-1, 0], dir: 'in' }, H - 60);
   if (!zones.length) {
     // Every case has at least a rear exhaust; the preview needs one position to draw.
