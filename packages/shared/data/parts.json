@@ -15093,6 +15093,46 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-deepcool-ls720",
+  "name": "LS720",
+  "brand": "DeepCool",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://deepcool.com/products/Cooling/cpuliquidcoolers/LS720-High-Performance-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/15826.shtml",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-msi-mag-coreliquid-a13-360",
+  "name": "MAG CoreLiquid A13 360",
+  "brand": "MSI",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://us.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-360/Specification",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
