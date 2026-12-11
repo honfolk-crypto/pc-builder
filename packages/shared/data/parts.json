@@ -14643,6 +14643,64 @@
   }
  },
  {
+  "category": "cool",
+  "slug": "cool-id-cooling-frozn-a620-pro-se",
+  "name": "FROZN A620 PRO SE",
+  "brand": "ID-Cooling",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://www.idcooling.com/product/detail?id=496",
+  "specs": {
+   "h": 157,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-scythe-fuma-3",
+  "name": "Fuma 3",
+  "brand": "Scythe",
+  "type": "Air",
+  "samplePriceCents": null,
+  "mpn": "SCFM-3000",
+  "makerUrl": null,
+  "specs": {
+   "h": 154,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-corsair-icue-link-titan-360-rx-rgb",
+  "name": "iCUE LINK TITAN 360 RX RGB",
+  "brand": "Corsair",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27
+  }
+ },
+ {
   "category": "ram",
   "slug": "ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200",
   "name": "Fury Beast 16GB (2×8GB) DDR4-3200",
