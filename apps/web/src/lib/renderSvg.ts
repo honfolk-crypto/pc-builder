@@ -5,6 +5,7 @@ import {
   gpuThickness,
   SLOT1_MM,
   SLOT_PITCH_MM,
+  SOCKET_TO_SLOT_MM,
   FAN_COLORS,
   gpuLimit,
   radiatorRect,
@@ -181,7 +182,8 @@ export function renderScene(s: SceneInput): string {
     const [bw, bh] = BOARD_SIZE[M.specs.ff];
     b = { x: C.bd.x, y: C.bd.y + (itx ? 0 : M.specs.ff === 'ITX' ? 40 : 0), w: bw, h: bh };
     sx = b.x + b.w * 0.4;
-    sy = b.y + Math.min(62, b.h * 0.3);
+    // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
+    sy = b.y + SLOT1_MM + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
     h += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="var(--board)" stroke="#2c3346"/><rect x="${b.x + 6}" y="${b.y + 8}" width="52" height="${Math.min(100, b.h * 0.4)}" rx="3" fill="#232a3c"/>`;
     if (R) {
       for (let i = 0; i < R.specs.k; i++) {

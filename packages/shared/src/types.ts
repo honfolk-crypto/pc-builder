@@ -32,6 +32,11 @@ export const FORM_FACTOR_LABEL: Record<FormFactor, string> = {
  */
 export const SLOT_PITCH_MM = 20.32;
 export const SLOT1_MM = 165;
+/**
+ * Typical socket-centre to first-x16-slot distance (mm) on current boards whose first x16 slot is at position 1:
+ * HWCooling measured 89 to 96 mm on AM5, LGA 1700 and LGA 1851 boards, ITX included.
+ */
+export const SOCKET_TO_SLOT_MM = 92;
 export const MAX_SLOTS: Record<FormFactor, number> = { EATX: 7, ATX: 7, mATX: 4, ITX: 1 };
 
 export const BOARD_SIZE: Record<FormFactor, [number, number]> = {
@@ -148,6 +153,11 @@ export interface MoboSpecs {
    * maker's board layout. Leave it out when not checked; the preview then assumes position 1.
    */
   pcie?: number;
+  /**
+   * Measured distance (mm) from the centre of the CPU socket to the centre of the first x16 slot, from a review that
+   * measured it. Slots sit at fixed ATX positions, so the preview moves the socket to match. Leave it out when unknown.
+   */
+  sd?: number;
 }
 /**
  * tdp: the power figure used for cooler and PSU checks. AMD: the rated TDP. Intel: Maximum Turbo Power (PL2),
