@@ -36,8 +36,11 @@ export default function Viewer3D({ scene }: Props) {
   // Colour and side panel of the chosen case, picked from the ones it is sold with. Reset when the case changes.
   const [look, setLook] = useState<{ slug?: string; colour: number; side?: Scene3dOptions['side'] }>({ colour: 0 });
   const caseSlug = scene.case?.slug;
-  const finish: Pick<Scene3dOptions, 'colour' | 'side'> = look.slug === caseSlug ? { colour: look.colour, side: look.side } : { colour: 0 };
   const L = scene.case ? caseLook(scene.case) : null;
+  // Fans on a bracket that needs the mesh side panel (Fractal North) show that panel until another is picked.
+  const meshFans = !!scene.case?.specs.zones.some((z) => z.need === 'mesh' && scene.fans[z.id]?.slots.some((f) => f.on));
+  const autoSide: Scene3dOptions['side'] = meshFans && L?.sd.includes('mesh') ? 'mesh' : undefined;
+  const finish: Pick<Scene3dOptions, 'colour' | 'side'> = look.slug === caseSlug ? { colour: look.colour, side: look.side ?? autoSide } : { colour: 0, side: autoSide };
   const shownSide = L && (finish.side && L.sd.includes(finish.side) ? finish.side : L.sd[0]);
   const [airflow, setAirflow] = useState(false);
   const [turn, setTurn] = useState(false);

@@ -622,7 +622,7 @@
     },
     {
      "id": "side",
-     "label": "Side panel (face-on)",
+     "label": "Side panel (mesh panel only)",
      "ax": "fv",
      "x": 257,
      "y": 60,
@@ -639,7 +639,8 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "need": "mesh"
     }
    ],
    "stock": [
@@ -884,14 +885,13 @@
     },
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 438,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 313,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -906,7 +906,8 @@
      "th": {
       "120": 83,
       "140": 63
-     }
+     },
+     "tray": 1
     },
     {
      "id": "rear",
@@ -1064,14 +1065,13 @@
     },
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 429,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 304,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -1082,7 +1082,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "tray": 1
     },
     {
      "id": "rear",
@@ -1519,21 +1520,21 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 388,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 287,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -2534,14 +2535,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 437,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 312,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -2555,7 +2555,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -2796,13 +2797,13 @@
     },
     {
      "id": "sidepanel",
-     "label": "Side panel (face-on)",
+     "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 277,
+     "x": 317,
      "y": 60,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -2814,7 +2815,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "back": 1
     }
    ],
    "stock": [],
@@ -2853,7 +2855,8 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 48
   }
  },
  {
@@ -2895,14 +2898,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 454,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 329,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -2913,7 +2915,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -3149,7 +3152,7 @@
     },
     {
      "id": "sidepanel",
-     "label": "Side panel (face-on)",
+     "label": "Side panel (mesh panel only)",
      "ax": "fv",
      "x": 286,
      "y": 60,
@@ -3163,7 +3166,8 @@
      "opts": {
       "120": 2,
       "140": 2
-     }
+     },
+     "need": "mesh"
     }
    ],
    "stock": [
@@ -3241,14 +3245,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 443,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 318,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -3266,7 +3269,8 @@
      "th": {
       "120": 125,
       "140": 125
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -3595,20 +3599,21 @@
     },
     {
      "id": "sidepanel",
-     "label": "Side panel (face-on)",
+     "label": "Side (beside the motherboard)",
      "ax": "fv",
-     "x": 256,
+     "x": 318,
      "y": 60,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "tray": 1
     }
    ],
    "stock": [
@@ -3648,7 +3653,8 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos; the XR Wood version has a mesh and wood front instead"
-   }
+   },
+   "tz": 34
   }
  },
  {
@@ -3863,14 +3869,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 450,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 345,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -3884,7 +3889,8 @@
      },
      "th": {
       "120": 62
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -4027,14 +4033,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 448,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 323,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -4050,7 +4055,8 @@
      "th": {
       "120": 60,
       "140": 60
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -4542,14 +4548,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 421,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 316,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -4559,7 +4564,8 @@
      ],
      "opts": {
       "120": 3
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -4693,14 +4699,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 442,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 317,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -4713,7 +4718,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -5071,25 +5077,25 @@
     },
     {
      "id": "sidepanel",
-     "label": "Side panel (face-on)",
+     "label": "Side (behind the motherboard tray)",
      "ax": "fv",
-     "x": 296,
+     "x": 350,
      "y": 60,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [
+      120,
       240,
-      280,
       360
      ],
      "opts": {
-      "120": 3,
-      "140": 2
-     }
+      "120": 3
+     },
+     "back": 1
     }
    ],
    "stock": [],
@@ -5128,7 +5134,8 @@
     ],
     "tp": "mesh",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 54
   }
  },
  {
@@ -5312,14 +5319,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 433,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 308,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -5331,7 +5337,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -6025,21 +6032,21 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 403,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 298,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -6762,21 +6769,21 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 407,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 302,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [],
      "opts": {
       "120": 2
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -6921,14 +6928,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 451,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 326,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -6940,7 +6946,8 @@
      "opts": {
       "120": 3,
       "140": 3
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -7083,14 +7090,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 453,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 328,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -7102,7 +7108,8 @@
      "opts": {
       "120": 3,
       "140": 2
-     }
+     },
+     "tray": 1
     },
     {
      "id": "rear",
@@ -8207,14 +8214,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 495,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 370,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -8231,7 +8237,8 @@
      "th": {
       "120": 81,
       "140": 81
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -8392,21 +8399,21 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 419,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 314,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -8734,21 +8741,21 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 388,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 287,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -8898,21 +8905,21 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 409,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 304,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -9043,21 +9050,21 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 409,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 304,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "rad": [],
      "opts": {
       "120": 3
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -24444,7 +24451,7 @@
      "th": 81,
      "riser": 1,
      "x": 300,
-     "y": 510
+     "y": 418
     }
    ],
    "noFlat": 1,
@@ -24534,8 +24541,8 @@
     "The graphics card stands upright at the front on the included 510 mm PCIe 4.0 riser and draws air through the front mesh. It can't plug straight into the board.",
     "Air coolers up to 88 mm only, so most builds use a liquid cooler with its radiator on the side behind the motherboard tray.",
     "Supports ATX back-connect boards.",
-    "The side fan and radiator positions are behind the motherboard tray, and are drawn faintly and approximately.",
-    "Lian Li's feature text says 380 mm for the GPU in one place; the spec table says 400 mm."
+    "Lian Li's feature text says 380 mm for the GPU in one place; the spec table says 400 mm.",
+    "The two side brackets sit in a chamber about 100 mm deep behind the motherboard tray, behind a vented side panel; the radiator goes on Side 2 at the rear and breathes through that panel."
    ],
    "src": [
     "Lian Li spec page",
@@ -24558,8 +24565,10 @@
     ],
     "tp": "mesh",
     "ref": "ThinkComputers review: mesh front and glass side over a closed band at the bottom",
-    "base": 100
-   }
+    "base": 100,
+    "bk": "mesh"
+   },
+   "tz": 100
   }
  },
  {
@@ -24604,14 +24613,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side (front)",
-     "ax": "v",
-     "x": 410,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 291,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -24626,7 +24634,8 @@
      "th": {
       "120": 120,
       "140": 120
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -24737,7 +24746,8 @@
     "tp": "mesh",
     "cn": "angle",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 39
   }
  },
  {
@@ -24776,14 +24786,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 454,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 349,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -24793,7 +24802,8 @@
      "rad": [
       240,
       360
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -24943,14 +24953,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 505,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 400,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -24964,7 +24973,8 @@
      ],
      "th": {
       "120": 65
-     }
+     },
+     "tray": 1
     },
     {
      "id": "top",
@@ -25111,14 +25121,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 452,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 347,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -25127,7 +25136,8 @@
      },
      "rad": [
       240
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -25266,14 +25276,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 439,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 334,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -25284,7 +25293,8 @@
       120,
       240,
       360
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -25754,7 +25764,7 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
+     "label": "Front",
      "ax": "v",
      "x": 373,
      "y": 26,
@@ -25925,14 +25935,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 423,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 318,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -25942,7 +25951,8 @@
      "rad": [
       240,
       360
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -26068,21 +26078,21 @@
    "zones": [
     {
      "id": "front",
-     "label": "Front",
-     "ax": "v",
-     "x": 427,
+     "label": "Right side (beside the motherboard)",
+     "ax": "fv",
+     "x": 322,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
      "opts": {
       "120": 2
      },
-     "rad": []
+     "rad": [],
+     "tray": 1
     },
     {
      "id": "top",
@@ -26185,7 +26195,8 @@
     "tp": "mesh",
     "cn": "pano",
     "ref": "maker product page photos"
-   }
+   },
+   "tz": 32
   }
  },
  {
@@ -26223,14 +26234,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 397,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -26239,7 +26249,8 @@
      },
      "rad": [
       240
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -26371,14 +26382,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 423,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 318,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -26388,7 +26398,8 @@
      "rad": [
       120,
       240
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -26682,14 +26693,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 501,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 376,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -26704,7 +26714,8 @@
       280,
       360,
       420
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -26848,14 +26859,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 448,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 323,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -26867,7 +26877,8 @@
       120,
       140,
       240
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -27015,14 +27026,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 468,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 363,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -27033,7 +27043,8 @@
       240,
       280,
       360
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",
@@ -27617,14 +27628,13 @@
    "zones": [
     {
      "id": "side",
-     "label": "Side",
-     "ax": "v",
-     "x": 416,
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 294,
      "y": 26,
-     "w": 25,
      "from": "t",
      "inw": [
-      -1,
+      0,
       0
      ],
      "dir": "in",
@@ -27635,7 +27645,8 @@
      "rad": [
       240,
       280
-     ]
+     ],
+     "tray": 1
     },
     {
      "id": "top",

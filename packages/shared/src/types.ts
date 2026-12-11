@@ -82,6 +82,14 @@ export interface Zone {
   rh?: Record<string, number>;
   /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */
   back?: 1;
+  /**
+   * 1 for a face-on bracket on the motherboard-tray plane beside the board, facing the glass (the "side" mount of an
+   * O11-style dual-chamber case, or the right-side intake of the Montech XR). Fans there sit in the main chamber and
+   * breathe through the vented panel on the far side. Only used with ax 'fv'.
+   */
+  tray?: 1;
+  /** The side panel this position needs, when it only exists with that panel (the North's side bracket: mesh). */
+  need?: 'mesh';
 }
 
 /**
@@ -125,6 +133,8 @@ export interface CaseLook {
   sd: ('glass' | 'mesh' | 'solid')[];
   /** Top panel. */
   tp: 'mesh' | 'solid' | 'glass';
+  /** 'mesh' when the far side panel (behind the motherboard tray) is perforated for fans mounted there (SUP 01). */
+  bk?: 'mesh';
   /**
    * Where a glass front meets the glass side: 'pano' with no pillar, 'angle' with a narrow 45° glass strip (HYTE),
    * 'curve' with bent glass. Left out when there is a normal frame corner.
@@ -164,6 +174,11 @@ export interface CaseSpecs {
   psu: { t: string[]; len: number; sfx?: number; pos: string };
   lay: 'std' | 'dual' | 'itx';
   bd: { x: number; y: number };
+  /**
+   * Depth (mm) of the space behind the motherboard tray, from the far side panel, where the case puts fans or a
+   * radiator there (SUP 01: about 100 mm). Left out: the usual cable space, or the dual-chamber rear chamber.
+   */
+  tz?: number;
   zones: Zone[];
   /** Starter fans: [zoneId, count, size, style?]. */
   stock: [string, number, number, string?][];

@@ -10,6 +10,8 @@ import {
   FAN_COLORS,
   gpuLimit,
   radiatorRect,
+  radFanOffset,
+  radFans,
   effectiveTubeEnd,
   slotRect,
   pumpBlock,
@@ -338,8 +340,12 @@ export function renderScene(s: SceneInput): string {
     if (!zs) continue;
     const front = h;
     if (z.back) h = '';
+    // The radiator takes the spot against the wall, so the fans on it sit on its inner side.
+    const off = z === rz && L?.specs.r ? radFanOffset(z, L.specs.t ?? 27) : null;
+    const covered = off && L?.specs.r ? radFans(L.specs.r) : 0;
     zs.slots.forEach((f, i) => {
-      const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
+      const g0 = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
+      const g = off && i < covered ? { ...g0, x: g0.x + off.dx, y: g0.y + off.dy } : g0;
       const id = `${z.id}:${i}`;
       const face = z.ax[0] === 'f';
       h += `<g class="slot" data-id="${id}" role="button" aria-label="${esc(z.label)} fan ${i + 1}, ${f.on ? 'installed' : 'empty'}"${z.back ? ' opacity=".4"' : ''}>`;

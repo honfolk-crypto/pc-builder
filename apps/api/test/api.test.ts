@@ -105,7 +105,7 @@ describe('compatibility', () => {
       cool: 'cool-arctic-liquid-freezer-iii-360',
       gpu: 'gpu-sapphire-pulse-radeon-rx-9070-xt',
     });
-    expect(json(res)).toMatchObject({ problems: [], radiatorPosition: 'front' });
+    expect(json(res)).toMatchObject({ problems: [], radiatorPosition: 'top' });
   });
 
   it('rejects unknown parts and parts in the wrong slot', async () => {

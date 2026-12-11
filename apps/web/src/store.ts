@@ -69,13 +69,17 @@ function fixSelection(s: BuilderState): BuilderState {
   return { ...s, sel: ok ? s.sel : ids.length ? `${ids[0]}:0` : null };
 }
 
-/** Recompute the radiator position and radiator fans after parts changed. */
-function normalize(s: BuilderState): BuilderState {
+/**
+ * Recompute the radiator position and radiator fans after parts changed. prev is the state before the change: when the
+ * radiator moved, or the case or cooler changed, its fans are turned to the usual direction for the new spot.
+ */
+function normalize(s: BuilderState, prev?: BuilderState): BuilderState {
   const c = caseOf(s);
   const rp = effectiveRadPos(toResolved(s.parts, s.radPos));
   if (!c) return { ...s, radPos: rp, fans: {}, sel: null };
+  const moved = !prev || rp !== prev.radPos || prev.parts.cool?.slug !== s.parts.cool?.slug || prev.parts.case?.slug !== s.parts.case?.slug;
   let fans = buildFanState(c.specs, s.fans);
-  fans = applyRadiatorFans(c.specs, fans, typed<CoolSpecs>(s.parts.cool), rp);
+  fans = applyRadiatorFans(c.specs, fans, typed<CoolSpecs>(s.parts.cool), rp, moved);
   return fixSelection({ ...s, radPos: rp, fans });
 }
 
@@ -88,14 +92,14 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
         const c = typed<CaseSpecs>(a.part);
         next = { ...next, fans: c ? presetFanState(c.specs, 'starter') : {}, sel: null };
       }
-      return normalize(next);
+      return normalize(next, s);
     }
     case 'addDrive':
       return { ...s, extra: [...s.extra, a.part] };
     case 'removeDrive':
       return { ...s, extra: s.extra.filter((_, i) => i !== a.index) };
     case 'setRadPos':
-      return normalize({ ...s, radPos: a.id, radTubes: null });
+      return normalize({ ...s, radPos: a.id, radTubes: null }, s);
     case 'setRadTubes':
       return { ...s, radTubes: a.end };
     case 'setGpuMount':

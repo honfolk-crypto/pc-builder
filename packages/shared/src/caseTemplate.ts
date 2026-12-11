@@ -97,10 +97,15 @@ export function buildCaseTemplate(f: CaseFacts): CaseSpecs {
     const { opts, rad } = fit(m, room);
     if (!Object.keys(opts).length) return;
     const id = dual && key === 'front' ? 'side' : key;
-    const label = dual && key === 'front' ? 'Side' : key === 'bottom' && !dual ? 'Bottom (PSU shroud)' : MOUNT_LABEL[key];
+    const label = dual && key === 'front' ? 'Side (beside the motherboard)' : key === 'bottom' && !dual ? 'Bottom (PSU shroud)' : MOUNT_LABEL[key];
     zones.push({ id, label, ...z, opts, rad });
   };
-  add('front', { ax: 'v', x: D - 27, y: 26, w: 25, from: 't', inw: [-1, 0], dir: 'in' }, H - 30);
+  if (dual) {
+    // The side bracket of a dual-chamber case stands on the tray plane in front of the board, fans facing the glass.
+    add('front', { ax: 'fv', x: Math.min(D - 128, Math.max(D - 152, 294)), y: 26, from: 't', inw: [0, 0], dir: 'in', tray: 1 }, H - 30);
+  } else {
+    add('front', { ax: 'v', x: D - 27, y: 26, w: 25, from: 't', inw: [-1, 0], dir: 'in' }, H - 30);
+  }
   // Top and bottom rails start past the rear fan, but run further forward when the maker lists a longer fan row
   // (a 360 mm top on a short case), staying inside the case.
   const rail = (key: MountKey, start: number, usual: number) => {

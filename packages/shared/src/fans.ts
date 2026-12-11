@@ -60,13 +60,24 @@ export function setZoneSize(c: CaseSpecs, state: FanState, zoneId: string, size:
   return { ...state, [zoneId]: { ...cur, size, slots } };
 }
 
-/** Turn on and size the fans that the chosen AIO radiator needs. */
-export function applyRadiatorFans(c: CaseSpecs, state: FanState, cooler: Part<CoolSpecs> | null | undefined, radPos: string | null): FanState {
+/**
+ * Which way radiator fans blow by default. Front and bottom radiators take cool air in, as builders and case makers set
+ * them up; everywhere else (top, rear, side brackets) they push the CPU's heat straight out of the case.
+ */
+export const radiatorFanDir = (z: Zone): 'in' | 'out' => ((z.ax === 'v' && z.inw[0] < 0) || (z.ax === 'h' && z.inw[1] < 0) ? 'in' : 'out');
+
+/**
+ * Turn on and size the fans that the chosen AIO radiator needs. With setDir (when the radiator has just moved or
+ * changed), the fans there are also turned to the usual direction for that spot (see radiatorFanDir); otherwise a
+ * direction the user chose is kept.
+ */
+export function applyRadiatorFans(c: CaseSpecs, state: FanState, cooler: Part<CoolSpecs> | null | undefined, radPos: string | null, setDir = false): FanState {
   if (!cooler || cooler.type !== 'AIO' || !cooler.specs.r || !radPos || !state[radPos]) return state;
   let next = setZoneSize(c, state, radPos, radBase(cooler.specs.r));
   const cur = next[radPos]!;
+  const z = c.zones.find((q) => q.id === radPos);
   const slots = cur.slots.map((s, i) => (i < radFans(cooler.specs.r!) ? { ...s, on: true } : s));
-  next = { ...next, [radPos]: { ...cur, slots } };
+  next = { ...next, [radPos]: { ...cur, slots, ...(setDir && z ? { dir: radiatorFanDir(z) } : {}) } };
   return next;
 }
 
@@ -136,14 +147,28 @@ export function tubeEnds(z: Zone): TubeEnd[] {
 /** The tube end actually used: the requested one if this zone allows it, else the recommended one. */
 export const effectiveTubeEnd = (z: Zone, t: TubeEnd | null | undefined): TubeEnd => (t && tubeEnds(z).includes(t) ? t : tubeEnds(z)[0]!);
 
-/** Rectangle (case mm) of a radiator of length len and thickness t mounted in a zone, on the inner side of its fans. */
+/**
+ * Rectangle (case mm) of a radiator of length len and thickness t mounted in a zone. It sits against the case wall
+ * (or the bracket, for face-on mounts) with its fans on the inner side, so from inside the case, and through the glass,
+ * you see the fans rather than the bare radiator. See radFanOffset for where the fans move to.
+ */
 export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift?: number, t = 27): SlotRect {
   if (z.ax === 'fh') return { x: z.x - 5, y: z.y - 5, w: len + 10, h: fanSize + 10 };
   if (z.ax === 'fv') return { x: z.x - 5, y: z.y - 5, w: fanSize + 10, h: len + 10 };
-  if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x - t - 1 : z.x + (z.w ?? 25) + 1, y: z.y, w: t, h: len };
+  if (z.ax === 'v') return { x: z.inw[0] < 0 ? z.x + (z.w ?? 25) - t : z.x, y: z.y, w: t, h: len };
   // Lined up with the first fans of the row, which are the ones the radiator uses.
   const x0 = rowStart(z, fanSize, n, shift);
-  return { x: z.from === 'f' ? x0 + fanSize * n - len : x0, y: z.inw[1] > 0 ? z.y + (z.h ?? 25) + 1 : z.y - t - 1, w: len, h: t };
+  return { x: z.from === 'f' ? x0 + fanSize * n - len : x0, y: z.inw[1] > 0 ? z.y : z.y + (z.h ?? 25) - t, w: len, h: t };
+}
+
+/**
+ * How far (case mm) the fans of an edge-on position move inwards when a radiator of thickness t is mounted there, since
+ * the radiator takes the spot against the wall. Face-on positions keep their outline (the radiator sits behind the fans).
+ */
+export function radFanOffset(z: Zone, t = 27): { dx: number; dy: number } {
+  if (z.ax === 'v') return { dx: (z.inw[0] < 0 ? -1 : 1) * (t + 1), dy: 0 };
+  if (z.ax === 'h') return { dx: 0, dy: (z.inw[1] > 0 ? 1 : -1) * (t + 1) };
+  return { dx: 0, dy: 0 };
 }
 
 export const fanCount = (s: FanState) => Object.values(s).reduce((t, z) => t + z.slots.filter((f) => f.on).length, 0);
