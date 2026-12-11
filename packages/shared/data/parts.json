@@ -19248,6 +19248,66 @@
   }
  },
  {
+  "category": "stor",
+  "slug": "stor-teamgroup-mp44-1tb",
+  "name": "MP44 1TB",
+  "brand": "TeamGroup",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "cap": "1TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-teamgroup-mp44-2tb",
+  "name": "MP44 2TB",
+  "brand": "TeamGroup",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-teamgroup-mp44-4tb",
+  "name": "MP44 4TB",
+  "brand": "TeamGroup",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": null,
+  "specs": {
+   "cap": "4TB",
+   "m": 1,
+   "if": "PCIe 4.0"
+  }
+ },
+ {
+  "category": "stor",
+  "slug": "stor-corsair-mp700-elite-2tb",
+  "name": "MP700 Elite 2TB",
+  "brand": "Corsair",
+  "type": "NVMe",
+  "samplePriceCents": null,
+  "mpn": "CSSD-F2000GBMP700ENH",
+  "makerUrl": "https://corsair.com/us/en/p/data-storage/cssd-f2000gbmp700enh/mp700-elite-2tb-pcie-5-0-gen-5-x4-nvme-m-2-ssd-cssd-f2000gbmp700enh",
+  "specs": {
+   "cap": "2TB",
+   "m": 1,
+   "if": "PCIe 5.0"
+  }
+ },
+ {
   "category": "psu",
   "slug": "psu-seasonic-focus-gx-750",
   "name": "Focus GX-750",
@@ -24238,6 +24298,277 @@
    "src": [
     "Lian Li O11 Dynamic Mini V2 spec page",
     "https://lian-li.com/product/o11-dynamic-mini-v2/"
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-be-quiet-light-base-600-lx",
+  "name": "Light Base 600 LX",
+  "brand": "be quiet!",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "BGW67",
+  "makerUrl": "https://www.bequiet.com/en/case/5294",
+  "specs": {
+   "D": 450,
+   "W": 305,
+   "H": 455,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 200,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 423,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      120,
+      240
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 428,
+     "w": 380,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 0,
+   "inc": "3×120 mm front + 1×120 mm rear",
+   "notes": [
+    "The side intake (3 × 120 mm) sits beside the motherboard; the three included Light Wings LX fans are reversed-blade.",
+    "The case can be built in the normal or the inverted (mirrored) layout.",
+    "Vertical mounting takes cards up to 4 slots thick; be quiet! doesn't list a riser cable in the box."
+   ],
+   "src": [
+    "be quiet! Light Base 600 LX spec page",
+    "https://www.bequiet.com/en/case/5294"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 80,
+     "kit": "PCIe riser cable (not listed in the box)"
+    }
+   ]
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-phanteks-evolv-x2",
+  "name": "Evolv X2",
+  "brand": "Phanteks",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": null,
+  "makerUrl": "https://phanteks.com/product/evolv-x2-black/",
+  "specs": {
+   "D": 454,
+   "W": 228,
+   "H": 588,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 380,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 384,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      360
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": []
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 561,
+     "w": 384,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": []
+    }
+   ],
+   "stock": [],
+   "sv": 0,
+   "inc": "None listed",
+   "notes": [
+    "No fans included.",
+    "The top radiator can be up to 32 mm thick (415 × 130 × 32 mm).",
+    "Takes rear-connector motherboards from MSI, ASUS and Gigabyte.",
+    "Vertical graphics card mounting needs a riser cable bought separately."
+   ],
+   "src": [
+    "Phanteks Evolv X2 spec page",
+    "https://phanteks.com/product/evolv-x2-black/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "PCIe riser cable (sold separately)"
+    }
    ]
   }
  }
