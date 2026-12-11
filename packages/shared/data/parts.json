@@ -2835,7 +2835,7 @@
      140
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "inc": "3 × Aspect 14 (front)",
    "notes": [
     "GPU limit drops to 380 mm with a front radiator."
@@ -3086,7 +3086,7 @@
      120
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "inc": "1 × 120 mm (rear)",
    "notes": [
     "Mesh panels on all sides; ASUS lists 205 × 350 × 460 mm without labelling the axes."
@@ -3980,7 +3980,7 @@
      120
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "inc": "2 × Dynamic X2 GP-14 (front) and 1 × Dynamic X2 GP-12 (rear)",
    "notes": [],
    "src": [
@@ -4387,7 +4387,7 @@
      120
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "inc": "2 × Aspect 12 (front) and 1 × Aspect 12 (rear)",
    "notes": [],
    "src": [
@@ -4655,7 +4655,7 @@
      120
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "inc": "3 × 120 mm LED (front) and 1 × 120 mm LED (rear)",
    "notes": [
     "The PSU shroud also takes 2 × 120 mm fans."
@@ -24044,7 +24044,7 @@
      120
     ]
    ],
-   "sv": 0,
+   "sv": 1,
    "inc": "1×120 mm rear",
    "notes": [
     "Power supplies up to 170 mm long only.",
