@@ -51,12 +51,26 @@ const zoneSchema = z.object({
   opts: z.record(z.number().int().min(1).max(12)),
   rad: z.array(z.number()),
   rn: z.record(z.string()).optional(),
+  back: z.literal(1).optional(),
+  th: num(20, 200).optional(),
+  rh: z.record(z.number()).optional(),
+});
+const gpuMountSchema = z.object({
+  kind: z.enum(['vertical', 'upright']),
+  len: num(50, 600).optional(),
+  th: num(20, 200).optional(),
+  riser: flag,
+  kit: z.string().max(160).optional(),
+  cc: num(20, 300).optional(),
+  x: z.number().optional(),
+  y: z.number().optional(),
 });
 /** Spec shape each category must have; the compatibility checker and the preview depend on these fields. */
 export const specSchemas = {
   mobo: z.object({
     ff, sk: z.string().min(1), mem: z.string().min(1), ram: z.number().int().min(1).max(8),
     chipset: z.string().min(1).max(10).optional(), m2: z.number().int().min(0).max(10).optional(), wifi: flag.optional(),
+    pcie: z.number().int().min(1).max(7).optional(),
   }),
   cpu: z.object({
     tdp: num(1, 500), sk: z.string().min(1),
@@ -64,15 +78,15 @@ export const specSchemas = {
     base: num(0.1, 10).optional(), boost: num(0.1, 10).optional(), l3: num(1, 1024).optional(), igpu: flag.optional(),
   }),
   cool: z
-    .object({ h: num(1, 300).optional(), r: num(100, 600).optional(), tdp: num(1, 1000).optional(), sk: z.array(z.string().min(1)).min(1).optional() })
+    .object({ h: num(1, 300).optional(), r: num(100, 600).optional(), t: num(10, 80).optional(), tdp: num(1, 1000).optional(), sk: z.array(z.string().min(1)).min(1).optional() })
     .refine((v) => (v.h == null) !== (v.r == null), 'Set exactly one of h (air cooler height, mm) or r (radiator length, mm)'),
   ram: z.object({
     gb: num(1, 1024), k: z.number().int().min(1).max(8), c: z.string().min(1), rgb: flag, mem: z.string().min(1),
-    speed: num(800, 20000).optional(), cas: num(1, 100).optional(),
+    speed: num(800, 20000).optional(), cas: num(1, 100).optional(), ht: num(25, 80).optional(),
   }),
   gpu: z.object({
     l: num(50, 500), tdp: num(1, 1000), c: z.string().min(1),
-    chip: z.string().min(1).max(60).optional(), vram: num(1, 256).optional(), psu: num(100, 3000).optional(),
+    chip: z.string().min(1).max(60).optional(), vram: num(1, 256).optional(), psu: num(100, 3000).optional(), th: num(15, 120).optional(),
   }),
   stor: z.object({ cap: z.string().min(1), m: flag, if: z.string().min(1).max(20).optional() }),
   psu: z.object({
@@ -91,7 +105,7 @@ export const specSchemas = {
   case: z.object({
     D: num(100, 800), W: num(100, 800), H: num(100, 900),
     ff: z.array(ff).min(1),
-    gp: num(50, 600), gpRad: z.record(z.number()).optional(), cc: num(30, 300),
+    gp: num(50, 600), gpRad: z.record(z.number()).optional(), gm: z.array(gpuMountSchema).max(3).optional(), noFlat: z.literal(1).optional(), cc: num(30, 300),
     psu: z.object({ t: z.array(z.string()).min(1), len: num(50, 400), sfx: z.number().optional(), pos: z.string() }),
     lay: z.enum(['std', 'dual', 'itx']),
     bd: z.object({ x: z.number(), y: z.number() }),

@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { CATEGORIES, fanCount, fanTotalCents, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, GPU_MOUNT_LABEL, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, fanTotalCents, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine } from '../format';
 import { PartImage } from './PartImage';
 import { caseOf, typed, type BuilderState } from '../store';
@@ -13,16 +13,19 @@ interface Props {
   onRemoveDrive: (index: number) => void;
   onRadPos: (id: string) => void;
   onRadTubes: (end: TubeEnd) => void;
+  onGpuMount: (mount: GpuMountKind) => void;
   onEditFans: () => void;
 }
 
-export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onEditFans }: Props) {
+export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onGpuMount, onEditFans }: Props) {
   const c = caseOf(state);
   const cool = typed<CoolSpecs>(state.parts.cool);
   const radOptions = radiatorOptions(c, cool);
   const radZone = c && state.radPos ? c.specs.zones.find((z) => z.id === state.radPos) ?? null : null;
   const tubes = radZone ? effectiveTubeEnd(radZone, state.radTubes) : null;
   const fans = fanCount(state.fans);
+  const mounts = gpuMounts(c);
+  const mount = effectiveGpuMount(c, state.gpuMount);
   return (
     <table>
       <thead>
@@ -69,6 +72,22 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                         )}
                       </>
                     )}
+                    {key === 'gpu' && c && mounts.length > 1 && (
+                      <>
+                        <label htmlFor="gm">Mounting</label>
+                        <select id="gm" value={mount} onChange={(e) => onGpuMount(e.target.value as GpuMountKind)}>
+                          {mounts.map((m) => {
+                            const spec = gpuMountSpec(c, m);
+                            return (
+                              <option key={m} value={m}>
+                                {GPU_MOUNT_LABEL[m]}{spec ? (spec.riser ? ' · riser included' : ' · riser kit sold separately') : ''}
+                              </option>
+                            );
+                          })}
+                        </select>
+                      </>
+                    )}
+                    {key === 'gpu' && c && mounts.length === 1 && mount !== 'flat' && <div className="hint">{GPU_MOUNT_LABEL[mount]}, the only way this case takes a card{gpuMountSpec(c, mount)?.riser ? ' (riser included)' : ''}</div>}
                     {key === 'cool' && cool?.type === 'AIO' && !c && <div className="hint">Choose a case to pick a radiator position.</div>}
                   </div>
                   </div>

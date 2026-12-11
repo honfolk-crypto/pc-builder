@@ -1,0 +1,53 @@
+import { effectiveGpuMount, gpuLimit, gpuMountSpec, gpuThickness, type CaseSpecs, type CoolSpecs, type GpuMountKind, type GpuSpecs, type Part } from '@pcbuilder/shared';
+
+/** Where the graphics card sits, in case mm (x rear to front, y top to bottom), as seen through the glass. */
+export interface GpuPlace {
+  mount: GpuMountKind;
+  /** The card's outline as drawn from the glass side. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Thickness (mm): towards the glass for a flat or upright card, away from it for a vertical one. */
+  th: number;
+  /** Height of the card's board and cooler across the slot (mm), which makers rarely publish. */
+  cardH: number;
+  /** Longest card the case allows this way. */
+  lim: number;
+}
+
+/** Typical card height across the slot: about 125 mm, 140 mm for long cards. */
+export const gpuCardHeight = (g: Part<GpuSpecs>) => (g.specs.l >= 300 ? 140 : 125);
+
+/**
+ * Place the card. flatY is the top of the card when it plugs into the board (just above the x16 slot line).
+ * A vertical card hangs low, facing the glass, just above the PSU shroud or bottom fans; an upright card stands at the front.
+ */
+export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolSpecs> | null, radPos: string | null, want: GpuMountKind | null | undefined, flatY: number): GpuPlace {
+  const C = c.specs;
+  const mount = effectiveGpuMount(c, want);
+  const spec = gpuMountSpec(c, mount);
+  const lim = gpuLimit(c, cool, radPos, mount);
+  const th = gpuThickness(g);
+  const cardH = gpuCardHeight(g);
+  const gx = C.bd.x - 4;
+  if (mount === 'vertical') {
+    // Lowest thing the card must clear: the PSU shroud in a standard case, else the bottom fans.
+    const bottomFans = C.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0).map((z) => z.y);
+    const floor = C.lay === 'std' ? C.H - 96 : Math.min(C.H - 12, ...bottomFans);
+    const y = spec?.y ?? Math.max(C.bd.y + 120, floor - 8 - cardH);
+    return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };
+  }
+  if (mount === 'upright') {
+    const x = spec?.x ?? C.D - 30 - th;
+    const bottom = spec?.y ?? C.H - 15;
+    return { mount, x, y: bottom - g.specs.l, w: th, h: g.specs.l, th, cardH, lim };
+  }
+  return { mount, x: gx, y: flatY, w: g.specs.l, h: th, th, cardH, lim };
+}
+
+/** Where the PSU shroud ends towards the front: short of an upright card standing at the front. */
+export function shroudEnd(C: CaseSpecs): number {
+  const up = C.gm?.find((m) => m.kind === 'upright');
+  return up ? (up.x ?? C.D - 120) - 6 : C.D - 60;
+}

@@ -6,6 +6,8 @@ import {
   type CoolSpecs,
   type CpuSpecs,
   type FanSpecs,
+  type GpuMountKind,
+  type GpuMountSpec,
   type GpuSpecs,
   type MoboSpecs,
   type Part,
@@ -30,7 +32,36 @@ export interface ResolvedBuild {
   fan?: Part<FanSpecs> | null;
   /** Chosen radiator position (zone id). Ignored if the case cannot mount the radiator there. */
   radPos?: string | null;
+  /** Chosen way to mount the graphics card. Ignored if the case has no such mount. */
+  gpuMount?: GpuMountKind | null;
 }
+
+/** Ways this case can hold a graphics card, the usual one first. */
+export function gpuMounts(c?: Part<CaseSpecs> | null): GpuMountKind[] {
+  if (!c) return ['flat'];
+  const out: GpuMountKind[] = c.specs.noFlat ? [] : ['flat'];
+  for (const m of c.specs.gm ?? []) if (!out.includes(m.kind)) out.push(m.kind);
+  return out.length ? out : ['flat'];
+}
+
+/** The mount actually used: the requested one if the case has it, else the case's usual one. */
+export function effectiveGpuMount(c: Part<CaseSpecs> | null | undefined, want?: GpuMountKind | null): GpuMountKind {
+  const all = gpuMounts(c);
+  return want && all.includes(want) ? want : all[0]!;
+}
+
+/** The case's details for a non-standard mount, if it has one. */
+export const gpuMountSpec = (c: Part<CaseSpecs> | null | undefined, kind: GpuMountKind): GpuMountSpec | undefined =>
+  kind === 'flat' ? undefined : c?.specs.gm?.find((m) => m.kind === kind);
+
+/** Typical thickness (mm) for a card whose maker figure isn't recorded: about 2.5 slots, or 3 slots for long cards. */
+export const gpuThickness = (g: Part<GpuSpecs>): number => g.specs.th ?? (g.specs.l >= 300 ? 61 : 51);
+
+export const GPU_MOUNT_LABEL: Record<GpuMountKind, string> = {
+  flat: 'In the motherboard slot (standard)',
+  vertical: 'Vertical, facing the glass (riser)',
+  upright: 'Standing upright (riser)',
+};
 
 /** Fan size a radiator of this length is built around. 140, 280 and 420 mm radiators use 140 mm fans. */
 export const radBase = (len: number): 120 | 140 => (len === 140 || len === 280 || len === 420 ? 140 : 120);
@@ -69,10 +100,12 @@ export function effectiveRadPos(b: ResolvedBuild): string | null {
   return b.radPos && opts.includes(b.radPos) ? b.radPos : (opts[0] ?? null);
 }
 
-/** Max GPU length for this case, lowered if the chosen radiator position reduces it. */
-export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, radPos?: string | null): number {
-  let limit = c.specs.gp;
-  if (c.specs.gpRad && cooler && isAio(cooler) && radPos) {
+/** Max GPU length for this case and mount, lowered if the chosen radiator position reduces it. */
+export function gpuLimit(c: Part<CaseSpecs>, cooler?: Part<CoolSpecs> | null, radPos?: string | null, mount: GpuMountKind = effectiveGpuMount(c)): number {
+  const spec = gpuMountSpec(c, mount);
+  let limit = spec?.len ?? c.specs.gp;
+  // An upright card stands away from the front and top radiator spots, so radiators don't shorten it.
+  if (mount !== 'upright' && c.specs.gpRad && cooler && isAio(cooler) && radPos) {
     // A shorter radiator than the maker lists sits in the same spot, so use the listed one's clearance.
     const z = c.specs.zones.find((q) => q.id === radPos);
     const len = z && cooler.specs.r ? basisLength(z, cooler.specs.r) : cooler.specs.r;
@@ -138,13 +171,23 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     bad(['case', 'mobo'], `${FORM_FACTOR_LABEL[M.specs.ff]} board does not fit this case (it supports ${fmList(C.specs.ff)})`);
   }
   if (C && G) {
-    const lim = gpuLimit(C, L, rp);
+    const mount = effectiveGpuMount(C, b.gpuMount);
+    const lim = gpuLimit(C, L, rp, mount);
+    const how = mount === 'flat' ? '' : ` ${mount === 'vertical' ? 'vertically' : 'upright'}`;
     if (G.specs.l > lim) {
-      bad(['case', 'gpu'], `GPU is ${G.specs.l} mm long, this case allows ${lim} mm${lim < C.specs.gp ? ' with that radiator' : ''}`);
+      const base = gpuMountSpec(C, mount)?.len ?? C.specs.gp;
+      bad(['case', 'gpu'], `GPU is ${G.specs.l} mm long, this case allows ${lim} mm${how}${lim < base ? ' with that radiator' : ''}`);
+    }
+    const th = gpuMountSpec(C, mount)?.th;
+    if (th && G.specs.th && G.specs.th > th) {
+      bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm when mounted${how}`);
     }
   }
-  if (C && L && !isAio(L) && (L.specs.h ?? 0) > C.specs.cc) {
-    bad(['case', 'cool'], `Cooler is ${L.specs.h} mm tall, this case allows ${C.specs.cc} mm`);
+  if (C && L && !isAio(L)) {
+    const m = G ? effectiveGpuMount(C, b.gpuMount) : 'flat';
+    const vcc = gpuMountSpec(C, m)?.cc;
+    const cc = vcc ? Math.min(vcc, C.specs.cc) : C.specs.cc;
+    if ((L.specs.h ?? 0) > cc) bad(['case', 'cool'], `Cooler is ${L.specs.h} mm tall, this case allows ${cc} mm${cc < C.specs.cc ? ` with the card mounted ${m === 'vertical' ? 'vertically' : 'upright'}` : ''}`);
   }
   if (C && L && isAio(L) && radiatorOptions(C, L).length === 0) {
     bad(['case', 'cool'], `This case has no mount for a ${L.specs.r} mm radiator`);
@@ -203,6 +246,21 @@ export function buildNotes(b: ResolvedBuild): string[] {
     }
     const rn = zone.rn?.[String(basisLength(zone, L.specs.r!))];
     if (rn) notes.push(rn);
+  }
+  if (G) {
+    const mount = effectiveGpuMount(C, b.gpuMount);
+    const spec = gpuMountSpec(C, mount);
+    if (spec && spec.riser === 0) {
+      notes.push(`Mounting the video card ${mount === 'vertical' ? 'vertically' : 'upright'} needs a riser cable and bracket, sold separately${spec.kit ? ` (${spec.kit})` : ''}. Pick a PCIe 4.0 riser or better`);
+    } else if (spec) {
+      notes.push(`The case comes with the riser cable that connects the ${mount} video card to the board`);
+    }
+    if (spec?.th && !G.specs.th) {
+      notes.push(`This case takes cards up to ${spec.th} mm thick when mounted ${mount === 'vertical' ? 'vertically' : 'upright'}. The card's thickness isn't in our list yet, so check it on the maker's page`);
+    }
+    if (mount === 'vertical' && !spec?.th) {
+      notes.push(`A vertical card sits close to the glass. Leave at least a finger's width between its fans and the panel; very thick cards can run hot`);
+    }
   }
   if (W && C.specs.psu.sfx && (W.specs.ff === 'SFX' || W.specs.ff === 'SFX-L')) {
     notes.push('An SFX power supply in this case needs an ATX adapter bracket');

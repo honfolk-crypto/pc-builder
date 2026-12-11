@@ -68,6 +68,33 @@ export interface Zone {
   rad: number[];
   /** Per radiator length warnings, e.g. memory clearance. */
   rn?: Record<string, string>;
+  /** 1 for side-panel mounts behind the motherboard tray (the far side, not the glass). Only used with ax 'fh'/'fv'. */
+  back?: 1;
+}
+
+/**
+ * How a graphics card sits. 'flat': in the board's x16 slot as usual, fans facing down. 'vertical': on a riser, turned
+ * so its fans face the glass, running front to back low in the case. 'upright': on a riser, standing on its end with
+ * its length running up the case, as at the front of the Lian Li SUP 01.
+ */
+export type GpuMountKind = 'flat' | 'vertical' | 'upright';
+
+/** A way to mount the graphics card other than straight into the board's slot. */
+export interface GpuMountSpec {
+  kind: Exclude<GpuMountKind, 'flat'>;
+  /** Longest card that fits this way (mm). Defaults to the case's gp. */
+  len?: number;
+  /** Thickest card that fits this way (mm), where the maker lists one. */
+  th?: number;
+  /** 1 if the riser cable and bracket come with the case, 0 if they are bought separately. */
+  riser: 0 | 1;
+  /** What to buy when riser is 0, e.g. "Lian Li O11D EVO Vertical GPU Kit (O11DE-1X)". */
+  kit?: string;
+  /** Tallest CPU air cooler that still fits with the card mounted this way (mm), when lower than the case's usual limit. */
+  cc?: number;
+  /** Upright cards: the rear face of the card (x) and its lower end (y), case mm. Vertical cards: the top edge (y). */
+  x?: number;
+  y?: number;
 }
 
 export interface CaseSpecs {
@@ -79,6 +106,10 @@ export interface CaseSpecs {
   gp: number;
   /** Lower GPU limits when a radiator is fitted: key "zoneId:radiatorLength". */
   gpRad?: Record<string, number>;
+  /** Other ways the graphics card can be mounted (vertical bracket, upright front mount). */
+  gm?: GpuMountSpec[];
+  /** 1 if the card can't plug straight into the board and must use one of the mounts in gm. */
+  noFlat?: 1;
   /** Max CPU air cooler height (mm). */
   cc: number;
   psu: { t: string[]; len: number; sfx?: number; pos: string };
@@ -161,6 +192,8 @@ export interface GpuSpecs {
   vram?: number;
   /** Power supply wattage the card's maker recommends. */
   psu?: number;
+  /** Thickness in mm (the card's cooler, front to back of the slot covers), where the maker lists it. */
+  th?: number;
 }
 export interface StorSpecs {
   cap: string;
@@ -294,5 +327,7 @@ export interface BuildData {
   radPos: string | null;
   /** Which end of the radiator the tubes come out of. Older saved builds don't have it. */
   radTubes?: TubeEnd | null;
+  /** How the graphics card is mounted. Older saved builds don't have it (the case's default is used). */
+  gpuMount?: GpuMountKind | null;
   fans: Record<string, SavedFanZone>;
 }

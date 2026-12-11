@@ -55,7 +55,7 @@ export function Builder() {
         const drives = b.data.extraStor?.length ? await getCategory('stor') : [];
         const extra = (b.data.extraStor ?? []).map((s) => drives.find((p) => p.slug === s)).filter((p): p is PartDto => !!p);
         if (!alive) return;
-        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, fans: b.data.fans });
+        dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, fans: b.data.fans });
         setName(b.name);
         setSaved({ slug: b.slug, owned: b.owned });
       } catch (e) {
@@ -67,7 +67,7 @@ export function Builder() {
     return () => { alive = false; };
   }, [slug, user?.id]);
 
-  const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra), [state.parts, state.radPos, state.extra]);
+  const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra, state.gpuMount), [state.parts, state.radPos, state.extra, state.gpuMount]);
   const problems = useMemo(() => checkCompat(resolved), [resolved]);
   const notes = useMemo(() => buildNotes(resolved), [resolved]);
   const partCount = CATEGORIES.filter(({ key }) => state.parts[key]).length;
@@ -202,6 +202,7 @@ export function Builder() {
               onRemoveDrive={(index) => dispatch({ type: 'removeDrive', index })}
               onRadPos={(id) => dispatch({ type: 'setRadPos', id })}
               onRadTubes={(end) => dispatch({ type: 'setRadTubes', end })}
+              onGpuMount={(mount) => dispatch({ type: 'setGpuMount', mount })}
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             />
           </div>
@@ -223,7 +224,7 @@ export function Builder() {
       <footer>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures from the makers via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> where available.</footer>
       {dialog?.kind === 'pick' && (
         <Picker
-          cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} onPick={pick} onClose={() => setDialog(null)}
+          cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} onPick={pick} onClose={() => setDialog(null)}
           onAddCase={dialog.cat === 'case' && !dialog.extraDrive ? () => setDialog(user ? { kind: 'addCase' } : { kind: 'auth', then: 'addCase' }) : undefined}
         />
       )}
