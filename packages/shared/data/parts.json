@@ -312,6 +312,13 @@
    "src": [
     "NZXT spec article",
     "https://support.nzxt.com/hc/en-us/articles/40225168535451-H5-Flow-2024-Specs"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
+    }
    ]
   }
  },
@@ -443,6 +450,14 @@
    "src": [
     "Corsair product page",
     "https://www.corsair.com/us/en/p/pc-cases/cc-9011240-ww/icue-4000d-rgb-airflow-mid-tower-case-black-3x-af120-rgb-elite-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011240-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 42,
+     "kit": "Corsair PCIe extension cable (sold separately); the two vertical slots take a 2-slot card"
+    }
    ]
   }
  },
@@ -1431,6 +1446,13 @@
    "src": [
     "NZXT spec article",
     "https://support.nzxt.com/hc/en-us/articles/40183529624347-H6-Flow-2023-Specs"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
+    }
    ]
   }
  },
@@ -3793,6 +3815,13 @@
    "src": [
     "NZXT support article",
     "https://support.nzxt.com/hc/en-us/articles/40379376386203-H7-Flow-2024-Specs"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
+    }
    ]
   }
  },
@@ -4729,6 +4758,13 @@
    "src": [
     "Corsair 3500X manual",
     "https://corsair.com/explorer/diy-builder/cases/3500x-mid-tower-case"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "PCIe riser cable (sold separately); the slot plate rotates"
+    }
    ]
   }
  },
@@ -7564,6 +7600,13 @@
    "src": [
     "NZXT product page",
     "https://nzxt.com/en-intl/products/h5-flow-rgb?Color=White"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
+    }
    ]
   }
  },
@@ -7702,6 +7745,13 @@
    "src": [
     "NZXT product page",
     "https://nzxt.com/en-intl/products/h6-flow-rgb"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "NZXT Vertical GPU Mounting Kit, 2024 or newer (sold separately)"
+    }
    ]
   },
   "mpn": "CC-H61FB-R1"
