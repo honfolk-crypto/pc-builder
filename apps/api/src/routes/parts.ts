@@ -18,7 +18,7 @@ const listQuery = z.object({
 const slugParam = z.object({ slug: z.string().regex(/^[a-z0-9-]{1,120}$/) });
 
 export const partRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => {
-  app.get('/api/parts', async (req) => listParts(db, listQuery.parse(req.query)));
+  app.get('/api/parts', async (req) => listParts(db, { ...listQuery.parse(req.query), viewerId: req.userId }));
 
   app.get('/api/parts/:slug', async (req) => {
     const { slug } = slugParam.parse(req.params);

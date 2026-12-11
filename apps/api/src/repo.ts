@@ -16,6 +16,7 @@ export function rowToPart(r: any): Part {
     samplePriceCents: r.sample_price_cents,
     image: r.image ?? null,
     makerUrl: r.maker_url ?? null,
+    ...(r.status && r.status !== 'live' ? { status: r.status } : {}),
   };
 }
 
@@ -34,6 +35,8 @@ export interface PartFilter {
   type?: string;
   limit: number;
   offset: number;
+  /** Logged-in user: their own cases that are waiting for review are listed too. */
+  viewerId?: number | null;
 }
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => '\\' + c);
@@ -46,6 +49,8 @@ export async function listParts(db: Db, f: PartFilter): Promise<{ items: PartDto
     params.push(value);
     where.push(sql.replace('?', `$${params.length}`));
   };
+  if (f.viewerId) add(`(p.status = 'live' or (p.status = 'pending' and p.submitted_by = ?))`, f.viewerId);
+  else where.push(`p.status = 'live'`);
   if (f.category) add('p.category = ?', f.category);
   if (f.brand) add('p.brand = ?', f.brand);
   if (f.type) add('p.type = ?', f.type);

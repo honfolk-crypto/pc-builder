@@ -84,6 +84,33 @@ td.ck{width:28px}
 .guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .guide{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;height:100%}
 .guide .hint{font-weight:400;line-height:1.35}
+
+/* Add a case from photos */
+.box.addcase{width:min(1180px,100%);max-height:92vh}
+.addcase input[type=number],.addcase textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.addcase input[type=number]{width:84px}
+.addcase textarea{width:100%;resize:vertical}
+.acgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.acgrid{grid-template-columns:1fr}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px}
+.fld{display:block;margin:8px 0 2px;color:var(--muted);font-size:13px}
+.fld>span:first-child{display:block;margin-bottom:3px}
+.fld.est>span:first-child,.fld em,.esttag{color:var(--warn);font-style:normal}
+.fld.est input,.fld.est select{border-color:var(--warn)}
+.u{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+label.tick{display:inline-flex;gap:5px;align-items:center;margin:0 8px 0 0;color:var(--text);font-size:13.5px}
+.zt.mt{margin:2px 0 6px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.thumbs figure{position:relative;margin:0;width:140px;height:105px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--stage)}
+.thumbs.small figure{width:96px;height:72px}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs figure button{position:absolute;top:4px;right:4px;padding:1px 7px;border-radius:50%}
+.thumbs .drop{width:140px;height:105px;margin:0;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:8px;cursor:pointer;color:var(--accent);font-size:14px}
+.aires{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14px}
+.aires.likely{border-left-color:var(--accent)}.aires.unsure{border-left-color:var(--warn)}
+.foot{border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.tag{display:inline-block;font-size:11.5px;padding:0 6px;border-radius:6px;border:1px solid var(--warn);color:var(--warn);margin-left:6px;vertical-align:1px}
+.modal-note{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:11;margin:0;max-width:min(560px,92vw)}
 .stage.three{overflow:hidden;cursor:grab;touch-action:none;min-height:200px}
 .stage.three:active{cursor:grabbing}
 .stage.three canvas{display:block}

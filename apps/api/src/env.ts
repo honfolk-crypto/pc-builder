@@ -15,6 +15,14 @@ const schema = z.object({
     .enum(['true', 'false'])
     .default('true')
     .transform((v) => v === 'true'),
+  /**
+   * Google Gemini key for reading case photos (free from https://aistudio.google.com/apikey). Leave unset and
+   * users fill in the add-a-case form themselves.
+   */
+  GEMINI_API_KEY: z.string().trim().optional().transform((v) => v || undefined),
+  GEMINI_MODEL: z.string().trim().min(1).default('gemini-3.8-flash'),
+  /** Live Google Search for spec pages: 'auto' uses it when the key is allowed it (free keys usually aren't). */
+  GEMINI_SEARCH: z.enum(['auto', 'on', 'off']).default('auto'),
   /** Optional: Cloudflare account id and Workers AI token for AI photos of the 3D view (docs/AI_RENDER.md). */
   CF_ACCOUNT_ID: z.string().regex(/^[a-f0-9]{32}$/i, 'CF_ACCOUNT_ID must be the 32-character account id').optional().or(z.literal('').transform(() => undefined)),
   CF_AI_TOKEN: z.string().min(20).optional().or(z.literal('').transform(() => undefined)),

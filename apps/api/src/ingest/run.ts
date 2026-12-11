@@ -27,7 +27,7 @@ export async function ingestRows(db: Db, retailerId: number, rows: FeedRow[], sk
       mapping.set(r.retailer_sku, r.part_id);
     }
     const byMpn = new Map<string, number>();
-    for (const r of await tx.query<{ id: number; mpn: string }>('select id, lower(mpn) as mpn from parts where mpn is not null')) byMpn.set(r.mpn, r.id);
+    for (const r of await tx.query<{ id: number; mpn: string }>("select id, lower(mpn) as mpn from parts where mpn is not null and status = 'live'")) byMpn.set(r.mpn, r.id);
 
     // If a retailer lists several products for one part (variants), keep the best: available, then cheapest.
     const best = new Map<number, FeedRow>();

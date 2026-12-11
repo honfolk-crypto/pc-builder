@@ -237,7 +237,14 @@ export interface Part<S = Record<string, unknown>> {
   makerUrl?: string | null;
   /** Barcode (EAN/UPC). Optional; used to look up pictures when there is no MPN. */
   gtin?: string | null;
+  /**
+   * 'live' for catalogue parts. Cases users add from photos start 'pending': only the person who added them sees
+   * them in lists (anyone can still open a build that uses one) until someone approves them. Absent means live.
+   */
+  status?: PartStatus;
 }
+
+export type PartStatus = 'live' | 'pending' | 'rejected';
 
 export type Stock = 'in' | 'out' | 'unknown';
 

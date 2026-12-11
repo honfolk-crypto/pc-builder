@@ -21,10 +21,12 @@ interface Props {
   radPos: string | null;
   onPick: (p: PartDto) => void;
   onClose: () => void;
+  /** Cases only: open the add-a-case-from-photos dialog. */
+  onAddCase?: () => void;
 }
 
 /** Modal list of every part in a category, with search, filters and a compatible-only switch. */
-export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose }: Props) {
+export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose, onAddCase }: Props) {
   const label = CATEGORIES.find((c) => c.key === cat)!.label;
   const [items, setItems] = useState<PartDto[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -91,7 +93,10 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose 
       <div className="box" role="dialog" aria-label={`Choose ${label}`}>
         <div className="mh">
           <h2 style={{ margin: 0 }}>{extraDrive ? 'Add another drive' : `Choose ${label}`}</h2>
-          <button onClick={onClose}>Close</button>
+          <div className="row">
+            {onAddCase && <button onClick={onAddCase} title="Upload photos of your case and the AI fills in its details">Case not listed? Add it from photos</button>}
+            <button onClick={onClose}>Close</button>
+          </div>
         </div>
         <div className="filters">
           <input ref={search} type="search" placeholder={`Search ${label.toLowerCase()}...`} value={q} onChange={(e) => setQ(e.target.value)} />
@@ -146,6 +151,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose 
                     <td className="im"><PartImage part={p} size={44} /></td>
                     <td>
                       <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
+                      {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
                       <div className="hint">{specLine(p)}</div>
                     </td>
                     <td>{problem ? <span className="chk bad">{problem}</span> : <span className="chk ok">Compatible</span>}</td>
@@ -156,7 +162,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, onPick, onClose 
                     <td className="ac"><button className="pri" onClick={() => onPick(p)}>{!extraDrive && parts[cat]?.slug === p.slug ? 'Selected' : 'Add'}</button></td>
                   </tr>
                 ))}
-                {rows.length === 0 && <tr><td className="hint">No parts match. Try clearing a filter or unticking "Compatible only".</td></tr>}
+                {rows.length === 0 && <tr><td className="hint">No parts match. Try clearing a filter or unticking "Compatible only".{onAddCase && <> Can't find your case? <button onClick={onAddCase}>Add it from photos</button></>}</td></tr>}
               </tbody>
             </table>
           )}
