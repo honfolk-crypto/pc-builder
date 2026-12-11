@@ -2,6 +2,7 @@ import { placeGpu, shroudEnd } from './gpuPlace';
 import {
   BOARD_SIZE,
   effectiveGpuMount,
+  gpuThickness,
   SLOT1_MM,
   SLOT_PITCH_MM,
   FAN_COLORS,
@@ -159,11 +160,15 @@ export function renderScene(s: SceneInput): string {
   const bx = itx ? D - 9 - bl : 9;
   const pH = W && W.specs.ff === 'ATX' ? 86 : 64;
   if (C.lay === 'std') h += `<rect x="4" y="${H - 96}" width="${shroudEnd(C) - 4}" height="92" fill="var(--shroud)" stroke="#0007"/>`;
+  // In a dual-chamber case the power supply sits behind the motherboard tray, so it is drawn faintly.
+  const dualPsu = C.lay === 'dual';
+  if (dualPsu) h += `<g opacity=".35">`;
   h += `<rect x="${bx}" y="${H - 95}" width="${bl}" height="86" rx="4" fill="none" stroke="#8a93a6" stroke-dasharray="5 4" opacity=".7"/>`;
   if (W) {
     const px = itx ? D - 9 - W.specs.len : 9;
     h += `<rect x="${px}" y="${H - 9 - pH}" width="${W.specs.len}" height="${pH}" rx="4" fill="#3a4258" opacity=".9" stroke="#0008"/><text x="${px + 8}" y="${H - 9 - pH + 16}" fill="#cfd5e3" font-size="11">PSU ${W.specs.w} W</text>`;
   }
+  if (dualPsu) h += `</g>`;
 
   // Motherboard, memory, storage, CPU
   let gy = C.bd.y + (itx ? 100 : 92);
@@ -196,7 +201,7 @@ export function renderScene(s: SceneInput): string {
     }
   }
 
-  const gt = G && G.specs.l >= 300 ? 60 : 50;
+  const gt = G ? gpuThickness(G) : 50;
 
   // Radiator
   let rr: { x: number; y: number; w: number; h: number } | null = null;
@@ -334,7 +339,7 @@ export function renderScene(s: SceneInput): string {
     const rot = !face && rr.w < rr.h ? `transform="rotate(-90 ${rr.x + rr.w / 2} ${rr.y + rr.h / 2})"` : '';
     h += `<text x="${rr.x + rr.w / 2}" y="${face ? rr.y - 8 : rr.y + rr.h / 2 + 4}" text-anchor="middle" fill="#cfd5e3" font-size="11" ${rot}>${L.specs.r} mm radiator</text>`;
   }
-  h += `<text x="${bx + 6}" y="${H - 100}" fill="#8a93a6" font-size="11">PSU bay · max ${bl} mm</text>`;
+  if (!dualPsu) h += `<text x="${bx + 6}" y="${H - 100}" fill="#8a93a6" font-size="11">PSU bay · max ${bl} mm</text>`;
   h += `<text x="0" y="${H + 30}" fill="var(--muted)" font-size="12">◀ REAR</text><text x="${D}" y="${H + 30}" text-anchor="end" fill="var(--muted)" font-size="12">FRONT ▶</text><line x1="${D / 2 - 50}" y1="${H + 24}" x2="${D / 2 + 50}" y2="${H + 24}" stroke="var(--muted)" stroke-width="2"/><text x="${D / 2}" y="${H + 38}" text-anchor="middle" fill="var(--muted)" font-size="11">100 mm</text>`;
   h += `</g>`;
   return h.slice(0, backAt) + back + h.slice(backAt);

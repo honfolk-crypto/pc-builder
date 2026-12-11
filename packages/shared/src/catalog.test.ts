@@ -66,6 +66,7 @@ function problems(p: Part<any>): string[] {
       need(typeof s.c === 'string', 'c (colour)');
       need(optNum(s.vram, 2, 64) && optNum(s.psu, 300, 2000), 'vram / psu');
       need(s.psu === undefined || s.psu >= s.tdp, 'psu >= tdp');
+      need(optNum(s.th, 15, 120) && optNum(s.h, 60, 200), 'th / h (thickness, height)');
       break;
     case 'stor':
       need(typeof s.cap === 'string' && /^\d+(\.\d+)?(GB|TB)$/.test(s.cap), 'cap');

@@ -207,6 +207,8 @@ export interface GpuSpecs {
   psu?: number;
   /** Thickness in mm (the card's cooler, front to back of the slot covers), where the maker lists it. */
   th?: number;
+  /** Height in mm across the slot (from the slot to the top of the cooler), where the maker lists it. */
+  h?: number;
 }
 export interface StorSpecs {
   cap: string;
