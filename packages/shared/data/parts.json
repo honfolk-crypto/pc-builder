@@ -1989,6 +1989,10 @@
      "opts": {
       "120": 3,
       "140": 2
+     },
+     "th": {
+      "120": 60,
+      "140": 60
      }
     },
     {
@@ -2053,6 +2057,14 @@
    "src": [
     "Phanteks product page",
     "https://phanteks.com/product/xt-pro-ultra/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
+    }
    ]
   }
  },
@@ -4509,6 +4521,14 @@
    "src": [
     "Corsair product page",
     "https://www.corsair.com/us/en/p/pc-cases/cc-9011261-ww/5000d-core-airflow-mid-tower-atx-pc-case-black-cc-9011261-ww"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 42,
+     "kit": "Corsair PCIe extension cable (sold separately); the two vertical slots take a 2-slot card"
+    }
    ]
   }
  },
@@ -5699,6 +5719,10 @@
      "opts": {
       "120": 3,
       "140": 2
+     },
+     "th": {
+      "120": 60,
+      "140": 65
      }
     },
     {
@@ -5764,6 +5788,14 @@
    "src": [
     "Phanteks product page",
     "https://phanteks.com/product/eclipse-g400a/"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 61,
+     "kit": "Phanteks Premium Vertical GPU Bracket or a riser cable (sold separately), 3-slot cards"
+    }
    ]
   }
  },
@@ -23116,6 +23148,14 @@
    "src": [
     "TechPowerUp review spec table",
     "https://techpowerup.com/review/corsair-6500x"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "th": 80,
+     "kit": "Corsair Vertical GPU Mount Kit (sold separately), up to 4-slot cards"
+    }
    ]
   }
  },
