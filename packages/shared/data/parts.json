@@ -24949,5 +24949,153 @@
     }
    ]
   }
+ },
+ {
+  "category": "case",
+  "slug": "case-deepcool-ch780",
+  "name": "CH780",
+  "brand": "DeepCool",
+  "type": "Dual chamber",
+  "samplePriceCents": null,
+  "mpn": "R-CH780-BKADE41-G-1",
+  "makerUrl": "https://www.deepcool.com/products/Cases/fulltowercases/CH780-Panoramic-Tempered-Glass-ATX-Case/2023/17534.shtml",
+  "specs": {
+   "D": 528,
+   "W": 250,
+   "H": 551,
+   "ff": [
+    "EATX",
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 480,
+   "cc": 132,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 180,
+    "pos": "rear chamber, behind the motherboard tray"
+   },
+   "lay": "dual",
+   "bd": {
+    "x": 46,
+    "y": 66
+   },
+   "zones": [
+    {
+     "id": "side",
+     "label": "Side",
+     "ax": "v",
+     "x": 501,
+     "y": 26,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 3
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 458,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "180": 2,
+      "200": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom",
+     "ax": "h",
+     "x": 60,
+     "y": 524,
+     "w": 458,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3,
+      "140": 3,
+      "180": 2,
+      "200": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360,
+      420
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "side",
+     3,
+     140
+    ]
+   ],
+   "sv": 0,
+   "inc": "3×140 mm front",
+   "notes": [
+    "The graphics card can only be mounted vertically; the mount and a PCIe 4.0 riser cable come in the box.",
+    "The side intake (3 × 140 mm included, as one 420 mm unit) sits beside the motherboard.",
+    "Air coolers are limited to 132 mm tall.",
+    "No rear fan mount."
+   ],
+   "src": [
+    "DeepCool CH780 spec page",
+    "https://www.deepcool.com/products/Cases/fulltowercases/CH780-Panoramic-Tempered-Glass-ATX-Case/2023/17534.shtml"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 1,
+     "kit": "DeepCool vertical mount with PCIe 4.0 riser (included)"
+    }
+   ],
+   "noFlat": 1
+  }
  }
 ]
