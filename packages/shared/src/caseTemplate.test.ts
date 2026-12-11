@@ -45,8 +45,8 @@ describe('case template from facts', () => {
       notes: [], source: null,
     });
     const top = t.zones.find((z) => z.id === 'top')!;
-    expect(top.opts).toEqual({ '120': 1, '140': 1 }); // 230 mm of room
-    expect(top.rad).toEqual([]);
+    expect(top.opts).toEqual({ '120': 2, '140': 1 }); // the rail runs the length of the case: 284 mm of room
+    expect(top.rad).toEqual([240]);
     expect(t.stock).toEqual([['rear', 1, 92]]); // no front mount, and only one fan fits the rear
     expect(t.sv).toBe(0);
     expect(t.src[0]).toMatch(/not checked/);
@@ -58,5 +58,32 @@ describe('case template from facts', () => {
     const gpu = { slug: 'g', category: 'gpu', name: 'G', brand: 'B', type: null, specs: { l: 500, tdp: 300, c: 'Black' }, samplePriceCents: null } as Part;
     const problems = checkCompat({ case: kase, gpu, radPos: null } as any);
     expect(problems.some((p) => p.categories.includes('gpu'))).toBe(true);
+  });
+});
+
+describe('fan rows stay inside the case', () => {
+  const rowsFit = (s: CaseSpecs) =>
+    s.zones
+      .filter((z) => z.ax === 'h')
+      .flatMap((z) => Object.entries(z.opts).map(([k, n]) => ({ z, len: Number(k) * n })))
+      .filter(({ z, len }) => len > z.w! || z.x < 2 || z.x + z.w! > s.D - 2)
+      .map(({ z, len }) => `${z.id}: ${len} mm row on a ${z.w} mm rail at ${z.x} in a ${s.D} mm case`);
+
+  it('every catalogue case has room on its top and bottom rails for the most fans it lists', () => {
+    const bad = parts.filter((p) => p.category === 'case').flatMap((p) => rowsFit(p.specs).map((m) => `${p.slug} ${m}`));
+    expect(bad).toEqual([]);
+  });
+
+  it('runs the top rail forward on a short case that takes a 360 mm top radiator', () => {
+    const t = buildCaseTemplate({
+      name: 'Short', brand: 'Test', D: 400, W: 210, H: 450, ff: ['mATX'], gp: 330, cc: 160,
+      psu: { t: ['ATX'], len: 160 }, layout: 'std',
+      mounts: { top: { fans: { '120': 3 }, rad: [240, 360] }, rear: { fans: { '120': 1 }, rad: [] } },
+      included: [], notes: [], source: null,
+    });
+    const top = t.zones.find((z) => z.id === 'top')!;
+    expect(top.opts['120']).toBe(3);
+    expect(top.rad).toContain(360);
+    expect(rowsFit(t)).toEqual([]);
   });
 });
