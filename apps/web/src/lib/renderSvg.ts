@@ -46,6 +46,8 @@ export interface SceneInput {
   gpu: Part<GpuSpecs> | null;
   stor: Part<StorSpecs> | null;
   psu: Part<PsuSpecs> | null;
+  /** The case fans picked, if any: the 3D view shows the maker's model of them where it has one. */
+  fan?: Part | null;
   radPos: string | null;
   radTubes?: TubeEnd | null;
   /** Requested graphics card mount; the case's usual one when absent. */

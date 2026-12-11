@@ -30,6 +30,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd }: 
         gpu: typed<GpuSpecs>(p.gpu),
         stor: typed<StorSpecs>(p.stor),
         psu: typed<PsuSpecs>(p.psu),
+        fan: p.fan ?? null,
         radPos: state.radPos,
         radTubes: state.radTubes,
         gpuMount: state.gpuMount,

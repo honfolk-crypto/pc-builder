@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { api, ApiError, type AiStatus } from '../api';
 import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
+import { loadCadModel, needsCadLoad } from '../lib/cadModels';
 
 type View = 'three-quarter' | 'glass' | 'front' | 'back' | 'top' | 'other-side';
 const VIEWS: { id: View; label: string; dir: [number, number, number] }[] = [
@@ -173,6 +174,20 @@ export default function Viewer3D({ scene }: Props) {
     };
   }, []);
 
+  // Fetch the maker's 3D model of the picked parts in the background, then rebuild with it.
+  const [cadReady, setCadReady] = useState(0);
+  const fanSlug = scene.fan?.slug;
+  useEffect(() => {
+    if (!needsCadLoad(fanSlug)) return;
+    let live = true;
+    loadCadModel(fanSlug).then((g) => {
+      if (g && live) setCadReady((n) => n + 1);
+    });
+    return () => {
+      live = false;
+    };
+  }, [fanSlug]);
+
   // Rebuild the model when the build changes.
   useEffect(() => {
     const c = ctx.current;
@@ -196,7 +211,7 @@ export default function Viewer3D({ scene }: Props) {
       const v = VIEWS[0]!.dir;
       c.camera.position.set(v[0], v[1], v[2]).normalize().multiplyScalar(c.dist);
     }
-  }, [scene, finish.colour, finish.side, airflow]);
+  }, [scene, finish.colour, finish.side, airflow, cadReady]);
 
   useEffect(() => {
     if (ctx.current) ctx.current.spin = scene.spin;
