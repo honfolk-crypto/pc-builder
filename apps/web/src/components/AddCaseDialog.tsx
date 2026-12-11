@@ -180,10 +180,10 @@ export function AddCaseDialog({ onAdded, onClose }: Props) {
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose()}>
-      <div className="box addcase" role="dialog" aria-label="Add a case">
+      <div className="box addcase sheet" role="dialog" aria-label="Add a case">
         <div className="mh">
           <h2 style={{ margin: 0 }}>Add a case that isn't listed</h2>
-          <button onClick={onClose} disabled={!!busy}>Close</button>
+          <button className="ghost icon" onClick={onClose} disabled={!!busy} aria-label="Close" title="Close"><svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
         </div>
         <div className="tw">
           {step === 'photos' ? (
