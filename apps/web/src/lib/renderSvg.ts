@@ -107,7 +107,9 @@ function edgeFan(z: Zone, dir: 'in' | 'out', g: { x: number; y: number; w: numbe
   const en = dir === 'in' ? p2 : p1;
   const dx = (en[0]! - st[0]!) / 18;
   const dy = (en[1]! - st[1]!) / 18;
-  s += `<g stroke="var(--accent)" fill="var(--accent)" stroke-width="2.5" opacity=".85"><line x1="${st[0]}" y1="${st[1]}" x2="${en[0]}" y2="${en[1]}"/><polygon stroke="none" points="${en[0]},${en[1]} ${en[0]! - dx * 7 - dy * 4},${en[1]! - dy * 7 + dx * 4} ${en[0]! - dx * 7 + dy * 4},${en[1]! - dy * 7 - dx * 4}"/></g>`;
+  // Drifts gently along the air's path (see .airflow in styles.css); --dx/--dy is the drift, in the arrow's direction.
+  const len = Math.hypot(en[0]! - st[0]!, en[1]! - st[1]!) || 1;
+  s += `<g class="airflow" style="--dx:${(((en[0]! - st[0]!) / len) * 6).toFixed(2)}px;--dy:${(((en[1]! - st[1]!) / len) * 6).toFixed(2)}px" stroke="var(--accent)" fill="var(--accent)" stroke-width="2.5" opacity=".85"><line x1="${st[0]}" y1="${st[1]}" x2="${en[0]}" y2="${en[1]}"/><polygon stroke="none" points="${en[0]},${en[1]} ${en[0]! - dx * 7 - dy * 4},${en[1]! - dy * 7 + dx * 4} ${en[0]! - dx * 7 + dy * 4},${en[1]! - dy * 7 - dx * 4}"/></g>`;
   return s;
 }
 

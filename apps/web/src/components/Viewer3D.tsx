@@ -143,6 +143,7 @@ export default function Viewer3D({ scene }: Props) {
 
     let raf = 0;
     let last = performance.now();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -155,6 +156,13 @@ export default function Viewer3D({ scene }: Props) {
       }
       if (c.model) {
         if (c.spin) for (const r of c.model.rotors) r.rotation.z += dt * 18 * (r.userData.dir ?? 1);
+        // Airflow arrows drift a little way along the air's path, fading in and out, while the fans spin.
+        if (c.model.arrows?.length && c.model.arrowMat) {
+          const calm = !c.spin || reduceMotion.matches;
+          const phase = calm ? 0.5 : (now / 1400) % 1;
+          for (const a of c.model.arrows) a.position.copy(a.userData.base).addScaledVector(a.userData.dir, (phase - 0.5) * 16);
+          c.model.arrowMat.opacity = calm ? 0.8 : 0.25 + 0.6 * Math.sin(Math.PI * phase);
+        }
         const hue = (now / 4000) % 1;
         for (const m of c.model.rainbow) m.emissive.setHSL(hue, 1, 0.5);
       }
