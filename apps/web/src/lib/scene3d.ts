@@ -713,6 +713,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (h <= 70) {
       box(sx - 50, sx + 50, sy - 50, sy + 50, boardZ + 8, boardZ + h - 15, alu);
       addFan(92, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx, sy, boardZ + h - 12, new THREE.Vector3(0, 0, -1));
+      // The fan blows down onto the board.
+      if (opt.airflow) arrow(P(sx, sy, boardZ + h + 45), new THREE.Vector3(0, 0, -1), 36);
     } else {
       // Single tower: fins across the board, heat pipes rising from the base, fan on the intake (front) side.
       const ftx = fins().clone();
@@ -732,6 +734,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       box(sx - 38, sx + 12, sy - 62, sy + 63, boardZ + 40, boardZ + h - 2, finM);
       box(sx - 38, sx + 12, sy - 62, sy + 63, boardZ + h - 4, boardZ + h, alu);
       addFan(120, { on: true, color: 'Black', rgb: 'none', glow: '#000' }, sx + 25, sy, boardZ + 40 + (h - 42) / 2, new THREE.Vector3(-1, 0, 0));
+      // Air goes in at the fan and out of the back of the fins, towards the rear of the case.
+      if (opt.airflow) {
+        const mid = boardZ + 40 + (h - 42) / 2;
+        const back = new THREE.Vector3(-1, 0, 0);
+        arrow(P(sx + 85, sy, mid), back, 36);
+        arrow(P(sx - 42, sy, mid), back, 36);
+      }
     }
   }
 

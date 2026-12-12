@@ -113,6 +113,14 @@ function edgeFan(z: Zone, dir: 'in' | 'out', g: { x: number; y: number; w: numbe
   return s;
 }
 
+/** An airflow arrow from st to en, drawn and animated like the case fans' arrows. */
+function flowArrow(st: [number, number], en: [number, number], cls = 'airflow'): string {
+  const len = Math.hypot(en[0] - st[0], en[1] - st[1]) || 1;
+  const ux = (en[0] - st[0]) / len;
+  const uy = (en[1] - st[1]) / len;
+  return `<g class="${cls}" style="--dx:${(ux * 6).toFixed(2)}px;--dy:${(uy * 6).toFixed(2)}px" stroke="var(--accent)" fill="var(--accent)" stroke-width="2.5" opacity=".85"><line x1="${st[0]}" y1="${st[1]}" x2="${en[0] - ux * 6}" y2="${en[1] - uy * 6}"/><polygon stroke="none" points="${en[0]},${en[1]} ${en[0] - ux * 13 - uy * 7},${en[1] - uy * 13 + ux * 7} ${en[0] - ux * 13 + uy * 7},${en[1] - uy * 13 - ux * 7}"/></g>`;
+}
+
 /**
  * A fan seen face-on from the glass side. towardViewer: the air comes out at the glass (⊙) or goes away from it (⊗).
  * A standard fan shows its struts on the side the air leaves from, a reverse-blade fan on the side it comes in at.
@@ -301,6 +309,8 @@ export function renderScene(s: SceneInput): string {
     if ((L.specs.h ?? 150) <= 70) {
       h += `<rect x="${sx - 50}" y="${sy - 50}" width="100" height="100" rx="8" fill="#5b6478" stroke="#0007"/>`;
       h += `<circle cx="${sx}" cy="${sy}" r="44" fill="#1d2130" stroke="#9aa"/><circle cx="${sx}" cy="${sy}" r="12" fill="#556"/>`;
+      // The fan blows down onto the board, away from the glass: a cross, as on the case fans.
+      h += `<g class="cooler-flow" transform="translate(${sx + 40},${sy - 40})" stroke="var(--accent)" stroke-width="2.5" fill="#0b0d12"><circle r="9"/><path d="M-5,-5 L5,5 M5,-5 L-5,5"/></g>`;
     } else {
       const top = sy - 62;
       const ht = 125;
@@ -308,6 +318,8 @@ export function renderScene(s: SceneInput): string {
       for (let y = top + 6; y < top + ht - 3; y += 6) h += `<line x1="${sx - 36}" y1="${y}" x2="${sx + 10}" y2="${y}" stroke="#8a93a6" opacity=".55"/>`;
       h += `<rect x="${sx + 13}" y="${top + 2}" width="25" height="${ht - 4}" rx="4" fill="#1d2130" stroke="#9aa"/>`;
       h += `<rect x="${sx + 21}" y="${sy - 22}" width="9" height="44" rx="3" fill="#3a4050"/>`;
+      // Air goes in at the fan (front side) and out of the back of the fins, towards the rear of the case.
+      h += `<g class="cooler-flow">${flowArrow([sx + 70, sy - 34], [sx + 42, sy - 34])}${flowArrow([sx - 42, sy - 34], [sx - 70, sy - 34])}${flowArrow([sx + 70, sy + 34], [sx + 42, sy + 34])}${flowArrow([sx - 42, sy + 34], [sx - 70, sy + 34])}</g>`;
     }
   }
 
@@ -416,7 +428,7 @@ export function renderScene(s: SceneInput): string {
   if (rz && rr && L?.specs.r) {
     const face = rz.ax[0] === 'f';
     const rot = !face && rr.w < rr.h ? `transform="rotate(-90 ${rr.x + rr.w / 2} ${rr.y + rr.h / 2})"` : '';
-    h += `<text x="${rr.x + rr.w / 2}" y="${face ? rr.y - 8 : rr.y + rr.h / 2 + 4}" text-anchor="middle" fill="#cfd5e3" font-size="11" ${rot}>${L.specs.r} mm radiator</text>`;
+    h += `<text x="${rr.x + rr.w / 2}" y="${face ? rr.y - 8 : rr.y + rr.h / 2 + 4}" text-anchor="middle" fill="#cfd5e3" font-size="11" ${rot}>${L.specs.r} mm radiator · ${s.fans[rz.id]?.dir === 'in' ? 'intake' : 'exhaust'}</text>`;
   }
   if (!dualPsu) h += `<text x="${bx + 6}" y="${H - 100}" fill="#8a93a6" font-size="11">PSU bay · max ${bl} mm</text>`;
   h += `<text x="0" y="${H + 30}" fill="var(--muted)" font-size="12">◀ REAR</text><text x="${D}" y="${H + 30}" text-anchor="end" fill="var(--muted)" font-size="12">FRONT ▶</text><line x1="${D / 2 - 50}" y1="${H + 24}" x2="${D / 2 + 50}" y2="${H + 24}" stroke="var(--muted)" stroke-width="2"/><text x="${D / 2}" y="${H + 38}" text-anchor="middle" fill="var(--muted)" font-size="11">100 mm</text>`;

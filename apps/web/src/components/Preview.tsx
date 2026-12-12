@@ -6,9 +6,21 @@ import { Money } from './Money';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
 import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
+import { coolerFlow } from '../lib/coolerFlow';
 
 // three.js is large, so the 3D view loads only when it is first shown.
 const Viewer3D = lazy(() => import('./Viewer3D'));
+
+type Mode = '3d' | 'flat';
+const MODE_KEY = 'pcb-preview';
+/** The flat plan shows first; a switch to 3D is remembered in this browser. */
+const readMode = (): Mode => {
+  try {
+    return localStorage.getItem(MODE_KEY) === '3d' ? '3d' : 'flat';
+  } catch {
+    return 'flat';
+  }
+};
 
 interface Props {
   state: BuilderState;
@@ -65,7 +77,12 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
     [c, p, state.radPos, state.radTubes, state.gpuMount, fans, reverse, state.lcd, state.sel, state.spin],
   );
   const svg = useMemo(() => renderScene(scene), [scene]);
-  const [mode, setMode] = useState<'3d' | 'flat'>('3d');
+  const flow = useMemo(() => coolerFlow(c, scene.cool, state.radPos, state.fans), [c, scene.cool, state.radPos, state.fans]);
+  const [mode, setModeState] = useState<Mode>(readMode);
+  const setMode = (m: Mode) => {
+    setModeState(m);
+    try { localStorage.setItem(MODE_KEY, m); } catch { /* private mode: just don't remember */ }
+  };
 
   const click = (e: MouseEvent) => {
     const el = (e.target as Element).closest('[data-id]');
@@ -92,15 +109,10 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
   return (
     <div className="card">
       <div className="seg" role="tablist" aria-label="Preview style" style={{ marginBottom: 10 }}>
+        <button role="tab" aria-selected={mode === 'flat'} className={mode === 'flat' ? 'on' : ''} onClick={() => setMode('flat')}>2D view</button>
         <button role="tab" aria-selected={mode === '3d'} className={mode === '3d' ? 'on' : ''} onClick={() => setMode('3d')}>3D view</button>
-        <button role="tab" aria-selected={mode === 'flat'} className={mode === 'flat' ? 'on' : ''} onClick={() => setMode('flat')}>Flat plan</button>
       </div>
-      {mode === '3d' ? (
-        c ? (
-          <Suspense fallback={<div className="stage three loading">Loading 3D view…</div>}>
-            <Viewer3D scene={scene} />
-          </Suspense>
-        ) : (
+      {!c ? (
           <div className="stage empty">
             <svg className="empty-art" viewBox="0 0 120 120" aria-hidden="true">
               <rect x="30" y="12" width="60" height="96" rx="6" />
@@ -108,18 +120,27 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
               <circle cx="60" cy="90" r="8" />
               <path d="M44 34h22M44 42h14" />
             </svg>
-            <b>Your build appears here in 3D</b>
-            <span className="hint">Pick a case to start. Every part you add shows up inside it, to scale.</span>
+            <b>Your build appears here</b>
+            <span className="hint">Pick a case to start. Every part you add shows up inside it, to scale, as a 2D plan or in 3D.</span>
             {onChooseCase && <button className="pri" onClick={onChooseCase}>Choose a case</button>}
           </div>
-        )
+      ) : mode === '3d' ? (
+          <Suspense fallback={<div className="stage three loading">Loading 3D view…</div>}>
+            <Viewer3D scene={scene} />
+          </Suspense>
       ) : (
         <>
           <div className={`stage${state.spin ? '' : ' paused'}`}>
             <svg viewBox="0 0 580 580" aria-label="Schematic of the selected case, seen from the glass side panel" onClick={click} dangerouslySetInnerHTML={{ __html: svg }} />
           </div>
-          <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan slot to edit it.</p>
+          <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan slot to edit it in the fan editor below. Arrows show which way the air goes.</p>
         </>
+      )}
+      {c && flow && (
+        <p className={`cool-flow${flow.clash ? ' bad' : ''}`}>
+          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h7" /></svg>
+          <span>{flow.text}</span>
+        </p>
       )}
       {scene.cool?.type === 'AIO' && scene.cool.specs.lcd && <PumpScreenControls name={`${scene.cool.brand} ${scene.cool.name}`} screen={scene.cool.specs.lcd} lcd={state.lcd} onLcd={onLcd} />}
       {(count > 0 || c) && (
