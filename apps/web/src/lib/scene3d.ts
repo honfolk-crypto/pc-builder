@@ -62,6 +62,12 @@ export interface PcModel {
   rotors: THREE.Object3D[];
   /** Materials that cycle through the rainbow. */
   rainbow: THREE.MeshStandardMaterial[];
+  /**
+   * Airflow arrows, which the viewer drifts gently along the way the air goes (userData.base: start point, userData.dir:
+   * unit direction), fading in and out with arrowMat.
+   */
+  arrows?: THREE.Object3D[];
+  arrowMat?: THREE.MeshStandardMaterial;
   /** Overall size in mm: [depth, height, width]. */
   size: [number, number, number];
   dispose: () => void;
@@ -561,6 +567,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     group.add(g);
   };
 
+  const arrows: THREE.Object3D[] = [];
   const arrowM = mat({ color: '#4f8cff', emissive: '#2f6bff', emissiveIntensity: 0.8, transparent: true, opacity: 0.8 });
   const arrow = (from: THREE.Vector3, dir: THREE.Vector3, len: number) => {
     const shaft = new THREE.CylinderGeometry(3, 3, len * 0.7, 10);
@@ -575,6 +582,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     a.add(m1, m2);
     a.position.copy(from);
     a.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    a.userData.base = from.clone();
+    a.userData.dir = dir.clone().normalize();
+    arrows.push(a);
     // Guides, not parts: hidden when the view is sent for an AI photo.
     a.userData.guide = true;
     group.add(a);
@@ -914,6 +924,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     group,
     rotors,
     rainbow,
+    arrows,
+    arrowMat: arrowM,
     size: [D, H + 10, W],
     dispose: () => {
       geos.forEach((g) => g.dispose());

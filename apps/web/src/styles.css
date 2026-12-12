@@ -218,6 +218,10 @@ tr.clk{cursor:pointer}
 .blades{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}
 .rainbow,.rgbr{animation:hue 5s linear infinite}
 .paused .blades,.paused .rainbow,.paused .rgbr{animation-play-state:paused}
+/* Flat plan airflow arrows: drift a few mm the way the air goes and fade, like a gentle breeze. */
+.airflow{animation:breeze 1.4s ease-in-out infinite}
+.paused .airflow{animation:none}
+@keyframes breeze{0%{transform:translate(calc(var(--dx) * -1),calc(var(--dy) * -1));opacity:.3}50%{opacity:.9}100%{transform:translate(var(--dx),var(--dy));opacity:.3}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
 
@@ -303,6 +307,7 @@ label.tick{display:inline-flex;gap:6px;align-items:center;margin:0 10px 0 0;colo
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .airflow{animation:none!important}
 }
 
 /* Segmented switch (3D view / Flat plan) */
