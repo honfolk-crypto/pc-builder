@@ -62,6 +62,14 @@ remove the `"image": "/parts/maker/..."` lines from `parts.json`.
 Both scripts shrink pictures to at most 600 px and save them as WebP when the optional `sharp` package is installed
 (`npm install --no-save sharp`). Without it they keep the original file.
 
+## Free-licence photos from Wikimedia Commons (CPUs)
+
+Neither source above had CPU photos, so each CPU family uses one free-licence photo from Wikimedia Commons (CC0,
+CC BY or CC BY-SA), credited on the part page with its author and licence. `tools/pictures/commons-searches.json` lists
+what to look for and `commons-picks.json` which file goes with which parts. Change the first word of
+`tools/pictures/commons-request.txt` to `search` or `apply` on a `claude/*` branch and the "Commons pictures" workflow
+runs it (`node tools/pictures/commons.mjs search|apply`). Credits are saved in `apps/web/public/parts/commons/credits.json`.
+
 ## Part pages
 
 Click a part's picture or name (in the build list or the parts picker) to open its page: the picture and where it came
