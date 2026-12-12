@@ -33,7 +33,10 @@ const body = z.object({
   quality: z.enum(['fast', 'best']).default('fast'),
   /** Same seed, same picture; the "another version" button sends a new one. */
   seed: z.number().int().min(0).max(2_147_483_647).optional(),
+  /** Studio looks use a fixed product-shot pose drawn by the browser; "view" keeps the angle the user turned to. */
+  look: z.enum(['studio-light', 'studio-dark', 'view']).default('view'),
 });
+export type PhotoLook = z.infer<typeof body>['look'];
 
 /** Output size in pixels: up to 1024 on the long side, in multiples of 16. */
 export function outputSize(aspect: number): { width: number; height: number } {
@@ -72,17 +75,27 @@ export function imageSize(buf: Buffer): { width: number; height: number } | null
   return null;
 }
 
-export function renderPrompt(description: string): string {
+export function renderPrompt(description: string, look: PhotoLook = 'view'): string {
   const screen = /LCD screen/.test(description);
-  const rgb = /RGB|glowing|light strip/i.test(description);
+  const rgb = /RGB|glowing|light strip|rainbow/i.test(description);
+  const studio = look !== 'view';
+  const stage =
+    look === 'studio-light'
+      ? 'Commercial e-commerce hero shot: the PC stands on a glossy white surface that shows a soft, faint reflection of its base, against a seamless pure white studio backdrop with a soft grey contact shadow. Bright, even, high-key lighting from large softboxes on both sides and above, crisp clean edges, no clutter, like an official product photo on a PC maker\'s website.'
+      : look === 'studio-dark'
+        ? 'Commercial hero shot: the PC stands on a glossy black surface that reflects its base, against a seamless dark charcoal studio backdrop fading to black. A large softbox from the upper left and thin strip lights as rim lights trace the edges of the case, like an official product photo in a launch advert.'
+        : 'Lighting: large softbox key light from the upper left, gentle rim light, soft contact shadow on the floor. Seamless dark charcoal studio backdrop.';
   return [
-    'Image 0 is a rough 3D model of a real custom-built desktop PC. Recreate it as a high-end professional product photograph, shot from exactly the same camera angle, distance and framing as image 0.',
+    studio
+      ? 'Image 0 is a rough 3D model of a real custom-built desktop PC, posed for a product photo. Recreate it as a high-end professional studio product photograph from exactly the same camera angle and framing as image 0.'
+      : 'Image 0 is a rough 3D model of a real custom-built desktop PC. Recreate it as a high-end professional product photograph, shot from exactly the same camera angle, distance and framing as image 0.',
     'Keep the composition faithful to image 0: the same case shape and proportions, the same panels, every component in the same place and at the same size, the same number of fans in the same positions, the same colours.',
-    'Replace the flat computer-graphics look with real materials: powder-coated steel and aluminium with fine texture, clear tempered glass with subtle reflections, black PCB and metal heatsink fins on the graphics card and motherboard, braided cables neatly routed, fans with translucent blades.',
+    'Replace the flat computer-graphics look with real materials: powder-coated steel and aluminium with fine texture, perfectly clean, clear tempered glass with crisp edges and subtle reflections, black PCB and metal heatsink fins on the graphics card and motherboard, a detailed graphics card shroud and backplate, memory sticks with heat spreaders, braided cables neatly routed out of sight, fans with translucent blades.',
     rgb
-      ? 'RGB lighting glows in the colours image 0 shows, with soft realistic light spill on nearby surfaces inside the case.'
-      : 'No RGB lighting: the fans and parts are unlit.',
-    'Lighting: large softbox key light from the upper left, gentle rim light, soft contact shadow on the floor. Seamless dark charcoal studio backdrop. Shot on a full-frame camera with a 50 mm lens at f/8, sharp focus throughout, high detail, photorealistic, natural colour.',
+      ? 'The inside of the case is dark, and the RGB lighting is the main light inside it: fan rings and light strips glow brightly and evenly in the colours image 0 shows, with rich, saturated light spill and reflections on the glass and nearby parts.'
+      : 'No RGB lighting: the fans and parts are unlit, and soft white light shows the parts inside clearly.',
+    stage,
+    'Shot on a full-frame camera with a 100 mm lens at f/11, sharp focus from front to back, ultra detailed, photorealistic, natural colour, retouched like an advert.',
     `The build: ${description}`,
     screen
       ? 'Keep the AIO pump screen exactly as the model shows it in image 0: the same shape, size and picture, glowing like a real display. No other text, logos or labels, no people, no extra parts, no cables outside the case.'
@@ -147,7 +160,7 @@ export const renderRoutes: FastifyPluginAsync<AppDeps> = async (app, { env }) =>
     '/api/render',
     { config: { rateLimit: { max: 4, timeWindow: '1 minute' } } },
     async (req) => {
-      const { image, description, aspect, quality: asked, seed } = body.parse(req.body);
+      const { image, description, aspect, quality: asked, seed, look } = body.parse(req.body);
       const problem = aiSetupProblem(env);
       if (problem) throw new HttpError(503, problem);
       const [, type, b64] = image.match(/^data:image\/(jpeg|png);base64,(.*)$/)!;
@@ -163,12 +176,12 @@ export const renderRoutes: FastifyPluginAsync<AppDeps> = async (app, { env }) =>
       const cost = estimateNeurons(quality, out, inSize ?? undefined);
       if (room < cost) throw new HttpError(429, 'ai_daily_limit');
 
-      const key = createHash('sha256').update(`${quality}|${seed ?? ''}|${aspect}|${description}|`).update(bytes).digest('hex');
+      const key = createHash('sha256').update(`${quality}|${seed ?? ''}|${aspect}|${look}|${description}|`).update(bytes).digest('hex');
       const hit = cache.get(key);
       if (hit) return { image: hit, quality, cached: true, left: { fast: left('fast'), best: left('best') }, resetsAt: nextReset() };
 
       const form = new FormData();
-      form.append('prompt', renderPrompt(description));
+      form.append('prompt', renderPrompt(description, look));
       form.append('input_image_0', new Blob([bytes], { type: `image/${type}` }), `view.${type === 'png' ? 'png' : 'jpg'}`);
       form.append('width', String(out.width));
       form.append('height', String(out.height));

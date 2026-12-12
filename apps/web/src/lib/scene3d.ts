@@ -540,6 +540,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const bladeM = lit
       ? mat({ color: slot.color === 'Black' ? '#30343d' : fc, roughness: 0.35, transparent: true, opacity: 0.82, side: THREE.DoubleSide })
       : mat({ color: slot.color === 'Black' ? '#262931' : fc, roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide });
+    // The AI photo's reference picture lights translucent blades in the fan's colour, as RGB fans look in photos.
+    if (lit) bladeM.userData.glow = slot.rgb === 'rainbow' ? '#ff2d95' : slot.glow;
     const g = new THREE.Group();
     const fm = new THREE.Mesh(f.frame, frameM);
     fm.castShadow = true;

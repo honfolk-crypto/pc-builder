@@ -7,6 +7,7 @@ import type { SceneInput } from '../lib/renderSvg';
 import { buildPcModel, caseLook, describeBuild, type PcModel, type Scene3dOptions } from '../lib/scene3d';
 import { cadFanForSize } from '../lib/cadList';
 import { loadCadModel, needsCadLoad } from '../lib/cadModels';
+import { studioReference, type PhotoLook } from '../lib/studioShot';
 
 type View = 'three-quarter' | 'glass' | 'front' | 'back' | 'top' | 'other-side';
 const VIEWS: { id: View; label: string; dir: [number, number, number] }[] = [
@@ -51,6 +52,7 @@ export default function Viewer3D({ scene }: Props) {
   const [photos, setPhotos] = useState<{ image: string; quality: AiQuality; at: number }[]>([]);
   const [shown, setShown] = useState(0);
   const [quality, setQuality] = useState<AiQuality>('fast');
+  const [photoLook, setPhotoLook] = useState<PhotoLook>('studio-light');
   const [aiStatus, setAiStatus] = useState<AiStatus | null>(null);
   const [, tickClock] = useState(0);
 
@@ -267,24 +269,29 @@ export default function Viewer3D({ scene }: Props) {
     if (!c || !scene.case || ai.busy) return;
     setAi({ busy: true, started: Date.now() });
     try {
-      const guides: THREE.Object3D[] = [];
-      c.model?.group.traverse((o) => {
-        if (o.userData.guide && o.visible) guides.push(o);
-      });
-      guides.forEach((o) => (o.visible = false));
-      c.renderer.render(c.root, c.camera);
-      const src = c.renderer.domElement;
-      // The model takes reference images under 512 × 512.
-      const k = 504 / Math.max(src.width, src.height);
-      const cv = document.createElement('canvas');
-      cv.width = Math.round(src.width * k);
-      cv.height = Math.round(src.height * k);
-      const g = cv.getContext('2d')!;
-      g.imageSmoothingQuality = 'high';
-      g.drawImage(src, 0, 0, cv.width, cv.height);
-      guides.forEach((o) => (o.visible = true));
+      let cv: HTMLCanvasElement;
+      if (photoLook !== 'view' && c.model) {
+        cv = studioReference(c.renderer, c.root, c.model.group, photoLook);
+      } else {
+        const guides: THREE.Object3D[] = [];
+        c.model?.group.traverse((o) => {
+          if (o.userData.guide && o.visible) guides.push(o);
+        });
+        guides.forEach((o) => (o.visible = false));
+        c.renderer.render(c.root, c.camera);
+        const src = c.renderer.domElement;
+        // The model takes reference images under 512 × 512.
+        const k = 504 / Math.max(src.width, src.height);
+        cv = document.createElement('canvas');
+        cv.width = Math.round(src.width * k);
+        cv.height = Math.round(src.height * k);
+        const g = cv.getContext('2d')!;
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(src, 0, 0, cv.width, cv.height);
+        guides.forEach((o) => (o.visible = true));
+      }
       const seed = another ? Math.floor(Math.random() * 2_000_000_000) : undefined;
-      const res = await api.aiRender(cv.toDataURL('image/jpeg', 0.92), describeBuild(scene, finish), src.width / src.height, quality, seed);
+      const res = await api.aiRender(cv.toDataURL('image/jpeg', 0.92), describeBuild(scene, finish), cv.width / cv.height, quality, seed, photoLook);
       setPhotos((p) => [{ image: res.image, quality: res.quality, at: Date.now() }, ...p].slice(0, 6));
       setShown(0);
       setAiStatus((s) => (s ? { ...s, left: res.left, resetsAt: res.resetsAt } : s));
@@ -339,7 +346,18 @@ export default function Viewer3D({ scene }: Props) {
         </details>
       ) : (
       <div className="ai-photo">
-        <div className="hint ai-title">✨ AI photo of this view</div>
+        <div className="hint ai-title">✨ AI photo of this build</div>
+        <div className="seg" role="group" aria-label="Photo style" style={{ marginBottom: 6 }}>
+          <button className={photoLook === 'studio-light' ? 'on' : ''} onClick={() => setPhotoLook('studio-light')} title="Product shot on a bright white studio backdrop, from the front corner">
+            White studio
+          </button>
+          <button className={photoLook === 'studio-dark' ? 'on' : ''} onClick={() => setPhotoLook('studio-dark')} title="Product shot on a dark studio backdrop, from the front corner">
+            Dark studio
+          </button>
+          <button className={photoLook === 'view' ? 'on' : ''} onClick={() => setPhotoLook('view')} title="Keep the angle you have turned the 3D view to">
+            This angle
+          </button>
+        </div>
         <div className="seg">
           <button className={quality === 'fast' ? 'on' : ''} onClick={() => setQuality('fast')} title="FLUX.2 klein 4B: quick, about 85 free photos a day">
             Standard detail{left ? ` (${left.fast} left today)` : ''}
