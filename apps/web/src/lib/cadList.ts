@@ -3,6 +3,11 @@
  * Kept apart from cadModels.ts so the parts picker can show "3D model" / "No model" without loading three.js.
  */
 
+import type { Category } from '@pcbuilder/shared';
+
+/** Parts the 3D view draws, so they can have a detailed model (or not yet). */
+export const IN_3D = new Set<Category>(['case', 'mobo', 'cpu', 'cool', 'ram', 'gpu', 'stor', 'psu', 'fan']);
+
 export interface CadEntry {
   /** File under public/models/. */
   file: string;

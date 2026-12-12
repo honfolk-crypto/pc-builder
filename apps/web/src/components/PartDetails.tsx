@@ -1,0 +1,181 @@
+import { CATEGORIES, checkCompat, formatPrice, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { api } from '../api';
+import { COMPARE, daysAgo, specLine } from '../format';
+import { CAD_MODELS, IN_3D, hasCadModel } from '../lib/cadList';
+import { useDialog } from '../lib/useDialog';
+import { toResolved, type Parts } from '../store';
+import { FanTags } from './FanTags';
+import { PartImage } from './PartImage';
+
+interface Props {
+  slug: string;
+  /** The build it is being looked at from, to say whether it fits. */
+  build?: { parts: Parts; extra: PartDto[]; radPos: string | null; gpuMount: GpuMountKind | null };
+  onPick?: (p: PartDto) => void;
+  onClose: () => void;
+}
+
+/** Where a part's picture came from, for the credit line under it. */
+export function pictureCredit(part: Pick<Part, 'image' | 'brand'>): string | null {
+  if (!part.image) return null;
+  if (part.image.startsWith('/parts/icecat/')) return `Picture: ${part.brand}, via Open Icecat`;
+  if (part.image.startsWith('/parts/maker/')) return `Picture: ${part.brand}'s product page`;
+  return null;
+}
+
+const https = (u: string | null | undefined) => (u && /^https:\/\//.test(u) ? u : null);
+
+/** Everything about one part: picture, full specs, whether it fits the build, 3D model and prices. */
+export function PartDetails({ slug, build, onPick, onClose }: Props) {
+  const [data, setData] = useState<{ part: PartDto; offers: Offer[] } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  useDialog(boxRef, onClose);
+
+  useEffect(() => {
+    let alive = true;
+    setData(null);
+    setError(null);
+    api.part(slug).then(
+      (r) => {
+        if (!alive) return;
+        const inStock = r.offers.filter((o) => o.stock !== 'out');
+        const low = inStock[0] ?? null;
+        const best = low ? { retailer: low.retailer, retailerSlug: low.retailerSlug ?? '', priceCents: low.priceCents, url: low.url, checkedAt: low.checkedAt } : null;
+        setData({ part: { ...r.part, best, offerCount: r.offers.length }, offers: r.offers });
+      },
+      (e) => alive && setError(e instanceof Error ? e.message : 'Could not load this part'),
+    );
+    return () => { alive = false; };
+  }, [slug]);
+
+  const part = data?.part ?? null;
+  const label = part ? CATEGORIES.find((c) => c.key === part.category)?.label ?? part.category : '';
+
+  const fit = useMemo(() => {
+    if (!part || !build) return null;
+    const others = CATEGORIES.some(({ key }) => key !== part.category && build.parts[key]);
+    if (!others) return { others: false, problems: [] as string[] };
+    const resolved = toResolved({ ...build.parts, [part.category]: part }, build.radPos, build.extra, build.gpuMount);
+    const problems = checkCompat(resolved).filter((x) => x.categories.includes(part.category)).map((x) => x.message);
+    return { others: true, problems };
+  }, [part, build]);
+
+  const specs = part ? COMPARE[part.category].map((r) => ({ label: r.label, value: r.get(part) })).filter((r) => r.value != null && r.value !== '' && r.value !== '-') : [];
+  const notes = part ? ((part.specs as { notes?: string[] }).notes ?? []) : [];
+  const credit = part ? pictureCredit(part) : null;
+  const maker = https(part?.makerUrl);
+  const offers = data?.offers ?? [];
+  const lowest = offers.find((o) => o.stock !== 'out');
+  const newest = offers.reduce((m, o) => (o.checkedAt > m ? o.checkedAt : m), '');
+
+  return (
+    <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div ref={boxRef} className="box sheet pdet" role="dialog" aria-modal="true" aria-label={part ? `${part.brand} ${part.name}` : 'Part details'}>
+        <div className="mh">
+          <h2 style={{ margin: 0 }}>{part ? <>{part.name} {part.brand !== 'Generic' && <span className="hint">{part.brand}</span>}</> : 'Part details'}</h2>
+          <button className="ghost icon" onClick={onClose} aria-label="Close" title="Close (Esc)"><svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+        </div>
+        {error ? (
+          <div className="chk bad">{error}</div>
+        ) : !part ? (
+          <div className="hint">Loading…</div>
+        ) : (
+          <div className="pdet-body">
+            <div className="pdet-top">
+              <figure className="pdet-pic">
+                <PartImage part={part} size={260} />
+                <figcaption className="hint">{credit ?? 'No picture yet'}</figcaption>
+              </figure>
+              <div className="pdet-sum">
+                <div className="hint">{label}{part.type ? ` · ${part.type}` : ''}</div>
+                <FanTags part={part} />
+                <p className="pdet-line">{specLine(part)}</p>
+                <div className="pdet-price">
+                  {lowest ? (
+                    <><b>{formatPrice(lowest.priceCents)}</b> <span className="hint">lowest at {lowest.retailer}</span></>
+                  ) : part.samplePriceCents ? (
+                    <><b>{formatPrice(part.samplePriceCents)}</b> <span className="hint">sample price, no store prices yet</span></>
+                  ) : (
+                    <span className="hint">No price yet</span>
+                  )}
+                </div>
+                <div className="row">
+                  {onPick && (build?.parts[part.category]?.slug === part.slug ? <button className="on" onClick={onClose}>✓ In your build</button> : <button className="pri" onClick={() => onPick(part)}>{build?.parts[part.category] ? 'Swap into build' : 'Add to build'}</button>)}
+                  {lowest && https(lowest.url) && <a className="btn" href={lowest.url!} target="_blank" rel="noopener noreferrer sponsored">Buy at {lowest.retailer} ↗</a>}
+                  {maker && <a className="btn" href={maker} target="_blank" rel="noopener noreferrer">Maker's page ↗</a>}
+                </div>
+                {part.mpn && <div className="hint">Maker part number: {part.mpn.split(',').map((s) => s.trim()).join(', ')}</div>}
+              </div>
+            </div>
+
+            {build && fit && (
+              <section>
+                <h3>Fit with your build</h3>
+                {!fit.others ? (
+                  <div className="hint">Choose some other parts and this will check that it fits with them.</div>
+                ) : fit.problems.length ? (
+                  fit.problems.map((m) => <div key={m} className="chk bad">{m}</div>)
+                ) : (
+                  <div className="chk ok">Fits with the parts you've chosen</div>
+                )}
+              </section>
+            )}
+
+            {specs.length > 0 && (
+              <section>
+                <h3>Specs</h3>
+                <div className="tw"><table className="zt pdet-specs">
+                  <tbody>{specs.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{String(r.value)}</td></tr>)}</tbody>
+                </table></div>
+              </section>
+            )}
+
+            {notes.length > 0 && (
+              <section>
+                <h3>Good to know</h3>
+                <ul className="pdet-notes">{notes.map((n) => <li key={n}>{n}</li>)}</ul>
+              </section>
+            )}
+
+            <section>
+              <h3>In the 3D view</h3>
+              {!IN_3D.has(part.category) ? (
+                <div className="hint">Not shown in the 3D view.</div>
+              ) : hasCadModel(part.slug) ? (
+                <div><span className="tag model">3D model</span> Shown with the maker's own detailed model ({CAD_MODELS[part.slug]!.name}).</div>
+              ) : (
+                <div><span className="tag nomodel">No model</span> {part.category === 'case' ? 'Drawn to scale from its measurements, without the maker\'s detailed model.' : 'Drawn from simple shapes at its real size. No detailed model yet.'}</div>
+              )}
+            </section>
+
+            <section>
+              <h3>Prices</h3>
+              {offers.length ? (
+                <>
+                  <div className="tw"><table className="zt">
+                    <thead><tr><th>Retailer</th><th>Price (AUD)</th><th>Stock</th><th>Delivery</th></tr></thead>
+                    <tbody>
+                      {offers.map((o) => (
+                        <tr key={o.retailerSlug ?? o.retailer}>
+                          <td>{https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer sponsored">{o.retailer}</a> : o.retailer}</td>
+                          <td className="pr">{o === lowest ? <b style={{ color: 'var(--ok)' }}>{formatPrice(o.priceCents)} · lowest</b> : formatPrice(o.priceCents)}</td>
+                          <td>{o.stock === 'out' ? 'Out of stock' : o.stock === 'in' ? 'In stock' : 'Not stated'}</td>
+                          <td>{o.shippingCents != null ? formatPrice(o.shippingCents) : 'not stated'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table></div>
+                  {newest && <div className="hint">Last checked {new Date(newest).toLocaleDateString('en-AU')} ({daysAgo(newest)} days ago). Always confirm at the retailer.</div>}
+                </>
+              ) : (
+                <div className="hint">No Australian store prices for this part yet.</div>
+              )}
+            </section>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

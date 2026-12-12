@@ -3,10 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDialog } from '../lib/useDialog';
 import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine } from '../format';
 import { getCategory } from '../lib/catalog';
-import { hasCadModel } from '../lib/cadList';
-
-/** Parts the 3D view draws, so they can have a detailed model (or not yet). */
-const IN_3D = new Set<Category>(['case', 'mobo', 'cpu', 'cool', 'ram', 'gpu', 'stor', 'psu', 'fan']);
+import { IN_3D, hasCadModel } from '../lib/cadList';
 
 /** Other versions (colour, lighting, factory overclock) that this one listing stands for. */
 const alsoSoldAs = (p: PartDto): string | undefined => ((p.specs as { notes?: string[] }).notes ?? []).find((n) => n.startsWith('Also sold as '));
@@ -33,10 +30,12 @@ interface Props {
   onClose: () => void;
   /** Cases only: open the add-a-case-from-photos dialog. */
   onAddCase?: () => void;
+  /** Open a part's details page. */
+  onDetails?: (p: PartDto) => void;
 }
 
 /** Modal list of every part in a category, with search, filters and a compatible-only switch. */
-export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null, onPick, onClose, onAddCase }: Props) {
+export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null, onPick, onClose, onAddCase, onDetails }: Props) {
   const label = CATEGORIES.find((c) => c.key === cat)!.label;
   const [items, setItems] = useState<PartDto[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -172,9 +171,9 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                         onChange={() => toggleCmp(p.slug)}
                       />
                     </td>
-                    <td className="im"><PartImage part={p} size={44} /></td>
+                    <td className="im">{onDetails ? <button className="pic-btn" onClick={() => onDetails(p)} aria-label={`Details for ${p.name}`} title="See details"><PartImage part={p} size={44} /></button> : <PartImage part={p} size={44} />}</td>
                     <td className="info">
-                      <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
+                      {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{p.name}</button> : <b>{p.name}</b>} {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
                       {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
                       <FanTags part={p} />
                       {in3d &&

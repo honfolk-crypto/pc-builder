@@ -1,6 +1,6 @@
 import { buildNotes, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api, type User } from './api';
 import { buildMarkdown } from './format';
 import { AddCaseDialog } from './components/AddCaseDialog';
@@ -16,6 +16,7 @@ import { SectionNav, type NavItem } from './components/SectionNav';
 import { buildTotal } from './lib/total';
 import { useFanCatalog } from './lib/fanCatalog';
 import { PartsTable } from './components/PartsTable';
+import { PartDetails } from './components/PartDetails';
 import { Picker } from './components/Picker';
 import { PriceCompare } from './components/PriceCompare';
 import { PowerUse } from './components/PowerUse';
@@ -165,6 +166,17 @@ export function Builder() {
     { id: 'case', label: 'Case' },
   ];
 
+  // A part's details page opens over the build as ?part=<slug>, so it can be linked to and Back closes it.
+  const [search, setSearch] = useSearchParams();
+  const detailSlug = /^[a-z0-9-]{1,120}$/.test(search.get('part') ?? '') ? search.get('part') : null;
+  const openDetails = (p: PartDto) => setSearch((s) => { const n = new URLSearchParams(s); n.set('part', p.slug); return n; });
+  const closeDetails = () => setSearch((s) => { const n = new URLSearchParams(s); n.delete('part'); return n; }, { replace: true });
+  const pickFromDetails = (p: PartDto) => {
+    if (dialog?.kind === 'pick' && (dialog.cat === p.category)) pick(p);
+    else dispatch({ type: 'setPart', cat: p.category, part: p });
+    closeDetails();
+  };
+
   const pick = (p: PartDto) => {
     if (dialog?.kind === 'pick') dispatch(dialog.extraDrive ? { type: 'addDrive', part: p } : { type: 'setPart', cat: dialog.cat, part: p });
     setDialog(null);
@@ -266,6 +278,7 @@ export function Builder() {
               onRadTubes={(end) => dispatch({ type: 'setRadTubes', end })}
               onGpuMount={(mount) => dispatch({ type: 'setGpuMount', mount })}
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              onDetails={openDetails}
             />
           </section>
           <section id="checks"><Compat problems={problems} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} /></section>
@@ -290,11 +303,20 @@ export function Builder() {
           <FanEditor state={state} onFans={(fans) => dispatch({ type: 'setFans', fans })} onSelect={(id) => dispatch({ type: 'select', id })} />
         </div>
       </main>
-      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures from the makers via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> where available.</p></footer>
+      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them.</p></footer>
       {dialog?.kind === 'pick' && (
         <Picker
-          cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} onPick={pick} onClose={() => setDialog(null)}
+          cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} onPick={pick} onClose={() => setDialog(null)} onDetails={openDetails}
           onAddCase={dialog.cat === 'case' && !dialog.extraDrive ? () => setDialog(user ? { kind: 'addCase' } : { kind: 'auth', then: 'addCase' }) : undefined}
+        />
+      )}
+      {detailSlug && (
+        <PartDetails
+          key={detailSlug}
+          slug={detailSlug}
+          build={{ parts: state.parts, extra: state.extra, radPos: state.radPos, gpuMount: state.gpuMount }}
+          onPick={pickFromDetails}
+          onClose={closeDetails}
         />
       )}
       {dialog?.kind === 'auth' && (

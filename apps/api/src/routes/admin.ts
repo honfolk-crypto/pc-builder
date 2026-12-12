@@ -151,7 +151,7 @@ const partBody = z.object({
   type: z.string().trim().max(40).nullable().optional(),
   mpn: z.string().trim().min(1).max(80).nullable().optional(),
   samplePriceCents: z.number().int().min(0).max(100_000_00).nullable().optional(),
-  image: z.string().trim().max(500).regex(/^(\/parts\/[a-z0-9-]+\.(jpg|jpeg|png|webp)|https:\/\/\S+)$/, 'image must be /parts/<file> or an https URL').nullable().optional(),
+  image: z.string().trim().max(500).regex(/^(\/parts\/(?:[a-z]+\/)?[a-z0-9-]+\.(jpg|jpeg|png|webp)|https:\/\/\S+)$/, 'image must be /parts/<file> or an https URL').nullable().optional(),
   makerUrl: z.string().trim().max(500).regex(/^https:\/\/\S+$/, 'makerUrl must be an https URL').nullable().optional(),
   specs: z.record(z.unknown()),
 });

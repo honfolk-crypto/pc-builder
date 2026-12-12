@@ -26,7 +26,7 @@ comparison sites to use. The site can look each part up there and download its p
    npm run images -- --user YOUR_ICECAT_NAME
    ```
 
-   It downloads each picture it finds into `apps/web/public/parts/` and adds an `"image"` line to the part in
+   It downloads each picture it finds into `apps/web/public/parts/icecat/` and adds an `"image"` line to the part in
    `parts.json`. It lists the parts it couldn't find. Restart the site to see the pictures, then commit the new files
    so they're saved.
 
@@ -42,6 +42,31 @@ may not, and those parts will be listed as not found. You can add their pictures
 **Rules to follow** (from the [Open Icecat licence](https://iceclog.com/open-content-license/)): keep the "Product
 pictures from the makers via Open Icecat" credit in the site footer, don't sell the data itself, don't download more than
 a million data-sheets a month, and don't use the data to train AI models. This is a summary, not legal advice.
+
+## Second source: the makers' own product pages
+
+```bash
+npm run images:maker
+```
+
+For parts that still have no picture, this opens the part's `makerUrl` page and saves the product picture the page
+advertises for link previews (`og:image`, `twitter:image` or its product data) into `apps/web/public/parts/maker/`.
+It says who it is, follows each maker's robots.txt, and skips sites that refuse it. Add part IDs to do only some, or
+`--force` to fetch maker pictures again (Icecat pictures are never replaced).
+
+**This is a grey area.** These are the makers' own marketing pictures, but unlike Open Icecat they come with no
+written licence. That's why they're kept in their own folder and credited ("Picture: <brand>'s product page") on the
+part page. The site is private, which keeps the risk low. To drop them all, delete `apps/web/public/parts/maker/` and
+remove the `"image": "/parts/maker/..."` lines from `parts.json`.
+
+Both scripts shrink pictures to at most 600 px and save them as WebP when the optional `sharp` package is installed
+(`npm install --no-save sharp`). Without it they keep the original file.
+
+## Part pages
+
+Click a part's picture or name (in the build list or the parts picker) to open its page: the picture and where it came
+from, every spec, whether it fits the rest of the build, whether the 3D view has the maker's detailed model, and store
+prices. The page's address ends in `?part=<part-id>`, so it can be linked to and the Back button closes it.
 
 ## Adding a picture by hand
 

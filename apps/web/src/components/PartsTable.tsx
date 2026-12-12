@@ -18,9 +18,11 @@ interface Props {
   onRadTubes: (end: TubeEnd) => void;
   onGpuMount: (mount: GpuMountKind) => void;
   onEditFans: () => void;
+  /** Open a part's details page. */
+  onDetails?: (p: PartDto) => void;
 }
 
-export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onGpuMount, onEditFans }: Props) {
+export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onGpuMount, onEditFans, onDetails }: Props) {
   const c = caseOf(state);
   const cool = typed<CoolSpecs>(state.parts.cool);
   const radOptions = radiatorOptions(c, cool);
@@ -54,9 +56,9 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
               <td className="sel">
                 {p ? (
                   <div className="psel fresh" key={p.slug}>
-                  <PartImage key={p.slug} part={p} />
+                  {onDetails ? <button className="pic-btn" onClick={() => onDetails(p)} aria-label={`Details for ${p.name}`} title="See details"><PartImage key={p.slug} part={p} /></button> : <PartImage key={p.slug} part={p} />}
                   <div>
-                    <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
+                    {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{p.name}</button> : <b>{p.name}</b>} {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
                     {key === 'fan' && <FanTags part={p} />}
                     {key !== 'os' && key !== 'mon' && (hasCadModel(p.slug) ? <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span> : <span className="tag nomodel" title="The 3D view draws this part from simple shapes. No detailed model yet.">No model</span>)}
                     <div className="hint">{specLine(p)}</div>
@@ -126,9 +128,9 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                 <td className="cat hint">Extra drive</td>
                 <td className="sel">
                   <div className="psel">
-                    <PartImage part={d} />
+                    {onDetails ? <button className="pic-btn" onClick={() => onDetails(d)} aria-label={`Details for ${d.name}`} title="See details"><PartImage part={d} /></button> : <PartImage part={d} />}
                     <div>
-                      <b>{d.name}</b> <span className="hint">{d.brand}</span>
+                      {onDetails ? <button className="name-btn" onClick={() => onDetails(d)} title="See picture, specs and prices">{d.name}</button> : <b>{d.name}</b>} <span className="hint">{d.brand}</span>
                       <div className="hint">{specLine(d)}</div>
                       <PartLinks part={d} />
                     </div>
