@@ -14,6 +14,22 @@ terms, and gets you blocked. Use one of these instead, roughly in order of effor
 
 If a feed is XML, convert it to JSON or CSV in a small script first; the built-in reader handles JSON and CSV.
 
+## 0. Check a feed before turning it on
+
+When a retailer or affiliate network gives you a feed (a URL or a downloaded file), do a dry run first. It needs no
+database and changes nothing:
+
+```bash
+npm run ingest -- --check https://feeds.example.com/umart.csv
+npm run ingest -- --check ~/Downloads/mwave-feed.csv
+npm run ingest -- --check feed.json --items data.products          # JSON where the products sit under data.products
+npm run ingest -- --check feed.csv --mpn "Manufacturer Code"        # name a column it could not guess
+```
+
+It lists the feed's columns, guesses which is the SKU, name, part number, price, stock, link and shipping (it knows
+the usual Awin, Commission Factory, Impact and Google Merchant column names), says how many products match our parts,
+and prints the `feedConfig` to save in step 1.
+
 ## 1. Configure a retailer feed
 
 Retailers are pre-created (disabled). Set a feed URL and tell the importer which columns mean what:
@@ -64,7 +80,20 @@ The worker does this for all enabled retailers on `INGEST_CRON` (default every 6
 For each feed row the importer tries, in order:
 
 1. a **saved mapping** for that retailer SKU (`retailer_products`),
-2. the part's **MPN** (case-insensitive match with the feed's `mpn` field).
+2. the part's **MPN** against the feed's `mpn` field. Case, spaces, dashes, dots and underscores are ignored, so
+   `CP-9020293-AU` and `cp 9020293 au` are the same. A code that differs only by a region ending (`-NA`, `-AU`, `-EU`,
+   `-WW` ...) also matches, as long as only one part has that code,
+3. a **part number written in the product title**, for feeds without an MPN column (for example
+   "Intel Core i5-14600K (BX8071514600K)"). Only one-word codes of 6+ characters with letters and digits are looked
+   for, and only when exactly one part matches, so model names such as "B650 AORUS ELITE AX" never catch the
+   "B650 AORUS ELITE AX ICE".
+
+A part's `mpn` can list several codes separated by commas: colour versions (`CS-HYTE-Y60-B, CS-HYTE-Y60-WW`), or a
+maker code plus the model name stores put in their MPN column. The matching code is in `apps/api/src/ingest/match.ts`.
+
+In `parts.json`, most parts have an MPN. Where the maker's model name is its part number (Gigabyte, ASRock, MSI,
+Noctua, Seasonic, monitors), the model name is used. About 90 parts still have none, mostly cases and Thermalright
+coolers; the unmatched queue and `PATCH /api/admin/parts/:slug` fill those in as feeds arrive.
 
 Anything else goes to the **unmatched queue** instead of being guessed at:
 

@@ -123,3 +123,42 @@ export function parseFeed(body: string, cfg: FeedConfig): ParseResult {
   }
   return { rows, skipped };
 }
+
+/**
+ * Column names that affiliate networks and shopping feeds commonly use, best first. Used by the feed checker to
+ * suggest a `fields` mapping for a feed it has never seen (Awin, Commission Factory, Google Merchant, Impact ...).
+ */
+const FIELD_GUESSES: Record<keyof FeedConfig['fields'], string[]> = {
+  sku: ['merchant_product_id', 'sku', 'product_id', 'productid', 'id', 'item_id', 'code', 'aw_product_id'],
+  title: ['product_name', 'title', 'name', 'productname', 'product_title'],
+  mpn: ['mpn', 'manufacturer_part_number', 'model_number', 'modelnumber', 'model', 'part_number', 'partnumber', 'manufacturer_sku', 'vendor_code'],
+  price: ['search_price', 'sale_price', 'price', 'store_price', 'display_price', 'current_price', 'pricediscounted', 'price_aud'],
+  stock: ['availability', 'in_stock', 'instock', 'stock_status', 'stock', 'stock_level', 'stocklevel'],
+  url: ['aw_deep_link', 'deeplink', 'deep_link', 'deeplink_url', 'link', 'url', 'product_url', 'targeturl', 'merchant_deep_link'],
+  shipping: ['delivery_cost', 'shipping', 'shipping_cost', 'shipping_price', 'delivery'],
+};
+
+const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Suggest which of a feed's columns holds each value. Returns only the fields it found. */
+export function guessFields(columns: string[]): Partial<FeedConfig['fields']> {
+  const byKey = new Map(columns.map((c) => [squash(c), c]));
+  const out: Partial<FeedConfig['fields']> = {};
+  for (const [field, names] of Object.entries(FIELD_GUESSES) as [keyof FeedConfig['fields'], string[]][]) {
+    const hit = names.map((n) => byKey.get(squash(n))).find((c) => c !== undefined);
+    if (hit) out[field] = hit;
+  }
+  return out;
+}
+
+/** The column names of a feed: CSV header, or the keys of the first JSON item. */
+export function feedColumns(body: string, format: 'csv' | 'json', opts: { delimiter?: string; itemsPath?: string } = {}): string[] {
+  if (format === 'csv') {
+    const rows = parseCsv(body, { to_line: 1, delimiter: opts.delimiter ?? ',', bom: true, relax_column_count: true }) as string[][];
+    return rows[0] ?? [];
+  }
+  const root: unknown = JSON.parse(body);
+  const items = opts.itemsPath ? getPath(root, opts.itemsPath) : root;
+  const first = Array.isArray(items) ? items[0] : undefined;
+  return first && typeof first === 'object' ? Object.keys(first) : [];
+}
