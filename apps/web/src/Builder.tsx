@@ -166,9 +166,9 @@ export function Builder() {
       <header className="top">
         <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
           <span className="logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" /><circle cx="12" cy="14" r="3.2" /><path d="M9 6h6" /></svg>
+            <svg viewBox="0 0 32 32"><path className="bubble" d="M9 3h14a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H14.5l-6 5.2a.8.8 0 0 1-1.3-.7l.6-4.6A7 7 0 0 1 2 18v-8a7 7 0 0 1 7-7z" /><path className="tick" d="M9.5 14.5l4.3 4.3 8.7-9" /></svg>
           </span>
-          <span><h1>PC Part Builder</h1><small>Pick parts · check fit · compare prices</small></span>
+          <span><h1>Pick Me <span className="mate">Mate</span></h1><small>Your PC building mate · Aussie prices</small></span>
         </a>
         <div className="actions">
           <input className="name hide-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />

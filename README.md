@@ -1,12 +1,20 @@
-# PC Part Builder
+# Pick Me Mate
 
-A PCPartPicker-style website for Australia: pick parts, see whether they fit together, see a to-scale
+_Your PC building mate._ A PCPartPicker-style website for Australia: pick parts, see whether they fit together, see a to-scale
 side view of the case with editable fans and radiators, and compare retailer prices.
 
 - **Web:** React + Vite (`apps/web`)
 - **API:** Fastify + PostgreSQL (`apps/api`), TypeScript run with `tsx`
 - **Shared:** compatibility rules and fan logic used by both sides (`packages/shared`)
 - **Worker:** refreshes prices from retailer feeds on a schedule (`apps/api/src/worker.ts`)
+
+## Brand
+
+- **Name:** Pick Me Mate (domain: pickmemate.com). Tagline: "Your PC building mate".
+- **Logo:** a blue speech bubble with a gold tick, a mate saying "yep, that fits"
+  (`apps/web/public/favicon.svg`, also drawn in the header in `apps/web/src/Builder.tsx`).
+- **Colours:** Southern Cross blue `#1F5ED8` (`#6EA6FF` in dark mode) is the one accent colour; wattle gold
+  `#FFC72C` is only for the logo tick. Tokens live at the top of `apps/web/src/styles.css`.
 
 ## Try it in two minutes (no Docker, no database)
 

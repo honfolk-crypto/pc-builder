@@ -4,7 +4,7 @@ Read this file first, before anything else in the repo. Keep it open as your map
 
 ## What the site is
 
-A private PC part builder for Australia. People pick parts, the site checks that they fit together, shows the
+Pick Me Mate (pickmemate.com), a private PC part builder for Australia. People pick parts, the site checks that they fit together, shows the
 build in a to-scale flat plan and a 3D view, and compares prices. Cases not in the catalogue can be added from
 photos (Google Gemini reads them). An optional "AI photo" button turns the 3D view into a realistic picture
 (Cloudflare Workers AI).
