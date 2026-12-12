@@ -1,0 +1,52 @@
+# Fetch part pictures (Open Icecat first, then makers' product pages) and commit them to the branch it runs on.
+# Starts when tools/pictures/run-request.txt changes on a claude/* branch, or from Actions > Part pictures > Run workflow.
+# See docs/PICTURES.md.
+name: Part pictures
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: 'Where to look: icecat, maker, or both'
+        default: both
+  push:
+    branches: ['claude/**']
+    paths: ['tools/pictures/run-request.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: part-pictures-${{ github.ref }}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save sharp
+      - name: Open Icecat (maker-approved pictures)
+        if: ${{ github.event.inputs.sources != 'maker' }}
+        continue-on-error: true
+        env:
+          ICECAT_USERNAME: ${{ secrets.ICECAT_USERNAME || 'openicecat-live' }}
+        run: npm run images 2>&1 | tee icecat.log
+      - name: Makers' product pages
+        if: ${{ github.event.inputs.sources != 'icecat' }}
+        continue-on-error: true
+        run: npm run images:maker 2>&1 | tee maker.log
+      - name: Commit pictures
+        run: |
+          cat icecat.log maker.log > tools/pictures/last-run.log 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A apps/web/public/parts packages/shared/data/parts.json tools/pictures/last-run.log
+          git diff --cached --quiet && { echo "No new pictures"; exit 0; }
+          git commit -m "Add part pictures from Open Icecat and makers' product pages"
+          git push
