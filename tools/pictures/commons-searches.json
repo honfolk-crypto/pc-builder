@@ -1,0 +1,16 @@
+{
+ "am5-9000": "Ryzen 9000 processor",
+ "am5-9800x3d": "Ryzen 7 9800X3D",
+ "am5-7000": "Ryzen 7000 Raphael processor",
+ "am5-7800x3d": "Ryzen 7 7800X3D",
+ "am5-8000g": "Ryzen 8000G Phoenix",
+ "am4-5000": "Ryzen 5000 Vermeer processor",
+ "am4-5800x": "Ryzen 7 5800X",
+ "am4-5600": "Ryzen 5 5600",
+ "lga1700-12": "Intel Core i5-12400 Alder Lake",
+ "lga1700-12900k": "Core i9-12900K",
+ "lga1700-13": "Intel Core Raptor Lake processor",
+ "lga1700-14900k": "Core i9-14900K",
+ "lga1851": "Intel Core Ultra Arrow Lake",
+ "lga1851-285k": "Core Ultra 9 285K"
+}

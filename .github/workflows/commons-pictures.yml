@@ -1,0 +1,34 @@
+# Free-licence photos from Wikimedia Commons (see tools/pictures/commons.mjs). Starts when
+# tools/pictures/commons-request.txt changes on a claude/* branch; its first word is the mode: search or apply.
+name: Commons pictures
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/pictures/commons-request.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commons-pictures-${{ github.ref }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-package-lock sharp
+      - run: node tools/pictures/commons.mjs "$(awk '{print $1; exit}' tools/pictures/commons-request.txt)" 2>&1 | tee tools/pictures/commons-last-run.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tools/pictures apps/web/public/parts packages/shared/data/parts.json
+          git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+          git commit -m "Commons pictures: $(awk '{print $1; exit}' tools/pictures/commons-request.txt)"
+          git push
