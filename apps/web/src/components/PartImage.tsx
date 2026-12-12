@@ -83,7 +83,7 @@ const ICONS: Record<Category, JSX.Element> = {
 };
 
 /** Only show pictures we host (/parts/...) or from an https address. */
-const safeSrc = (src: string | null | undefined) => (src && (/^\/parts\/[\w.-]+$/.test(src) || /^https:\/\//.test(src)) ? src : null);
+const safeSrc = (src: string | null | undefined) => (src && (/^\/parts\/(?:[a-z]+\/)?[\w.-]+$/.test(src) || /^https:\/\//.test(src)) ? src : null);
 
 export function PartImage({ part, size = 56 }: { part: Pick<Part, 'category' | 'name' | 'image'>; size?: number }) {
   const [broken, setBroken] = useState(false);

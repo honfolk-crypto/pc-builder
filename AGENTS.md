@@ -36,6 +36,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | API server and routes | `apps/api/src/app.ts`, `apps/api/src/routes/` |
 | Password lock for the private site | `apps/api/src/siteGate.ts` |
 | Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |
+| Part pictures and part pages | `apps/api/src/images.ts` (Open Icecat), `makerImages.ts` (maker pages), `apps/web/public/parts/`, `components/PartImage.tsx`, `components/PartDetails.tsx`; docs in `docs/PICTURES.md` |
 | Hosting | `render.yaml`, `deploy/`, `docs/PREVIEW_HOSTING.md` |
 
 ## Saving context (you have a small window)

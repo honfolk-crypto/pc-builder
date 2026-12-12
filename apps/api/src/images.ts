@@ -10,8 +10,8 @@ import { loadDotEnv } from './env';
  * its links) and parts.json is updated to point at them. See docs/PICTURES.md.
  */
 
-const PARTS_JSON = fileURLToPath(new URL('../../../packages/shared/data/parts.json', import.meta.url));
-const PICTURE_DIR = fileURLToPath(new URL('../../web/public/parts/', import.meta.url));
+export const PARTS_JSON = fileURLToPath(new URL('../../../packages/shared/data/parts.json', import.meta.url));
+export const PICTURE_DIR = fileURLToPath(new URL('../../web/public/parts/', import.meta.url));
 const ICECAT_API = 'https://live-origin.icecat.biz/api';
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -27,7 +27,7 @@ export interface HttpResponse {
 }
 export type Fetcher = (url: string, headers?: Record<string, string>) => Promise<HttpResponse>;
 
-const realFetch: Fetcher = async (url, headers = {}) => {
+export const realFetch: Fetcher = async (url, headers = {}) => {
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
   return {
     ok: res.ok,
@@ -64,7 +64,7 @@ export function pickImage(body: unknown): string | null {
   return null;
 }
 
-const extFor = (url: string, contentType: string | null) => {
+export const extFor = (url: string, contentType: string | null) => {
   const fromType = contentType?.match(/image\/(jpeg|jpg|png|webp)/)?.[1];
   if (fromType) return fromType === 'jpeg' ? 'jpg' : fromType;
   const fromUrl = url.toLowerCase().match(/\.(jpe?g|png|webp)(\?|$)/)?.[1];
@@ -87,14 +87,17 @@ export async function fetchPictures(
   opts: {
     user: string;
     fetcher?: Fetcher;
-    save: (file: string, bytes: Uint8Array) => void;
+    /** Write the file; may return a different file name (for example after converting it to WebP). */
+    save: (file: string, bytes: Uint8Array) => unknown;
     force?: boolean;
     only?: string[];
     log?: (msg: string) => void;
     pauseMs?: number;
+    /** Sub-folder of /parts/ to save into, ending in a slash, such as 'icecat/'. */
+    folder?: string;
   },
 ): Promise<PictureResult> {
-  const { user, fetcher = realFetch, save, force = false, only, log = () => {}, pauseMs = 250 } = opts;
+  const { user, fetcher = realFetch, save, force = false, only, log = () => {}, pauseMs = 250, folder = '' } = opts;
   const result: PictureResult = { found: [], notFound: [], noCode: [], skipped: 0 };
   for (const part of parts) {
     if (only?.length && !only.includes(part.slug)) continue;
@@ -121,9 +124,10 @@ export async function fetchPictures(
       if (!img.ok || !img.contentType?.startsWith('image/')) throw new Error(`picture download failed (${img.status})`);
       const bytes = await img.bytes();
       if (bytes.length > MAX_BYTES) throw new Error('picture is larger than 5 MB');
-      const file = `${part.slug}.${extFor(pic, img.contentType)}`;
-      save(file, bytes);
-      part.image = `/parts/${file}`;
+      const file = `${folder}${part.slug}.${extFor(pic, img.contentType)}`;
+      const back = await save(file, bytes);
+      const saved = typeof back === 'string' ? back : file;
+      part.image = `/parts/${saved}`;
       result.found.push(part.slug);
       log(`  ✓ ${part.slug}`);
     } catch (err) {
@@ -142,6 +146,33 @@ export async function fetchPictures(
  * npm run images -- --user <name> <part-id> ...   only these parts
  * The user name can also be set as ICECAT_USERNAME in .env.
  */
+/**
+ * Save a picture under apps/web/public/parts/. When the optional `sharp` package is installed (the picture workflow
+ * installs it), pictures are shrunk to at most 600 px and saved as WebP so the site stays light. Returns the file name.
+ */
+export async function savePicture(file: string, bytes: Uint8Array): Promise<string> {
+  type Sharp = (b: Uint8Array) => { resize(o: object): { webp(o: object): { toBuffer(): Promise<Buffer> } } };
+  let sharp: Sharp | null = null;
+  try {
+    const name = 'sharp';
+    sharp = ((await import(name)) as { default: Sharp }).default;
+  } catch {
+    /* sharp isn't installed: keep the picture as it came */
+  }
+  if (sharp) {
+    try {
+      const out = await sharp(bytes).resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+      const webp = file.replace(/\.[a-z]+$/, '.webp');
+      writeFileSync(PICTURE_DIR + webp, out);
+      return webp;
+    } catch {
+      /* not a picture sharp understands: keep the original */
+    }
+  }
+  writeFileSync(PICTURE_DIR + file, bytes);
+  return file;
+}
+
 async function main() {
   loadDotEnv();
   const args = process.argv.slice(2);
@@ -154,14 +185,15 @@ async function main() {
   }
   const only = args.filter((a, i) => !a.startsWith('--') && i !== userAt + 1);
   const parts = JSON.parse(readFileSync(PARTS_JSON, 'utf8')) as Part[];
-  mkdirSync(PICTURE_DIR, { recursive: true });
+  mkdirSync(PICTURE_DIR + 'icecat/', { recursive: true });
   console.log('Looking up pictures on Open Icecat…');
   const r = await fetchPictures(parts, {
     user,
     force: args.includes('--force'),
     only,
     log: console.log,
-    save: (file, bytes) => writeFileSync(PICTURE_DIR + file, bytes),
+    folder: 'icecat/',
+    save: savePicture,
   });
   if (r.found.length) writeFileSync(PARTS_JSON, JSON.stringify(parts, null, 1) + '\n');
   console.log(`\nFound ${r.found.length} picture(s). Not found: ${r.notFound.length}. Already had one: ${r.skipped}.`);
