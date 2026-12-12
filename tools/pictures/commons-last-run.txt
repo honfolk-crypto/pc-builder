@@ -1,1 +1,6 @@
-Saved 118 candidate previews for 14 searches.
+  ✓ File:AMD Ryzen 9 9950X 2.jpg (CC BY 4.0) -> ^cpu-amd-ryzen-\d-9\d{3}
+  ✓ File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen 7 7800X3D@100-000000910 BS 2312PGY 9LW3390030138 DSCx01.jpg (CC0) -> ^cpu-amd-ryzen-\d-[78]\d{3}
+  ✓ File:AMD Ryzen 9 5900X by BugWarp 02.jpg (CC0) -> ^cpu-amd-ryzen-\d-5\d{3}
+  ✓ File:Intel i9-14900K.webp (CC BY-SA 4.0) -> ^cpu-intel-core-i\d-1[234]\d{3}
+  ✓ File:INTEL CORE ULTRA 7 265K - DOVRESTI COMPRARLO¿ 👀 (1920p 25fps VP9 LQ-128kbit AAC)-00.01.58.800.png (CC BY 3.0) -> ^cpu-intel-core-ultra-
+Gave 109 part(s) a Commons photo.
