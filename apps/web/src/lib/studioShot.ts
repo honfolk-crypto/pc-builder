@@ -20,6 +20,8 @@ export function studioReference(
   root: THREE.Scene,
   model: THREE.Object3D,
   look: Exclude<PhotoLook, 'view'>,
+  /** The build's one RGB colour, if it has one, and the strips (memory, card) drawn in rainbow, which then take it. */
+  accent?: { colour: string; strips: THREE.MeshStandardMaterial[] },
 ): HTMLCanvasElement {
   const box = new THREE.Box3().setFromObject(model);
   const size = box.getSize(new THREE.Vector3());
@@ -65,6 +67,9 @@ export function studioReference(
     }
   });
   lit.forEach((v, m) => (m.emissiveIntensity = v * 2.2));
+  const tinted = new Map<THREE.MeshStandardMaterial, THREE.Color>();
+  for (const m of accent?.strips ?? []) tinted.set(m, m.emissive.clone());
+  tinted.forEach((_, m) => m.emissive.set(accent!.colour));
   const blades = new Map<THREE.MeshStandardMaterial, [THREE.Color, number]>();
   model.traverse((o) => {
     const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
@@ -93,6 +98,7 @@ export function studioReference(
   renderer.toneMappingExposure = exposure;
   root.background = bg;
   lit.forEach((v, m) => (m.emissiveIntensity = v));
+  tinted.forEach((c, m) => m.emissive.copy(c));
   blades.forEach(([c, v], m) => {
     m.emissive.copy(c);
     m.emissiveIntensity = v;

@@ -271,7 +271,9 @@ export default function Viewer3D({ scene }: Props) {
     try {
       let cv: HTMLCanvasElement;
       if (photoLook !== 'view' && c.model) {
-        cv = studioReference(c.renderer, c.root, c.model.group, photoLook);
+        const lit = Object.values(scene.fans ?? {}).flatMap((z) => z.slots).filter((f) => f.on && f.rgb !== 'none');
+        const one = lit.length && lit.every((f) => f.rgb === 'static' && f.glow === lit[0]!.glow) ? lit[0]!.glow : undefined;
+        cv = studioReference(c.renderer, c.root, c.model.group, photoLook, one ? { colour: one, strips: c.model.rainbow } : undefined);
       } else {
         const guides: THREE.Object3D[] = [];
         c.model?.group.traverse((o) => {

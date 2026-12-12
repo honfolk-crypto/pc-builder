@@ -14,6 +14,21 @@ the one that shows the exact clearances.
 
 ## AI photo of the current view (optional, free tier)
 
+### Photo looks
+
+Above the button, **White studio** (the default) and **Dark studio** stage the build as a product shot, the way PC
+makers photograph a case: the browser draws a separate reference picture from the front corner nearest the glass,
+camera a little above the middle of the case with a long lens, the case filling about 85% of a portrait frame, on a
+pale or dark backdrop. RGB fans and strips glow harder in that picture (fan blades take the fan's colour, and rainbow
+memory and card strips take the build's colour when every lit fan has the same one), so the model reads the RGB as the
+main light inside the case. The prompt names the glow colours and the case colour outright, because the model
+otherwise drifts towards pink and purple glow and pale insides. **This angle** keeps the angle the 3D view is turned to
+and the dark backdrop, as before.
+
+To compare prompts without the website, save reference pictures (JPEG plus a JSON file with `description`, `aspect`
+and `look`) in a folder and run `npx tsx apps/api/src/aiPhotoLab.ts <folder> [fast|best] [seed]` with
+`CF_ACCOUNT_ID` and `CF_AI_TOKEN` set. It writes each photo beside its reference and uses the day's free allowance.
+
 The **Make a realistic AI photo of this view** button sends a small (under 512 px) picture of the current 3D view and
 a description of the chosen parts to an image model, which redraws it as a studio photo from the same angle. The 3D
 model is the reference, so the photo keeps the layout; AI can still get small details wrong. Guides such as the

@@ -79,11 +79,16 @@ export function renderPrompt(description: string, look: PhotoLook = 'view'): str
   const screen = /LCD screen/.test(description);
   const rgb = /RGB|glowing|light strip|rainbow/i.test(description);
   const studio = look !== 'view';
+  // Name the glow colours and the case colour outright: left to the picture alone, the model drifts to pink and purple
+  // glow and pale insides.
+  const glows = [...new Set([...description.matchAll(/(\w+) glowing RGB/g)].map((m) => m[1]!.toLowerCase()))];
+  const rainbow = /rainbow RGB/i.test(description);
+  const caseColour = description.match(/^(\w+(?: and \w+)?) .*?PC case/)?.[1];
   const stage =
     look === 'studio-light'
-      ? 'Commercial e-commerce hero shot: the PC stands on a glossy white surface that shows a soft, faint reflection of its base, against a seamless pure white studio backdrop with a soft grey contact shadow. Bright, even, high-key lighting from large softboxes on both sides and above, crisp clean edges, no clutter, like an official product photo on a PC maker\'s website.'
+      ? 'Commercial e-commerce hero shot: the PC stands on a glossy white surface that shows a soft, faint reflection of its base, against a seamless pure white studio backdrop with a soft grey contact shadow. Bright, even, high-key lighting with all lights out of frame, crisp clean edges, no clutter, like an official product photo on a PC maker\'s website.'
       : look === 'studio-dark'
-        ? 'Commercial hero shot: the PC stands on a glossy black surface that reflects its base, against a seamless dark charcoal studio backdrop fading to black. A large softbox from the upper left and thin strip lights as rim lights trace the edges of the case, like an official product photo in a launch advert.'
+        ? 'Commercial hero shot: the PC stands on a glossy black surface that reflects its base, against a seamless dark charcoal studio backdrop fading to black. Soft overhead light and thin rim lights trace the edges of the case, like an official product photo in a launch advert. All lights and stands are out of frame.'
         : 'Lighting: large softbox key light from the upper left, gentle rim light, soft contact shadow on the floor. Seamless dark charcoal studio backdrop.';
   return [
     studio
@@ -92,15 +97,20 @@ export function renderPrompt(description: string, look: PhotoLook = 'view'): str
     'Keep the composition faithful to image 0: the same case shape and proportions, the same panels, every component in the same place and at the same size, the same number of fans in the same positions, the same colours.',
     'Replace the flat computer-graphics look with real materials: powder-coated steel and aluminium with fine texture, perfectly clean, clear tempered glass with crisp edges and subtle reflections, black PCB and metal heatsink fins on the graphics card and motherboard, a detailed graphics card shroud and backplate, memory sticks with heat spreaders, braided cables neatly routed out of sight, fans with translucent blades.',
     rgb
-      ? 'The inside of the case is dark, and the RGB lighting is the main light inside it: fan rings and light strips glow brightly and evenly in the colours image 0 shows, with rich, saturated light spill and reflections on the glass and nearby parts.'
+      ? `The inside of the case is dark, and the RGB lighting is the main light inside it: fan rings and light strips glow brightly and evenly in the colours image 0 shows, with rich, saturated light spill and reflections on the glass and nearby parts.${
+          glows.length && !rainbow ? ` All RGB lighting is ${glows.join(' and ')}; no other glow colours, no pink or purple unless named here.` : ''
+        }`
       : 'No RGB lighting: the fans and parts are unlit, and soft white light shows the parts inside clearly.',
+    caseColour ? `The case is ${caseColour} inside and out, including the inner walls, floor and power supply shroud.` : '',
     stage,
     'Shot on a full-frame camera with a 100 mm lens at f/11, sharp focus from front to back, ultra detailed, photorealistic, natural colour, retouched like an advert.',
     `The build: ${description}`,
     screen
       ? 'Keep the AIO pump screen exactly as the model shows it in image 0: the same shape, size and picture, glowing like a real display. No other text, logos or labels, no people, no extra parts, no cables outside the case.'
       : 'No text, no labels, no logos, no people, no extra parts, no cables outside the case.',
-  ].join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 /** What is wrong with the Cloudflare settings, or null when they look right. */
