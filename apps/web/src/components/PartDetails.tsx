@@ -104,7 +104,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                 <div className="row">
                   {onPick && (build?.parts[part.category]?.slug === part.slug ? <button className="on" onClick={onClose}>✓ In your build</button> : <button className="pri" onClick={() => onPick(part)}>{build?.parts[part.category] ? 'Swap into build' : 'Add to build'}</button>)}
                   {lowest && https(lowest.url) && <a className="btn" href={lowest.url!} target="_blank" rel="noopener noreferrer sponsored">Buy at {lowest.retailer} ↗</a>}
-                  {maker && <a className="btn" href={maker} target="_blank" rel="noopener noreferrer">Maker's page ↗</a>}
+                  {maker && <a className="btn" href={maker} target="_blank" rel="noopener noreferrer">View product ↗</a>}
                 </div>
                 {part.mpn && <div className="hint">Maker part number: {part.mpn.split(',').map((s) => s.trim()).join(', ')}</div>}
               </div>

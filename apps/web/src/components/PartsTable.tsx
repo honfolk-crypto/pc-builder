@@ -202,7 +202,7 @@ function PartLinks({ part }: { part: PartDto }) {
       )}
       {maker && (
         <a href={maker} target="_blank" rel="noopener noreferrer">
-          Maker's page ↗
+          View product ↗
         </a>
       )}
     </div>
