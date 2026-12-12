@@ -24,6 +24,22 @@ export function pictureCredit(part: Pick<Part, 'image' | 'brand'>): string | nul
   return null;
 }
 
+interface CommonsCredit { file: string; author: string; licence: string; page: string; shows: string }
+let commonsCredits: Promise<Record<string, CommonsCredit>> | null = null;
+/** Credits for free-licence photos from Wikimedia Commons, loaded once when a part page needs one. */
+function useCommonsCredit(image: string | null | undefined): CommonsCredit | null {
+  const [credit, setCredit] = useState<CommonsCredit | null>(null);
+  const name = image?.startsWith('/parts/commons/') ? image.slice('/parts/commons/'.length) : null;
+  useEffect(() => {
+    if (!name) return setCredit(null);
+    commonsCredits ??= fetch('/parts/commons/credits.json').then((r) => (r.ok ? r.json() : {}), () => ({}));
+    let alive = true;
+    commonsCredits.then((c) => alive && setCredit(c[name] ?? null));
+    return () => { alive = false; };
+  }, [name]);
+  return credit;
+}
+
 const https = (u: string | null | undefined) => (u && /^https:\/\//.test(u) ? u : null);
 
 /** Everything about one part: picture, full specs, whether it fits the build, 3D model and prices. */
@@ -65,6 +81,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
   const specs = part ? COMPARE[part.category].map((r) => ({ label: r.label, value: r.get(part) })).filter((r) => r.value != null && r.value !== '' && r.value !== '-') : [];
   const notes = part ? ((part.specs as { notes?: string[] }).notes ?? []) : [];
   const credit = part ? pictureCredit(part) : null;
+  const commons = useCommonsCredit(part?.image);
   const maker = https(part?.makerUrl);
   const offers = data?.offers ?? [];
   const lowest = offers.find((o) => o.stock !== 'out');
@@ -86,7 +103,11 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
             <div className="pdet-top">
               <figure className="pdet-pic">
                 <PartImage part={part} size={260} />
-                <figcaption className="hint">{credit ?? 'No picture yet'}</figcaption>
+                <figcaption className="hint">
+                  {commons ? (
+                    <>Photo of a {commons.shows}, from the same family. By {commons.author || 'unknown'}, <a href={https(commons.page) ?? undefined} target="_blank" rel="noopener noreferrer">{commons.licence}</a>, via Wikimedia Commons</>
+                  ) : (credit ?? 'No picture yet')}
+                </figcaption>
               </figure>
               <div className="pdet-sum">
                 <div className="hint">{label}{part.type ? ` · ${part.type}` : ''}</div>

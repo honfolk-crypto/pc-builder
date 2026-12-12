@@ -1,0 +1,32 @@
+[
+ {
+  "key": "amd-ryzen-9000",
+  "slugs": "^cpu-amd-ryzen-\\d-9\\d{3}",
+  "shows": "Ryzen 9 9950X",
+  "file": "File:AMD Ryzen 9 9950X 2.jpg"
+ },
+ {
+  "key": "amd-ryzen-7000",
+  "slugs": "^cpu-amd-ryzen-\\d-[78]\\d{3}",
+  "shows": "Ryzen 7 7800X3D",
+  "file": "File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen 7 7800X3D@100-000000910 BS 2312PGY 9LW3390030138 DSCx01.jpg"
+ },
+ {
+  "key": "amd-ryzen-5000",
+  "slugs": "^cpu-amd-ryzen-\\d-5\\d{3}",
+  "shows": "Ryzen 9 5900X",
+  "file": "File:AMD Ryzen 9 5900X by BugWarp 02.jpg"
+ },
+ {
+  "key": "intel-core-lga1700",
+  "slugs": "^cpu-intel-core-i\\d-1[234]\\d{3}",
+  "shows": "Core i9-14900K",
+  "file": "File:Intel i9-14900K.webp"
+ },
+ {
+  "key": "intel-core-ultra-200s",
+  "slugs": "^cpu-intel-core-ultra-",
+  "shows": "Core Ultra 200S chip",
+  "file": "File:INTEL CORE ULTRA 7 265K - DOVRESTI COMPRARLO¿ 👀 (1920p 25fps VP9 LQ-128kbit AAC)-00.01.58.800.png"
+ }
+]

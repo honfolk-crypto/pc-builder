@@ -11908,7 +11908,8 @@
    "boost": 5.1,
    "l3": 32,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -11928,7 +11929,8 @@
    "boost": 5.4,
    "l3": 32,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -11948,7 +11950,8 @@
    "boost": 5,
    "l3": 96,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -11968,7 +11971,8 @@
    "boost": 5.2,
    "l3": 96,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -11988,7 +11992,8 @@
    "boost": 5.7,
    "l3": 64,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -12008,7 +12013,8 @@
    "boost": 4.4,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12028,7 +12034,8 @@
    "boost": 4.1,
    "l3": 96,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12048,7 +12055,8 @@
    "boost": 4.7,
    "l3": 20,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12068,7 +12076,8 @@
    "boost": 5.6,
    "l3": 33,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12088,7 +12097,8 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -12108,7 +12118,8 @@
    "boost": 5.5,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -12128,7 +12139,8 @@
    "boost": 5.7,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -12148,7 +12160,8 @@
    "boost": 4.2,
    "l3": 16,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12168,7 +12181,8 @@
    "boost": 4.6,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12188,7 +12202,8 @@
    "boost": 4.7,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12207,7 +12222,8 @@
    "boost": 4.4,
    "l3": 16,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12227,7 +12243,8 @@
    "boost": 4.6,
    "l3": 16,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12247,7 +12264,8 @@
    "boost": 4.4,
    "l3": 16,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12267,7 +12285,8 @@
    "boost": 4.6,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12286,7 +12305,8 @@
    "boost": 4.6,
    "l3": 16,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12306,7 +12326,8 @@
    "boost": 4.7,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12326,7 +12347,8 @@
    "boost": 4.5,
    "l3": 96,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12346,7 +12368,8 @@
    "boost": 4.8,
    "l3": 64,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12366,7 +12389,8 @@
    "boost": 4.8,
    "l3": 64,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12386,7 +12410,8 @@
    "boost": 4.9,
    "l3": 64,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -12406,7 +12431,8 @@
    "boost": 4.7,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12426,7 +12452,8 @@
    "boost": 5,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12446,7 +12473,8 @@
    "boost": 5.3,
    "l3": 32,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12466,7 +12494,8 @@
    "boost": 5.3,
    "l3": 32,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12486,7 +12515,8 @@
    "boost": 5.4,
    "l3": 32,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12506,7 +12536,8 @@
    "boost": 5.4,
    "l3": 64,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12526,7 +12557,8 @@
    "boost": 5.6,
    "l3": 64,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12546,7 +12578,8 @@
    "boost": 5.6,
    "l3": 128,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12566,7 +12599,8 @@
    "boost": 5.7,
    "l3": 64,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12586,7 +12620,8 @@
    "boost": 5.7,
    "l3": 128,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12606,7 +12641,8 @@
    "boost": 4.7,
    "l3": 16,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12625,7 +12661,8 @@
    "boost": 5,
    "l3": 16,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12645,7 +12682,8 @@
    "boost": 5,
    "l3": 16,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12665,7 +12703,8 @@
    "boost": 5,
    "l3": 16,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12685,7 +12724,8 @@
    "boost": 5.1,
    "l3": 16,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -12705,7 +12745,8 @@
    "boost": 5.2,
    "l3": 32,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -12725,7 +12766,8 @@
    "boost": 5.5,
    "l3": 32,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -12745,7 +12787,8 @@
    "boost": 5.6,
    "l3": 96,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -12765,7 +12808,8 @@
    "boost": 5.6,
    "l3": 64,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -12785,7 +12829,8 @@
    "boost": 5.5,
    "l3": 128,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -12805,7 +12850,8 @@
    "boost": 5.7,
    "l3": 128,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -12825,7 +12871,8 @@
    "boost": 5.6,
    "l3": 192,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -12845,7 +12892,8 @@
    "boost": 4.7,
    "l3": 12,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12865,7 +12913,8 @@
    "boost": 4.7,
    "l3": 12,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12885,7 +12934,8 @@
    "boost": 4.4,
    "l3": 18,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12905,7 +12955,8 @@
    "boost": 4.6,
    "l3": 20,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12925,7 +12976,8 @@
    "boost": 4.7,
    "l3": 20,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12945,7 +12997,8 @@
    "boost": 5,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12965,7 +13018,8 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -12985,7 +13039,8 @@
    "boost": 5.3,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13005,7 +13060,8 @@
    "boost": 5.3,
    "l3": 24,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13025,7 +13081,8 @@
    "boost": 5.4,
    "l3": 33,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13045,7 +13102,8 @@
    "boost": 5.4,
    "l3": 33,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13065,7 +13123,8 @@
    "boost": 5.6,
    "l3": 33,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13085,7 +13144,8 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13105,7 +13165,8 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13125,7 +13186,8 @@
    "boost": 6,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13145,7 +13207,8 @@
    "boost": 6,
    "l3": 36,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13165,7 +13228,8 @@
    "boost": 6.2,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13185,7 +13249,8 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13205,7 +13270,8 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13225,7 +13291,8 @@
    "boost": 5,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13245,7 +13312,8 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13265,7 +13333,8 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13285,7 +13354,8 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13305,7 +13375,8 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13325,7 +13396,8 @@
    "boost": 5.5,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13345,7 +13417,8 @@
    "boost": 5.5,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13365,7 +13438,8 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13385,7 +13459,8 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13405,7 +13480,8 @@
    "boost": 5.4,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13425,7 +13501,8 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13445,7 +13522,8 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13465,7 +13543,8 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-ultra-200s.webp"
  },
  {
   "category": "cpu",
@@ -13485,7 +13564,8 @@
    "boost": 4.7,
    "l3": 96,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -13505,7 +13585,8 @@
    "boost": 4.3,
    "l3": 12,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13525,7 +13606,8 @@
    "boost": 4.4,
    "l3": 18,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13545,7 +13627,8 @@
    "boost": 5,
    "l3": 25,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13565,7 +13648,8 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13585,7 +13669,8 @@
    "boost": 4.6,
    "l3": 20,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13605,7 +13690,8 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13625,7 +13711,8 @@
    "boost": 5,
    "l3": 25,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13645,7 +13732,8 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13665,7 +13753,8 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13685,7 +13774,8 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13705,7 +13795,8 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13725,7 +13816,8 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13745,7 +13837,8 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13765,7 +13858,8 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13785,7 +13879,8 @@
    "boost": 4.9,
    "l3": 25,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13805,7 +13900,8 @@
    "boost": 4.9,
    "l3": 25,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13825,7 +13921,8 @@
    "boost": 4.3,
    "l3": 12,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13845,7 +13942,8 @@
    "boost": 4.6,
    "l3": 18,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13865,7 +13963,8 @@
    "boost": 4.8,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13885,7 +13984,8 @@
    "boost": 4.5,
    "l3": 12,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13905,7 +14005,8 @@
    "boost": 4.5,
    "l3": 12,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -13925,7 +14026,8 @@
    "boost": 4.9,
    "l3": 8,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -13945,7 +14047,8 @@
    "boost": 5.5,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -13965,7 +14068,8 @@
    "boost": 5,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-9000.webp"
  },
  {
   "category": "cpu",
@@ -13985,7 +14089,8 @@
    "boost": 4,
    "l3": 96,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -14005,7 +14110,8 @@
    "boost": 4.5,
    "l3": 96,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-7000.webp"
  },
  {
   "category": "cpu",
@@ -14025,7 +14131,8 @@
    "boost": 4.5,
    "l3": 32,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/amd-ryzen-5000.webp"
  },
  {
   "category": "cpu",
@@ -14045,7 +14152,8 @@
    "boost": 5.1,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cpu",
@@ -14065,7 +14173,8 @@
    "boost": 5.1,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/commons/intel-core-lga1700.webp"
  },
  {
   "category": "cool",
