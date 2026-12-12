@@ -682,8 +682,7 @@
     "tp": "mesh",
     "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-north.webp"
+  }
  },
  {
   "category": "case",
@@ -1491,8 +1490,7 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-pop-2-air.webp"
+  }
  },
  {
   "category": "case",
@@ -2683,8 +2681,7 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-antec-c8.webp"
+  }
  },
  {
   "category": "case",
@@ -3221,8 +3218,7 @@
     "tp": "mesh",
     "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-north-xl.webp"
+  }
  },
  {
   "category": "case",
@@ -4531,8 +4527,7 @@
     "ref": "maker product page photos",
     "fold": 1
    }
-  },
-  "image": "/parts/maker/case-fractal-design-meshify-2-compact.webp"
+  }
  },
  {
   "category": "case",
@@ -4859,8 +4854,7 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-antec-c5-argb.webp"
+  }
  },
  {
   "category": "case",
@@ -4997,8 +4991,7 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-pop-mini-air-rgb.webp"
+  }
  },
  {
   "category": "case",
@@ -5593,8 +5586,7 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-meshify-3-rgb.webp"
+  }
  },
  {
   "category": "case",
@@ -6449,8 +6441,7 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-pop-xl-air-rgb.webp"
+  }
  },
  {
   "category": "case",
@@ -6761,8 +6752,7 @@
     "tp": "mesh",
     "ref": "Club386 review: flat mesh front, glass or solid steel side"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-epoch.webp"
+  }
  },
  {
   "category": "case",
@@ -7559,8 +7549,7 @@
     "ref": "maker product page photos",
     "fold": 1
    }
-  },
-  "image": "/parts/maker/case-fractal-design-meshify-2.webp"
+  }
  },
  {
   "category": "case",
@@ -7701,8 +7690,7 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-focus-2.webp"
+  }
  },
  {
   "category": "case",
@@ -7879,8 +7867,7 @@
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
    }
-  },
-  "image": "/parts/maker/case-fractal-design-define-7.webp"
+  }
  },
  {
   "category": "case",
@@ -12061,8 +12048,7 @@
    "boost": 4.7,
    "l3": 20,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-14400f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12082,8 +12068,7 @@
    "boost": 5.6,
    "l3": 33,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-14700k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12103,8 +12088,7 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-5-245k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12124,8 +12108,7 @@
    "boost": 5.5,
    "l3": 30,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-7-265k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12145,8 +12128,7 @@
    "boost": 5.7,
    "l3": 36,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-9-285k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12863,8 +12845,7 @@
    "boost": 4.7,
    "l3": 12,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i3-14100.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12884,8 +12865,7 @@
    "boost": 4.7,
    "l3": 12,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i3-14100f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12905,8 +12885,7 @@
    "boost": 4.4,
    "l3": 18,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-12400f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12926,8 +12905,7 @@
    "boost": 4.6,
    "l3": 20,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-13400f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12947,8 +12925,7 @@
    "boost": 4.7,
    "l3": 20,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-14400.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12968,8 +12945,7 @@
    "boost": 5,
    "l3": 24,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-14500.webp"
+  }
  },
  {
   "category": "cpu",
@@ -12989,8 +12965,7 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-14600.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13010,8 +12985,7 @@
    "boost": 5.3,
    "l3": 24,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-14600k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13031,8 +13005,7 @@
    "boost": 5.3,
    "l3": 24,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-14600kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13052,8 +13025,7 @@
    "boost": 5.4,
    "l3": 33,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-14700.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13073,8 +13045,7 @@
    "boost": 5.4,
    "l3": 33,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-14700f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13094,8 +13065,7 @@
    "boost": 5.6,
    "l3": 33,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-14700kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13115,8 +13085,7 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-14900.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13136,8 +13105,7 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-14900f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13157,8 +13125,7 @@
    "boost": 6,
    "l3": 36,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-14900k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13178,8 +13145,7 @@
    "boost": 6,
    "l3": 36,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-14900kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13199,8 +13165,7 @@
    "boost": 6.2,
    "l3": 36,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-14900ks.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13220,8 +13185,7 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-5-225.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13241,8 +13205,7 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-5-225f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13262,8 +13225,7 @@
    "boost": 5,
    "l3": 24,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-5-235.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13283,8 +13245,7 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-5-245.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13304,8 +13265,7 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-5-245kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13325,8 +13285,7 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-5-250k-plus.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13346,8 +13305,7 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-7-265.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13367,8 +13325,7 @@
    "boost": 5.5,
    "l3": 30,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-7-265kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13388,8 +13345,7 @@
    "boost": 5.5,
    "l3": 36,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-7-270k-plus.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13409,8 +13365,7 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-9-285.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13430,8 +13385,7 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-13600k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13451,8 +13405,7 @@
    "boost": 5.4,
    "l3": 30,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-13700k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13472,8 +13425,7 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-13900k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13493,8 +13445,7 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-13900kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13514,8 +13465,7 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-ultra-7-265f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13555,8 +13505,7 @@
    "boost": 4.3,
    "l3": 12,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i3-12100f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13576,8 +13525,7 @@
    "boost": 4.4,
    "l3": 18,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-12400.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13597,8 +13545,7 @@
    "boost": 5,
    "l3": 25,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-12700k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13618,8 +13565,7 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-12600k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13639,8 +13585,7 @@
    "boost": 4.6,
    "l3": 20,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-13400.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13660,8 +13605,7 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-12600kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13681,8 +13625,7 @@
    "boost": 5,
    "l3": 25,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-12700kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13702,8 +13645,7 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-13600kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13723,8 +13665,7 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-13900f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13744,8 +13685,7 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-13900.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13765,8 +13705,7 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-13700.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13786,8 +13725,7 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-13700f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13807,8 +13745,7 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-12900k.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13828,8 +13765,7 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-12900kf.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13849,8 +13785,7 @@
    "boost": 4.9,
    "l3": 25,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-12700.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13870,8 +13805,7 @@
    "boost": 4.9,
    "l3": 25,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i7-12700f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13891,8 +13825,7 @@
    "boost": 4.3,
    "l3": 12,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i3-12100.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13912,8 +13845,7 @@
    "boost": 4.6,
    "l3": 18,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-12500.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13933,8 +13865,7 @@
    "boost": 4.8,
    "l3": 24,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i5-13500.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13954,8 +13885,7 @@
    "boost": 4.5,
    "l3": 12,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i3-13100.webp"
+  }
  },
  {
   "category": "cpu",
@@ -13975,8 +13905,7 @@
    "boost": 4.5,
    "l3": 12,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i3-13100f.webp"
+  }
  },
  {
   "category": "cpu",
@@ -14116,8 +14045,7 @@
    "boost": 5.1,
    "l3": 30,
    "igpu": 1
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-12900.webp"
+  }
  },
  {
   "category": "cpu",
@@ -14137,8 +14065,7 @@
    "boost": 5.1,
    "l3": 30,
    "igpu": 0
-  },
-  "image": "/parts/maker/cpu-intel-core-i9-12900f.webp"
+  }
  },
  {
   "category": "cool",
@@ -18032,8 +17959,7 @@
    "psu": 600,
    "th": 45,
    "h": 115
-  },
-  "image": "/parts/maker/gpu-intel-arc-b580-limited-edition.webp"
+  }
  },
  {
   "category": "gpu",
@@ -23685,8 +23611,7 @@
    "hz": 180,
    "panel": "Mini-LED",
    "curve": 0
-  },
-  "image": "/parts/maker/mon-aoc-q27g3xmn.webp"
+  }
  },
  {
   "category": "mon",
@@ -25681,8 +25606,7 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-antec-flux-pro.webp"
+  }
  },
  {
   "category": "case",
@@ -26152,8 +26076,7 @@
     "ref": "maker product page photos"
    },
    "tz": 32
-  },
-  "image": "/parts/maker/case-thermaltake-view-270-tg-argb.webp"
+  }
  },
  {
   "category": "case",
@@ -27403,8 +27326,7 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  },
-  "image": "/parts/maker/case-fractal-pop-air-rgb.webp"
+  }
  },
  {
   "category": "case",
