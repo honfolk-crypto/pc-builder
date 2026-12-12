@@ -1,4 +1,4 @@
-import { buildNotes, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
+import { buildNotes, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
@@ -55,7 +55,8 @@ export function Builder() {
     setMessage(null);
     (async () => {
       try {
-        const b = await api.getBuild(slug);
+        const got = await api.getBuild(slug);
+        const b = { ...got, data: withCurrentParts(got.data) };
         const parts: Parts = {};
         await Promise.all(
           CATEGORIES.map(async ({ key }) => {
@@ -90,7 +91,7 @@ export function Builder() {
     let missing = 0;
     await Promise.all(
       CATEGORIES.map(async ({ key }) => {
-        const want = preset.parts[key];
+        const want = preset.parts[key] && currentSlug(preset.parts[key]);
         if (!want) return;
         parts[key] = (await getCategory(key)).find((p) => p.slug === want) ?? null;
         if (!parts[key]) missing++;

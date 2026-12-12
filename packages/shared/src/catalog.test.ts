@@ -158,7 +158,7 @@ describe('parts.json', () => {
   it('lists each product once: no two parts share a name, a maker part number, or the same specs under a colour/RGB/OC variant name', () => {
     // Variants that differ only in colour, lighting or a factory overclock are one listing, with the others named in
     // its notes ("Also sold as ...").
-    const VARIANT = /(?<![\w.-])(?:chromax\.black|ultra black|ultra white|black|white|snow|ice|a-rgb|argb|rgb|oc)(?![\w.-])/gi;
+    const VARIANT = /(?<![\w.-])(?:chromax\.black(?:\.swap)?|ultra black|ultra white|black|white|snow|ice|a-rgb|argb|rgb|oc)(?![\w.-])/gi;
     const IGNORE = new Set(['src', 'notes', 'look', 'img', 'c', 'inc', 'col']);
     const baseName = (n: string) => n.replace(VARIANT, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
     const specKey = (p: Part<any>) => JSON.stringify(Object.keys(p.specs).filter((k) => !IGNORE.has(k)).sort().map((k) => [k, p.specs[k]]));

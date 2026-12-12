@@ -40,7 +40,7 @@ describe('maker CAD models', () => {
   });
 
   it('show the 140 mm partner when 120 mm fans are picked for a 140 mm position, and back', () => {
-    expect(cadFanForSize('fan-noctua-nf-a12x25-pwm-chromax-black-swap', 140)).toBe('fan-noctua-nf-a14-pwm-chromax-black-swap');
+    expect(cadFanForSize('fan-noctua-nf-a12x25-pwm', 140)).toBe('fan-noctua-nf-a14-pwm');
     expect(cadFanForSize('fan-noctua-nf-a14x25-g2-pwm-chromax-black', 120)).toBe('fan-noctua-nf-a12x25-g2-pwm-chromax-black');
     expect(cadFanForSize(null, 120)).toBeNull();
   });

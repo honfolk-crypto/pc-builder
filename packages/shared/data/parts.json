@@ -21811,31 +21811,17 @@
   "brand": "Noctua",
   "type": "140 mm",
   "samplePriceCents": null,
-  "mpn": "NF-A14 PWM",
+  "mpn": "NF-A14 PWM, NF-A14 PWM chromax.black.swap",
   "makerUrl": "https://noctua.at/en/nf-a14-pwm/specification",
   "specs": {
    "size": 140,
    "n": 1,
    "rpm": 1500,
    "cfm": 82.52,
-   "conn": "4-pin PWM"
-  }
- },
- {
-  "category": "fan",
-  "slug": "fan-noctua-nf-a12x25-pwm-chromax-black-swap",
-  "name": "NF-A12x25 PWM chromax.black.swap",
-  "brand": "Noctua",
-  "type": "120 mm",
-  "samplePriceCents": null,
-  "mpn": "NF-A12x25 PWM chromax.black.swap",
-  "makerUrl": "https://noctua.at/en/nf-a12x25-pwm-chromax-black-swap/specification",
-  "specs": {
-   "size": 120,
-   "n": 1,
-   "rpm": 2000,
-   "cfm": 60.09,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "notes": [
+    "Also sold as NF-A14 PWM chromax.black.swap (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -21878,7 +21864,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
-  "mpn": "NF-A12x15 PWM",
+  "mpn": "NF-A12x15 PWM, NF-A12x15 PWM chromax.black.swap",
   "makerUrl": "https://www.noctua.at/en/products/nf-a12x15-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21886,7 +21872,10 @@
    "t": 15,
    "rpm": 1850,
    "cfm": 55.44,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "notes": [
+    "Also sold as NF-A12x15 PWM chromax.black.swap (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -21985,7 +21974,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
-  "mpn": "NF-F12 PWM",
+  "mpn": "NF-F12 PWM, NF-F12 PWM chromax.black.swap",
   "makerUrl": "https://www.noctua.at/en/products/nf-f12-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21993,25 +21982,10 @@
    "t": 25,
    "rpm": 1500,
    "cfm": 54.97,
-   "conn": "4-pin PWM"
-  }
- },
- {
-  "category": "fan",
-  "slug": "fan-noctua-nf-s12a-pwm-chromax-black-swap",
-  "name": "NF-S12A PWM chromax.black.swap",
-  "brand": "Noctua",
-  "type": "120 mm",
-  "samplePriceCents": null,
-  "mpn": "NF-S12A PWM chromax.black.swap",
-  "makerUrl": "https://www.noctua.at/en/products/nf-s12a-pwm-chromax-black-swap/specifications",
-  "specs": {
-   "size": 120,
-   "n": 1,
-   "t": 25,
-   "rpm": 1200,
-   "cfm": 63.27,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "notes": [
+    "Also sold as NF-F12 PWM chromax.black.swap (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -22066,42 +22040,6 @@
    "rpm": 2000,
    "cfm": 49,
    "led": "ARGB",
-   "conn": "4-pin PWM"
-  }
- },
- {
-  "category": "fan",
-  "slug": "fan-noctua-nf-f12-pwm-chromax-black-swap",
-  "name": "NF-F12 PWM chromax.black.swap",
-  "brand": "Noctua",
-  "type": "120 mm",
-  "samplePriceCents": null,
-  "mpn": "NF-F12 PWM chromax.black.swap",
-  "makerUrl": "https://noctua.at/en/nf-f12-pwm-chromax-black-swap/specification",
-  "specs": {
-   "size": 120,
-   "n": 1,
-   "t": 25,
-   "rpm": 1500,
-   "cfm": 54.97,
-   "conn": "4-pin PWM"
-  }
- },
- {
-  "category": "fan",
-  "slug": "fan-noctua-nf-a12x15-pwm-chromax-black-swap",
-  "name": "NF-A12x15 PWM chromax.black.swap",
-  "brand": "Noctua",
-  "type": "120 mm",
-  "samplePriceCents": null,
-  "mpn": "NF-A12x15 PWM chromax.black.swap",
-  "makerUrl": "https://noctua.at/en/nf-a12x15-pwm-chromax-black-swap/specification",
-  "specs": {
-   "size": 120,
-   "n": 1,
-   "t": 15,
-   "rpm": 1850,
-   "cfm": 55.44,
    "conn": "4-pin PWM"
   }
  },
@@ -22224,7 +22162,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
-  "mpn": "NF-A12x25 PWM",
+  "mpn": "NF-A12x25 PWM, NF-A12x25 PWM chromax.black.swap",
   "makerUrl": "https://www.noctua.at/en/products/nf-a12x25-pwm/specifications",
   "specs": {
    "size": 120,
@@ -22232,7 +22170,10 @@
    "t": 25,
    "rpm": 2000,
    "cfm": 60.09,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "notes": [
+    "Also sold as NF-A12x25 PWM chromax.black.swap (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -22390,7 +22331,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
-  "mpn": "NF-S12A PWM",
+  "mpn": "NF-S12A PWM, NF-S12A PWM chromax.black.swap",
   "makerUrl": "https://www.noctua.at/en/products/nf-s12a-pwm/specifications",
   "specs": {
    "size": 120,
@@ -22398,7 +22339,10 @@
    "t": 25,
    "rpm": 1200,
    "cfm": 63.27,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "notes": [
+    "Also sold as NF-S12A PWM chromax.black.swap (same size and specs; colour, lighting or factory overclock differs)."
+   ]
   }
  },
  {
@@ -22416,24 +22360,6 @@
    "t": 25,
    "rpm": 1500,
    "cfm": 78.69,
-   "conn": "4-pin PWM"
-  }
- },
- {
-  "category": "fan",
-  "slug": "fan-noctua-nf-a14-pwm-chromax-black-swap",
-  "name": "NF-A14 PWM chromax.black.swap",
-  "brand": "Noctua",
-  "type": "140 mm",
-  "samplePriceCents": null,
-  "mpn": "NF-A14 PWM chromax.black.swap",
-  "makerUrl": "https://www.noctua.at/en/products/nf-a14-pwm-chromax-black-swap/specifications",
-  "specs": {
-   "size": 140,
-   "n": 1,
-   "t": 25,
-   "rpm": 1500,
-   "cfm": 82.52,
    "conn": "4-pin PWM"
   }
  },
