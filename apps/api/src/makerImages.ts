@@ -108,6 +108,12 @@ export function robotsAllow(robots: string, path: string): boolean {
   return hit ? hit.allow : true;
 }
 
+/**
+ * Parts whose maker pages only advertise a logo, a badge or a lifestyle shot rather than the product (checked by eye
+ * after the first run). Skipped so a new run doesn't bring those pictures back.
+ */
+export const SKIP_MAKER_PICTURE = [/^cpu-intel-/, /^gpu-intel-arc-/, /^case-fractal-/, /^case-antec-/, /^case-thermaltake-/, /^mon-aoc-/];
+
 export interface MakerResult {
   found: string[];
   notFound: { slug: string; reason: string }[];
@@ -142,7 +148,7 @@ export async function fetchMakerPictures(
   };
   for (const part of parts) {
     if (only?.length && !only.includes(part.slug)) continue;
-    if ((part.image && !force) || !part.makerUrl) {
+    if ((part.image && !force) || !part.makerUrl || SKIP_MAKER_PICTURE.some((re) => re.test(part.slug))) {
       result.skipped++;
       continue;
     }
@@ -159,7 +165,8 @@ export async function fetchMakerPictures(
       if (!pic) throw new Error('no product picture on the maker page');
       if (!(await allowed(pic))) throw new Error("the maker's robots.txt asks robots not to fetch this picture");
       const img = await (fetcher as Fetcher)(pic, { referer: part.makerUrl });
-      if (!img.ok || !img.contentType?.startsWith('image/') || img.contentType.includes('svg')) throw new Error(`picture download failed (${img.status} ${img.contentType ?? ''})`);
+      const isPic = img.contentType?.startsWith('image/') || (img.contentType?.startsWith('application/octet-stream') && /\.(jpe?g|png|webp)(\?|$)/i.test(pic));
+      if (!img.ok || !isPic || img.contentType?.includes('svg')) throw new Error(`picture download failed (${img.status} ${img.contentType ?? ''})`);
       const bytes = await img.bytes();
       if (bytes.length > MAX_BYTES) throw new Error('picture is larger than 8 MB');
       if (bytes.length < 2000) throw new Error('picture is too small to be a product photo');

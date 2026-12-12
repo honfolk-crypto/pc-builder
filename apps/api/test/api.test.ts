@@ -53,7 +53,7 @@ describe('parts and prices', () => {
   });
 
   it('includes the maker link and part number from the catalogue', async () => {
-    expect(json(await app.inject('/api/parts/case-lian-li-lancool-216')).part).toMatchObject({ makerUrl: 'https://lian-li.com/product/lancool-216/', image: null });
+    expect(json(await app.inject('/api/parts/case-lian-li-lancool-216')).part).toMatchObject({ makerUrl: 'https://lian-li.com/product/lancool-216/', image: '/parts/maker/case-lian-li-lancool-216.webp' });
     expect(json(await app.inject('/api/parts/cpu-amd-ryzen-7-9800x3d')).part).toMatchObject({ mpn: '100-100001084WOF' });
   });
 
