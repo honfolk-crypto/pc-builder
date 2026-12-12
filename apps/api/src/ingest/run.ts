@@ -1,6 +1,7 @@
 import type { Stock } from '@pcbuilder/shared';
 import type { Db } from '../db';
 import { feedConfigSchema, fetchFeedText, parseFeed, type FeedRow } from './feed';
+import { buildMpnIndex } from './match';
 
 export interface IngestStats {
   total: number;
@@ -15,7 +16,7 @@ export interface IngestStats {
 const rank = (s: Stock) => (s === 'out' ? 2 : s === 'unknown' ? 1 : 0);
 
 /**
- * Write feed rows for one retailer: match them to parts (saved SKU mapping first, then MPN),
+ * Write feed rows for one retailer: match them to parts (saved SKU mapping first, then MPN, then a part number in the title; see match.ts),
  * upsert offers, record price history on any change, and queue the rest as unmatched.
  */
 export async function ingestRows(db: Db, retailerId: number, rows: FeedRow[], skipped = 0): Promise<IngestStats> {
@@ -26,15 +27,14 @@ export async function ingestRows(db: Db, retailerId: number, rows: FeedRow[], sk
     for (const r of await tx.query<{ retailer_sku: string; part_id: number }>('select retailer_sku, part_id from retailer_products where retailer_id = $1', [retailerId])) {
       mapping.set(r.retailer_sku, r.part_id);
     }
-    const byMpn = new Map<string, number>();
-    for (const r of await tx.query<{ id: number; mpn: string }>("select id, lower(mpn) as mpn from parts where mpn is not null and status = 'live'")) byMpn.set(r.mpn, r.id);
+    const byMpn = buildMpnIndex(await tx.query<{ id: number; mpn: string }>("select id, mpn from parts where mpn is not null and status = 'live'"));
 
     // If a retailer lists several products for one part (variants), keep the best: available, then cheapest.
     const best = new Map<number, FeedRow>();
     for (const row of rows) {
       let partId = mapping.get(row.sku);
-      if (partId == null && row.mpn) {
-        partId = byMpn.get(row.mpn.toLowerCase());
+      if (partId == null) {
+        partId = byMpn.find(row.mpn, row.title);
         if (partId != null) {
           await tx.query('insert into retailer_products (retailer_id, retailer_sku, part_id) values ($1, $2, $3) on conflict do nothing', [retailerId, row.sku, partId]);
         }

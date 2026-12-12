@@ -1013,6 +1013,7 @@
   "brand": "HYTE",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y60-B, CS-HYTE-Y60-WW",
   "makerUrl": "https://techpowerup.com/review/hyte-y60",
   "specs": {
    "D": 456,
@@ -3219,6 +3220,7 @@
   "brand": "HYTE",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y70-B",
   "makerUrl": "https://hyte.com/store/y70/cs-hyte-y70-tm",
   "specs": {
    "D": 470,
@@ -9061,6 +9063,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": 74900,
+  "mpn": "ROG STRIX X870E-E GAMING WIFI",
   "makerUrl": "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x870e-e-gaming-wifi/spec/",
   "specs": {
    "ff": "ATX",
@@ -9079,6 +9082,7 @@
   "brand": "MSI",
   "type": "E-ATX",
   "samplePriceCents": 179900,
+  "mpn": "MEG X870E GODLIKE",
   "makerUrl": "https://www.msi.com/Motherboard/MEG-X870E-GODLIKE/Specification",
   "specs": {
    "ff": "EATX",
@@ -9097,6 +9101,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": 26900,
+  "mpn": "TUF GAMING B650M-PLUS WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650m-plus-wifi/",
   "specs": {
    "ff": "mATX",
@@ -9134,6 +9139,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": 21900,
+  "mpn": "MAG B550 TOMAHAWK",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B550-TOMAHAWK/Specification",
   "specs": {
    "ff": "ATX",
@@ -9171,6 +9177,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": 34900,
+  "mpn": "PRO Z790-A WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-Z790-A-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9189,6 +9196,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": 49900,
+  "mpn": "MAG Z890 TOMAHAWK WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9208,6 +9216,7 @@
   "brand": "ASUS",
   "type": "Mini-ITX",
   "samplePriceCents": 69900,
+  "mpn": "ROG STRIX Z890-I GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-i-gaming-wifi/spec/",
   "specs": {
    "ff": "ITX",
@@ -9226,6 +9235,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG X870 TOMAHAWK WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-X870-TOMAHAWK-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9244,6 +9254,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRO B650M-A WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B650M-A-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -9262,6 +9273,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG B850 TOMAHAWK MAX WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9281,6 +9293,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B850 GAMING PLUS WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/B850-GAMING-PLUS-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9299,6 +9312,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MPG X870E CARBON WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MPG-X870E-CARBON-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9318,6 +9332,7 @@
   "brand": "MSI",
   "type": "Mini-ITX",
   "samplePriceCents": null,
+  "mpn": "MPG B650I EDGE WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MPG-B650I-EDGE-WIFI/Specification",
   "specs": {
    "ff": "ITX",
@@ -9336,6 +9351,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRO A620M-E",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-A620M-E/Specification",
   "specs": {
    "ff": "mATX",
@@ -9354,6 +9370,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "MAG B650M MORTAR WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B650M-MORTAR-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -9372,6 +9389,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRO B840-P WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B840-P-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9390,6 +9408,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MPG Z890 CARBON WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MPG-Z890-CARBON-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9409,6 +9428,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRO Z890-A WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-Z890-A-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9427,6 +9447,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG B860 TOMAHAWK WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B860-TOMAHAWK-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9446,6 +9467,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRO B860M-A WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B860M-A-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -9464,6 +9486,7 @@
   "brand": "MSI",
   "type": "Mini-ITX",
   "samplePriceCents": null,
+  "mpn": "MPG Z890I EDGE TI WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MPG-Z890I-EDGE-TI-WIFI/Specification",
   "specs": {
    "ff": "ITX",
@@ -9482,6 +9505,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG B760 TOMAHAWK WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9500,6 +9524,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRO B760M-A WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B760M-A-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -9518,6 +9543,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG Z790 TOMAHAWK WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9536,6 +9562,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRO Z790-P WIFI DDR4",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-Z790-P-WIFI-DDR4/Specification",
   "specs": {
    "ff": "ATX",
@@ -9554,6 +9581,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "MAG B550M MORTAR WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B550M-MORTAR-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -9572,6 +9600,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B550-A PRO",
   "makerUrl": "https://www.msi.com/Motherboard/B550-A-PRO/Specification",
   "specs": {
    "ff": "ATX",
@@ -9590,6 +9619,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG X570S TOMAHAWK MAX WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-X570S-TOMAHAWK-MAX-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -9608,6 +9638,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "A520M-A PRO",
   "makerUrl": "https://www.msi.com/Motherboard/A520M-A-PRO/Specification",
   "specs": {
    "ff": "mATX",
@@ -9626,6 +9657,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX B650-A GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/spec/",
   "specs": {
    "ff": "ATX",
@@ -9644,6 +9676,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING B650-PLUS WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -9662,6 +9695,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX X870-A GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870-a-gaming-wifi/spec/",
   "specs": {
    "ff": "ATX",
@@ -9680,6 +9714,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING X870-PLUS WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-plus-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -9699,6 +9734,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG CROSSHAIR X870E HERO",
   "makerUrl": "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/",
   "specs": {
    "ff": "ATX",
@@ -9717,6 +9753,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRIME X870-P WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -9735,6 +9772,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX B850-A GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-a-gaming-wifi/spec/",
   "specs": {
    "ff": "ATX",
@@ -9753,6 +9791,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING B850-PLUS WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -9771,6 +9810,7 @@
   "brand": "ASUS",
   "type": "Mini-ITX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX B850-I GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-i-gaming-wifi/spec/",
   "specs": {
    "ff": "ITX",
@@ -9789,6 +9829,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING B850M-PLUS WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850m-plus-wifi/techspec/",
   "specs": {
    "ff": "mATX",
@@ -9807,6 +9848,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B650M-A WIFI II",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b650m-a-wifi-ii/techspec/",
   "specs": {
    "ff": "mATX",
@@ -9825,6 +9867,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B650-PLUS",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b650-plus/techspec/",
   "specs": {
    "ff": "ATX",
@@ -9843,6 +9886,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX Z890-E GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-e-gaming-wifi/spec/",
   "specs": {
    "ff": "ATX",
@@ -9861,6 +9905,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX Z890-A GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/spec/",
   "specs": {
    "ff": "ATX",
@@ -9879,6 +9924,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING Z890-PLUS WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -9897,6 +9943,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRIME Z890-P WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -9915,6 +9962,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG MAXIMUS Z890 HERO",
   "makerUrl": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z890-hero/spec/",
   "specs": {
    "ff": "ATX",
@@ -9933,6 +9981,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING B860-PLUS WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860-plus-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -9951,6 +10000,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B860M-A WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b860m-a-wifi/techspec/",
   "specs": {
    "ff": "mATX",
@@ -9969,6 +10019,7 @@
   "brand": "ASUS",
   "type": "Mini-ITX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX B860-I GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
   "specs": {
    "ff": "ITX",
@@ -9987,6 +10038,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX Z790-E GAMING WIFI II",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z790-e-gaming-wifi-ii/spec/",
   "specs": {
    "ff": "ATX",
@@ -10005,6 +10057,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING Z790-PLUS WIFI",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z790-plus-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -10023,6 +10076,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B760M-A WIFI D4",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a-wifi-d4/techspec/",
   "specs": {
    "ff": "mATX",
@@ -10041,6 +10095,7 @@
   "brand": "ASUS",
   "type": "Mini-ITX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX B760-I GAMING WIFI",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b760-i-gaming-wifi-model/spec/",
   "specs": {
    "ff": "ITX",
@@ -10060,6 +10115,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING B550-PLUS WIFI II",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus-wifi-ii/techspec/",
   "specs": {
    "ff": "ATX",
@@ -10078,6 +10134,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX B550-F GAMING WIFI II",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-f-gaming-wifi-ii-model/spec/",
   "specs": {
    "ff": "ATX",
@@ -10096,6 +10153,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B550M-A WIFI II",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a-wifi-ii/techspec/",
   "specs": {
    "ff": "mATX",
@@ -10114,6 +10172,7 @@
   "brand": "ASUS",
   "type": "Mini-ITX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX B550-I GAMING",
   "makerUrl": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-i-gaming-model/spec/",
   "specs": {
    "ff": "ITX",
@@ -10132,6 +10191,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "Z890 AORUS ELITE WIFI7",
   "makerUrl": "https://www.aorus.com/motherboards/Z890-AORUS-ELITE-WIFI7/specification",
   "specs": {
    "ff": "ATX",
@@ -10151,6 +10211,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "Z890 AORUS MASTER",
   "makerUrl": "https://www.aorus.com/motherboards/Z890-AORUS-MASTER/specification",
   "specs": {
    "ff": "ATX",
@@ -10168,6 +10229,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "X870E AORUS MASTER",
   "makerUrl": "https://www.aorus.com/bd/motherboards/X870E-AORUS-MASTER/specification",
   "specs": {
    "ff": "ATX",
@@ -10185,6 +10247,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B860M AORUS ELITE WIFI6E",
   "makerUrl": "https://www.aorus.com/motherboards/B860M-AORUS-ELITE-WIFI6E/specification",
   "specs": {
    "ff": "mATX",
@@ -10203,6 +10266,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "Z790 AORUS ELITE AX",
   "makerUrl": "https://www.aorus.com/motherboards/Z790-AORUS-ELITE-AX-rev-10/specification",
   "specs": {
    "ff": "ATX",
@@ -10222,6 +10286,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B650M PRO RS WIFI",
   "makerUrl": "https://www.asrock.com/mb/AMD/B650M%20Pro%20RS%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "mATX",
@@ -10240,6 +10305,7 @@
   "brand": "ASRock",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "X870 STEEL LEGEND WIFI",
   "makerUrl": "https://www.asrock.com/mb/AMD/X870%20Steel%20Legend%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "ATX",
@@ -10258,6 +10324,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B850M PRO RS WIFI",
   "makerUrl": "https://www.asrock.com/mb/AMD/B850M%20Pro%20RS%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "mATX",
@@ -10276,6 +10343,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "A620M-HDV/M.2+",
   "makerUrl": "https://www.asrock.com/mb/AMD/A620M-HDVM.2+/index.asp#Specification",
   "specs": {
    "ff": "mATX",
@@ -10294,6 +10362,7 @@
   "brand": "ASRock",
   "type": "E-ATX",
   "samplePriceCents": null,
+  "mpn": "X870E TAICHI",
   "makerUrl": "https://www.asrock.com/mb/AMD/X870E%20Taichi/index.asp#Specification",
   "specs": {
    "ff": "EATX",
@@ -10312,6 +10381,7 @@
   "brand": "ASRock",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B650 STEEL LEGEND WIFI",
   "makerUrl": "https://www.asrock.com/mb/AMD/B650%20Steel%20Legend%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "ATX",
@@ -10330,6 +10400,7 @@
   "brand": "ASRock",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "Z890 STEEL LEGEND WIFI",
   "makerUrl": "https://www.asrock.com/mb/Intel/Z890%20Steel%20Legend%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "ATX",
@@ -10348,6 +10419,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B860M PRO RS WIFI",
   "makerUrl": "https://www.asrock.com/mb/Intel/B860M%20Pro%20RS%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "mATX",
@@ -10366,6 +10438,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B760M PRO RS",
   "makerUrl": "https://www.asrock.com/mb/Intel/B760M%20Pro%20RS/index.asp#Specification",
   "specs": {
    "ff": "mATX",
@@ -10384,6 +10457,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B550M PRO4",
   "makerUrl": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
   "specs": {
    "ff": "mATX",
@@ -10402,6 +10476,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRO H610M-E DDR4",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/Specification",
   "specs": {
    "ff": "mATX",
@@ -10420,6 +10495,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRO B760M-A DDR4 II",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B760M-A-DDR4-II/Specification",
   "specs": {
    "ff": "mATX",
@@ -10438,6 +10514,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRO B760-P WIFI DDR4",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B760-P-WIFI-DDR4/Specification",
   "specs": {
    "ff": "ATX",
@@ -10456,6 +10533,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B850M PRO-A WIFI",
   "makerUrl": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "mATX",
@@ -10474,6 +10552,7 @@
   "brand": "ASRock",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B850 STEEL LEGEND WIFI",
   "makerUrl": "https://www.asrock.com/mb/AMD/B850%20Steel%20Legend%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "ATX",
@@ -10492,6 +10571,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "MAG B850M MORTAR WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B850M-MORTAR-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -10510,6 +10590,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "MAG B850M MORTAR MAX WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B850M-MORTAR-MAX-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -10528,6 +10609,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRO X870-P WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-X870-P-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -10546,6 +10628,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG X870E TOMAHAWK WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-X870E-TOMAHAWK-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -10564,6 +10647,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "MAG B860M MORTAR WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/MAG-B860M-MORTAR-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -10582,6 +10666,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRO B860-P WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B860-P-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -10600,6 +10685,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRO Z890-P WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-Z890-P-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -10618,6 +10704,7 @@
   "brand": "ASRock",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "X870 PRO RS WIFI",
   "makerUrl": "https://www.asrock.com/mb/AMD/X870%20Pro%20RS%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "ATX",
@@ -10636,6 +10723,7 @@
   "brand": "ASRock",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B850 PRO RS WIFI",
   "makerUrl": "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "ATX",
@@ -10654,6 +10742,7 @@
   "brand": "ASRock",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "Z890 PRO RS WIFI",
   "makerUrl": "https://www.asrock.com/mb/Intel/Z890%20Pro%20RS%20WiFi/index.asp#Specification",
   "specs": {
    "ff": "ATX",
@@ -10672,6 +10761,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B850 AORUS ELITE WIFI7",
   "makerUrl": "https://www.aorus.com/motherboards/b850-aorus-elite-wifi7-rev-1x/specification",
   "specs": {
    "ff": "ATX",
@@ -10691,6 +10781,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "X870E AORUS ELITE WIFI7",
   "makerUrl": "https://www.aorus.com/motherboards/X870E-AORUS-ELITE-WIFI7-rev-10-11/specification",
   "specs": {
    "ff": "ATX",
@@ -10709,6 +10800,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "X870 EAGLE WIFI7",
   "makerUrl": "https://www.gigabyte.com/Motherboard/X870-EAGLE-WIFI7-rev-1x/sp",
   "specs": {
    "ff": "ATX",
@@ -10727,6 +10819,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B850 GAMING X WIFI6E",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
   "specs": {
    "ff": "ATX",
@@ -10745,6 +10838,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B860 EAGLE WIFI6E",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B860-EAGLE-WIFI6E/sp",
   "specs": {
    "ff": "ATX",
@@ -10763,6 +10857,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B860M GAMING X WIFI6E",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B860M-GAMING-X-WIFI6E-rev-1x/sp",
   "specs": {
    "ff": "mATX",
@@ -10781,6 +10876,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B650 GAMING X AX V2",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B650-GAMING-X-AX-V2-rev-13/sp",
   "specs": {
    "ff": "ATX",
@@ -10799,6 +10895,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B850M DS3H",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B850M-DS3H-rev-12/sp",
   "specs": {
    "ff": "mATX",
@@ -10820,6 +10917,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "A620M GAMING X",
   "makerUrl": "https://www.gigabyte.com/Motherboard/A620M-GAMING-X-rev-10/sp",
   "specs": {
    "ff": "mATX",
@@ -10839,6 +10937,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B650M AORUS ELITE AX",
   "makerUrl": "https://www.gigabyte.com/us/Motherboard/B650M-AORUS-ELITE-AX-rev-12/sp",
   "specs": {
    "ff": "mATX",
@@ -10857,6 +10956,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "Z890 EAGLE WIFI7",
   "makerUrl": "https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7/sp",
   "specs": {
    "ff": "ATX",
@@ -10875,6 +10975,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B760M GAMING X AX DDR4",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B760M-GAMING-X-AX-DDR4/sp",
   "specs": {
    "ff": "mATX",
@@ -10893,6 +10994,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B760 GAMING X AX DDR4",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-DDR4/sp",
   "specs": {
    "ff": "ATX",
@@ -10911,6 +11013,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B850M-A WIFI",
   "makerUrl": "https://www.asus.com/ch-de/motherboards-components/motherboards/prime/prime-b850m-a-wifi/techspec/",
   "specs": {
    "ff": "mATX",
@@ -10929,6 +11032,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "ROG STRIX X870E-H GAMING WIFI7",
   "makerUrl": "https://rog.asus.com/ca-en/motherboards/rog-strix/rog-strix-x870e-h-gaming-wifi7/spec/",
   "specs": {
    "ff": "ATX",
@@ -10947,6 +11051,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B860-PLUS WIFI",
   "makerUrl": "https://www.asus.com/be-fr/motherboards-components/motherboards/prime/prime-b860-plus-wifi/techspec/",
   "specs": {
    "ff": "ATX",
@@ -10965,6 +11070,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B650M-HDV/M.2",
   "makerUrl": "https://asrock.com/mb/amd/B650M-HDVM.2",
   "specs": {
    "ff": "mATX",
@@ -10983,6 +11089,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B850M-X WIFI R2.0",
   "makerUrl": "https://www.asrock.com/MB/AMD/B850M-X%20WiFi%20R2.0/index.asp",
   "specs": {
    "ff": "mATX",
@@ -11001,6 +11108,7 @@
   "brand": "ASRock",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B860M-X WIFI",
   "makerUrl": "https://www.asrock.com/MB/Intel/B860M-X%20WiFi/index.asp",
   "specs": {
    "ff": "mATX",
@@ -11019,6 +11127,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRO B850M-A WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B850M-A-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -11037,6 +11146,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRO B850-P WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B850-P-WIFI/Specification",
   "specs": {
    "ff": "ATX",
@@ -11055,6 +11165,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRO B850M-P WIFI",
   "makerUrl": "https://www.msi.com/Motherboard/PRO-B850M-P-WIFI/Specification",
   "specs": {
    "ff": "mATX",
@@ -11073,6 +11184,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "A620M GAMING X AX",
   "makerUrl": "https://www.gigabyte.com/Motherboard/A620M-GAMING-X-AX-rev-10/sp",
   "specs": {
    "ff": "mATX",
@@ -11091,6 +11203,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "Z890 EAGLE",
   "makerUrl": "https://www.gigabyte.com/Motherboard/Z890-EAGLE/sp",
   "specs": {
    "ff": "ATX",
@@ -11108,6 +11221,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B760M GAMING X AX",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B760M-GAMING-X-AX-rev-1x/sp",
   "specs": {
    "ff": "mATX",
@@ -11126,6 +11240,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "TUF GAMING B860M-PLUS WIFI",
   "makerUrl": "https://www.asus.com/ph/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860m-plus-wifi/techspec/",
   "specs": {
    "ff": "mATX",
@@ -11144,6 +11259,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B850M-A",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b850m-a/techspec/",
   "specs": {
    "ff": "mATX",
@@ -11162,6 +11278,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PRIME B860-PLUS",
   "makerUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b860-plus/techspec/",
   "specs": {
    "ff": "ATX",
@@ -11180,6 +11297,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "Z890 EAGLE WIFI7 PLUS",
   "makerUrl": "https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7-PLUS/sp",
   "specs": {
    "ff": "ATX",
@@ -11198,6 +11316,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B650 GAMING X AX",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B650-GAMING-X-AX-rev-10-11-12/sp",
   "specs": {
    "ff": "ATX",
@@ -11216,6 +11335,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "X870 AORUS ELITE WIFI7",
   "makerUrl": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-10-11/sp",
   "specs": {
    "ff": "ATX",
@@ -11235,6 +11355,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B850M AORUS ELITE WIFI6E",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B850M-AORUS-ELITE-WIFI6E-rev-1x/sp",
   "specs": {
    "ff": "mATX",
@@ -11253,6 +11374,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B850M GAMING X WIFI6E",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B850M-GAMING-X-WIFI6E-rev-1x/sp",
   "specs": {
    "ff": "mATX",
@@ -11271,6 +11393,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B860M DS3H WIFI6E",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B860M-DS3H-WIFI6E/sp",
   "specs": {
    "ff": "mATX",
@@ -11289,6 +11412,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B650M GAMING X AX",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B650M-GAMING-X-AX-rev-1x/sp",
   "specs": {
    "ff": "mATX",
@@ -11307,6 +11431,7 @@
   "brand": "Gigabyte",
   "type": "mATX",
   "samplePriceCents": null,
+  "mpn": "B760M DS3H AX DDR4",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B760M-DS3H-AX-DDR4-rev-1x/sp",
   "specs": {
    "ff": "mATX",
@@ -11325,6 +11450,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "X870E AORUS PRO",
   "makerUrl": "https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO/sp",
   "specs": {
    "ff": "ATX",
@@ -11343,6 +11469,7 @@
   "brand": "Gigabyte",
   "type": "ITX",
   "samplePriceCents": null,
+  "mpn": "B850I AORUS PRO",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B850I-AORUS-PRO/sp",
   "specs": {
    "ff": "ITX",
@@ -11361,6 +11488,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "X870 GAMING X WIFI7",
   "makerUrl": "https://www.gigabyte.com/Motherboard/X870-GAMING-X-WIFI7/sp",
   "specs": {
    "ff": "ATX",
@@ -11379,6 +11507,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "B860 AORUS ELITE WIFI7 ICE",
   "makerUrl": "https://www.gigabyte.com/Motherboard/B860-AORUS-ELITE-WIFI7-ICE/sp",
   "specs": {
    "ff": "ATX",
@@ -11398,7 +11527,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "B650 GAMING PLUS WIFI",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11418,7 +11547,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "ROG STRIX B850-F GAMING WIFI",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11438,7 +11567,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "ROG STRIX Z890-F GAMING WIFI",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11458,7 +11587,7 @@
   "brand": "ASUS",
   "type": "mATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "ROG STRIX B860-G GAMING WIFI",
   "makerUrl": null,
   "specs": {
    "ff": "mATX",
@@ -11478,7 +11607,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "B650E AORUS PRO X USB4",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11498,7 +11627,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "MAG Z790 TOMAHAWK MAX WIFI",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11518,7 +11647,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "MEG Z890 ACE",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11538,7 +11667,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "MEG X870E ACE MAX",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11558,7 +11687,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "MAG X670E TOMAHAWK WIFI",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11578,7 +11707,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "ROG STRIX Z790-A GAMING WIFI II",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11598,7 +11727,7 @@
   "brand": "MSI",
   "type": "mATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "B760M GAMING PLUS WIFI",
   "makerUrl": null,
   "specs": {
    "ff": "mATX",
@@ -11618,7 +11747,7 @@
   "brand": "Gigabyte",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "Z790 AORUS PRO X",
   "makerUrl": null,
   "specs": {
    "ff": "ATX",
@@ -11878,6 +12007,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100000457BOX",
   "makerUrl": "https://www.amd.com/content/dam/amd/en/documents/products/processors/ryzen/5000/amd-ryzen-5000-datasheet.pdf",
   "specs": {
    "tdp": 65,
@@ -11897,6 +12027,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100000065BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html",
   "specs": {
    "tdp": 65,
@@ -11916,6 +12047,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001585BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600xt.html",
   "specs": {
    "tdp": 65,
@@ -11935,6 +12067,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100000252BOX",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -11953,6 +12086,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001488BOX",
   "makerUrl": "https://www.amd.com/en/newsroom/press-releases/2024-1-8-amd-reveals-next-gen-desktop-processors-for-extrem.html",
   "specs": {
    "tdp": 65,
@@ -11972,6 +12106,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001489BOX",
   "makerUrl": "https://www.amd.com/en/newsroom/press-releases/2024-1-8-amd-reveals-next-gen-desktop-processors-for-extrem.html",
   "specs": {
    "tdp": 65,
@@ -11991,6 +12126,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100000926WOF",
   "makerUrl": "https://www.amd.com/content/dam/amd/en/documents/products/processors/ryzen/5000/amd-ryzen-5000-datasheet.pdf",
   "specs": {
    "tdp": 65,
@@ -12010,6 +12146,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100000263BOX",
   "specs": {
    "tdp": 65,
    "sk": "AM4",
@@ -12028,6 +12165,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100000063WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x.html",
   "specs": {
    "tdp": 105,
@@ -12047,6 +12185,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100000651WOF, 100-100000651POF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html",
   "specs": {
    "tdp": 105,
@@ -12066,6 +12205,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "100-100000061WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900x.html",
   "specs": {
    "tdp": 105,
@@ -12085,6 +12225,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "100-100001581WOF, 100-100001581WOZ",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900xt.html",
   "specs": {
    "tdp": 105,
@@ -12104,6 +12245,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "100-100000059WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5950x.html",
   "specs": {
    "tdp": 105,
@@ -12123,6 +12265,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001845BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7400f.html",
   "specs": {
    "tdp": 65,
@@ -12142,6 +12285,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100000597BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500f.html",
   "specs": {
    "tdp": 65,
@@ -12161,6 +12305,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100000593WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
   "specs": {
    "tdp": 105,
@@ -12180,6 +12325,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100000592BOX, 100-100000592SBX, 100-100000592WOZ",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700.html",
   "specs": {
    "tdp": 65,
@@ -12199,6 +12345,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100000591WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html",
   "specs": {
    "tdp": 105,
@@ -12218,6 +12365,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "100-100000590BOX, 100-100000590WOF, 100-100000590WOZ",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900.html",
   "specs": {
    "tdp": 65,
@@ -12237,6 +12385,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "100-100000589WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900x.html",
   "specs": {
    "tdp": 170,
@@ -12256,6 +12405,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "100-100000909WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900x3d.html",
   "specs": {
    "tdp": 120,
@@ -12275,6 +12425,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "100-100000514WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x.html",
   "specs": {
    "tdp": 170,
@@ -12294,6 +12445,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "100-100000908WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
   "specs": {
    "tdp": 120,
@@ -12313,6 +12465,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001591BOX, 100-100001591CBX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
   "specs": {
    "tdp": 65,
@@ -12332,6 +12485,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100000931BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500g.html",
   "specs": {
    "tdp": 65,
@@ -12350,6 +12504,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001237BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
   "specs": {
    "tdp": 65,
@@ -12369,6 +12524,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100001590BOX, 100-100001590CBX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700f.html",
   "specs": {
    "tdp": 65,
@@ -12388,6 +12544,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100001236BOX, 100-100001236SBX, 100-100001236CSX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700g.html",
   "specs": {
    "tdp": 65,
@@ -12407,6 +12564,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100000718BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600.html",
   "specs": {
    "tdp": 65,
@@ -12426,6 +12584,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100001404WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
   "specs": {
    "tdp": 65,
@@ -12445,6 +12604,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100001973WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
   "specs": {
    "tdp": 120,
@@ -12464,6 +12624,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "100-100000662WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html",
   "specs": {
    "tdp": 120,
@@ -12483,6 +12644,7 @@
   "brand": "AMD",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "100-100001368WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x3d.html",
   "specs": {
    "tdp": 120,
@@ -12502,6 +12664,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "100-100000719WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
   "specs": {
    "tdp": 170,
@@ -12521,6 +12684,7 @@
   "brand": "AMD",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "100-100001978WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
   "specs": {
    "tdp": 200,
@@ -12540,6 +12704,7 @@
   "brand": "Intel",
   "type": "4-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514100",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236774/intel-core-i3-processor-14100-12m-cache-up-to-4-70-ghz/specifications.html",
   "specs": {
    "tdp": 110,
@@ -12559,6 +12724,7 @@
   "brand": "Intel",
   "type": "4-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514100F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236786/intel-core-i3-processor-14100f-12m-cache-up-to-4-70-ghz/specifications.html",
   "specs": {
    "tdp": 89,
@@ -12578,6 +12744,7 @@
   "brand": "Intel",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512400F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html",
   "specs": {
    "tdp": 117,
@@ -12597,6 +12764,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513400F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
   "specs": {
    "tdp": 148,
@@ -12616,6 +12784,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514400",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/specifications.html",
   "specs": {
    "tdp": 148,
@@ -12635,6 +12804,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514500",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/specifications.html",
   "specs": {
    "tdp": 154,
@@ -12654,6 +12824,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514600",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236845/intel-core-i5-processor-14600-24m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 154,
@@ -12673,6 +12844,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514600K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 181,
@@ -12692,6 +12864,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514600KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 181,
@@ -12711,6 +12884,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514700",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html",
   "specs": {
    "tdp": 219,
@@ -12730,6 +12904,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514700F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html",
   "specs": {
    "tdp": 219,
@@ -12749,6 +12924,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514700KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236789/intel-core-i7-processor-14700kf-33m-cache-up-to-5-60-ghz/specifications.html",
   "specs": {
    "tdp": 253,
@@ -12768,6 +12944,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514900",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236793/intel-core-i9-processor-14900-36m-cache-up-to-5-80-ghz/specifications.html",
   "specs": {
    "tdp": 219,
@@ -12787,6 +12964,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514900F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236853/intel-core-i9-processor-14900f-36m-cache-up-to-5-80-ghz/specifications.html",
   "specs": {
    "tdp": 219,
@@ -12806,6 +12984,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514900K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
   "specs": {
    "tdp": 253,
@@ -12825,6 +13004,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514900KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/236787/intel-core-i9-processor-14900kf-36m-cache-up-to-6-00-ghz/specifications.html",
   "specs": {
    "tdp": 253,
@@ -12844,6 +13024,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071514900KS",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/237504/intel-core-i9-processor-14900ks-36m-cache-up-to-6-20-ghz/specifications.html",
   "specs": {
    "tdp": 253,
@@ -12863,6 +13044,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "mpn": "BX80768225",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
   "specs": {
    "tdp": 121,
@@ -12882,6 +13064,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "mpn": "BX80768225F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/specifications.html",
   "specs": {
    "tdp": 121,
@@ -12901,6 +13084,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX80768235",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241674/intel-core-ultra-5-processor-235-24m-cache-up-to-5-00-ghz/specifications.html",
   "specs": {
    "tdp": 121,
@@ -12920,6 +13104,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX80768245",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241876/intel-core-ultra-5-processor-245-24m-cache-up-to-5-10-ghz/specifications.html",
   "specs": {
    "tdp": 121,
@@ -12939,6 +13124,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX80768245KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 159,
@@ -12958,6 +13144,7 @@
   "brand": "Intel",
   "type": "18-core",
   "samplePriceCents": null,
+  "mpn": "BX80768250K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 159,
@@ -12977,6 +13164,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "mpn": "BX80768265",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241068/intel-core-ultra-7-processor-265-30m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 182,
@@ -12996,6 +13184,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "mpn": "BX80768265KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241062/intel-core-ultra-7-processor-265kf-30m-cache-up-to-5-50-ghz/specifications.html",
   "specs": {
    "tdp": 250,
@@ -13015,6 +13204,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX80768270K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html",
   "specs": {
    "tdp": 250,
@@ -13034,6 +13224,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX80768285",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241061/intel-core-ultra-9-processor-285-36m-cache-up-to-5-60-ghz/specifications.html",
   "specs": {
    "tdp": 182,
@@ -13053,6 +13244,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513600K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html",
   "specs": {
    "tdp": 181,
@@ -13072,6 +13264,7 @@
   "brand": "Intel",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513700K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230500/intel-core-i713700k-processor-30m-cache-up-to-5-40-ghz/specifications.html",
   "specs": {
    "tdp": 253,
@@ -13091,6 +13284,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513900K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230496/intel-core-i913900k-processor-36m-cache-up-to-5-80-ghz/specifications.html",
   "specs": {
    "tdp": 253,
@@ -13110,6 +13304,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513900KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230497/intel-core-i913900kf-processor-36m-cache-up-to-5-80-ghz/specifications.html",
   "specs": {
    "tdp": 253,
@@ -13129,6 +13324,7 @@
   "brand": "Intel",
   "type": "20-core",
   "samplePriceCents": null,
+  "mpn": "BX80768265F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/241064/intel-core-ultra-7-processor-265f-30m-cache-up-to-5-30-ghz/specifications.html",
   "specs": {
    "tdp": 182,
@@ -13148,6 +13344,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001721WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x3d.html",
   "specs": {
    "tdp": 65,
@@ -13167,6 +13364,7 @@
   "brand": "Intel",
   "type": "4-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512100F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/132223/intel-core-i312100f-processor-12m-cache-up-to-4-30-ghz/specifications.html",
   "specs": {
    "tdp": 89,
@@ -13186,6 +13384,7 @@
   "brand": "Intel",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512400",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
   "specs": {
    "tdp": 117,
@@ -13205,6 +13404,7 @@
   "brand": "Intel",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512700K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134594/intel-core-i712700k-processor-25m-cache-up-to-5-00-ghz/specifications.html",
   "specs": {
    "tdp": 190,
@@ -13224,6 +13424,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512600K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134589/intel-core-i512600k-processor-20m-cache-up-to-4-90-ghz/specifications.html",
   "specs": {
    "tdp": 150,
@@ -13243,6 +13444,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513400",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230495/intel-core-i513400-processor-20m-cache-up-to-4-60-ghz/specifications.html",
   "specs": {
    "tdp": 148,
@@ -13262,6 +13464,7 @@
   "brand": "Intel",
   "type": "10-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512600KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134590/intel-core-i512600kf-processor-20m-cache-up-to-4-90-ghz/specifications.html",
   "specs": {
    "tdp": 150,
@@ -13281,6 +13484,7 @@
   "brand": "Intel",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512700KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134595/intel-core-i712700kf-processor-25m-cache-up-to-5-00-ghz/specifications.html",
   "specs": {
    "tdp": 190,
@@ -13300,6 +13504,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513600KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230494/intel-core-i513600kf-processor-24m-cache-up-to-5-10-ghz/specifications.html",
   "specs": {
    "tdp": 181,
@@ -13319,6 +13524,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513900F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230502/intel-core-i913900f-processor-36m-cache-up-to-5-60-ghz/specifications.html",
   "specs": {
    "tdp": 219,
@@ -13338,6 +13544,7 @@
   "brand": "Intel",
   "type": "24-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513900",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230499/intel-core-i913900-processor-36m-cache-up-to-5-60-ghz/specifications.html",
   "specs": {
    "tdp": 219,
@@ -13357,6 +13564,7 @@
   "brand": "Intel",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513700",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230490/intel-core-i713700-processor-30m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 219,
@@ -13376,6 +13584,7 @@
   "brand": "Intel",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513700F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230491/intel-core-i713700f-processor-30m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 219,
@@ -13395,6 +13604,7 @@
   "brand": "Intel",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512900K",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 241,
@@ -13414,6 +13624,7 @@
   "brand": "Intel",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512900KF",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134600/intel-core-i912900kf-processor-30m-cache-up-to-5-20-ghz/specifications.html",
   "specs": {
    "tdp": 241,
@@ -13433,6 +13644,7 @@
   "brand": "Intel",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512700",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134591/intel-core-i712700-processor-25m-cache-up-to-4-90-ghz/specifications.html",
   "specs": {
    "tdp": 180,
@@ -13452,6 +13664,7 @@
   "brand": "Intel",
   "type": "12-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512700F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134592/intel-core-i712700f-processor-25m-cache-up-to-4-90-ghz/specifications.html",
   "specs": {
    "tdp": 180,
@@ -13471,6 +13684,7 @@
   "brand": "Intel",
   "type": "4-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512100",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134584/intel-core-i312100-processor-12m-cache-up-to-4-30-ghz/specifications.html",
   "specs": {
    "tdp": 89,
@@ -13490,6 +13704,7 @@
   "brand": "Intel",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512500",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/96144/intel-core-i512500-processor-18m-cache-up-to-4-60-ghz/specifications.html",
   "specs": {
    "tdp": 117,
@@ -13509,6 +13724,7 @@
   "brand": "Intel",
   "type": "14-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513500",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230580/intel-core-i513500-processor-24m-cache-up-to-4-80-ghz/specifications.html",
   "specs": {
    "tdp": 154,
@@ -13528,6 +13744,7 @@
   "brand": "Intel",
   "type": "4-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513100",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230575/intel-core-i313100-processor-12m-cache-up-to-4-50-ghz/specifications.html",
   "specs": {
    "tdp": 110,
@@ -13547,6 +13764,7 @@
   "brand": "Intel",
   "type": "4-core",
   "samplePriceCents": null,
+  "mpn": "BX8071513100F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/230576/intel-core-i313100f-processor-12m-cache-up-to-4-50-ghz/specifications.html",
   "specs": {
    "tdp": 110,
@@ -13566,6 +13784,7 @@
   "brand": "AMD",
   "type": "4-core",
   "samplePriceCents": null,
+  "mpn": "100-100001186BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8300g.html",
   "specs": {
    "tdp": 65,
@@ -13585,6 +13804,7 @@
   "brand": "AMD",
   "type": "8-core",
   "samplePriceCents": null,
+  "mpn": "100-100001902WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700f.html",
   "specs": {
    "tdp": 65,
@@ -13604,6 +13824,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001406BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9500f.html",
   "specs": {
    "tdp": 65,
@@ -13623,6 +13844,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001504WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500x3d.html",
   "specs": {
    "tdp": 105,
@@ -13642,6 +13864,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001904WOF",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html",
   "specs": {
    "tdp": 65,
@@ -13661,6 +13884,7 @@
   "brand": "AMD",
   "type": "6-core",
   "samplePriceCents": null,
+  "mpn": "100-100001584BOX",
   "makerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600t.html",
   "specs": {
    "tdp": 65,
@@ -13680,6 +13904,7 @@
   "brand": "Intel",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512900",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134597/intel-core-i912900-processor-30m-cache-up-to-5-10-ghz/specifications.html",
   "specs": {
    "tdp": 202,
@@ -13699,6 +13924,7 @@
   "brand": "Intel",
   "type": "16-core",
   "samplePriceCents": null,
+  "mpn": "BX8071512900F",
   "makerUrl": "https://www.intel.com/content/www/us/en/products/sku/134598/intel-core-i912900f-processor-30m-cache-up-to-5-10-ghz/specifications.html",
   "specs": {
    "tdp": 202,
@@ -14007,6 +14233,7 @@
   "brand": "DeepCool",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "R-AK400-BKNNMN-G-1",
   "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler/2021/15222.shtml",
   "specs": {
    "h": 155,
@@ -14084,6 +14311,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-U12S redux",
   "makerUrl": "https://www.noctua.at/en/products/nh-u12s-redux/specifications",
   "specs": {
    "h": 158,
@@ -14237,6 +14465,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-U12A",
   "makerUrl": "https://noctua.at/en/nh-u12a/specification",
   "specs": {
    "h": 158,
@@ -14258,6 +14487,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-L12S",
   "makerUrl": "https://noctua.at/en/nh-l12s/specification",
   "specs": {
    "h": 86,
@@ -14276,6 +14506,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-U9S",
   "makerUrl": "https://noctua.at/en/nh-u9s/specification",
   "specs": {
    "h": 125,
@@ -14589,6 +14820,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-D15S",
   "makerUrl": "https://noctua.at/en/nh-d15s/specification",
   "specs": {
    "h": 160,
@@ -14834,6 +15066,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-U14S",
   "makerUrl": "https://www.noctua.at/en/products/nh-u14s/specifications",
   "specs": {
    "h": 165,
@@ -14852,6 +15085,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-D12L",
   "makerUrl": "https://www.noctua.at/en/products/nh-d12l/specifications",
   "specs": {
    "h": 145,
@@ -14912,6 +15146,7 @@
   "brand": "be quiet!",
   "type": "AIO",
   "samplePriceCents": null,
+  "mpn": "BW031EU, BW031US",
   "makerUrl": "https://www.bequiet.com/en-eur/products/pure-loop-3-lx-360mm",
   "specs": {
    "r": 360,
@@ -15682,7 +15917,6 @@
   "brand": "ID-Cooling",
   "type": "Air",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.idcooling.com/product/detail?id=496",
   "specs": {
    "h": 157,
@@ -15720,7 +15954,6 @@
   "brand": "Corsair",
   "type": "AIO",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": null,
   "specs": {
    "r": 360,
@@ -15740,7 +15973,7 @@
   "brand": "DeepCool",
   "type": "AIO",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "R-LS720-BKAMNT-G-1",
   "makerUrl": "https://deepcool.com/products/Cooling/cpuliquidcoolers/LS720-High-Performance-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/15826.shtml",
   "specs": {
    "r": 360,
@@ -15760,7 +15993,7 @@
   "brand": "MSI",
   "type": "AIO",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "MAG CORELIQUID A13 360",
   "makerUrl": "https://us.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-360/Specification",
   "specs": {
    "r": 360,
@@ -16099,6 +16332,7 @@
   "brand": "G.Skill",
   "type": "DDR5",
   "samplePriceCents": null,
+  "mpn": "F5-6000J3040F16GX2-RS5K",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -16177,6 +16411,7 @@
   "brand": "Kingston",
   "type": "DDR5",
   "samplePriceCents": null,
+  "mpn": "KF564C32RSK2-32",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -16252,6 +16487,7 @@
   "brand": "TeamGroup",
   "type": "DDR5",
   "samplePriceCents": null,
+  "mpn": "FF3D532G6000HC30DC01",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -16427,6 +16663,7 @@
   "brand": "TeamGroup",
   "type": "DDR4",
   "samplePriceCents": null,
+  "mpn": "TLZGD432G3200HC16FDC01",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -16811,7 +17048,7 @@
   "brand": "XPG",
   "type": "DDR5",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "AX5U6000C3016G-DTLABRBK",
   "makerUrl": null,
   "specs": {
    "gb": 32,
@@ -16831,7 +17068,7 @@
   "brand": "XPG",
   "type": "DDR5",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "AX5U6000C3016G-DTLABBK",
   "makerUrl": null,
   "specs": {
    "gb": 32,
@@ -16851,7 +17088,6 @@
   "brand": "Lexar",
   "type": "DDR5",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": null,
   "specs": {
    "gb": 32,
@@ -16871,6 +17107,7 @@
   "brand": "MSI",
   "type": "Mid",
   "samplePriceCents": 74900,
+  "mpn": "RTX 5060 TI 16G VENTUS 2X OC PLUS, GEFORCE RTX 5060 TI 16G VENTUS 2X OC PLUS",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-VENTUS-2X-OC-PLUS/Specification",
   "specs": {
    "l": 227,
@@ -16909,6 +17146,7 @@
   "brand": "ASUS",
   "type": "High",
   "samplePriceCents": 139900,
+  "mpn": "TUF-RTX5070TI-16G-GAMING",
   "makerUrl": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-16g-gaming/techspec/",
   "specs": {
    "l": 329,
@@ -16986,6 +17224,7 @@
   "brand": "ASUS",
   "type": "Flagship",
   "samplePriceCents": 549900,
+  "mpn": "ROG-ASTRAL-RTX5090-32G-GAMING",
   "makerUrl": "https://rog.asus.com/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-32g-gaming/spec/",
   "specs": {
    "l": 358,
@@ -17005,6 +17244,7 @@
   "brand": "MSI",
   "type": "Entry",
   "samplePriceCents": null,
+  "mpn": "RTX 5050 8G VENTUS 2X OC, GEFORCE RTX 5050 8G VENTUS 2X OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5050-8G-VENTUS-2X-OC/Specification",
   "specs": {
    "l": 197,
@@ -17024,6 +17264,7 @@
   "brand": "MSI",
   "type": "Entry",
   "samplePriceCents": null,
+  "mpn": "RTX 5060 8G VENTUS 2X OC, GEFORCE RTX 5060 8G VENTUS 2X OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-VENTUS-2X-OC/Specification",
   "specs": {
    "l": 197,
@@ -17043,6 +17284,7 @@
   "brand": "MSI",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "RTX 5060 TI 8G VENTUS 2X OC PLUS, GEFORCE RTX 5060 TI 8G VENTUS 2X OC PLUS",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-8G-VENTUS-2X-OC-PLUS/Specification",
   "specs": {
    "l": 227,
@@ -17062,6 +17304,7 @@
   "brand": "MSI",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "RTX 5060 TI 16G GAMING TRIO OC, GEFORCE RTX 5060 TI 16G GAMING TRIO OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-GAMING-TRIO-OC/Specification",
   "specs": {
    "l": 300,
@@ -17081,6 +17324,7 @@
   "brand": "MSI",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "RTX 5070 12G VENTUS 3X OC, GEFORCE RTX 5070 12G VENTUS 3X OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-12G-VENTUS-3X-OC/Specification",
   "specs": {
    "l": 302,
@@ -17100,6 +17344,7 @@
   "brand": "MSI",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "RTX 5070 12G GAMING TRIO OC, GEFORCE RTX 5070 12G GAMING TRIO OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-12G-GAMING-TRIO-OC/Specification",
   "specs": {
    "l": 338,
@@ -17119,6 +17364,7 @@
   "brand": "MSI",
   "type": "High",
   "samplePriceCents": null,
+  "mpn": "RTX 5070 TI 16G SHADOW 3X OC, GEFORCE RTX 5070 TI 16G SHADOW 3X OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-SHADOW-3X-OC/Specification",
   "specs": {
    "l": 303,
@@ -17138,6 +17384,7 @@
   "brand": "MSI",
   "type": "High",
   "samplePriceCents": null,
+  "mpn": "RTX 5070 TI 16G GAMING TRIO OC, GEFORCE RTX 5070 TI 16G GAMING TRIO OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC/Specification",
   "specs": {
    "l": 338,
@@ -17157,6 +17404,7 @@
   "brand": "MSI",
   "type": "High",
   "samplePriceCents": null,
+  "mpn": "RTX 5080 16G GAMING TRIO OC, GEFORCE RTX 5080 16G GAMING TRIO OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification",
   "specs": {
    "l": 338,
@@ -17176,6 +17424,7 @@
   "brand": "MSI",
   "type": "Flagship",
   "samplePriceCents": null,
+  "mpn": "RTX 5090 32G SUPRIM SOC, GEFORCE RTX 5090 32G SUPRIM SOC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-SUPRIM-SOC/Specification",
   "specs": {
    "l": 359,
@@ -17614,6 +17863,7 @@
   "brand": "MSI",
   "type": "High",
   "samplePriceCents": null,
+  "mpn": "RTX 5080 16G VANGUARD SOC, GEFORCE RTX 5080 16G VANGUARD SOC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VANGUARD-SOC/Specification",
   "specs": {
    "l": 357,
@@ -17633,6 +17883,7 @@
   "brand": "MSI",
   "type": "Flagship",
   "samplePriceCents": null,
+  "mpn": "RTX 5090 32G VENTUS 3X OC, GEFORCE RTX 5090 32G VENTUS 3X OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-VENTUS-3X-OC/Specification",
   "specs": {
    "l": 325,
@@ -17652,6 +17903,7 @@
   "brand": "MSI",
   "type": "High",
   "samplePriceCents": null,
+  "mpn": "RTX 5070 TI 16G VENTUS 3X OC, GEFORCE RTX 5070 TI 16G VENTUS 3X OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC/Specification",
   "specs": {
    "l": 303,
@@ -17671,6 +17923,7 @@
   "brand": "MSI",
   "type": "Entry",
   "samplePriceCents": null,
+  "mpn": "RTX 5060 8G GAMING OC, GEFORCE RTX 5060 8G GAMING OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-GAMING-OC/Specification",
   "specs": {
    "l": 248,
@@ -17690,6 +17943,7 @@
   "brand": "MSI",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "RTX 5060 TI 16G VENTUS 3X OC, GEFORCE RTX 5060 TI 16G VENTUS 3X OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-VENTUS-3X-OC/Specification",
   "specs": {
    "l": 304,
@@ -17789,6 +18043,7 @@
   "brand": "ASRock",
   "type": "High",
   "samplePriceCents": null,
+  "mpn": "RX9070XT SL 16G",
   "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
   "specs": {
    "l": 298,
@@ -17808,6 +18063,7 @@
   "brand": "ASRock",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "RX9070 SL 16GO",
   "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
   "specs": {
    "l": 298,
@@ -17827,6 +18083,7 @@
   "brand": "ASRock",
   "type": "Entry",
   "samplePriceCents": null,
+  "mpn": "B570 CL 10GO",
   "makerUrl": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B570%20Challenger%2010GB%20OC/",
   "specs": {
    "l": 249,
@@ -18169,6 +18426,7 @@
   "brand": "ASRock",
   "type": "Entry",
   "samplePriceCents": null,
+  "mpn": "B580 CL 12GO",
   "makerUrl": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC/",
   "specs": {
    "l": 249,
@@ -18187,6 +18445,7 @@
   "brand": "ASRock",
   "type": "Entry",
   "samplePriceCents": null,
+  "mpn": "B580 SL 12GO",
   "makerUrl": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Steel%20Legend%2012GB%20OC/",
   "specs": {
    "l": 298,
@@ -18505,6 +18764,7 @@
   "brand": "ASRock",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "RX9060XT CL 16GO",
   "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Challenger%2016GB%20OC/",
   "specs": {
    "l": 249,
@@ -18524,6 +18784,7 @@
   "brand": "ASRock",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "RX9060XT SL 16GO",
   "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Steel%20Legend%2016GB%20OC/",
   "specs": {
    "l": 298,
@@ -18543,6 +18804,7 @@
   "brand": "ASRock",
   "type": "High",
   "samplePriceCents": null,
+  "mpn": "RX9070XT TC 16GO",
   "makerUrl": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Taichi%2016GB%20OC/index.asp",
   "specs": {
    "l": 330,
@@ -18602,6 +18864,7 @@
   "brand": "MSI",
   "type": "Flagship",
   "samplePriceCents": null,
+  "mpn": "RTX 5090 32G GAMING TRIO OC, GEFORCE RTX 5090 32G GAMING TRIO OC",
   "makerUrl": "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-GAMING-TRIO-OC/Specification",
   "specs": {
    "l": 359,
@@ -18873,6 +19136,7 @@
   "brand": "MSI",
   "type": "High",
   "samplePriceCents": null,
+  "mpn": "RTX 5080 16G VENTUS 3X, GEFORCE RTX 5080 16G VENTUS 3X",
   "makerUrl": "https://us.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X/Specification",
   "specs": {
    "l": 303,
@@ -18995,6 +19259,7 @@
   "brand": "Sapphire",
   "type": "Mid",
   "samplePriceCents": null,
+  "mpn": "11325-04-20G",
   "makerUrl": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
   "specs": {
    "l": 320,
@@ -19796,6 +20061,7 @@
   "brand": "WD",
   "type": "NVMe",
   "samplePriceCents": null,
+  "mpn": "WDS200T4X0E",
   "makerUrl": "https://shop.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd",
   "specs": {
    "cap": "2TB",
@@ -20005,6 +20271,7 @@
   "brand": "SK hynix",
   "type": "NVMe",
   "samplePriceCents": null,
+  "mpn": "SHPP41-1000GM-2",
   "makerUrl": "https://ssd.skhynix.com/platinum_p41",
   "specs": {
    "cap": "1TB",
@@ -20199,7 +20466,7 @@
   "brand": "TeamGroup",
   "type": "NVMe",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "TM8FPW001T0C101",
   "makerUrl": null,
   "specs": {
    "cap": "1TB",
@@ -20214,7 +20481,7 @@
   "brand": "TeamGroup",
   "type": "NVMe",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "TM8FPW002T0C101",
   "makerUrl": null,
   "specs": {
    "cap": "2TB",
@@ -20229,7 +20496,7 @@
   "brand": "TeamGroup",
   "type": "NVMe",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "TM8FPW004T0C101",
   "makerUrl": null,
   "specs": {
    "cap": "4TB",
@@ -20259,6 +20526,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 16900,
+  "mpn": "FOCUS GX-750",
   "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
@@ -20291,6 +20559,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 19900,
+  "mpn": "FOCUS GX-850",
   "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
@@ -20307,6 +20576,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 26900,
+  "mpn": "FOCUS GX-1000",
   "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
@@ -20356,6 +20626,7 @@
   "brand": "Corsair",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CP-9020295-NA",
   "makerUrl": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
   "specs": {
    "ff": "ATX",
@@ -20372,6 +20643,7 @@
   "brand": "Corsair",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CP-9020297-NA",
   "makerUrl": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
   "specs": {
    "ff": "ATX",
@@ -20388,6 +20660,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A850GL PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A850GL-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20404,6 +20677,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A1000GL PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A1000GL-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20420,6 +20694,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MPG A850G PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MPG-A850G-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20436,6 +20711,7 @@
   "brand": "be quiet!",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "BN344",
   "makerUrl": "https://www.bequiet.com/en-fr/products/pure-power-12-850w",
   "specs": {
    "ff": "ATX",
@@ -20452,6 +20728,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A750GL PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A750GL-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20468,6 +20745,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MPG A1000G PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MPG-A1000G-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20500,6 +20778,7 @@
   "brand": "Corsair",
   "type": "SFX",
   "samplePriceCents": null,
+  "mpn": "CP-9020256-NA",
   "makerUrl": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
   "specs": {
    "ff": "SFX",
@@ -20516,6 +20795,7 @@
   "brand": "Corsair",
   "type": "SFX",
   "samplePriceCents": null,
+  "mpn": "CP-9020257-NA",
   "makerUrl": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
   "specs": {
    "ff": "SFX",
@@ -20680,6 +20960,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CORE GX-650",
   "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
   "specs": {
    "ff": "ATX",
@@ -20696,6 +20977,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CORE GX-750",
   "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
   "specs": {
    "ff": "ATX",
@@ -20712,6 +20994,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CORE GX-850",
   "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
   "specs": {
    "ff": "ATX",
@@ -20728,6 +21011,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CORE GX-1000",
   "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
   "specs": {
    "ff": "ATX",
@@ -20828,6 +21112,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A650BN PCIE5 III",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A650BN-PCIE5-III/Specification",
   "specs": {
    "ff": "ATX",
@@ -20909,6 +21194,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MEG AI1300P PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MEG-Ai1300P-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20925,6 +21211,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "VERTEX GX-1000",
   "makerUrl": "https://seasonic.com/vertex-gx",
   "specs": {
    "ff": "ATX",
@@ -20941,6 +21228,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "VERTEX GX-1200",
   "makerUrl": "https://seasonic.com/vertex-gx",
   "specs": {
    "ff": "ATX",
@@ -20957,6 +21245,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A750BN PCIE5 III",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A750BN-PCIE5-III/Specification",
   "specs": {
    "ff": "ATX",
@@ -21056,6 +21345,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A1000GLS PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A1000GLS-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -21089,6 +21379,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A1000GL PCIE5 II",
   "makerUrl": "https://us.msi.com/Power-Supply/MAG-A1000GL-PCIE5-II/Specification",
   "specs": {
    "ff": "ATX",
@@ -21172,7 +21463,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "90YE00S2-B0AA00, TUF-GAMING-850G",
   "makerUrl": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-850g/techspec/",
   "specs": {
    "ff": "ATX",
@@ -21189,7 +21480,6 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://rog.asus.com/au/power-supply-units/rog-strix/rog-strix-1000g-aura-gaming-model/spec/",
   "specs": {
    "ff": "ATX",
@@ -21240,7 +21530,6 @@
   "brand": "DeepCool",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://deepcool.com/products/PowerSupplyUnits/powersupplyunits/PN850M-ATX3.1-Modular-Power-Supply/2023/17874.shtml",
   "specs": {
    "ff": "ATX",
@@ -21257,7 +21546,6 @@
   "brand": "Corsair",
   "type": "ATX",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
   "specs": {
    "ff": "ATX",
@@ -21274,6 +21562,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A12x25 G2 PWM",
   "makerUrl": "https://noctua.at/en/products/nf-a12x25-g2-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21290,6 +21579,7 @@
   "brand": "Noctua",
   "type": "140 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A14x25 G2 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-a14x25-g2-pwm/specifications",
   "specs": {
    "size": 140,
@@ -21396,6 +21686,7 @@
   "brand": "ARCTIC",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "ACFAN00231A",
   "makerUrl": "https://www.arctic.de/en/P12-PWM-PST-A-RGB-0dB",
   "specs": {
    "size": 120,
@@ -21430,6 +21721,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-P12 redux-1700 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-p12-redux-1700-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21519,6 +21811,7 @@
   "brand": "Noctua",
   "type": "140 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A14 PWM",
   "makerUrl": "https://noctua.at/en/nf-a14-pwm/specification",
   "specs": {
    "size": 140,
@@ -21535,6 +21828,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A12x25 PWM chromax.black.swap",
   "makerUrl": "https://noctua.at/en/nf-a12x25-pwm-chromax-black-swap/specification",
   "specs": {
    "size": 120,
@@ -21584,6 +21878,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A12x15 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-a12x15-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21601,6 +21896,7 @@
   "brand": "Noctua",
   "type": "140 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A15 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-a15-pwm/specifications",
   "specs": {
    "size": 140,
@@ -21689,6 +21985,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-F12 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-f12-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21706,6 +22003,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-S12A PWM chromax.black.swap",
   "makerUrl": "https://www.noctua.at/en/products/nf-s12a-pwm-chromax-black-swap/specifications",
   "specs": {
    "size": 120,
@@ -21723,6 +22021,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-F12 industrialPPC-3000 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-f12-industrialppc-3000-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21777,6 +22076,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-F12 PWM chromax.black.swap",
   "makerUrl": "https://noctua.at/en/nf-f12-pwm-chromax-black-swap/specification",
   "specs": {
    "size": 120,
@@ -21794,6 +22094,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A12x15 PWM chromax.black.swap",
   "makerUrl": "https://noctua.at/en/nf-a12x15-pwm-chromax-black-swap/specification",
   "specs": {
    "size": 120,
@@ -22384,6 +22685,7 @@
   "brand": "Microsoft",
   "type": "Windows",
   "samplePriceCents": 24900,
+  "mpn": "KW9-00632, HAJ-00108",
   "makerUrl": "https://www.microsoft.com/en-au/d/windows-11-home/dg7gmgf0krt0",
   "specs": {
    "fam": "Windows",
@@ -22401,6 +22703,7 @@
   "brand": "Microsoft",
   "type": "Windows",
   "samplePriceCents": 37900,
+  "mpn": "FQC-10528",
   "makerUrl": "https://www.microsoft.com/en-au/d/windows-11-pro/dg7gmgf0d8h4",
   "specs": {
    "fam": "Windows",
@@ -22434,6 +22737,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 274QRF QD E2",
   "makerUrl": "https://www.msi.com/Monitor/MAG-274QRF-QD-E2/Specification",
   "specs": {
    "in": 27,
@@ -22453,6 +22757,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MAG 271QPX QD-OLED E2",
   "makerUrl": "https://www.msi.com/Monitor/MAG-271QPX-QD-OLED-E2/Specification",
   "specs": {
    "in": 26.5,
@@ -22472,6 +22777,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MPG 321URX QD-OLED",
   "makerUrl": "https://www.msi.com/Monitor/MPG-321URX-QD-OLED/Specification",
   "specs": {
    "in": 31.5,
@@ -22491,6 +22797,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 275QF",
   "makerUrl": "https://www.msi.com/Monitor/MAG-275QF/Specification",
   "specs": {
    "in": 27,
@@ -22510,6 +22817,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "G244F E2",
   "makerUrl": "https://www.msi.com/Monitor/G244F-E2/Specification",
   "specs": {
    "in": 23.8,
@@ -22529,6 +22837,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MAG 341CQP QD-OLED",
   "makerUrl": "https://www.msi.com/Monitor/MAG-341CQP-QD-OLED/Specification",
   "specs": {
    "in": 34,
@@ -22548,6 +22857,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MPG 272URX QD-OLED",
   "makerUrl": "https://www.msi.com/Monitor/MPG-272URX-QD-OLED/Specification",
   "specs": {
    "in": 26.5,
@@ -22567,6 +22877,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 274UPF E2",
   "makerUrl": "https://www.msi.com/Monitor/MAG-274UPF-E2/Specification",
   "specs": {
    "in": 27,
@@ -22586,6 +22897,7 @@
   "brand": "MSI",
   "type": "VA",
   "samplePriceCents": null,
+  "mpn": "MAG 27C6PF",
   "makerUrl": "https://www.msi.com/Monitor/MAG-27C6PF/Specification",
   "specs": {
    "in": 27,
@@ -22605,6 +22917,7 @@
   "brand": "Dell",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "S2725DS",
   "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-qhd-monitor-s2725ds/apd/210-bmhc/monitors-monitor-accessories",
   "specs": {
    "in": 27,
@@ -22624,6 +22937,7 @@
   "brand": "Dell",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "AW2725DF",
   "makerUrl": "https://www.dell.com/en-us/shop/alienware-27-gaming-monitor-aw2725df/apd/210-bljd/monitors-monitor-accessories",
   "specs": {
    "in": 27,
@@ -22643,6 +22957,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG27AQ3A",
   "makerUrl": "https://www.asus.com/ca-en/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aq3a/techspec/",
   "specs": {
    "in": 27,
@@ -22661,6 +22976,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "27GS95QE-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-27gs95qe-b-gaming-monitor",
   "specs": {
    "in": 26.5,
@@ -22680,6 +22996,7 @@
   "brand": "AOC",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "Q27G4X",
   "makerUrl": "https://aoc.com/uk/gaming/products/monitors/q27g4x/specification",
   "specs": {
    "in": 27,
@@ -22699,6 +23016,7 @@
   "brand": "BenQ",
   "type": "TN",
   "samplePriceCents": null,
+  "mpn": "XL2546X",
   "makerUrl": "https://zowie.benq.eu/en-uk/monitor/xl2546x.html",
   "specs": {
    "in": 24.5,
@@ -22737,6 +23055,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "XG27ACS",
   "makerUrl": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-xg27acs/spec/",
   "specs": {
    "in": 27,
@@ -22755,6 +23074,7 @@
   "brand": "ASUS",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "PG27UCDM",
   "makerUrl": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-swift-oled-pg27ucdm/spec/",
   "specs": {
    "in": 27,
@@ -22773,6 +23093,7 @@
   "brand": "AOC",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "24G4X",
   "makerUrl": "https://aoc.com/uk/gaming/products/monitors/24g4x",
   "specs": {
    "in": 23.8,
@@ -22792,6 +23113,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "32GS95UE-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-32gs95ue-b-gaming-monitor",
   "specs": {
    "in": 32,
@@ -22810,6 +23132,7 @@
   "brand": "Dell",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "S2725QS",
   "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-4k-monitor-s2725qs/apd/210-brnd/monitors-monitor-accessories",
   "specs": {
    "in": 27,
@@ -22829,6 +23152,7 @@
   "brand": "Dell",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "AW3425DW",
   "makerUrl": "https://www.dell.com/en-us/shop/alienware-34-240hz-qd-oled-gaming-monitor-aw3425dw/apd/210-brrk/monitors-monitor-accessories",
   "specs": {
    "in": 34.2,
@@ -22848,6 +23172,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 322UPF",
   "makerUrl": "https://www.msi.com/Monitor/MAG-322UPF/Specification",
   "specs": {
    "in": 32,
@@ -22867,6 +23192,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 255XF",
   "makerUrl": "https://www.msi.com/Monitor/MAG-255XF/Specification",
   "specs": {
    "in": 24.5,
@@ -22886,6 +23212,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MPG 271QRX QD-OLED",
   "makerUrl": "https://www.msi.com/Monitor/MPG-271QRX-QD-OLED/Specification",
   "specs": {
    "in": 26.5,
@@ -22905,6 +23232,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "27GS75Q-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-27gs75q-b-gaming-monitor",
   "specs": {
    "in": 27,
@@ -22923,6 +23251,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG249Q3A",
   "makerUrl": "https://www.asus.com/us/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg249q3a/techspec/",
   "specs": {
    "in": 23.8,
@@ -22960,6 +23289,7 @@
   "brand": "AOC",
   "type": "Mini-LED",
   "samplePriceCents": null,
+  "mpn": "Q27G3XMN",
   "makerUrl": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
   "specs": {
    "in": 27,
@@ -22979,6 +23309,7 @@
   "brand": "BenQ",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "EX2710Q",
   "makerUrl": "https://www.benq.com/en-us/monitor/gaming/ex2710q/specifications.html",
   "specs": {
    "in": 27,
@@ -22997,6 +23328,7 @@
   "brand": "ASUS",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "XG27AQDMG",
   "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-oled-xg27aqdmg/spec/",
   "specs": {
    "in": 26.5,
@@ -23015,6 +23347,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG27AQM5A",
   "makerUrl": "https://asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqm5a/techspec",
   "specs": {
    "in": 27,
@@ -23033,6 +23366,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "45GS96QB-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-45gs96qb-b-gaming-monitor",
   "specs": {
    "in": 45,
@@ -23052,6 +23386,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "27GX790A-B",
   "makerUrl": "https://lg.com/ca_en/monitors/gaming/27gx790a-b",
   "specs": {
    "in": 26.5,
@@ -23090,6 +23425,7 @@
   "brand": "Dell",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "AW2525HM",
   "makerUrl": "https://www.dell.com/en-us/shop/alienware-25-320hz-gaming-monitor-aw2525hm/apd/210-bryk/monitors-monitor-accessories",
   "specs": {
    "in": 24.5,
@@ -23109,6 +23445,7 @@
   "brand": "ASUS",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "XG27UCDMG",
   "makerUrl": "https://rog.asus.com/de/monitors/27-to-31-5-inches/rog-strix-oled-xg27ucdmg/spec",
   "specs": {
    "in": 26.5,
@@ -23127,6 +23464,7 @@
   "brand": "AOC",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "27G4",
   "makerUrl": "https://www.aoc.com/au/gaming/monitors/27g4",
   "specs": {
    "in": 27,
@@ -23146,6 +23484,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "34GN850P-B",
   "makerUrl": "https://www.lg.com/uk/monitors/gaming/34gn850p-b/",
   "specs": {
    "in": 34,
@@ -23165,6 +23504,7 @@
   "brand": "BenQ",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "EX2510S",
   "makerUrl": "https://www.benq.com/en-us/monitor/gaming/ex2510s-25-inch/specifications.html",
   "specs": {
    "in": 24.5,
@@ -23183,6 +23523,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "27GS60F-B",
   "makerUrl": "https://www.lg.com/uk/monitors/gaming/27gs60f-b/",
   "specs": {
    "in": 27,
@@ -23222,6 +23563,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG259Q5A",
   "makerUrl": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg259q5a/",
   "specs": {
    "in": 24.5,
@@ -23240,6 +23582,7 @@
   "brand": "AOC",
   "type": "Mini-LED",
   "samplePriceCents": null,
+  "mpn": "Q27G40XMN",
   "makerUrl": "https://www.aoc.com/au/gaming/monitors/q27g40xmn",
   "specs": {
    "in": 27,
@@ -23259,6 +23602,7 @@
   "brand": "Gigabyte",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "GS27QA",
   "makerUrl": "https://www.gigabyte.com/Monitor/GS27QA/sp",
   "specs": {
    "in": 27,
@@ -23277,6 +23621,7 @@
   "brand": "Gigabyte",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MO27Q28G",
   "makerUrl": "https://www.gigabyte.com/Monitor/MO27Q28G/sp",
   "specs": {
    "in": 27,
@@ -23295,6 +23640,7 @@
   "brand": "ASUS",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "XG27ACDNG",
   "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-oled-xg27acdng/spec/",
   "specs": {
    "in": 26.5,
@@ -23313,6 +23659,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG27AQL5A",
   "makerUrl": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aql5a/techspec/",
   "specs": {
    "in": 27,
@@ -23331,6 +23678,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "27GS85Q-B",
   "makerUrl": "https://lg.com/au/monitors/ultragear-gaming/27gs85q-b",
   "specs": {
    "in": 27,
@@ -23368,6 +23716,7 @@
   "brand": "Dell",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "S2725QC",
   "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-4k-usb-c-monitor-s2725qc/apd/210-brnc/monitors-monitor-accessories",
   "specs": {
    "in": 27,
@@ -23386,6 +23735,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "XG27UCS",
   "makerUrl": "https://rog.asus.com/uk/monitors/27-to-31-5-inches/rog-strix-xg27ucs/spec",
   "specs": {
    "in": 27,
@@ -23404,6 +23754,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MAG 272QP QD-OLED X24",
   "makerUrl": "https://www.msi.com/Monitor/MAG-272QP-QD-OLED-X24/Specification",
   "specs": {
    "in": 26.5,
@@ -23422,6 +23773,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "27GX704A-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-27gx704a-b-gaming-monitor",
   "specs": {
    "in": 27,
@@ -23440,6 +23792,7 @@
   "brand": "AOC",
   "type": "VA",
   "samplePriceCents": null,
+  "mpn": "24G15N2",
   "makerUrl": "https://aoc.com/uk/gaming/monitors/24g15n2",
   "specs": {
    "in": 23.8,
@@ -23479,6 +23832,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "24GS60F-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-24gs60f-b-gaming-monitor",
   "specs": {
    "in": 24,
@@ -23497,6 +23851,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 275QF E20",
   "makerUrl": "https://www.msi.com/Monitor/MAG-275QF-E20/Specification",
   "specs": {
    "in": 27,
@@ -23516,6 +23871,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "XG27ACMG",
   "makerUrl": "https://rog.asus.com/uk/monitors/27-to-31-5-inches/rog-strix-xg27acmg/spec",
   "specs": {
    "in": 27,
@@ -23553,6 +23909,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "24GS65F-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-24gs65f-b-gaming-monitor",
   "specs": {
    "in": 24,
@@ -23571,6 +23928,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "XG27UCSR",
   "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-xg27ucs-gen2-xg27ucsr/spec/",
   "specs": {
    "in": 27,
@@ -23755,7 +24113,7 @@
   "brand": "HYTE",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "CS-HYTE-Y40-B",
   "makerUrl": "https://hyte.com/store/y40",
   "specs": {
    "D": 439,
@@ -24270,7 +24628,6 @@
   "brand": "Corsair",
   "type": "Dual chamber",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.corsair.com/eu/ro/explorer/diy-builder/cases/corsair-2500-series-cases-everything-you-need-to-know/",
   "specs": {
    "D": 479,
@@ -24581,7 +24938,6 @@
   "brand": "DeepCool",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.guru3d.com/articles-pages/deepcool-ch510-chassis-review,1.html",
   "specs": {
    "D": 435,
@@ -24724,7 +25080,6 @@
   "brand": "Antec",
   "type": "Full tower",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.antec.com/product/case/flux-pro",
   "specs": {
    "D": 530,
@@ -24912,7 +25267,6 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://lian-li.com/product/o11-air-mini/",
   "specs": {
    "D": 400,
@@ -25084,7 +25438,6 @@
   "brand": "ASUS",
   "type": "Dual chamber",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.asus.com/uk/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502/techspec/",
   "specs": {
    "D": 450,
@@ -25383,7 +25736,6 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://lian-li.com/product/o11-dynamic-mini-v2/",
   "specs": {
    "D": 424,
@@ -25708,7 +26060,6 @@
   "brand": "Phanteks",
   "type": "Dual chamber",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://phanteks.com/product/evolv-x2-black/",
   "specs": {
    "D": 454,
@@ -26009,7 +26360,6 @@
   "brand": "Montech",
   "type": "Dual chamber",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://techpowerup.com/review/montech-king-65-pro",
   "specs": {
    "D": 475,
@@ -26176,7 +26526,7 @@
   "brand": "NZXT",
   "type": "Dual chamber",
   "samplePriceCents": null,
-  "mpn": null,
+  "mpn": "CM-H91FB-01, CM-H91FW-01",
   "makerUrl": "https://techpowerup.com/review/nzxt-h9-flow",
   "specs": {
    "D": 495,
@@ -26344,7 +26694,6 @@
   "brand": "Lian Li",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.windowscentral.com/lian-li-lancool-205-mesh-review",
   "specs": {
    "D": 485,
@@ -26489,7 +26838,6 @@
   "brand": "Fractal Design",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://techpowerup.com/review/fractal-design-pop-air-rgb",
   "specs": {
    "D": 474,
@@ -26632,7 +26980,6 @@
   "brand": "Cooler Master",
   "type": "Mid tower",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.kitguru.net/components/cases/james-dawson/cooler-master-masterbox-td500-mesh-v2-case-review/",
   "specs": {
    "D": 499,
@@ -26777,7 +27124,6 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
-  "mpn": null,
   "makerUrl": "https://www.kitguru.net/components/cases/james-dawson/lian-li-x-dan-cases-a3-matx-case-review/",
   "specs": {
    "D": 443,
