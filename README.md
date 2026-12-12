@@ -1,12 +1,28 @@
-# PC Part Builder
+# Pick Me Mate
 
-A PCPartPicker-style website for Australia: pick parts, see whether they fit together, see a to-scale
+_Your PC building mate._ A PCPartPicker-style website for Australia: pick parts, see whether they fit together, see a to-scale
 side view of the case with editable fans and radiators, and compare retailer prices.
 
 - **Web:** React + Vite (`apps/web`)
 - **API:** Fastify + PostgreSQL (`apps/api`), TypeScript run with `tsx`
 - **Shared:** compatibility rules and fan logic used by both sides (`packages/shared`)
 - **Worker:** refreshes prices from retailer feeds on a schedule (`apps/api/src/worker.ts`)
+
+## Brand (work in progress)
+
+- **Name:** Pick Me Mate (domain: pickmemate.com). The site helps people picture their dream PC; it doesn't sell
+  anything. Headline: "See your dream PC before you buy a thing."
+- **Logo:** an orange speech bubble with an ink outline and tick, like a mate saying "yep, that fits"
+  (`apps/web/public/favicon.svg`, also drawn in the header in `apps/web/src/Builder.tsx`). The wordmark is
+  "pick me mate" in lower case, set in Bricolage Grotesque.
+- **Looks:** light mode is *Workshop by day* (kraft paper `#F3EAD8`, ink `#1D1B16`, burnt orange `#B93C0B`);
+  dark mode is *Garage at night* (near-black `#0F0E13`, cream `#F3EAD8`, orange `#FF7A2E`). Hi-vis orange `#FF6B1A`
+  and the RGB gradient (cyan `#22E1FF`, pink `#FF3DF0`, gold `#FFC72C`) are only for the logo, headline and the
+  big "Start imagining" button. Tokens live at the top of `apps/web/src/styles.css`.
+- **Fonts:** Bricolage Grotesque for headings, Inter for everything else (both bundled with `@fontsource`).
+- **Still to polish:** the brand isn't final. Ideas still open: a mascot, a picture or live 3D build in the hero
+  instead of the empty preview, the RGB glow around the 3D stage, a proper social share image, and a check of the
+  .com.au domain and trade marks.
 
 ## Try it in two minutes (no Docker, no database)
 

@@ -32,17 +32,17 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt
 function loginPage(next: string, wrong: boolean): string {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Private preview</title>
+<meta name="robots" content="noindex, nofollow"><title>Pick Me Mate · private preview</title>
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#0f1115;color:#e8eaed}
-  form{background:#1a1d24;padding:28px;border-radius:12px;width:min(320px,86vw);box-shadow:0 8px 30px #0006}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#0f0e13;color:#f3ead8}
+  form{background:#17151b;padding:28px;border-radius:12px;width:min(320px,86vw);box-shadow:0 8px 30px #0006}
   h1{font-size:20px;margin:0 0 6px} p{margin:0 0 18px;color:#9aa0a6;font-size:14px}
   input{width:100%;box-sizing:border-box;padding:11px;border-radius:8px;border:1px solid #3c4048;background:#0f1115;color:inherit;font-size:16px}
-  button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:8px;background:#4f8cff;color:#fff;font-size:16px;cursor:pointer}
+  button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:8px;background:#ff6b1a;color:#1d1b16;font-weight:700;font-size:16px;cursor:pointer}
   .err{color:#ff7b72;margin:10px 0 0;font-size:14px}
 </style></head><body>
 <form method="post" action="/site-login">
-  <h1>PC Part Builder</h1><p>This preview is private. Enter the password to continue.</p>
+  <h1>pick me mate</h1><p>This preview is private. Enter the password to continue.</p>
   <input type="password" name="password" autocomplete="current-password" placeholder="Password" autofocus required>
   <input type="hidden" name="next" value="${escapeHtml(next)}">
   <button type="submit">Open site</button>
