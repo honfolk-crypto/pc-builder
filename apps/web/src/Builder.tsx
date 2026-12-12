@@ -22,6 +22,9 @@ import { Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
+/** The build behind "Try a sample build" on the welcome card. */
+const SAMPLE_BUILD = PRESET_BUILDS.find((b) => /1440p/.test(b.name)) ?? PRESET_BUILDS[0]!;
+
 type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { kind: 'auth'; then?: 'addCase' } | { kind: 'builds' } | { kind: 'addCase' };
 
 /** A part that isn't in the lists, such as a case someone added from photos that hasn't been checked yet. */
@@ -168,7 +171,7 @@ export function Builder() {
           <span className="logo" aria-hidden="true">
             <svg viewBox="0 0 32 32"><path className="bubble" d="M9 3h14a7 7 0 0 1 7 7v8a7 7 0 0 1-7 7H14.5l-6 5.2a.8.8 0 0 1-1.3-.7l.6-4.6A7 7 0 0 1 2 18v-8a7 7 0 0 1 7-7z" /><path className="tick" d="M9.5 14.5l4.3 4.3 8.7-9" /></svg>
           </span>
-          <span><h1>Pick Me <span className="mate">Mate</span></h1><small>Your PC building mate · Aussie prices</small></span>
+          <span><h1>pick me mate</h1><small>See your dream PC before you buy a thing</small></span>
         </a>
         <div className="actions">
           <input className="name hide-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
@@ -220,13 +223,20 @@ export function Builder() {
         <div className="col">
           {partCount === 0 && !loading && !slug && (
             <section className="card hero">
-              <h2 className="hero-title">Plan your next PC</h2>
-              <p className="hero-sub">Pick parts, see them fit together in 3D and compare Australian prices. Every part is checked against the others as you go.</p>
+              <p className="hero-tag">FREE PC VISUALISER · MADE IN AUSTRALIA</p>
+              <h2 className="hero-title">See your <span className="glow">dream PC</span> before you buy a thing.</h2>
+              <p className="hero-sub">Pick parts, or snap photos of your own case, and watch your build come together in 3D, to scale. Swap fans, play with the lighting and check it all fits. We don't sell anything: we just help you picture it.</p>
+              <div className="hero-cta">
+                <button className="go" onClick={() => setDialog({ kind: 'pick', cat: 'case' })}>Start imagining</button>
+                <button className="alt" onClick={() => loadPreset(SAMPLE_BUILD)}>Try a sample build</button>
+              </div>
               <ol className="steps">
-                <li><span>1</span>Start from a guide or choose parts</li>
-                <li><span>2</span>Check fit, clearances and power</li>
-                <li><span>3</span>Compare prices and save or share</li>
+                <li><b>1. Pick your bits</b>Choose parts from the list, or add the case you already own from photos.</li>
+                <li><b>2. See it in 3D</b>Spin it around and look inside. Everything is drawn to scale.</li>
+                <li><b>3. Make it yours</b>Move fans, change their colour and direction, and watch the airflow.</li>
+                <li className="buy"><b>Ready to buy?</b>Only if you want to: we'll show where Aussie stores have each part.</li>
               </ol>
+              <h2 className="guides-title">Or start from an idea</h2>
               <div className="guides">
                 {PRESET_BUILDS.map((b) => (
                   <button key={b.id} className="guide" onClick={() => loadPreset(b)}>
