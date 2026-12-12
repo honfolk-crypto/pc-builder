@@ -172,7 +172,10 @@ describe('parts.json', () => {
     for (const p of parts) {
       const brand = p.brand.toLowerCase();
       note(`name|${p.category}|${brand}|${p.name.toLowerCase().replace(/[^a-z0-9]/g, '')}`, p.slug, 'same name');
-      if (p.mpn) note(`mpn|${p.mpn.toLowerCase().replace(/[^a-z0-9]/g, '')}`, p.slug, 'same maker part number');
+      // An mpn may list several codes separated by commas (colour versions, maker code + store model name).
+      for (const code of new Set((p.mpn ?? '').split(',').map((c) => c.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean))) {
+        note(`mpn|${code}`, p.slug, 'same maker part number');
+      }
       note(`variant|${p.category}|${brand}|${baseName(p.name)}|${specKey(p)}`, p.slug, 'same specs, name differs only by colour/RGB/OC');
     }
     expect(bad).toEqual([]);

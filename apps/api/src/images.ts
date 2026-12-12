@@ -42,7 +42,7 @@ export function icecatUrl(part: Pick<Part, 'brand' | 'mpn' | 'gtin'>, user: stri
   const q = new URLSearchParams({ lang, shopname: user });
   if (part.mpn) {
     q.set('Brand', ICECAT_BRAND[part.brand] ?? part.brand);
-    q.set('ProductCode', part.mpn);
+    q.set('ProductCode', part.mpn.split(',')[0]!.trim()); // the first code when several are listed
     if (part.gtin) q.set('GTIN', part.gtin);
   } else if (part.gtin) {
     q.set('GTIN', part.gtin);
