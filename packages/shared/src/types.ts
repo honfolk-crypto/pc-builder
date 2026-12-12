@@ -366,6 +366,11 @@ export interface FanSpecs {
   led?: 'ARGB' | 'RGB';
   /** How it connects, e.g. "4-pin PWM". */
   conn?: string;
+  /**
+   * 1 for reverse-blade fans: air goes in at the strut side and out at the open blade side, the opposite of a standard
+   * fan, so the good-looking blade side can face into the case on a bottom or side intake.
+   */
+  rev?: 1;
 }
 
 /** Operating systems don't affect compatibility; these fields are for display and filtering. */

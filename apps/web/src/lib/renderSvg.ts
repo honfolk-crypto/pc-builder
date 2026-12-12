@@ -53,6 +53,11 @@ export interface SceneInput {
   /** Requested graphics card mount; the case's usual one when absent. */
   gpuMount?: GpuMountKind | null;
   fans: FanState;
+  /**
+   * Positions whose fans are reverse-blade (by zone id). They blow the way the position is set, but the struts face
+   * upstream and the open blade side faces downstream.
+   */
+  reverse?: Record<string, boolean>;
   /** What the AIO pump screen shows, for coolers that have one. */
   lcd?: LcdChoice | null;
   selected: string | null;
@@ -61,10 +66,25 @@ export interface SceneInput {
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-function edgeFan(z: Zone, dir: 'in' | 'out', g: { x: number; y: number; w: number; h: number }, f: FanSlot): string {
+/**
+ * A fan seen edge-on. The dark bar is the strut side: downstream on a standard fan, upstream on a reverse-blade fan
+ * (marked R). The arrow always shows which way the air goes.
+ */
+function edgeFan(z: Zone, dir: 'in' | 'out', g: { x: number; y: number; w: number; h: number }, f: FanSlot, rev = false): string {
   const fc = FAN_COLORS[f.color];
   const v = z.ax === 'v';
   let s = `<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="3" fill="${fc}" stroke="#000a" stroke-width="1.5"/>`;
+  // Which way the strut side faces across the fan's thickness: +1 into the case, -1 out of it (inw points in).
+  const down = dir === 'in' ? 1 : -1;
+  const strut = rev ? -down : down;
+  const bar = 5;
+  if (v) {
+    const right = z.inw[0] * strut > 0;
+    s += `<rect class="struts" x="${right ? g.x + g.w - bar - 1 : g.x + 1}" y="${g.y + 3}" width="${bar}" height="${g.h - 6}" fill="#000" fill-opacity=".45"/>`;
+  } else {
+    const lower = z.inw[1] * strut > 0;
+    s += `<rect class="struts" x="${g.x + 3}" y="${lower ? g.y + g.h - bar - 1 : g.y + 1}" width="${g.w - 6}" height="${bar}" fill="#000" fill-opacity=".45"/>`;
+  }
   for (let k = 1; k < 5; k++) {
     const p = k / 5;
     s += v
@@ -74,6 +94,7 @@ function edgeFan(z: Zone, dir: 'in' | 'out', g: { x: number; y: number; w: numbe
   if (f.rgb !== 'none') {
     s += `<g class="${f.rgb === 'rainbow' ? 'rainbow' : ''}" style="filter:drop-shadow(0 0 5px ${f.glow})"><rect x="${g.x + 2}" y="${g.y + 2}" width="${g.w - 4}" height="${g.h - 4}" rx="2" fill="none" stroke="${f.rgb === 'rainbow' ? '#ff2d95' : f.glow}" stroke-width="2.5"/></g>`;
   }
+  if (rev) s += `<text x="${g.x + g.w / 2}" y="${g.y + g.h / 2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke">R</text>`;
   // Airflow arrow pointing into or out of the case.
   const c = [g.x + g.w / 2, g.y + g.h / 2];
   const th = (v ? g.w : g.h) / 2;
@@ -90,7 +111,11 @@ function edgeFan(z: Zone, dir: 'in' | 'out', g: { x: number; y: number; w: numbe
   return s;
 }
 
-function faceFan(g: { x: number; y: number; w: number; h: number }, f: FanSlot, spin: boolean): string {
+/**
+ * A fan seen face-on from the glass side. towardViewer: the air comes out at the glass (⊙) or goes away from it (⊗).
+ * A standard fan shows its struts on the side the air leaves from, a reverse-blade fan on the side it comes in at.
+ */
+function faceFan(g: { x: number; y: number; w: number; h: number }, f: FanSlot, spin: boolean, towardViewer?: boolean, rev = false): string {
   const k = g.w / 120;
   const fc = FAN_COLORS[f.color];
   const rg = f.rgb === 'none' ? '#555b68' : f.glow;
@@ -98,9 +123,19 @@ function faceFan(g: { x: number; y: number; w: number; h: number }, f: FanSlot, 
   for (let i = 0; i < 9; i++) {
     blades += `<path d="M0,-12 C14,-26 30,-44 14,-50 C0,-52 -8,-30 0,-12" transform="rotate(${i * 40})" fill="${fc}" stroke="#0006" stroke-width="1"/>`;
   }
+  // The struts show when that side faces the glass.
+  const strutsFront = towardViewer !== undefined && towardViewer !== rev;
+  let struts = '';
+  if (strutsFront) for (let i = 0; i < 4; i++) struts += `<rect class="struts" x="-3" y="-54" width="6" height="42" fill="${fc}" stroke="#0008" stroke-width="1" transform="rotate(${45 + i * 90})"/>`;
+  // Airflow: a dot for air coming out towards the glass, a cross for air going in away from it.
+  let mark = '';
+  if (towardViewer !== undefined) {
+    mark = `<g transform="translate(46,-46)" stroke="var(--accent)" stroke-width="2.5" fill="#0b0d12"><circle r="9"/>${towardViewer ? '<circle r="2.5" fill="var(--accent)" stroke="none"/>' : '<path d="M-5,-5 L5,5 M5,-5 L-5,5"/>'}</g>`;
+    if (rev) mark += `<text x="-46" y="-40" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">R</text>`;
+  }
   return `<g transform="translate(${g.x + g.w / 2},${g.y + g.h / 2}) scale(${k})"><rect x="-60" y="-60" width="120" height="120" rx="10" fill="${fc}" stroke="#0007" stroke-width="2"/><circle r="53" fill="#0b0d12"/>
 <g class="${f.rgb === 'rainbow' ? 'rainbow' : ''}" style="${f.rgb === 'none' ? '' : 'filter:drop-shadow(0 0 7px ' + f.glow + ')'}"><circle r="53" fill="none" stroke="${f.rgb === 'rainbow' ? '#ff2d95' : rg}" stroke-width="5"/></g>
-<g class="blades" style="${spin ? '' : 'animation:none'}">${blades}</g><circle r="14" fill="${fc}" stroke="#0008" stroke-width="2"/></g>`;
+<g class="blades" style="${spin ? '' : 'animation:none'}">${blades}</g>${struts}<circle r="14" fill="${fc}" stroke="#0008" stroke-width="2"/>${mark}</g>`;
 }
 
 const EMPTY = `<rect x="70" y="70" width="440" height="440" rx="18" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6"/><text x="290" y="296" text-anchor="middle" fill="var(--muted)" font-size="18" font-family="system-ui,sans-serif">Choose a case to start</text>`;
@@ -358,13 +393,16 @@ export function renderScene(s: SceneInput): string {
     // The radiator takes the spot against the wall, so the fans on it sit on its inner side.
     const off = z === rz && L?.specs.r ? radFanOffset(z, L.specs.t ?? 27) : null;
     const covered = off && L?.specs.r ? radFans(L.specs.r) : 0;
+    const rev = !!s.reverse?.[z.id];
     zs.slots.forEach((f, i) => {
       const g0 = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
       const g = off && i < covered ? { ...g0, x: g0.x + off.dx, y: g0.y + off.dy } : g0;
       const id = `${z.id}:${i}`;
       const face = z.ax[0] === 'f';
-      h += `<g class="slot" data-id="${id}" role="button" aria-label="${esc(z.label)} fan ${i + 1}, ${f.on ? 'installed' : 'empty'}"${z.back ? ' opacity=".4"' : ''}>`;
-      h += f.on ? (face ? faceFan(g, f, s.spin) : edgeFan(z, zs.dir, g, f)) : `<rect class="ring" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="${face ? 10 : 3}"/>`;
+      h += `<g class="slot" data-id="${id}" role="button" aria-label="${esc(z.label)} fan ${i + 1}, ${f.on ? `installed, ${zs.dir === 'in' ? 'intake' : 'exhaust'}${rev ? ', reverse blade' : ''}` : 'empty'}"${z.back ? ' opacity=".4"' : ''}>`;
+      // Face-on mounts: the glass is the viewer's side. Tray and far-side mounts point into the case towards it.
+      const toward = face ? (zs.dir === 'in') === !!(z.back || z.tray) : undefined;
+      h += f.on ? (face ? faceFan(g, f, s.spin, toward, rev) : edgeFan(z, zs.dir, g, f, rev)) : `<rect class="ring" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="${face ? 10 : 3}"/>`;
       if (s.selected === id) h += `<rect x="${g.x - 3}" y="${g.y - 3}" width="${g.w + 6}" height="${g.h + 6}" rx="${face ? 12 : 5}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
       h += `<rect class="hit" x="${g.x - 4}" y="${g.y - 4}" width="${g.w + 8}" height="${g.h + 8}"/></g>`;
     });

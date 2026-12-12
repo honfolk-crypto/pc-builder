@@ -40,7 +40,7 @@ export function specLine(p: PartDto): string {
     }
     case 'fan': {
       const f = s as FanSpecs;
-      return [f.n > 1 ? `${f.n} × ${f.size} mm` : `${f.size} mm`, f.t && f.t !== 25 && `${f.t} mm thick`, f.rpm && `up to ${f.rpm} rpm`, f.cfm && `${f.cfm} CFM`, f.led ?? 'no lighting'].filter(Boolean).join(' · ');
+      return [f.n > 1 ? `${f.n} × ${f.size} mm` : `${f.size} mm`, f.t && f.t !== 25 && `${f.t} mm thick`, f.rpm && `up to ${f.rpm} rpm`, f.cfm && `${f.cfm} CFM`, f.led ?? 'no lighting', f.rev ? 'reverse blade' : 'standard blade'].filter(Boolean).join(' · ');
     }
     case 'os': {
       const o = s as OsSpecs;
@@ -115,6 +115,7 @@ export const FACETS: Record<Category, Facet[]> = {
     { label: 'Size', get: (p) => `${sp(p).size} mm` },
     { label: 'Fans in box', get: (p) => String(sp(p).n) },
     { label: 'Lighting', get: (p) => sp(p).led ?? 'None' },
+    { label: 'Blades', get: (p) => (sp(p).rev ? 'Reverse' : 'Standard') },
   ],
   os: [
     { label: 'Family', get: (p) => sp(p).fam },
@@ -315,6 +316,7 @@ export const COMPARE: Record<Category, CompareRow[]> = {
     { label: 'Top speed', get: (p) => (sp(p).rpm ? `${sp(p).rpm} rpm` : null) },
     { label: 'Airflow', get: (p) => (sp(p).cfm ? `${sp(p).cfm} CFM` : null) },
     { label: 'Lighting', get: (p) => sp(p).led ?? 'None' },
+    { label: 'Blades', get: (p) => (sp(p).rev ? 'Reverse' : 'Standard') },
     { label: 'Connector', get: (p) => sp(p).conn },
   ],
   os: [

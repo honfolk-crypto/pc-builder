@@ -117,6 +117,8 @@ function problems(p: Part<any>): string[] {
       need(s.rpm === undefined || num(s.rpm, 100, 6000), 'rpm');
       need(s.cfm === undefined || num(s.cfm, 1, 300), 'cfm');
       need(s.led === undefined || ['ARGB', 'RGB'].includes(s.led), 'led');
+      need(s.rev === undefined || s.rev === 1, 'rev (reverse blade)');
+      need(!!s.rev === /reverse/i.test(p.name), 'rev matches "Reverse" in the name');
       break;
     case 'os':
       need(['Windows', 'Linux'].includes(s.fam), 'fam');

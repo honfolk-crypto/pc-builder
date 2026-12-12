@@ -1,6 +1,7 @@
-import { CATEGORIES, fanCount, formatPrice, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
+import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, zoneReverse, type FanState, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
 import { lazy, Suspense, useMemo, useState, type MouseEvent } from 'react';
 import { buildTotal } from '../lib/total';
+import { asFan, useFanCatalog } from '../lib/fanCatalog';
 import { Money } from './Money';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
 import { caseOf, typed, type BuilderState } from '../store';
@@ -23,6 +24,24 @@ interface Props {
 export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, onChooseCase }: Props) {
   const c = caseOf(state);
   const p = state.parts;
+  const fanCat = useFanCatalog();
+  // Positions whose fans are reverse-blade, so both views turn them round (air still flows the way the position is set).
+  const reverse = useMemo(() => {
+    const out: Record<string, boolean> = {};
+    for (const [id, zs] of Object.entries(state.fans)) if (zoneReverse(zs, asFan(p.fan), (slug) => asFan(fanCat.get(slug)) ?? undefined)) out[id] = true;
+    return out;
+  }, [state.fans, p.fan, fanCat]);
+  // A position with a fan model picked takes its colour from that model (there is no colour choice of its own).
+  const fans = useMemo(() => {
+    const out: FanState = {};
+    for (const [id, zs] of Object.entries(state.fans)) {
+      const slug = zoneFanSlug(zs, asFan(p.fan));
+      const part = slug ? (slug === p.fan?.slug ? p.fan : fanCat.get(slug)) : null;
+      const color = part ? (/white/i.test(part.name) ? 'White' : 'Black') : null;
+      out[id] = color ? { ...zs, slots: zs.slots.map((f) => ({ ...f, color })) } : zs;
+    }
+    return out;
+  }, [state.fans, p.fan, fanCat]);
   const scene = useMemo<SceneInput>(
     () => ({
         case: c,
@@ -37,12 +56,13 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
         radPos: state.radPos,
         radTubes: state.radTubes,
         gpuMount: state.gpuMount,
-        fans: state.fans,
+        fans,
+        reverse,
         lcd: state.lcd,
         selected: state.sel,
         spin: state.spin,
       }),
-    [c, p, state.radPos, state.radTubes, state.gpuMount, state.fans, state.lcd, state.sel, state.spin],
+    [c, p, state.radPos, state.radTubes, state.gpuMount, fans, reverse, state.lcd, state.sel, state.spin],
   );
   const svg = useMemo(() => renderScene(scene), [scene]);
   const [mode, setMode] = useState<'3d' | 'flat'>('3d');
@@ -53,7 +73,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
   };
 
   const chosen = CATEGORIES.filter(({ key }) => p[key]);
-  const { cents: total, count, live, unpriced } = buildTotal(state);
+  const { cents: total, count, live, unpriced } = buildTotal(state, fanCat);
 
   let intake = 0;
   let exhaust = 0;

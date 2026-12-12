@@ -484,10 +484,19 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   };
 
   /**
-   * A fan centred on a case-frame point, blowing along `flow` (model space). The open blade side faces where the air
-   * comes from and the struts sit on the outlet side, as on a real fan. `bare` leaves out the square frame (fans in a
-   * graphics card shroud).
+   * Turn a fan (built facing +z, open blade side at -z, struts at +z, pushing air towards +z) to blow along `flow`.
+   * A standard fan takes air in at the open blade side and lets it out past the struts. A reverse-blade fan is the
+   * other way round: it is turned so the struts face upstream and the open blade side faces where the air goes, with
+   * mirror-image blades spinning the same way, so it still blows along `flow`.
    */
+  const orientFan = (g: THREE.Object3D, flow: THREE.Vector3, rev: boolean, rotor: THREE.Object3D | null | undefined) => {
+    const f = flow.clone().normalize();
+    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), rev ? f.negate() : f);
+    if (rev) {
+      g.scale.x = -1;
+      if (rotor) rotor.userData.dir = -1;
+    }
+  };
   /**
    * The maker's model to draw for a case fan position, once it has loaded (the viewer loads it and rebuilds): the one
    * chosen for that position, else the fans picked under Case Fans, or the same line's 120 or 140 mm fan when the
@@ -498,7 +507,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const slug = zs.model ?? cadFanForSize(s.fan?.slug, zs.size);
     return slug && cadSize(slug) === zs.size ? cadModel(slug) : null;
   };
-  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bare?: boolean; cad?: THREE.Group | null } = {}) => {
+  /**
+   * A fan centred on a case-frame point, blowing along `flow` (model space). The open blade side faces where the air
+   * comes from and the struts sit on the outlet side, as on a real fan; `rev` (reverse-blade fans) swaps the sides, see
+   * orientFan. `bare` leaves out the square frame (fans in a graphics card shroud).
+   */
+  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bare?: boolean; cad?: THREE.Group | null; rev?: boolean } = {}) => {
     if (o.cad) {
       // Geometry and materials belong to the shared model cache, so they are not added to geos/mats for disposal.
       const g = o.cad.clone(true);
@@ -507,7 +521,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         rotor.userData.dir = 1;
         rotors.push(rotor);
       }
-      g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), flow.clone().normalize());
+      orientFan(g, flow, !!o.rev, rotor);
       g.position.copy(P(x, y, z));
       group.add(g);
       return;
@@ -542,7 +556,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         g.add(ring);
       }
     }
-    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), flow.clone().normalize());
+    orientFan(g, flow, !!o.rev, rotor);
     g.position.copy(P(x, y, z));
     group.add(g);
   };
@@ -609,7 +623,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const inward = inwardOf(z);
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
-      addFan(zs.size, f, cx, cy, cz, flow, { cad: cadFor(zs) });
+      addFan(zs.size, f, cx, cy, cz, flow, { cad: cadFor(zs), rev: !!s.reverse?.[z.id] });
       group.children[group.children.length - 1]!.userData.zone = z.id;
       if (opt.airflow) {
         const c = P(cx, cy, cz);

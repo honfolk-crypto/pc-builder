@@ -12,6 +12,7 @@ const IN_3D = new Set<Category>(['case', 'mobo', 'cpu', 'cool', 'ram', 'gpu', 's
 const alsoSoldAs = (p: PartDto): string | undefined => ((p.specs as { notes?: string[] }).notes ?? []).find((n) => n.startsWith('Also sold as '));
 import { CompareTable } from './CompareTable';
 import { PartImage } from './PartImage';
+import { FanTags } from './FanTags';
 import { toResolved, type Parts } from '../store';
 
 const MAX_COMPARE = 4;
@@ -175,6 +176,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                     <td className="info">
                       <b>{p.name}</b> {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
                       {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
+                      <FanTags part={p} />
                       {in3d &&
                         (hasCadModel(p.slug) ? (
                           <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span>

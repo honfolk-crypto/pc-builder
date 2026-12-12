@@ -20,8 +20,9 @@ export interface FanZoneState {
    */
   shift?: number;
   /**
-   * Which fan's detailed 3D model these fans show: a catalogue fan slug, or 'none' for the drawn fan. Left out means
-   * the fans picked under Case Fans, when they have a model of this size.
+   * Which catalogue fan this position uses (its slug), so one build can mix fan models: it sets the price, whether the
+   * fans are reverse-blade, and the detailed 3D model when that fan has one. 'none' means a plain fan with no product
+   * picked. Left out means the fans picked under Case Fans, when they are this size.
    */
   model?: string;
 }
@@ -198,4 +199,119 @@ export function fanTotalCents(s: FanState, c?: CaseSpecs | null, cooler?: Part<C
     (t, [id, z]) => t + z.slots.filter((f) => f.on).reduce((a, f, i) => a + (i < (free[id] ?? 0) ? 0 : fanPriceCents(f)), 0),
     0,
   );
+}
+
+/** What the fan sums need to know about a catalogue fan. */
+export interface FanProduct {
+  slug: string;
+  specs: { size: number; n: number; rev?: 1 };
+}
+
+/**
+ * The catalogue fan a position uses: its own choice, else the fans picked under Case Fans when they are this size.
+ * null means plain fans with no product picked, priced at the sample rate.
+ */
+export function zoneFanSlug(zs: FanZoneState, caseFan?: FanProduct | null): string | null {
+  if (zs.model === 'none') return null;
+  if (zs.model) return zs.model;
+  return caseFan && caseFan.specs.size === zs.size ? caseFan.slug : null;
+}
+
+/**
+ * Whether a position's fans are reverse-blade: they still blow the way the position is set (intake or exhaust), but
+ * are turned round so the open blade side faces downstream and the struts face upstream.
+ */
+export function zoneReverse(zs: FanZoneState, caseFan: FanProduct | null | undefined, lookup: (slug: string) => FanProduct | undefined): boolean {
+  const slug = zoneFanSlug(zs, caseFan);
+  const p = slug ? (slug === caseFan?.slug ? caseFan : lookup(slug)) : undefined;
+  return !!p && p.specs.size === zs.size && p.specs.rev === 1;
+}
+
+/** One fan product in the build: how many of its fans are installed, and how many boxes that takes. */
+export interface FanLine {
+  slug: string;
+  /** Fans installed that use it (not counting fans that come with the case or the AIO). */
+  fans: number;
+  /** Fans per box: 1, or 2 / 3 / 5 for packs. */
+  perPack: number;
+  /** Boxes to buy: enough for every fan; at least one for the Case Fans pick. */
+  packs: number;
+  /** Fans bought but not installed (the rest of the last pack). */
+  spare: number;
+  /** Positions that use it, in case order. */
+  zones: string[];
+}
+export interface FanBill {
+  lines: FanLine[];
+  /** Fans with no product picked: count and sample price. */
+  plain: { fans: number; cents: number };
+  /** Fans that come with the case or the AIO, not charged. */
+  free: number;
+}
+
+export interface FanBillContext {
+  c?: CaseSpecs | null;
+  cooler?: Part<CoolSpecs> | null;
+  radPos?: string | null;
+  /** The fans picked under Case Fans. */
+  caseFan?: FanProduct | null;
+  /** Any other catalogue fan by slug (positions can each use their own). */
+  lookup?: (slug: string) => FanProduct | undefined;
+}
+
+/**
+ * What the fan layout costs, product by product. A 2 or 3 pack counts as that many fans: three fans of a 3-pack model
+ * take one box, four take two. Fans that come with the case or the AIO are left out (see freeFans).
+ */
+export function fanBill(s: FanState, x: FanBillContext = {}): FanBill {
+  const free = freeFans(s, x.c, x.cooler, x.radPos);
+  const find = (slug: string) => (slug === x.caseFan?.slug ? x.caseFan : x.lookup?.(slug));
+  const lines = new Map<string, FanLine>();
+  const plain = { fans: 0, cents: 0 };
+  let freeN = 0;
+  const order = x.c ? x.c.zones.map((z) => z.id).filter((id) => s[id]) : Object.keys(s);
+  for (const id of order) {
+    const zs = s[id]!;
+    const on = zs.slots.filter((f) => f.on);
+    const nFree = Math.min(free[id] ?? 0, on.length);
+    freeN += nFree;
+    const paid = on.slice(nFree);
+    if (!paid.length) continue;
+    const slug = zoneFanSlug(zs, x.caseFan);
+    const p = slug ? find(slug) : undefined;
+    if (!p || p.specs.size !== zs.size) {
+      plain.fans += paid.length;
+      plain.cents += paid.reduce((t, f) => t + fanPriceCents(f), 0);
+      continue;
+    }
+    const line = lines.get(p.slug) ?? { slug: p.slug, fans: 0, perPack: Math.max(1, p.specs.n), packs: 0, spare: 0, zones: [] };
+    line.fans += paid.length;
+    line.zones.push(id);
+    lines.set(p.slug, line);
+  }
+  if (x.caseFan && !lines.has(x.caseFan.slug)) lines.set(x.caseFan.slug, { slug: x.caseFan.slug, fans: 0, perPack: Math.max(1, x.caseFan.specs.n), packs: 0, spare: 0, zones: [] });
+  for (const l of lines.values()) {
+    l.packs = Math.max(l.slug === x.caseFan?.slug ? 1 : 0, Math.ceil(l.fans / l.perPack));
+    l.spare = l.packs * l.perPack - l.fans;
+  }
+  return { lines: [...lines.values()], plain, free: freeN };
+}
+
+/**
+ * Turn on empty fan slots until `want` fans use this product (or there is no empty slot left), so a 3-pack fills three
+ * positions. Only positions that use the product are filled, in case order, or just the given zones.
+ */
+export function fillPack(s: FanState, slug: string, want: number, x: FanBillContext = {}, zones?: string[]): FanState {
+  const count = (st: FanState) => fanBill(st, x).lines.find((l) => l.slug === slug)?.fans ?? 0;
+  const ids = (zones ?? (x.c ? x.c.zones.map((z) => z.id) : Object.keys(s))).filter((id) => s[id] && zoneFanSlug(s[id]!, x.caseFan) === slug);
+  let next = s;
+  for (const id of ids) {
+    while (count(next) < want) {
+      const zs = next[id]!;
+      const i = zs.slots.findIndex((f) => !f.on);
+      if (i < 0) break;
+      next = { ...next, [id]: { ...zs, slots: zs.slots.map((f, k) => (k === i ? { ...f, on: true } : f)) } };
+    }
+  }
+  return next;
 }
