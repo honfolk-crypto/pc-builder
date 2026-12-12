@@ -1,4 +1,4 @@
-import { buildNotes, CATEGORIES, fanCount, checkCompat, estimatedWattage, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
+import { buildNotes, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, type User } from './api';
@@ -18,6 +18,7 @@ import { useFanCatalog } from './lib/fanCatalog';
 import { PartsTable } from './components/PartsTable';
 import { Picker } from './components/Picker';
 import { PriceCompare } from './components/PriceCompare';
+import { PowerUse } from './components/PowerUse';
 import { Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
@@ -41,6 +42,7 @@ export function Builder() {
   const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null);
   const [loading, setLoading] = useState(false);
   const justSaved = useRef<string | null>(null);
+  const sideRef = useStickySide();
 
   useEffect(() => { api.me().then((r) => setUser(r.user), () => {}); }, []);
 
@@ -79,6 +81,8 @@ export function Builder() {
   const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra, state.gpuMount), [state.parts, state.radPos, state.extra, state.gpuMount]);
   const problems = useMemo(() => checkCompat(resolved), [resolved]);
   const notes = useMemo(() => buildNotes(resolved), [resolved]);
+  const power = useMemo(() => estimatePower(resolved, state.fans), [resolved, state.fans]);
+  const watts = resolved.cpu || resolved.gpu ? power.peak : null;
   const partCount = CATEGORIES.filter(({ key }) => state.parts[key]).length;
 
   const loadPreset = useCallback(async (preset: PresetBuild) => {
@@ -127,7 +131,7 @@ export function Builder() {
   const copyText = async () => {
     const text = buildMarkdown(name, state.parts, {
       extra: state.extra,
-      watts: resolved.cpu || resolved.gpu ? estimatedWattage(resolved) : null,
+      watts,
       link: saved ? `${window.location.origin}/b/${saved.slug}` : null,
     });
     try {
@@ -153,10 +157,11 @@ export function Builder() {
   const navItems: NavItem[] = [
     { id: 'parts', label: 'Parts', badge: partCount ? `${partCount}/${CATEGORIES.length}` : undefined },
     { id: 'preview', label: 'Preview' },
+    { id: 'fan-editor', label: 'Fans', badge: state.parts.case ? String(fanCount(state.fans)) : undefined },
     { id: 'checks', label: 'Checks', badge: partCount < 2 ? undefined : problems.length ? String(problems.length) : '✓', tone: problems.length ? 'bad' : 'ok' },
+    { id: 'power', label: 'Power', badge: watts ? `${watts} W` : undefined },
     { id: 'prices', label: 'Prices' },
     { id: 'case', label: 'Case' },
-    { id: 'fan-editor', label: 'Fans', badge: state.parts.case ? String(fanCount(state.fans)) : undefined },
   ];
 
   const pick = (p: PartDto) => {
@@ -262,25 +267,26 @@ export function Builder() {
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             />
           </section>
-          <section id="checks"><Compat problems={problems} notes={notes} partCount={partCount} watts={resolved.cpu || resolved.gpu ? estimatedWattage(resolved) : null} psuWatts={resolved.psu?.specs.w ?? null} /></section>
+          <section id="checks"><Compat problems={problems} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} /></section>
+          <section id="power"><PowerUse power={power} psuWatts={resolved.psu?.specs.w ?? null} /></section>
           <section id="prices"><PriceCompare parts={state.parts} /></section>
           <section id="case"><CaseDetails state={state} onZone={(id) => { dispatch({ type: 'select', id: `${id}:0` }); document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }} /></section>
-          <FanEditor state={state} onFans={(fans) => dispatch({ type: 'setFans', fans })} onSelect={(id) => dispatch({ type: 'select', id })} />
         </div>
-        <div className="col side" id="preview">
+        <div className="col side" id="preview" ref={sideRef}>
           <Preview
             state={state}
             problems={problems}
             onSelect={(id) => {
               dispatch({ type: 'select', id });
-              // In one column the fan editor is far below the preview, so bring it into view.
-              if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              // The fan editor sits just under the preview; bring it into view if it is off screen.
+              document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }}
             onPreset={(preset) => dispatch({ type: 'preset', preset })}
             onSpin={() => dispatch({ type: 'spin' })}
             onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })}
             onChooseCase={() => setDialog({ kind: 'pick', cat: 'case' })}
           />
+          <FanEditor state={state} onFans={(fans) => dispatch({ type: 'setFans', fans })} onSelect={(id) => dispatch({ type: 'select', id })} />
         </div>
       </main>
       <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures from the makers via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> where available.</p></footer>
@@ -336,4 +342,28 @@ function GuideSelect({ onPick }: { onPick: (p: PresetBuild) => void }) {
       </select>
     </>
   );
+}
+
+/**
+ * Keeps the preview column in view while the page scrolls. When the column (preview plus fan editor) is taller than
+ * the window, it scrolls with the page until its bottom shows, then sticks there, so nothing in it is out of reach.
+ */
+function useStickySide() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const fit = () => {
+      const css = getComputedStyle(document.documentElement);
+      const head = (parseFloat(css.getPropertyValue('--header-h')) || 0) + (parseFloat(css.getPropertyValue('--subnav-h')) || 0) + 16;
+      const room = window.innerHeight - el.offsetHeight - 16;
+      el.style.top = `${Math.min(head, room)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener('resize', fit);
+    return () => { ro.disconnect(); window.removeEventListener('resize', fit); };
+  }, []);
+  return ref;
 }
