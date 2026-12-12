@@ -84,4 +84,4 @@ picture links that come in a store's affiliate product feed. Don't copy pictures
 
 - **"Buy at …"** shows under a part when its cheapest price has a link. Fill in the `url` column in
   [`prices.csv`](PRICES.md) to add one. Store feeds include links automatically.
-- **"Maker's page"** comes from `"makerUrl"` in `parts.json`. Use the maker's product or spec page.
+- **"View product"** (the maker's page) comes from `"makerUrl"` in `parts.json`. Use the maker's product or spec page.
