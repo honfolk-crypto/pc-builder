@@ -6,6 +6,7 @@ export * from './caseTemplate';
 export * from './pump';
 export * from './colour';
 export * from './power';
+export * from './retired';
 
 /** Format cents as a dollar string without trailing .00 when whole. */
 export function formatPrice(cents: number): string {

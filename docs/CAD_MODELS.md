@@ -26,7 +26,7 @@ We never use models taken from other builder sites (BuildCores' FAQ forbids reus
 
 | Maker | Models | Catalogue parts | Source | Terms |
 | --- | --- | --- | --- | --- |
-| Noctua | 19 fan models: NF-A12x25, NF-A12x25 G2, NF-A12x15, NF-A14, NF-A14 iPPC, NF-A14x25 G2, NF-A15, NF-F12, NF-F12 iPPC, NF-P12 redux, NF-P14s redux, NF-S12A (plus chromax.black versions) | 23 fans | Each fan's Downloads tab on noctua.at, "STEP" (zip from cdn.noctua.at) | [noctua.at/en/3d-cad-models](https://www.noctua.at/en/3d-cad-models): free for "renderings, animations, and other visual outputs" and visualisation; not for 3D printing, performance simulations, or making or selling the product. Showing them in our private 3D view is visualisation. |
+| Noctua | 14 fan models: NF-A12x25, NF-A12x25 G2, NF-A12x15, NF-A14, NF-A14 iPPC, NF-A14x25 G2, NF-A15, NF-F12, NF-F12 iPPC, NF-P12 redux, NF-P14s redux, NF-S12A (plus chromax.black versions of the G2s) | 18 fans | Each fan's Downloads tab on noctua.at, "STEP" (zip from cdn.noctua.at) | [noctua.at/en/3d-cad-models](https://www.noctua.at/en/3d-cad-models): free for "renderings, animations, and other visual outputs" and visualisation; not for 3D printing, performance simulations, or making or selling the product. Showing them in our private 3D view is visualisation. |
 
 Noctua's terms also say the impeller shapes are slightly changed from the real fans, so they look right but are not
 exact.
