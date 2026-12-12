@@ -176,7 +176,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-lancool-216.webp"
  },
  {
   "category": "case",
@@ -681,7 +682,8 @@
     "tp": "mesh",
     "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-north.webp"
  },
  {
   "category": "case",
@@ -819,7 +821,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-eclipse-g360a.webp"
  },
  {
   "category": "case",
@@ -1004,7 +1007,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-o11-dynamic-evo.webp"
  },
  {
   "category": "case",
@@ -1180,7 +1184,8 @@
     "cn": "angle",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-hyte-y60.webp"
  },
  {
   "category": "case",
@@ -1486,7 +1491,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-pop-2-air.webp"
  },
  {
   "category": "case",
@@ -1976,7 +1982,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-lancool-207.webp"
  },
  {
   "category": "case",
@@ -2160,7 +2167,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-lancool-iii.webp"
  },
  {
   "category": "case",
@@ -2335,7 +2343,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-xt-pro-ultra.webp"
  },
  {
   "category": "case",
@@ -2674,7 +2683,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-c8.webp"
  },
  {
   "category": "case",
@@ -3211,7 +3221,8 @@
     "tp": "mesh",
     "ref": "maker product page photos; walnut on Charcoal Black, oak on Chalk White"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-north-xl.webp"
  },
  {
   "category": "case",
@@ -3387,7 +3398,8 @@
     "cn": "angle",
     "ref": "TechPowerUp review: glass front with a 45° corner like the Y60"
    }
-  }
+  },
+  "image": "/parts/maker/case-hyte-y70.webp"
  },
  {
   "category": "case",
@@ -3837,7 +3849,8 @@
     "ref": "Tom's Hardware hands-on: mesh front, wood trim round front and top",
     "trim": 1
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-lancool-217.webp"
  },
  {
   "category": "case",
@@ -4003,7 +4016,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-nv5-mkii.webp"
  },
  {
   "category": "case",
@@ -4517,7 +4531,8 @@
     "ref": "maker product page photos",
     "fold": 1
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-meshify-2-compact.webp"
  },
  {
   "category": "case",
@@ -4669,7 +4684,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-o11-vision-compact.webp"
  },
  {
   "category": "case",
@@ -4843,7 +4859,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-c5-argb.webp"
  },
  {
   "category": "case",
@@ -4980,7 +4997,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-pop-mini-air-rgb.webp"
  },
  {
   "category": "case",
@@ -5575,7 +5593,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-meshify-3-rgb.webp"
  },
  {
   "category": "case",
@@ -5864,7 +5883,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/icecat/case-be-quiet-pure-base-501-airflow.webp"
  },
  {
   "category": "case",
@@ -6002,7 +6022,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-xt-pro.webp"
  },
  {
   "category": "case",
@@ -6428,7 +6449,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-pop-xl-air-rgb.webp"
  },
  {
   "category": "case",
@@ -6599,7 +6621,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-eclipse-g400a.webp"
  },
  {
   "category": "case",
@@ -6738,7 +6761,8 @@
     "tp": "mesh",
     "ref": "Club386 review: flat mesh front, glass or solid steel side"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-epoch.webp"
  },
  {
   "category": "case",
@@ -7059,7 +7083,8 @@
     "ref": "maker product page photos",
     "led": "edges"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-o11-dynamic-evo-rgb.webp"
  },
  {
   "category": "case",
@@ -7203,7 +7228,8 @@
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top with no pillars"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-o11-vision.webp"
  },
  {
   "category": "case",
@@ -7355,7 +7381,8 @@
     "ref": "maker product page photos",
     "led": "edges"
    }
-  }
+  },
+  "image": "/parts/icecat/case-be-quiet-pure-base-501-dx.webp"
  },
  {
   "category": "case",
@@ -7532,7 +7559,8 @@
     "ref": "maker product page photos",
     "fold": 1
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-meshify-2.webp"
  },
  {
   "category": "case",
@@ -7673,7 +7701,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-focus-2.webp"
  },
  {
   "category": "case",
@@ -7850,7 +7879,8 @@
     "gap": 1,
     "ref": "maker product page photos; sold with a glass or a solid steel side"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-design-define-7.webp"
  },
  {
   "category": "case",
@@ -8368,7 +8398,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-o11-dynamic-evo-xl.webp"
  },
  {
   "category": "case",
@@ -8531,7 +8562,8 @@
     "tp": "mesh",
     "ref": "Lian Li product page: 4 mm glass front and side"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-vector-v100r.webp"
  },
  {
   "category": "case",
@@ -8711,7 +8743,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-nzxt-h5-flow-rgb-2024.webp"
  },
  {
   "category": "case",
@@ -8856,7 +8889,8 @@
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-vector-v100-mini.webp"
  },
  {
   "category": "case",
@@ -9012,7 +9046,8 @@
     "tp": "mesh",
     "ref": "Lian Li product page: glass front and side"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-vector-v100r-mini.webp"
  },
  {
   "category": "mobo",
@@ -9054,7 +9089,8 @@
    "notes": [
     "Also sold as B650 Aorus Elite AX ICE (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b650-aorus-elite-ax.webp"
  },
  {
   "category": "mobo",
@@ -9073,7 +9109,8 @@
    "chipset": "X870E",
    "m2": 5,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-x870e-e-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9092,7 +9129,8 @@
    "chipset": "X870E",
    "m2": 5,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-meg-x870e-godlike.webp"
  },
  {
   "category": "mobo",
@@ -9111,7 +9149,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-tuf-gaming-b650m-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9130,7 +9169,8 @@
    "chipset": "B650E",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asus-rog-strix-b650e-i-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9149,7 +9189,8 @@
    "chipset": "B550",
    "m2": 2,
    "wifi": 0
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-b550-tomahawk.webp"
  },
  {
   "category": "mobo",
@@ -9168,7 +9209,8 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 0
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b760m-ds3h-ddr4.webp"
  },
  {
   "category": "mobo",
@@ -9187,7 +9229,8 @@
    "chipset": "Z790",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-z790-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9207,7 +9250,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 94
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-z890-tomahawk-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9226,7 +9270,8 @@
    "chipset": "Z890",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-z890-i-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9245,7 +9290,8 @@
    "chipset": "X870",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-x870-tomahawk-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9264,7 +9310,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b650m-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9284,7 +9331,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 91
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-b850-tomahawk-max-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9303,7 +9351,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-b850-gaming-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9323,7 +9372,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 91
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mpg-x870e-carbon-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9342,7 +9392,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mpg-b650i-edge-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9361,7 +9412,8 @@
    "chipset": "A620",
    "m2": 1,
    "wifi": 0
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-a620m-e.webp"
  },
  {
   "category": "mobo",
@@ -9380,7 +9432,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-b650m-mortar-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9399,7 +9452,8 @@
    "chipset": "B840",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b840-p-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9419,7 +9473,8 @@
    "m2": 5,
    "wifi": 1,
    "sd": 94
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mpg-z890-carbon-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9438,7 +9493,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-z890-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9458,7 +9514,8 @@
    "m2": 3,
    "wifi": 1,
    "sd": 94
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-b860-tomahawk-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9477,7 +9534,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b860m-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9496,7 +9554,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mpg-z890i-edge-ti-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9515,7 +9574,8 @@
    "chipset": "B760",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-b760-tomahawk-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9534,7 +9594,8 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b760m-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9553,7 +9614,8 @@
    "chipset": "Z790",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-z790-tomahawk-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9572,7 +9634,8 @@
    "chipset": "Z790",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-z790-p-wifi-ddr4.webp"
  },
  {
   "category": "mobo",
@@ -9591,7 +9654,8 @@
    "chipset": "B550",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-b550m-mortar-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9610,7 +9674,8 @@
    "chipset": "B550",
    "m2": 2,
    "wifi": 0
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-b550-a-pro.webp"
  },
  {
   "category": "mobo",
@@ -9629,7 +9694,8 @@
    "chipset": "X570S",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-x570s-tomahawk-max-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9648,7 +9714,8 @@
    "chipset": "A520",
    "m2": 1,
    "wifi": 0
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-a520m-a-pro.webp"
  },
  {
   "category": "mobo",
@@ -9667,7 +9734,8 @@
    "chipset": "B650",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-b650-a-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9686,7 +9754,8 @@
    "chipset": "B650",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-tuf-gaming-b650-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9705,7 +9774,8 @@
    "chipset": "X870",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-x870-a-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9725,7 +9795,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 91
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-tuf-gaming-x870-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9744,7 +9815,8 @@
    "chipset": "X870E",
    "m2": 5,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-crosshair-x870e-hero.webp"
  },
  {
   "category": "mobo",
@@ -9763,7 +9835,8 @@
    "chipset": "X870",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-prime-x870-p-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9782,7 +9855,8 @@
    "chipset": "B850",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-b850-a-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9801,7 +9875,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-tuf-gaming-b850-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9820,7 +9895,8 @@
    "chipset": "B850",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-b850-i-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9839,7 +9915,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-tuf-gaming-b850m-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9858,7 +9935,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-prime-b650m-a-wifi-ii.webp"
  },
  {
   "category": "mobo",
@@ -9896,7 +9974,8 @@
    "chipset": "Z890",
    "m2": 7,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-z890-e-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9915,7 +9994,8 @@
    "chipset": "Z890",
    "m2": 5,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-z890-a-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9953,7 +10033,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-prime-z890-p-wifi.webp"
  },
  {
   "category": "mobo",
@@ -9972,7 +10053,8 @@
    "chipset": "Z890",
    "m2": 6,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-maximus-z890-hero.webp"
  },
  {
   "category": "mobo",
@@ -10029,7 +10111,8 @@
    "chipset": "B860",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-b860-i-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -10048,7 +10131,8 @@
    "chipset": "Z790",
    "m2": 5,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-z790-e-gaming-wifi-ii.webp"
  },
  {
   "category": "mobo",
@@ -10086,7 +10170,8 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-prime-b760m-a-wifi-d4.webp"
  },
  {
   "category": "mobo",
@@ -10106,7 +10191,8 @@
    "m2": 2,
    "wifi": 1,
    "sd": 92
-  }
+  },
+  "image": "/parts/maker/mobo-asus-rog-strix-b760-i-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -10125,7 +10211,8 @@
    "chipset": "B550",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-tuf-gaming-b550-plus-wifi-ii.webp"
  },
  {
   "category": "mobo",
@@ -10144,7 +10231,8 @@
    "chipset": "B550",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-b550-f-gaming-wifi-ii.webp"
  },
  {
   "category": "mobo",
@@ -10163,7 +10251,8 @@
    "chipset": "B550",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-prime-b550m-a-wifi-ii.webp"
  },
  {
   "category": "mobo",
@@ -10182,7 +10271,8 @@
    "chipset": "B550",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/maker/mobo-asus-rog-strix-b550-i-gaming.webp"
  },
  {
   "category": "mobo",
@@ -10202,7 +10292,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 90
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-z890-aorus-elite-wifi7.webp"
  },
  {
   "category": "mobo",
@@ -10220,7 +10311,8 @@
    "ram": 4,
    "chipset": "Z890",
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-z890-aorus-master.webp"
  },
  {
   "category": "mobo",
@@ -10238,7 +10330,8 @@
    "ram": 4,
    "chipset": "X870E",
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-x870e-aorus-master.webp"
  },
  {
   "category": "mobo",
@@ -10277,7 +10370,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 90
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-z790-aorus-elite-ax.webp"
  },
  {
   "category": "mobo",
@@ -10486,7 +10580,8 @@
    "chipset": "H610",
    "m2": 1,
    "wifi": 0
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-h610m-e-ddr4.webp"
  },
  {
   "category": "mobo",
@@ -10524,7 +10619,8 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b760-p-wifi-ddr4.webp"
  },
  {
   "category": "mobo",
@@ -10581,7 +10677,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-b850m-mortar-wifi.webp"
  },
  {
   "category": "mobo",
@@ -10619,7 +10716,8 @@
    "chipset": "X870",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-x870-p-wifi.webp"
  },
  {
   "category": "mobo",
@@ -10638,7 +10736,8 @@
    "chipset": "X870E",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-x870e-tomahawk-wifi.webp"
  },
  {
   "category": "mobo",
@@ -10657,7 +10756,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-b860m-mortar-wifi.webp"
  },
  {
   "category": "mobo",
@@ -10676,7 +10776,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b860-p-wifi.webp"
  },
  {
   "category": "mobo",
@@ -10695,7 +10796,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-z890-p-wifi.webp"
  },
  {
   "category": "mobo",
@@ -10791,7 +10893,8 @@
    "chipset": "X870E",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-x870e-aorus-elite-wifi7.webp"
  },
  {
   "category": "mobo",
@@ -10810,7 +10913,8 @@
    "chipset": "X870",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-x870-eagle-wifi7.webp"
  },
  {
   "category": "mobo",
@@ -10829,7 +10933,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b850-gaming-x-wifi6e.webp"
  },
  {
   "category": "mobo",
@@ -10848,7 +10953,8 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b860-eagle-wifi6e.webp"
  },
  {
   "category": "mobo",
@@ -10867,7 +10973,8 @@
    "chipset": "B860",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b860m-gaming-x-wifi6e.webp"
  },
  {
   "category": "mobo",
@@ -10886,7 +10993,8 @@
    "chipset": "B650",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b650-gaming-x-ax-v2.webp"
  },
  {
   "category": "mobo",
@@ -10908,7 +11016,8 @@
    "notes": [
     "Also sold as B850M DS3H ICE (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b850m-ds3h.webp"
  },
  {
   "category": "mobo",
@@ -10928,7 +11037,8 @@
    "m2": 1,
    "wifi": 0,
    "sd": 80
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-a620m-gaming-x.webp"
  },
  {
   "category": "mobo",
@@ -10947,7 +11057,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b650m-aorus-elite-ax.webp"
  },
  {
   "category": "mobo",
@@ -10966,7 +11077,8 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-z890-eagle-wifi7.webp"
  },
  {
   "category": "mobo",
@@ -10985,7 +11097,8 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b760m-gaming-x-ax-ddr4.webp"
  },
  {
   "category": "mobo",
@@ -11004,7 +11117,8 @@
    "chipset": "B760",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b760-gaming-x-ax-ddr4.webp"
  },
  {
   "category": "mobo",
@@ -11023,7 +11137,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-prime-b850m-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11042,7 +11157,8 @@
    "chipset": "X870E",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-x870e-h-gaming-wifi7.webp"
  },
  {
   "category": "mobo",
@@ -11061,7 +11177,8 @@
    "chipset": "B860",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-prime-b860-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11137,7 +11254,8 @@
    "chipset": "B850",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b850m-a-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11156,7 +11274,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b850-p-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11175,7 +11294,8 @@
    "chipset": "B850",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-pro-b850m-p-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11194,7 +11314,8 @@
    "chipset": "A620",
    "m2": 1,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-a620m-gaming-x-ax.webp"
  },
  {
   "category": "mobo",
@@ -11212,7 +11333,8 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 4
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-z890-eagle.webp"
  },
  {
   "category": "mobo",
@@ -11231,7 +11353,8 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b760m-gaming-x-ax.webp"
  },
  {
   "category": "mobo",
@@ -11326,7 +11449,8 @@
    "chipset": "B650",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b650-gaming-x-ax.webp"
  },
  {
   "category": "mobo",
@@ -11346,7 +11470,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 89
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-x870-aorus-elite-wifi7.webp"
  },
  {
   "category": "mobo",
@@ -11403,7 +11528,8 @@
    "chipset": "B860",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b860m-ds3h-wifi6e.webp"
  },
  {
   "category": "mobo",
@@ -11422,7 +11548,8 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b650m-gaming-x-ax.webp"
  },
  {
   "category": "mobo",
@@ -11441,7 +11568,8 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b760m-ds3h-ax-ddr4.webp"
  },
  {
   "category": "mobo",
@@ -11460,7 +11588,8 @@
    "chipset": "X870E",
    "m2": 4,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-x870e-aorus-pro.webp"
  },
  {
   "category": "mobo",
@@ -11479,7 +11608,8 @@
    "chipset": "B850",
    "m2": 2,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b850i-aorus-pro.webp"
  },
  {
   "category": "mobo",
@@ -11498,7 +11628,8 @@
    "chipset": "X870",
    "m2": 3,
    "wifi": 1
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-x870-gaming-x-wifi7.webp"
  },
  {
   "category": "mobo",
@@ -11538,7 +11669,8 @@
    "m2": 2,
    "wifi": 1,
    "sd": 105
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-b650-gaming-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11558,7 +11690,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 91
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-b850-f-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11578,7 +11711,8 @@
    "m2": 5,
    "wifi": 1,
    "sd": 96
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-z890-f-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11598,7 +11732,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 83
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-b860-g-gaming-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11618,7 +11753,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 89
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-b650e-aorus-pro-x-usb4.webp"
  },
  {
   "category": "mobo",
@@ -11638,7 +11774,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 94
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-z790-tomahawk-max-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11658,7 +11795,8 @@
    "m2": 5,
    "wifi": 1,
    "sd": 96
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-meg-z890-ace.webp"
  },
  {
   "category": "mobo",
@@ -11678,7 +11816,8 @@
    "m2": 5,
    "wifi": 1,
    "sd": 91
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-meg-x870e-ace-max.webp"
  },
  {
   "category": "mobo",
@@ -11698,7 +11837,8 @@
    "m2": 4,
    "wifi": 1,
    "sd": 91
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-mag-x670e-tomahawk-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11718,7 +11858,8 @@
    "m2": 5,
    "wifi": 1,
    "sd": 96
-  }
+  },
+  "image": "/parts/icecat/mobo-asus-rog-strix-z790-a-gaming-wifi-ii.webp"
  },
  {
   "category": "mobo",
@@ -11738,7 +11879,8 @@
    "m2": 2,
    "wifi": 1,
    "sd": 83
-  }
+  },
+  "image": "/parts/icecat/mobo-msi-b760m-gaming-plus-wifi.webp"
  },
  {
   "category": "mobo",
@@ -11758,7 +11900,8 @@
    "m2": 5,
    "wifi": 1,
    "sd": 90
-  }
+  },
+  "image": "/parts/icecat/mobo-gigabyte-z790-aorus-pro-x.webp"
  },
  {
   "category": "cpu",
@@ -11918,7 +12061,8 @@
    "boost": 4.7,
    "l3": 20,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-14400f.webp"
  },
  {
   "category": "cpu",
@@ -11938,7 +12082,8 @@
    "boost": 5.6,
    "l3": 33,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-14700k.webp"
  },
  {
   "category": "cpu",
@@ -11958,7 +12103,8 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-5-245k.webp"
  },
  {
   "category": "cpu",
@@ -11978,7 +12124,8 @@
    "boost": 5.5,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-7-265k.webp"
  },
  {
   "category": "cpu",
@@ -11998,7 +12145,8 @@
    "boost": 5.7,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-9-285k.webp"
  },
  {
   "category": "cpu",
@@ -12715,7 +12863,8 @@
    "boost": 4.7,
    "l3": 12,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i3-14100.webp"
  },
  {
   "category": "cpu",
@@ -12735,7 +12884,8 @@
    "boost": 4.7,
    "l3": 12,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i3-14100f.webp"
  },
  {
   "category": "cpu",
@@ -12755,7 +12905,8 @@
    "boost": 4.4,
    "l3": 18,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-12400f.webp"
  },
  {
   "category": "cpu",
@@ -12775,7 +12926,8 @@
    "boost": 4.6,
    "l3": 20,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-13400f.webp"
  },
  {
   "category": "cpu",
@@ -12795,7 +12947,8 @@
    "boost": 4.7,
    "l3": 20,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-14400.webp"
  },
  {
   "category": "cpu",
@@ -12815,7 +12968,8 @@
    "boost": 5,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-14500.webp"
  },
  {
   "category": "cpu",
@@ -12835,7 +12989,8 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-14600.webp"
  },
  {
   "category": "cpu",
@@ -12855,7 +13010,8 @@
    "boost": 5.3,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-14600k.webp"
  },
  {
   "category": "cpu",
@@ -12875,7 +13031,8 @@
    "boost": 5.3,
    "l3": 24,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-14600kf.webp"
  },
  {
   "category": "cpu",
@@ -12895,7 +13052,8 @@
    "boost": 5.4,
    "l3": 33,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-14700.webp"
  },
  {
   "category": "cpu",
@@ -12915,7 +13073,8 @@
    "boost": 5.4,
    "l3": 33,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-14700f.webp"
  },
  {
   "category": "cpu",
@@ -12935,7 +13094,8 @@
    "boost": 5.6,
    "l3": 33,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-14700kf.webp"
  },
  {
   "category": "cpu",
@@ -12955,7 +13115,8 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-14900.webp"
  },
  {
   "category": "cpu",
@@ -12975,7 +13136,8 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-14900f.webp"
  },
  {
   "category": "cpu",
@@ -12995,7 +13157,8 @@
    "boost": 6,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-14900k.webp"
  },
  {
   "category": "cpu",
@@ -13015,7 +13178,8 @@
    "boost": 6,
    "l3": 36,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-14900kf.webp"
  },
  {
   "category": "cpu",
@@ -13035,7 +13199,8 @@
    "boost": 6.2,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-14900ks.webp"
  },
  {
   "category": "cpu",
@@ -13055,7 +13220,8 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-5-225.webp"
  },
  {
   "category": "cpu",
@@ -13075,7 +13241,8 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-5-225f.webp"
  },
  {
   "category": "cpu",
@@ -13095,7 +13262,8 @@
    "boost": 5,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-5-235.webp"
  },
  {
   "category": "cpu",
@@ -13115,7 +13283,8 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-5-245.webp"
  },
  {
   "category": "cpu",
@@ -13135,7 +13304,8 @@
    "boost": 5.2,
    "l3": 24,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-5-245kf.webp"
  },
  {
   "category": "cpu",
@@ -13155,7 +13325,8 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-5-250k-plus.webp"
  },
  {
   "category": "cpu",
@@ -13175,7 +13346,8 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-7-265.webp"
  },
  {
   "category": "cpu",
@@ -13195,7 +13367,8 @@
    "boost": 5.5,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-7-265kf.webp"
  },
  {
   "category": "cpu",
@@ -13215,7 +13388,8 @@
    "boost": 5.5,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-7-270k-plus.webp"
  },
  {
   "category": "cpu",
@@ -13235,7 +13409,8 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-9-285.webp"
  },
  {
   "category": "cpu",
@@ -13255,7 +13430,8 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-13600k.webp"
  },
  {
   "category": "cpu",
@@ -13275,7 +13451,8 @@
    "boost": 5.4,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-13700k.webp"
  },
  {
   "category": "cpu",
@@ -13295,7 +13472,8 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-13900k.webp"
  },
  {
   "category": "cpu",
@@ -13315,7 +13493,8 @@
    "boost": 5.8,
    "l3": 36,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-13900kf.webp"
  },
  {
   "category": "cpu",
@@ -13335,7 +13514,8 @@
    "boost": 5.3,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-ultra-7-265f.webp"
  },
  {
   "category": "cpu",
@@ -13375,7 +13555,8 @@
    "boost": 4.3,
    "l3": 12,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i3-12100f.webp"
  },
  {
   "category": "cpu",
@@ -13395,7 +13576,8 @@
    "boost": 4.4,
    "l3": 18,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-12400.webp"
  },
  {
   "category": "cpu",
@@ -13415,7 +13597,8 @@
    "boost": 5,
    "l3": 25,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-12700k.webp"
  },
  {
   "category": "cpu",
@@ -13435,7 +13618,8 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-12600k.webp"
  },
  {
   "category": "cpu",
@@ -13455,7 +13639,8 @@
    "boost": 4.6,
    "l3": 20,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-13400.webp"
  },
  {
   "category": "cpu",
@@ -13475,7 +13660,8 @@
    "boost": 4.9,
    "l3": 20,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-12600kf.webp"
  },
  {
   "category": "cpu",
@@ -13495,7 +13681,8 @@
    "boost": 5,
    "l3": 25,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-12700kf.webp"
  },
  {
   "category": "cpu",
@@ -13515,7 +13702,8 @@
    "boost": 5.1,
    "l3": 24,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-13600kf.webp"
  },
  {
   "category": "cpu",
@@ -13535,7 +13723,8 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-13900f.webp"
  },
  {
   "category": "cpu",
@@ -13555,7 +13744,8 @@
    "boost": 5.6,
    "l3": 36,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-13900.webp"
  },
  {
   "category": "cpu",
@@ -13575,7 +13765,8 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-13700.webp"
  },
  {
   "category": "cpu",
@@ -13595,7 +13786,8 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-13700f.webp"
  },
  {
   "category": "cpu",
@@ -13615,7 +13807,8 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-12900k.webp"
  },
  {
   "category": "cpu",
@@ -13635,7 +13828,8 @@
    "boost": 5.2,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-12900kf.webp"
  },
  {
   "category": "cpu",
@@ -13655,7 +13849,8 @@
    "boost": 4.9,
    "l3": 25,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-12700.webp"
  },
  {
   "category": "cpu",
@@ -13675,7 +13870,8 @@
    "boost": 4.9,
    "l3": 25,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i7-12700f.webp"
  },
  {
   "category": "cpu",
@@ -13695,7 +13891,8 @@
    "boost": 4.3,
    "l3": 12,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i3-12100.webp"
  },
  {
   "category": "cpu",
@@ -13715,7 +13912,8 @@
    "boost": 4.6,
    "l3": 18,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-12500.webp"
  },
  {
   "category": "cpu",
@@ -13735,7 +13933,8 @@
    "boost": 4.8,
    "l3": 24,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i5-13500.webp"
  },
  {
   "category": "cpu",
@@ -13755,7 +13954,8 @@
    "boost": 4.5,
    "l3": 12,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i3-13100.webp"
  },
  {
   "category": "cpu",
@@ -13775,7 +13975,8 @@
    "boost": 4.5,
    "l3": 12,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i3-13100f.webp"
  },
  {
   "category": "cpu",
@@ -13915,7 +14116,8 @@
    "boost": 5.1,
    "l3": 30,
    "igpu": 1
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-12900.webp"
  },
  {
   "category": "cpu",
@@ -13935,7 +14137,8 @@
    "boost": 5.1,
    "l3": 30,
    "igpu": 0
-  }
+  },
+  "image": "/parts/maker/cpu-intel-core-i9-12900f.webp"
  },
  {
   "category": "cool",
@@ -14069,7 +14272,8 @@
     "LGA1851"
    ],
    "t": 38
-  }
+  },
+  "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-240.webp"
  },
  {
   "category": "cool",
@@ -14089,7 +14293,8 @@
     "LGA1851"
    ],
    "t": 38
-  }
+  },
+  "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-280.webp"
  },
  {
   "category": "cool",
@@ -14112,7 +14317,8 @@
    "notes": [
     "Also sold as Liquid Freezer III 360 A-RGB (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-360.webp"
  },
  {
   "category": "cool",
@@ -14165,7 +14371,8 @@
     "LGA1700",
     "LGA1851"
    ]
-  }
+  },
+  "image": "/parts/icecat/cool-be-quiet-dark-rock-5.webp"
  },
  {
   "category": "cool",
@@ -14185,7 +14392,8 @@
     "LGA1700",
     "LGA1851"
    ]
-  }
+  },
+  "image": "/parts/icecat/cool-be-quiet-dark-rock-pro-5.webp"
  },
  {
   "category": "cool",
@@ -14204,7 +14412,8 @@
     "LGA1700",
     "LGA1851"
    ]
-  }
+  },
+  "image": "/parts/maker/cool-be-quiet-pure-rock-3.webp"
  },
  {
   "category": "cool",
@@ -14224,7 +14433,8 @@
     "LGA1700",
     "LGA1851"
    ]
-  }
+  },
+  "image": "/parts/icecat/cool-be-quiet-pure-rock-pro-3.webp"
  },
  {
   "category": "cool",
@@ -14283,7 +14493,8 @@
    "notes": [
     "Also sold as Freezer 36 A-RGB White (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/cool-arctic-freezer-36.webp"
  },
  {
   "category": "cool",
@@ -14413,7 +14624,8 @@
     "w": 93.5,
     "h": 65
    }
-  }
+  },
+  "image": "/parts/maker/cool-nzxt-kraken-elite-360.webp"
  },
  {
   "category": "cool",
@@ -14436,7 +14648,8 @@
    "notes": [
     "Also sold as Galahad II Trinity 360 White (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-360.webp"
  },
  {
   "category": "cool",
@@ -14456,7 +14669,8 @@
     "LGA1851"
    ],
    "t": 32
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-240.webp"
  },
  {
   "category": "cool",
@@ -14575,7 +14789,8 @@
     "LGA1851"
    ],
    "t": 38
-  }
+  },
+  "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-420.webp"
  },
  {
   "category": "cool",
@@ -14595,7 +14810,8 @@
     "LGA1851"
    ],
    "t": 38
-  }
+  },
+  "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-pro-420-a-rgb.webp"
  },
  {
   "category": "cool",
@@ -14670,7 +14886,8 @@
     "LGA1851"
    ],
    "t": 27
-  }
+  },
+  "image": "/parts/icecat/cool-be-quiet-light-loop-360mm.webp"
  },
  {
   "category": "cool",
@@ -14690,7 +14907,8 @@
     "LGA1851"
    ],
    "t": 27
-  }
+  },
+  "image": "/parts/icecat/cool-be-quiet-silent-loop-3-360mm.webp"
  },
  {
   "category": "cool",
@@ -14726,7 +14944,8 @@
    "notes": [
     "Also sold as Kraken Plus 240 RGB (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/cool-nzxt-kraken-plus-240.webp"
  },
  {
   "category": "cool",
@@ -14853,7 +15072,8 @@
     "LGA1700",
     "LGA1851"
    ]
-  }
+  },
+  "image": "/parts/maker/cool-cooler-master-hyper-212-halo-black.webp"
  },
  {
   "category": "cool",
@@ -14969,7 +15189,8 @@
    "notes": [
     "Also sold as Liquid Freezer III Pro 360 A-RGB and Liquid Freezer III Pro 360 A-RGB White (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/cool-arctic-liquid-freezer-iii-pro-360.webp"
  },
  {
   "category": "cool",
@@ -15023,7 +15244,8 @@
     "w": 88,
     "h": 69
    }
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-c-360tl.webp"
  },
  {
   "category": "cool",
@@ -15057,7 +15279,8 @@
     "w": 88,
     "h": 69
    }
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-c-360cl.webp"
  },
  {
   "category": "cool",
@@ -15118,7 +15341,8 @@
     "LGA1700",
     "LGA1851"
    ]
-  }
+  },
+  "image": "/parts/icecat/cool-be-quiet-dark-rock-elite.webp"
  },
  {
   "category": "cool",
@@ -15157,7 +15381,8 @@
     "LGA1851"
    ],
    "t": 27
-  }
+  },
+  "image": "/parts/icecat/cool-be-quiet-pure-loop-3-lx-360mm.webp"
  },
  {
   "category": "cool",
@@ -15252,7 +15477,8 @@
     "LGA1851"
    ],
    "t": 27
-  }
+  },
+  "image": "/parts/maker/cool-nzxt-kraken-core-240-rgb.webp"
  },
  {
   "category": "cool",
@@ -15288,7 +15514,8 @@
    "notes": [
     "Also sold as Kraken Elite 240 RGB (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/cool-nzxt-kraken-elite-240.webp"
  },
  {
   "category": "cool",
@@ -15556,7 +15783,8 @@
     "d": 73,
     "h": 62
    }
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-360.webp"
  },
  {
   "category": "cool",
@@ -15590,7 +15818,8 @@
     "d": 73,
     "h": 62
    }
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-360-sl-inf.webp"
  },
  {
   "category": "cool",
@@ -15624,7 +15853,8 @@
     "d": 73,
     "h": 62
    }
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-280.webp"
  },
  {
   "category": "cool",
@@ -15795,7 +16025,8 @@
    ],
    "t": 32,
    "ft": 28
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-performance-360.webp"
  },
  {
   "category": "cool",
@@ -15830,7 +16061,8 @@
     "d": 99,
     "h": 62
    }
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-s-360tl.webp"
  },
  {
   "category": "cool",
@@ -15865,7 +16097,8 @@
     "d": 99,
     "h": 62
    }
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-s-360cl.webp"
  },
  {
   "category": "cool",
@@ -15888,7 +16121,8 @@
    "notes": [
     "Also sold as Galahad II Trinity 360 SL-INF White (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-360-sl-inf.webp"
  },
  {
   "category": "cool",
@@ -15908,7 +16142,8 @@
     "LGA1851"
    ],
    "t": 32
-  }
+  },
+  "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-240-sl-inf.webp"
  },
  {
   "category": "cool",
@@ -16004,7 +16239,8 @@
     "LGA1851"
    ],
    "t": 27
-  }
+  },
+  "image": "/parts/icecat/cool-msi-mag-coreliquid-a13-360.webp"
  },
  {
   "category": "ram",
@@ -16024,7 +16260,8 @@
    "speed": 3200,
    "cas": 16,
    "ht": 34.1
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-16gb-2-8gb-ddr4-3200.webp"
  },
  {
   "category": "ram",
@@ -16144,7 +16381,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 34.9
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-64gb-2-32gb-ddr5-6000.webp"
  },
  {
   "category": "ram",
@@ -16382,7 +16620,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 34.9
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-32gb-2-16gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -16402,7 +16641,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 42.23
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-rgb-32gb-2-16gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -16421,7 +16661,8 @@
    "speed": 6400,
    "cas": 32,
    "ht": 39.2
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-renegade-32gb-2-16gb-ddr5-6400-cl32.webp"
  },
  {
   "category": "ram",
@@ -16635,7 +16876,8 @@
    "speed": 3200,
    "cas": 16,
    "ht": 34.1
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-32gb-2-16gb-ddr4-3200-cl16.webp"
  },
  {
   "category": "ram",
@@ -16654,7 +16896,8 @@
    "speed": 3600,
    "cas": 18,
    "ht": 34.1
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-32gb-2-16gb-ddr4-3600-cl18.webp"
  },
  {
   "category": "ram",
@@ -16693,7 +16936,8 @@
    "speed": 5600,
    "cas": 36,
    "ht": 34.9
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-32gb-2-16gb-ddr5-5600-cl36.webp"
  },
  {
   "category": "ram",
@@ -16713,7 +16957,8 @@
    "speed": 6000,
    "cas": 36,
    "ht": 34.9
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-32gb-2-16gb-ddr5-6000-cl36.webp"
  },
  {
   "category": "ram",
@@ -16733,7 +16978,8 @@
    "speed": 6400,
    "cas": 32,
    "ht": 34.9
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-32gb-2-16gb-ddr5-6400-cl32.webp"
  },
  {
   "category": "ram",
@@ -16753,7 +16999,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 42.23
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-rgb-64gb-2-32gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -16773,7 +17020,8 @@
    "speed": 5600,
    "cas": 36,
    "ht": 34.9
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-64gb-2-32gb-ddr5-5600-cl36.webp"
  },
  {
   "category": "ram",
@@ -16793,7 +17041,8 @@
    "speed": 5200,
    "cas": 40,
    "ht": 34.9
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-32gb-2-16gb-ddr5-5200-cl40.webp"
  },
  {
   "category": "ram",
@@ -16813,7 +17062,8 @@
    "speed": 6000,
    "cas": 32,
    "ht": 39.2
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-renegade-32gb-2-16gb-ddr5-6000-cl32.webp"
  },
  {
   "category": "ram",
@@ -16893,7 +17143,8 @@
    "speed": 3200,
    "cas": 16,
    "ht": 34.1
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-64gb-2-32gb-ddr4-3200-cl16.webp"
  },
  {
   "category": "ram",
@@ -16973,7 +17224,8 @@
    "speed": 3600,
    "cas": 17,
    "ht": 34.1
-  }
+  },
+  "image": "/parts/icecat/ram-kingston-fury-beast-16gb-2-8gb-ddr4-3600-cl17.webp"
  },
  {
   "category": "ram",
@@ -17059,7 +17311,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 40
-  }
+  },
+  "image": "/parts/icecat/ram-xpg-lancer-blade-rgb-32gb-2-16gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -17079,7 +17332,8 @@
    "speed": 6000,
    "cas": 30,
    "ht": 33.8
-  }
+  },
+  "image": "/parts/icecat/ram-xpg-lancer-blade-32gb-2-16gb-ddr5-6000-cl30.webp"
  },
  {
   "category": "ram",
@@ -17118,7 +17372,8 @@
    "psu": 600,
    "th": 41,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus.webp"
  },
  {
   "category": "gpu",
@@ -17137,7 +17392,8 @@
    "psu": 650,
    "th": 40,
    "h": 112
-  }
+  },
+  "image": "/parts/maker/gpu-nvidia-geforce-rtx-5070-founders-edition.webp"
  },
  {
   "category": "gpu",
@@ -17157,7 +17413,8 @@
    "psu": 850,
    "th": 62.5,
    "h": 140
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-tuf-gaming-geforce-rtx-5070-ti.webp"
  },
  {
   "category": "gpu",
@@ -17196,7 +17453,8 @@
    "psu": 850,
    "th": 40,
    "h": 137
-  }
+  },
+  "image": "/parts/maker/gpu-nvidia-geforce-rtx-5080-founders-edition.webp"
  },
  {
   "category": "gpu",
@@ -17215,7 +17473,8 @@
    "psu": 1000,
    "th": 40,
    "h": 137
-  }
+  },
+  "image": "/parts/maker/gpu-nvidia-geforce-rtx-5090-founders-edition.webp"
  },
  {
   "category": "gpu",
@@ -17235,7 +17494,8 @@
    "psu": 1000,
    "th": 76,
    "h": 149.3
-  }
+  },
+  "image": "/parts/maker/gpu-asus-rog-astral-geforce-rtx-5090.webp"
  },
  {
   "category": "gpu",
@@ -17255,7 +17515,8 @@
    "psu": 550,
    "th": 41,
    "h": 120
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5050-8g-ventus-2x-oc.webp"
  },
  {
   "category": "gpu",
@@ -17275,7 +17536,8 @@
    "psu": 550,
    "th": 41,
    "h": 120
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-8g-ventus-2x-oc.webp"
  },
  {
   "category": "gpu",
@@ -17295,7 +17557,8 @@
    "psu": 600,
    "th": 41,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus.webp"
  },
  {
   "category": "gpu",
@@ -17315,7 +17578,8 @@
    "psu": 600,
    "th": 44,
    "h": 125
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-16g-gaming-trio-oc.webp"
  },
  {
   "category": "gpu",
@@ -17335,7 +17599,8 @@
    "psu": 650,
    "th": 49,
    "h": 121
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5070-12g-ventus-3x-oc.webp"
  },
  {
   "category": "gpu",
@@ -17355,7 +17620,8 @@
    "psu": 650,
    "th": 50,
    "h": 140
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5070-12g-gaming-trio-oc.webp"
  },
  {
   "category": "gpu",
@@ -17395,7 +17661,8 @@
    "psu": 750,
    "th": 50,
    "h": 140
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5070-ti-16g-gaming-trio-oc.webp"
  },
  {
   "category": "gpu",
@@ -17435,7 +17702,8 @@
    "psu": 1000,
    "th": 76,
    "h": 150
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5090-32g-suprim-soc.webp"
  },
  {
   "category": "gpu",
@@ -17455,7 +17723,8 @@
    "psu": 550,
    "th": 40,
    "h": 120.2
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-dual-geforce-rtx-5050-oc.webp"
  },
  {
   "category": "gpu",
@@ -17475,7 +17744,8 @@
    "psu": 550,
    "th": 50,
    "h": 123
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-dual-geforce-rtx-5060-oc.webp"
  },
  {
   "category": "gpu",
@@ -17495,7 +17765,8 @@
    "psu": 550,
    "th": 50,
    "h": 120
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-dual-geforce-rtx-5060-ti-16gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -17515,7 +17786,8 @@
    "psu": 750,
    "th": 50,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-prime-geforce-rtx-5070-oc.webp"
  },
  {
   "category": "gpu",
@@ -17535,7 +17807,8 @@
    "psu": 750,
    "th": 50,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-prime-geforce-rtx-5070-ti-oc.webp"
  },
  {
   "category": "gpu",
@@ -17555,7 +17828,8 @@
    "psu": 850,
    "th": 50,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-prime-geforce-rtx-5080-oc.webp"
  },
  {
   "category": "gpu",
@@ -17575,7 +17849,8 @@
    "psu": 850,
    "th": 72,
    "h": 146
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-tuf-gaming-geforce-rtx-5080-oc.webp"
  },
  {
   "category": "gpu",
@@ -17615,7 +17890,8 @@
    "psu": 550,
    "th": 50,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-prime-radeon-rx-9060-xt-16gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -17635,7 +17911,8 @@
    "psu": 750,
    "th": 50,
    "h": 130
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-prime-radeon-rx-9070-xt-oc.webp"
  },
  {
   "category": "gpu",
@@ -17655,7 +17932,8 @@
    "psu": 850,
    "th": 62.5,
    "h": 140
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-tuf-gaming-radeon-rx-9070-xt-oc.webp"
  },
  {
   "category": "gpu",
@@ -17754,7 +18032,8 @@
    "psu": 600,
    "th": 45,
    "h": 115
-  }
+  },
+  "image": "/parts/maker/gpu-intel-arc-b580-limited-edition.webp"
  },
  {
   "category": "gpu",
@@ -17934,7 +18213,8 @@
    "psu": 550,
    "th": 41,
    "h": 135
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-8g-gaming-oc.webp"
  },
  {
   "category": "gpu",
@@ -17954,7 +18234,8 @@
    "psu": 600,
    "th": 44,
    "h": 121
-  }
+  },
+  "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-16g-ventus-3x-oc.webp"
  },
  {
   "category": "gpu",
@@ -17974,7 +18255,8 @@
    "psu": 750,
    "th": 62.5,
    "h": 140
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-tuf-gaming-geforce-rtx-5070-oc.webp"
  },
  {
   "category": "gpu",
@@ -17994,7 +18276,8 @@
    "psu": 750,
    "th": 50.6,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-dual-geforce-rtx-5070-oc.webp"
  },
  {
   "category": "gpu",
@@ -18014,7 +18297,8 @@
    "psu": 550,
    "th": 50,
    "h": 120
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-prime-geforce-rtx-5060-ti-16gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -18034,7 +18318,8 @@
    "psu": 750,
    "th": 62.5,
    "h": 140
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-tuf-gaming-radeon-rx-9070-oc.webp"
  },
  {
   "category": "gpu",
@@ -18475,7 +18760,8 @@
    "psu": 850,
    "th": 65,
    "h": 150
-  }
+  },
+  "image": "/parts/maker/gpu-xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition.webp"
  },
  {
   "category": "gpu",
@@ -18495,7 +18781,8 @@
    "psu": 850,
    "th": 67,
    "h": 140
-  }
+  },
+  "image": "/parts/maker/gpu-xfx-quicksilver-radeon-rx-9070-xt-gaming-edition.webp"
  },
  {
   "category": "gpu",
@@ -18515,7 +18802,8 @@
    "psu": 850,
    "th": 72,
    "h": 155
-  }
+  },
+  "image": "/parts/maker/gpu-xfx-mercury-radeon-rx-9070-xt-oc-gaming-edition-with-rgb.webp"
  },
  {
   "category": "gpu",
@@ -18535,7 +18823,8 @@
    "psu": 800,
    "th": 65,
    "h": 150
-  }
+  },
+  "image": "/parts/maker/gpu-xfx-swift-radeon-rx-9070-oc-white-triple-fan-gaming-edition.webp"
  },
  {
   "category": "gpu",
@@ -18555,7 +18844,8 @@
    "psu": 450,
    "th": 48,
    "h": 124
-  }
+  },
+  "image": "/parts/maker/gpu-xfx-swift-radeon-rx-9060-xt-oc-gaming-edition-16gb.webp"
  },
  {
   "category": "gpu",
@@ -18575,7 +18865,8 @@
    "psu": 450,
    "th": 55,
    "h": 135
-  }
+  },
+  "image": "/parts/maker/gpu-xfx-swift-radeon-rx-9060-xt-oc-triple-fan-gaming-edition-16gb.webp"
  },
  {
   "category": "gpu",
@@ -18595,7 +18886,8 @@
    "psu": 650,
    "th": 40,
    "h": 120
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5060-ti-windforce-oc-16g.webp"
  },
  {
   "category": "gpu",
@@ -18615,7 +18907,8 @@
    "psu": 750,
    "th": 50,
    "h": 110
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5070-windforce-oc-sff-12g.webp"
  },
  {
   "category": "gpu",
@@ -18635,7 +18928,8 @@
    "psu": 750,
    "th": 50,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5070-ti-windforce-oc-sff-16g.webp"
  },
  {
   "category": "gpu",
@@ -18655,7 +18949,8 @@
    "psu": 850,
    "th": 50,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5080-windforce-oc-sff-16g.webp"
  },
  {
   "category": "gpu",
@@ -18675,7 +18970,8 @@
    "psu": 850,
    "th": 56,
    "h": 132
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-radeon-rx-9070-xt-gaming-oc-16g.webp"
  },
  {
   "category": "gpu",
@@ -18695,7 +18991,8 @@
    "psu": 550,
    "th": 40,
    "h": 116
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5060-windforce-oc-8g.webp"
  },
  {
   "category": "gpu",
@@ -18715,7 +19012,8 @@
    "psu": 550,
    "th": 36,
    "h": 69
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5060-oc-low-profile-8g.webp"
  },
  {
   "category": "gpu",
@@ -18895,7 +19193,8 @@
    "psu": 650,
    "th": 50,
    "h": 130
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-prime-radeon-rx-9070-oc.webp"
  },
  {
   "category": "gpu",
@@ -18915,7 +19214,8 @@
    "psu": 550,
    "th": 50,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-tuf-gaming-radeon-rx-9060-xt-16gb-oc.webp"
  },
  {
   "category": "gpu",
@@ -19038,7 +19338,8 @@
    "notes": [
     "Also sold as GeForce RTX 5090 WINDFORCE OC 32G (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5090-windforce-32g.webp"
  },
  {
   "category": "gpu",
@@ -19061,7 +19362,8 @@
    "notes": [
     "Also sold as GeForce RTX 5090 GAMING OC 32G (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5090-gaming-32g.webp"
  },
  {
   "category": "gpu",
@@ -19081,7 +19383,8 @@
    "psu": 650,
    "th": 50,
    "h": 126
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-prime-radeon-rx-9070-evo-oc.webp"
  },
  {
   "category": "gpu",
@@ -19104,7 +19407,8 @@
    "notes": [
     "Also sold as GeForce RTX 5070 Ti EAGLE OC SFF 16G and GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5070-ti-eagle-sff-16g.webp"
  },
  {
   "category": "gpu",
@@ -19127,7 +19431,8 @@
    "notes": [
     "Also sold as GeForce RTX 5070 Ti GAMING OC 16G (same size and specs; colour, lighting or factory overclock differs)."
    ]
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5070-ti-gaming-16g.webp"
  },
  {
   "category": "gpu",
@@ -19350,7 +19655,8 @@
    "psu": 850,
    "th": 76,
    "h": 149.3
-  }
+  },
+  "image": "/parts/icecat/gpu-asus-rog-astral-geforce-rtx-5080-oc.webp"
  },
  {
   "category": "gpu",
@@ -19370,7 +19676,8 @@
    "psu": 850,
    "th": 59,
    "h": 136
-  }
+  },
+  "image": "/parts/icecat/gpu-gigabyte-aorus-radeon-rx-9070-xt-elite-16g.webp"
  },
  {
   "category": "stor",
@@ -19385,7 +19692,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-990-evo-plus-1tb.webp"
  },
  {
   "category": "stor",
@@ -19400,7 +19708,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn850x-1tb.webp"
  },
  {
   "category": "stor",
@@ -19415,7 +19724,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-990-pro-2tb.webp"
  },
  {
   "category": "stor",
@@ -19445,7 +19755,8 @@
    "cap": "1TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-870-evo-1tb.webp"
  },
  {
   "category": "stor",
@@ -19460,7 +19771,8 @@
    "cap": "4TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-barracuda-4tb.webp"
  },
  {
   "category": "stor",
@@ -19475,7 +19787,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-990-pro-1tb.webp"
  },
  {
   "category": "stor",
@@ -19490,7 +19803,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-990-pro-4tb.webp"
  },
  {
   "category": "stor",
@@ -19505,7 +19819,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-990-evo-plus-2tb.webp"
  },
  {
   "category": "stor",
@@ -19520,7 +19835,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-990-evo-plus-4tb.webp"
  },
  {
   "category": "stor",
@@ -19535,7 +19851,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 5.0"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-9100-pro-2tb.webp"
  },
  {
   "category": "stor",
@@ -19550,7 +19867,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn850x-2tb.webp"
  },
  {
   "category": "stor",
@@ -19565,7 +19883,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn850x-4tb.webp"
  },
  {
   "category": "stor",
@@ -19595,7 +19914,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-blue-sn5000-1tb.webp"
  },
  {
   "category": "stor",
@@ -19610,7 +19930,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-blue-sn5000-2tb.webp"
  },
  {
   "category": "stor",
@@ -19726,7 +20047,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-kingston-nv3-1tb.webp"
  },
  {
   "category": "stor",
@@ -19741,7 +20063,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-kingston-nv3-2tb.webp"
  },
  {
   "category": "stor",
@@ -19756,7 +20079,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-kingston-kc3000-2tb.webp"
  },
  {
   "category": "stor",
@@ -19770,7 +20094,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-kingston-fury-renegade-2tb.webp"
  },
  {
   "category": "stor",
@@ -19800,7 +20125,8 @@
    "cap": "500GB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-870-evo-500gb.webp"
  },
  {
   "category": "stor",
@@ -19815,7 +20141,8 @@
    "cap": "2TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-870-evo-2tb.webp"
  },
  {
   "category": "stor",
@@ -19857,7 +20184,8 @@
    "cap": "2TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-barracuda-2tb.webp"
  },
  {
   "category": "stor",
@@ -19872,7 +20200,8 @@
    "cap": "8TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-barracuda-8tb.webp"
  },
  {
   "category": "stor",
@@ -19887,7 +20216,8 @@
    "cap": "4TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-ironwolf-4tb.webp"
  },
  {
   "category": "stor",
@@ -19902,7 +20232,8 @@
    "cap": "4TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/maker/stor-wd-red-plus-4tb.webp"
  },
  {
   "category": "stor",
@@ -20052,7 +20383,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn7100-1tb.webp"
  },
  {
   "category": "stor",
@@ -20067,7 +20399,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn7100-2tb.webp"
  },
  {
   "category": "stor",
@@ -20082,7 +20415,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-black-sn7100-4tb.webp"
  },
  {
   "category": "stor",
@@ -20097,7 +20431,8 @@
    "cap": "8TB",
    "m": 1,
    "if": "PCIe 5.0"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-9100-pro-8tb.webp"
  },
  {
   "category": "stor",
@@ -20112,7 +20447,8 @@
    "cap": "4TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-samsung-870-evo-4tb.webp"
  },
  {
   "category": "stor",
@@ -20127,7 +20463,8 @@
    "cap": "500GB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-blue-sn5000-500gb.webp"
  },
  {
   "category": "stor",
@@ -20142,7 +20479,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-wd-blue-sn5000-4tb.webp"
  },
  {
   "category": "stor",
@@ -20157,7 +20495,8 @@
    "cap": "8TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-ironwolf-8tb.webp"
  },
  {
   "category": "stor",
@@ -20172,7 +20511,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-kingston-nv3-4tb.webp"
  },
  {
   "category": "stor",
@@ -20187,7 +20527,8 @@
    "cap": "500GB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-kingston-nv3-500gb.webp"
  },
  {
   "category": "stor",
@@ -20202,7 +20543,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-kingston-kc3000-1tb.webp"
  },
  {
   "category": "stor",
@@ -20217,7 +20559,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-kingston-kc3000-4tb.webp"
  },
  {
   "category": "stor",
@@ -20232,7 +20575,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-lexar-nm790-1tb.webp"
  },
  {
   "category": "stor",
@@ -20247,7 +20591,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-lexar-nm790-2tb.webp"
  },
  {
   "category": "stor",
@@ -20262,7 +20607,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-lexar-nm790-4tb.webp"
  },
  {
   "category": "stor",
@@ -20292,7 +20638,8 @@
    "cap": "1TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/maker/stor-wd-blue-1tb-7200-rpm.webp"
  },
  {
   "category": "stor",
@@ -20307,7 +20654,8 @@
    "cap": "2TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/maker/stor-wd-blue-2tb-7200-rpm.webp"
  },
  {
   "category": "stor",
@@ -20322,7 +20670,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-firecuda-530r-1tb.webp"
  },
  {
   "category": "stor",
@@ -20337,7 +20686,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-firecuda-530r-2tb.webp"
  },
  {
   "category": "stor",
@@ -20352,7 +20702,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-firecuda-530r-4tb.webp"
  },
  {
   "category": "stor",
@@ -20382,7 +20733,8 @@
    "cap": "16TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-barracuda-16tb.webp"
  },
  {
   "category": "stor",
@@ -20397,7 +20749,8 @@
    "cap": "24TB",
    "m": 0,
    "if": "SATA"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-barracuda-24tb.webp"
  },
  {
   "category": "stor",
@@ -20412,7 +20765,8 @@
    "cap": "8TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/maker/stor-lexar-nm790-8tb.webp"
  },
  {
   "category": "stor",
@@ -20427,7 +20781,8 @@
    "cap": "1TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-firecuda-530r-heatsink-1tb.webp"
  },
  {
   "category": "stor",
@@ -20442,7 +20797,8 @@
    "cap": "2TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-firecuda-530r-heatsink-2tb.webp"
  },
  {
   "category": "stor",
@@ -20457,7 +20813,8 @@
    "cap": "4TB",
    "m": 1,
    "if": "PCIe 4.0"
-  }
+  },
+  "image": "/parts/icecat/stor-seagate-firecuda-530r-heatsink-4tb.webp"
  },
  {
   "category": "stor",
@@ -20534,7 +20891,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-focus-gx-750.webp"
  },
  {
   "category": "psu",
@@ -20567,7 +20925,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-focus-gx-850.webp"
  },
  {
   "category": "psu",
@@ -20584,7 +20943,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-focus-gx-1000.webp"
  },
  {
   "category": "psu",
@@ -20617,7 +20977,8 @@
    "len": 100,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-sp850.webp"
  },
  {
   "category": "psu",
@@ -20668,7 +21029,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mag-a850gl-pcie5.webp"
  },
  {
   "category": "psu",
@@ -20685,7 +21047,8 @@
    "len": 150,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mag-a1000gl-pcie5.webp"
  },
  {
   "category": "psu",
@@ -20702,7 +21065,8 @@
    "len": 150,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mpg-a850g-pcie5.webp"
  },
  {
   "category": "psu",
@@ -20719,7 +21083,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "None"
-  }
+  },
+  "image": "/parts/icecat/psu-be-quiet-pure-power-12-850w.webp"
  },
  {
   "category": "psu",
@@ -20736,7 +21101,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mag-a750gl-pcie5.webp"
  },
  {
   "category": "psu",
@@ -20753,7 +21119,8 @@
    "len": 150,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mpg-a1000g-pcie5.webp"
  },
  {
   "category": "psu",
@@ -20769,7 +21136,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-cooler-master-mwe-gold-850-v3-atx-3-1.webp"
  },
  {
   "category": "psu",
@@ -20820,7 +21188,8 @@
    "len": 182,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-edge-gold-750.webp"
  },
  {
   "category": "psu",
@@ -20837,7 +21206,8 @@
    "len": 182,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-edge-gold-850.webp"
  },
  {
   "category": "psu",
@@ -20854,7 +21224,8 @@
    "len": 182,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-edge-gold-1000.webp"
  },
  {
   "category": "psu",
@@ -20871,7 +21242,8 @@
    "len": 182,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-edge-gold-1200.webp"
  },
  {
   "category": "psu",
@@ -20887,7 +21259,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-thermaltake-toughpower-gf-a3-850w.webp"
  },
  {
   "category": "psu",
@@ -20903,7 +21276,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-nzxt-c850-gold.webp"
  },
  {
   "category": "psu",
@@ -20968,7 +21342,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-core-gx-650-atx-3-1.webp"
  },
  {
   "category": "psu",
@@ -20985,7 +21360,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-core-gx-750-atx-3-1.webp"
  },
  {
   "category": "psu",
@@ -21002,7 +21378,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-core-gx-850-atx-3-1.webp"
  },
  {
   "category": "psu",
@@ -21019,7 +21396,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-core-gx-1000-atx-3-1.webp"
  },
  {
   "category": "psu",
@@ -21036,7 +21414,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-be-quiet-pure-power-13-m-750w.webp"
  },
  {
   "category": "psu",
@@ -21053,7 +21432,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-be-quiet-pure-power-13-m-850w.webp"
  },
  {
   "category": "psu",
@@ -21070,7 +21450,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-be-quiet-pure-power-13-m-1000w.webp"
  },
  {
   "category": "psu",
@@ -21120,7 +21501,8 @@
    "len": 140,
    "eff": "Bronze",
    "mod": "None"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mag-a650bn-pcie5-iii.webp"
  },
  {
   "category": "psu",
@@ -21152,7 +21534,8 @@
    "len": 140,
    "eff": "Bronze",
    "mod": "None"
-  }
+  },
+  "image": "/parts/maker/psu-cooler-master-mwe-bronze-650-v3-230v.webp"
  },
  {
   "category": "psu",
@@ -21168,7 +21551,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-cooler-master-mwe-gold-750-v3-atx-3-1.webp"
  },
  {
   "category": "psu",
@@ -21202,7 +21586,8 @@
    "len": 160,
    "eff": "Platinum",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-meg-ai1300p-pcie5.webp"
  },
  {
   "category": "psu",
@@ -21219,7 +21604,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-vertex-gx-1000.webp"
  },
  {
   "category": "psu",
@@ -21236,7 +21622,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-seasonic-vertex-gx-1200.webp"
  },
  {
   "category": "psu",
@@ -21253,7 +21640,8 @@
    "len": 140,
    "eff": "Bronze",
    "mod": "None"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mag-a750bn-pcie5-iii.webp"
  },
  {
   "category": "psu",
@@ -21270,7 +21658,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-nzxt-c1000-gold.webp"
  },
  {
   "category": "psu",
@@ -21287,7 +21676,8 @@
    "len": 160,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-nzxt-c1200-gold.webp"
  },
  {
   "category": "psu",
@@ -21304,7 +21694,8 @@
    "len": 150,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-nzxt-c750-gold-core.webp"
  },
  {
   "category": "psu",
@@ -21353,7 +21744,8 @@
    "len": 150,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mag-a1000gls-pcie5.webp"
  },
  {
   "category": "psu",
@@ -21387,7 +21779,8 @@
    "len": 150,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-msi-mag-a1000gl-pcie5-ii.webp"
  },
  {
   "category": "psu",
@@ -21403,7 +21796,8 @@
    "len": 100,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-sp750.webp"
  },
  {
   "category": "psu",
@@ -21420,7 +21814,8 @@
    "len": 182,
    "eff": "Platinum",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-edge-platinum-v2-1000.webp"
  },
  {
   "category": "psu",
@@ -21437,7 +21832,8 @@
    "len": 182,
    "eff": "Platinum",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-edge-platinum-v2-1200.webp"
  },
  {
   "category": "psu",
@@ -21454,7 +21850,8 @@
    "len": 182,
    "eff": "Platinum",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-lian-li-edge-platinum-v2-1350.webp"
  },
  {
   "category": "psu",
@@ -21487,7 +21884,8 @@
    "len": 180,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/maker/psu-asus-rog-strix-1000w-gold-aura.webp"
  },
  {
   "category": "psu",
@@ -21504,7 +21902,8 @@
    "len": 140,
    "eff": "Gold",
    "mod": "Full"
-  }
+  },
+  "image": "/parts/icecat/psu-gigabyte-ud850gm-pg5-v2.webp"
  },
  {
   "category": "psu",
@@ -21605,7 +22004,8 @@
    "rpm": 3000,
    "cfm": 100.9,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/maker/fan-phanteks-t30-120.webp"
  },
  {
   "category": "fan",
@@ -21623,7 +22023,8 @@
    "rpm": 3000,
    "cfm": 100.9,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/maker/fan-phanteks-t30-120-3-pack.webp"
  },
  {
   "category": "fan",
@@ -21658,7 +22059,8 @@
    "rpm": 1900,
    "cfm": 78.4,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-be-quiet-silent-wings-4-140mm-pwm-high-speed.webp"
  },
  {
   "category": "fan",
@@ -21677,7 +22079,8 @@
    "cfm": 90.1,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-3-pack.webp"
  },
  {
   "category": "fan",
@@ -21695,7 +22098,8 @@
    "cfm": 48.8,
    "led": "ARGB",
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-arctic-p12-pwm-pst-a-rgb-0db.webp"
  },
  {
   "category": "fan",
@@ -21712,7 +22116,8 @@
    "rpm": 1600,
    "cfm": 49.9,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-be-quiet-pure-wings-3-120mm-pwm.webp"
  },
  {
   "category": "fan",
@@ -21748,7 +22153,8 @@
    "cfm": 68.9,
    "led": "ARGB",
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-arctic-p14-pwm-pst-a-rgb.webp"
  },
  {
   "category": "fan",
@@ -21784,7 +22190,8 @@
    "rpm": 1700,
    "cfm": 72.8,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-arctic-p14-pwm-pst.webp"
  },
  {
   "category": "fan",
@@ -21802,7 +22209,8 @@
    "cfm": 52.3,
    "led": "ARGB",
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-be-quiet-light-wings-120mm-pwm-high-speed-3-pack.webp"
  },
  {
   "category": "fan",
@@ -21855,7 +22263,8 @@
    "rpm": 3000,
    "cfm": 83.9,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-be-quiet-silent-wings-pro-4-120mm-pwm.webp"
  },
  {
   "category": "fan",
@@ -21911,7 +22320,8 @@
    "rpm": 3300,
    "cfm": 81.04,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-arctic-p12-max.webp"
  },
  {
   "category": "fan",
@@ -21929,7 +22339,8 @@
    "rpm": 3300,
    "cfm": 81.04,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-arctic-p12-max-5-pack.webp"
  },
  {
   "category": "fan",
@@ -21946,7 +22357,8 @@
    "rpm": 1800,
    "cfm": 72.2,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-be-quiet-pure-wings-3-140mm-pwm-high-speed.webp"
  },
  {
   "category": "fan",
@@ -21965,7 +22377,8 @@
    "cfm": 61.3,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22022,7 +22435,8 @@
    "rpm": 3000,
    "cfm": 77,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-arctic-p12-pro.webp"
  },
  {
   "category": "fan",
@@ -22041,7 +22455,8 @@
    "cfm": 49,
    "led": "ARGB",
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/maker/fan-arctic-p12-pro-a-rgb-ln.webp"
  },
  {
   "category": "fan",
@@ -22059,7 +22474,8 @@
    "rpm": 1200,
    "cfm": 57.4,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-be-quiet-pure-wings-3-140mm-pwm.webp"
  },
  {
   "category": "fan",
@@ -22078,7 +22494,8 @@
    "rpm": 3000,
    "cfm": 73,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-arctic-p12-pro-reverse.webp"
  },
  {
   "category": "fan",
@@ -22097,7 +22514,8 @@
    "rpm": 3000,
    "cfm": 73,
    "conn": "4-pin PWM"
-  }
+  },
+  "image": "/parts/icecat/fan-arctic-p12-pro-reverse-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22117,7 +22535,8 @@
    "cfm": 63.6,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120-reverse-blade.webp"
  },
  {
   "category": "fan",
@@ -22229,7 +22648,8 @@
    "cfm": 64.5,
    "led": "ARGB",
    "conn": "4-pin PWM + ARGB motherboard adaptor"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-sl-v2-120.webp"
  },
  {
   "category": "fan",
@@ -22248,7 +22668,8 @@
    "cfm": 64.5,
    "led": "ARGB",
    "conn": "UNI FAN controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-sl-v2-120-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22267,7 +22688,8 @@
    "cfm": 62,
    "led": "ARGB",
    "conn": "UNI FAN controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22286,7 +22708,8 @@
    "cfm": 62,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120.webp"
  },
  {
   "category": "fan",
@@ -22304,7 +22727,8 @@
    "rpm": 2600,
    "cfm": 92,
    "conn": "Adaptor cable to motherboard (no controller)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120.webp"
  },
  {
   "category": "fan",
@@ -22322,7 +22746,8 @@
    "rpm": 2600,
    "cfm": 92,
    "conn": "Fan speed controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22398,7 +22823,8 @@
    "cfm": 90.1,
    "led": "ARGB",
    "conn": "Wireless controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-wireless-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22417,7 +22843,8 @@
    "cfm": 62,
    "led": "ARGB",
    "conn": "Wireless controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22436,7 +22863,8 @@
    "cfm": 65.4,
    "led": "ARGB",
    "conn": "Wireless controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-sl-wireless-120-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22455,7 +22883,8 @@
    "cfm": 58.08,
    "led": "ARGB",
    "conn": "Wireless controller (included)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack.webp"
  },
  {
   "category": "fan",
@@ -22474,7 +22903,8 @@
    "cfm": 90.1,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-120.webp"
  },
  {
   "category": "fan",
@@ -22493,7 +22923,8 @@
    "cfm": 103.9,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-140.webp"
  },
  {
   "category": "fan",
@@ -22512,7 +22943,8 @@
    "cfm": 61.3,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120.webp"
  },
  {
   "category": "fan",
@@ -22531,7 +22963,8 @@
    "cfm": 72.7,
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)"
-  }
+  },
+  "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-140.webp"
  },
  {
   "category": "fan",
@@ -22654,7 +23087,8 @@
    "media": [
     "Download"
    ]
-  }
+  },
+  "image": "/parts/maker/os-canonical-ubuntu-desktop-26-04-lts.webp"
  },
  {
   "category": "mon",
@@ -22674,7 +23108,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-274qrf-qd-e2.webp"
  },
  {
   "category": "mon",
@@ -22694,7 +23129,8 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-271qpx-qd-oled-e2.webp"
  },
  {
   "category": "mon",
@@ -22714,7 +23150,8 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mpg-321urx-qd-oled.webp"
  },
  {
   "category": "mon",
@@ -22734,7 +23171,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-275qf.webp"
  },
  {
   "category": "mon",
@@ -22754,7 +23192,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-g244f-e2.webp"
  },
  {
   "category": "mon",
@@ -22774,7 +23213,8 @@
    "hz": 175,
    "panel": "OLED",
    "curve": 1
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-341cqp-qd-oled.webp"
  },
  {
   "category": "mon",
@@ -22794,7 +23234,8 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mpg-272urx-qd-oled.webp"
  },
  {
   "category": "mon",
@@ -22814,7 +23255,8 @@
    "hz": 160,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-274upf-e2.webp"
  },
  {
   "category": "mon",
@@ -22834,7 +23276,8 @@
    "hz": 180,
    "panel": "VA",
    "curve": 1
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-27c6pf.webp"
  },
  {
   "category": "mon",
@@ -22854,7 +23297,8 @@
    "hz": 100,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-dell-27-plus-qhd-s2725ds.webp"
  },
  {
   "category": "mon",
@@ -22874,7 +23318,8 @@
    "hz": 360,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-dell-alienware-aw2725df.webp"
  },
  {
   "category": "mon",
@@ -22893,7 +23338,8 @@
    ],
    "hz": 180,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-tuf-gaming-vg27aq3a.webp"
  },
  {
   "category": "mon",
@@ -22913,7 +23359,8 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-27gs95qe-b.webp"
  },
  {
   "category": "mon",
@@ -22933,7 +23380,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-aoc-q27g4x.webp"
  },
  {
   "category": "mon",
@@ -22953,7 +23401,8 @@
    "hz": 240,
    "panel": "TN",
    "curve": 0
-  }
+  },
+  "image": "/parts/maker/mon-benq-zowie-xl2546x.webp"
  },
  {
   "category": "mon",
@@ -22991,7 +23440,8 @@
    ],
    "hz": 180,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-rog-strix-xg27acs.webp"
  },
  {
   "category": "mon",
@@ -23010,7 +23460,8 @@
    ],
    "hz": 240,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-rog-swift-oled-pg27ucdm.webp"
  },
  {
   "category": "mon",
@@ -23030,7 +23481,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-aoc-24g4x.webp"
  },
  {
   "category": "mon",
@@ -23049,7 +23501,8 @@
    ],
    "hz": 240,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-32gs95ue-b.webp"
  },
  {
   "category": "mon",
@@ -23069,7 +23522,8 @@
    "hz": 120,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-dell-27-plus-4k-s2725qs.webp"
  },
  {
   "category": "mon",
@@ -23109,7 +23563,8 @@
    "hz": 160,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-322upf.webp"
  },
  {
   "category": "mon",
@@ -23129,7 +23584,8 @@
    "hz": 300,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-255xf.webp"
  },
  {
   "category": "mon",
@@ -23149,7 +23605,8 @@
    "hz": 360,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mpg-271qrx-qd-oled.webp"
  },
  {
   "category": "mon",
@@ -23168,7 +23625,8 @@
    ],
    "hz": 180,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-27gs75q-b.webp"
  },
  {
   "category": "mon",
@@ -23187,7 +23645,8 @@
    ],
    "hz": 180,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-tuf-gaming-vg249q3a.webp"
  },
  {
   "category": "mon",
@@ -23226,7 +23685,8 @@
    "hz": 180,
    "panel": "Mini-LED",
    "curve": 0
-  }
+  },
+  "image": "/parts/maker/mon-aoc-q27g3xmn.webp"
  },
  {
   "category": "mon",
@@ -23245,7 +23705,8 @@
    ],
    "hz": 165,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/maker/mon-benq-mobiuz-ex2710q.webp"
  },
  {
   "category": "mon",
@@ -23264,7 +23725,8 @@
    ],
    "hz": 240,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-rog-strix-oled-xg27aqdmg.webp"
  },
  {
   "category": "mon",
@@ -23283,7 +23745,8 @@
    ],
    "hz": 300,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-tuf-gaming-vg27aqm5a.webp"
  },
  {
   "category": "mon",
@@ -23303,7 +23766,8 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 1
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-45gs96qb-b.webp"
  },
  {
   "category": "mon",
@@ -23322,7 +23786,8 @@
    ],
    "hz": 480,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-27gx790a-b.webp"
  },
  {
   "category": "mon",
@@ -23342,7 +23807,8 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-samsung-odyssey-oled-g8-g81sf-27.webp"
  },
  {
   "category": "mon",
@@ -23381,7 +23847,8 @@
    ],
    "hz": 240,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-rog-strix-oled-xg27ucdmg.webp"
  },
  {
   "category": "mon",
@@ -23401,7 +23868,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-aoc-27g4.webp"
  },
  {
   "category": "mon",
@@ -23421,7 +23889,8 @@
    "hz": 160,
    "panel": "IPS",
    "curve": 1
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-34gn850p-b.webp"
  },
  {
   "category": "mon",
@@ -23440,7 +23909,8 @@
    ],
    "hz": 165,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-benq-mobiuz-ex2510s.webp"
  },
  {
   "category": "mon",
@@ -23460,7 +23930,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-27gs60f-b.webp"
  },
  {
   "category": "mon",
@@ -23480,7 +23951,8 @@
    "hz": 165,
    "panel": "VA",
    "curve": 1
-  }
+  },
+  "image": "/parts/icecat/mon-samsung-odyssey-g5-g55c-32.webp"
  },
  {
   "category": "mon",
@@ -23499,7 +23971,8 @@
    ],
    "hz": 200,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-tuf-gaming-vg259q5a.webp"
  },
  {
   "category": "mon",
@@ -23519,7 +23992,8 @@
    "hz": 180,
    "panel": "Mini-LED",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-aoc-q27g40xmn.webp"
  },
  {
   "category": "mon",
@@ -23538,7 +24012,8 @@
    ],
    "hz": 180,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-gigabyte-gs27qa.webp"
  },
  {
   "category": "mon",
@@ -23557,7 +24032,8 @@
    ],
    "hz": 280,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-gigabyte-mo27q28g.webp"
  },
  {
   "category": "mon",
@@ -23576,7 +24052,8 @@
    ],
    "hz": 360,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-rog-strix-oled-xg27acdng.webp"
  },
  {
   "category": "mon",
@@ -23595,7 +24072,8 @@
    ],
    "hz": 210,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-tuf-gaming-vg27aql5a.webp"
  },
  {
   "category": "mon",
@@ -23614,7 +24092,8 @@
    ],
    "hz": 180,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-27gs85q-b.webp"
  },
  {
   "category": "mon",
@@ -23633,7 +24112,8 @@
    ],
    "hz": 240,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-samsung-odyssey-oled-g6-g61sd-27.webp"
  },
  {
   "category": "mon",
@@ -23652,7 +24132,8 @@
    ],
    "hz": 120,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-dell-27-plus-4k-usb-c-s2725qc.webp"
  },
  {
   "category": "mon",
@@ -23671,7 +24152,8 @@
    ],
    "hz": 160,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-rog-strix-xg27ucs.webp"
  },
  {
   "category": "mon",
@@ -23690,7 +24172,8 @@
    ],
    "hz": 240,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-272qp-qd-oled-x24.webp"
  },
  {
   "category": "mon",
@@ -23709,7 +24192,8 @@
    ],
    "hz": 240,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-27gx704a-b.webp"
  },
  {
   "category": "mon",
@@ -23729,7 +24213,8 @@
    "hz": 180,
    "panel": "VA",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-aoc-24g15n2.webp"
  },
  {
   "category": "mon",
@@ -23749,7 +24234,8 @@
    "hz": 180,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-samsung-odyssey-g7-g70f-27.webp"
  },
  {
   "category": "mon",
@@ -23768,7 +24254,8 @@
    ],
    "hz": 180,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-24gs60f-b.webp"
  },
  {
   "category": "mon",
@@ -23788,7 +24275,8 @@
    "hz": 200,
    "panel": "IPS",
    "curve": 0
-  }
+  },
+  "image": "/parts/icecat/mon-msi-mag-275qf-e20.webp"
  },
  {
   "category": "mon",
@@ -23807,7 +24295,8 @@
    ],
    "hz": 270,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-asus-rog-strix-xg27acmg.webp"
  },
  {
   "category": "mon",
@@ -23826,7 +24315,8 @@
    ],
    "hz": 500,
    "panel": "OLED"
-  }
+  },
+  "image": "/parts/icecat/mon-samsung-odyssey-oled-g6-g60sf-27.webp"
  },
  {
   "category": "mon",
@@ -23845,7 +24335,8 @@
    ],
    "hz": 180,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/icecat/mon-lg-ultragear-24gs65f-b.webp"
  },
  {
   "category": "mon",
@@ -23864,7 +24355,8 @@
    ],
    "hz": 160,
    "panel": "IPS"
-  }
+  },
+  "image": "/parts/maker/mon-asus-rog-strix-xg27ucs-gen2-xg27ucsr.webp"
  },
  {
   "category": "mon",
@@ -23884,7 +24376,8 @@
    "hz": 240,
    "panel": "OLED",
    "curve": 0
-  }
+  },
+  "image": "/parts/maker/mon-samsung-odyssey-oled-g6-g61sh-27.webp"
  },
  {
   "category": "case",
@@ -24030,7 +24523,8 @@
     "bk": "mesh"
    },
    "tz": 100
-  }
+  },
+  "image": "/parts/maker/case-lian-li-sup-01.webp"
  },
  {
   "category": "case",
@@ -24209,7 +24703,8 @@
     "ref": "maker product page photos"
    },
    "tz": 39
-  }
+  },
+  "image": "/parts/maker/case-hyte-y40.webp"
  },
  {
   "category": "case",
@@ -24545,7 +25040,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-nv7.webp"
  },
  {
   "category": "case",
@@ -24855,7 +25351,8 @@
     "cn": "pano",
     "ref": "maker product page photos; glass front, side and top"
    }
-  }
+  },
+  "image": "/parts/maker/case-nzxt-h9-elite.webp"
  },
  {
   "category": "case",
@@ -25184,7 +25681,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-antec-flux-pro.webp"
  },
  {
   "category": "case",
@@ -25355,7 +25853,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-o11-air-mini.webp"
  },
  {
   "category": "case",
@@ -25653,7 +26152,8 @@
     "ref": "maker product page photos"
    },
    "tz": 32
-  }
+  },
+  "image": "/parts/maker/case-thermaltake-view-270-tg-argb.webp"
  },
  {
   "category": "case",
@@ -25801,7 +26301,8 @@
     "ref": "maker product page photos"
    },
    "tz": 90
-  }
+  },
+  "image": "/parts/maker/case-lian-li-o11-dynamic-mini-v2.webp"
  },
  {
   "category": "case",
@@ -25977,7 +26478,8 @@
     "ref": "maker product page photos",
     "led": "base"
    }
-  }
+  },
+  "image": "/parts/icecat/case-be-quiet-light-base-600-lx.webp"
  },
  {
   "category": "case",
@@ -26110,7 +26612,8 @@
     "led": "edges",
     "ref": "PC Gamer review: glass on three sides, fans hidden under the top"
    }
-  }
+  },
+  "image": "/parts/maker/case-phanteks-evolv-x2.webp"
  },
  {
   "category": "case",
@@ -26443,7 +26946,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-montech-king-65-pro.webp"
  },
  {
   "category": "case",
@@ -26611,7 +27115,8 @@
     "cn": "pano",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-nzxt-h9-flow-2023.webp"
  },
  {
   "category": "case",
@@ -26755,7 +27260,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-lancool-205-mesh.webp"
  },
  {
   "category": "case",
@@ -26897,7 +27403,8 @@
     "tp": "mesh",
     "ref": "maker product page photos"
    }
-  }
+  },
+  "image": "/parts/maker/case-fractal-pop-air-rgb.webp"
  },
  {
   "category": "case",
@@ -27041,7 +27548,8 @@
     "ref": "maker product page photos",
     "fold": 1
    }
-  }
+  },
+  "image": "/parts/maker/case-cooler-master-td500-mesh-v2.webp"
  },
  {
   "category": "case",
@@ -27200,6 +27708,7 @@
     "tp": "solid",
     "ref": "Tom's Hardware hands-on: closed plastic front, mesh sides, glass side sold separately"
    }
-  }
+  },
+  "image": "/parts/maker/case-lian-li-a3-matx.webp"
  }
 ]
