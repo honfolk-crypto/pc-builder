@@ -1013,6 +1013,7 @@
   "brand": "HYTE",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y60-B, CS-HYTE-Y60-WW",
   "makerUrl": "https://techpowerup.com/review/hyte-y60",
   "specs": {
    "D": 456,
@@ -3219,6 +3220,7 @@
   "brand": "HYTE",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y70-B",
   "makerUrl": "https://hyte.com/store/y70/cs-hyte-y70-tm",
   "specs": {
    "D": 470,
@@ -14231,6 +14233,7 @@
   "brand": "DeepCool",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "R-AK400-BKNNMN-G-1",
   "makerUrl": "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler/2021/15222.shtml",
   "specs": {
    "h": 155,
@@ -14308,6 +14311,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-U12S redux",
   "makerUrl": "https://www.noctua.at/en/products/nh-u12s-redux/specifications",
   "specs": {
    "h": 158,
@@ -14461,6 +14465,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-U12A",
   "makerUrl": "https://noctua.at/en/nh-u12a/specification",
   "specs": {
    "h": 158,
@@ -14482,6 +14487,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-L12S",
   "makerUrl": "https://noctua.at/en/nh-l12s/specification",
   "specs": {
    "h": 86,
@@ -14500,6 +14506,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-U9S",
   "makerUrl": "https://noctua.at/en/nh-u9s/specification",
   "specs": {
    "h": 125,
@@ -14813,6 +14820,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-D15S",
   "makerUrl": "https://noctua.at/en/nh-d15s/specification",
   "specs": {
    "h": 160,
@@ -15058,6 +15066,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-U14S",
   "makerUrl": "https://www.noctua.at/en/products/nh-u14s/specifications",
   "specs": {
    "h": 165,
@@ -15076,6 +15085,7 @@
   "brand": "Noctua",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "NH-D12L",
   "makerUrl": "https://www.noctua.at/en/products/nh-d12l/specifications",
   "specs": {
    "h": 145,
@@ -15136,6 +15146,7 @@
   "brand": "be quiet!",
   "type": "AIO",
   "samplePriceCents": null,
+  "mpn": "BW031EU, BW031US",
   "makerUrl": "https://www.bequiet.com/en-eur/products/pure-loop-3-lx-360mm",
   "specs": {
    "r": 360,
@@ -15962,6 +15973,7 @@
   "brand": "DeepCool",
   "type": "AIO",
   "samplePriceCents": null,
+  "mpn": "R-LS720-BKAMNT-G-1",
   "makerUrl": "https://deepcool.com/products/Cooling/cpuliquidcoolers/LS720-High-Performance-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/15826.shtml",
   "specs": {
    "r": 360,
@@ -15981,6 +15993,7 @@
   "brand": "MSI",
   "type": "AIO",
   "samplePriceCents": null,
+  "mpn": "MAG CORELIQUID A13 360",
   "makerUrl": "https://us.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-360/Specification",
   "specs": {
    "r": 360,
@@ -16319,6 +16332,7 @@
   "brand": "G.Skill",
   "type": "DDR5",
   "samplePriceCents": null,
+  "mpn": "F5-6000J3040F16GX2-RS5K",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -16397,6 +16411,7 @@
   "brand": "Kingston",
   "type": "DDR5",
   "samplePriceCents": null,
+  "mpn": "KF564C32RSK2-32",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -16472,6 +16487,7 @@
   "brand": "TeamGroup",
   "type": "DDR5",
   "samplePriceCents": null,
+  "mpn": "FF3D532G6000HC30DC01",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -16647,6 +16663,7 @@
   "brand": "TeamGroup",
   "type": "DDR4",
   "samplePriceCents": null,
+  "mpn": "TLZGD432G3200HC16FDC01",
   "specs": {
    "gb": 32,
    "k": 2,
@@ -17031,6 +17048,7 @@
   "brand": "XPG",
   "type": "DDR5",
   "samplePriceCents": null,
+  "mpn": "AX5U6000C3016G-DTLABRBK",
   "makerUrl": null,
   "specs": {
    "gb": 32,
@@ -17050,6 +17068,7 @@
   "brand": "XPG",
   "type": "DDR5",
   "samplePriceCents": null,
+  "mpn": "AX5U6000C3016G-DTLABBK",
   "makerUrl": null,
   "specs": {
    "gb": 32,
@@ -20042,6 +20061,7 @@
   "brand": "WD",
   "type": "NVMe",
   "samplePriceCents": null,
+  "mpn": "WDS200T4X0E",
   "makerUrl": "https://shop.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd",
   "specs": {
    "cap": "2TB",
@@ -20251,6 +20271,7 @@
   "brand": "SK hynix",
   "type": "NVMe",
   "samplePriceCents": null,
+  "mpn": "SHPP41-1000GM-2",
   "makerUrl": "https://ssd.skhynix.com/platinum_p41",
   "specs": {
    "cap": "1TB",
@@ -20445,6 +20466,7 @@
   "brand": "TeamGroup",
   "type": "NVMe",
   "samplePriceCents": null,
+  "mpn": "TM8FPW001T0C101",
   "makerUrl": null,
   "specs": {
    "cap": "1TB",
@@ -20459,6 +20481,7 @@
   "brand": "TeamGroup",
   "type": "NVMe",
   "samplePriceCents": null,
+  "mpn": "TM8FPW002T0C101",
   "makerUrl": null,
   "specs": {
    "cap": "2TB",
@@ -20473,6 +20496,7 @@
   "brand": "TeamGroup",
   "type": "NVMe",
   "samplePriceCents": null,
+  "mpn": "TM8FPW004T0C101",
   "makerUrl": null,
   "specs": {
    "cap": "4TB",
@@ -20502,6 +20526,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 16900,
+  "mpn": "FOCUS GX-750",
   "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
@@ -20534,6 +20559,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 19900,
+  "mpn": "FOCUS GX-850",
   "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
@@ -20550,6 +20576,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": 26900,
+  "mpn": "FOCUS GX-1000",
   "makerUrl": "https://seasonic.com/focus-gx-atx-3/",
   "specs": {
    "ff": "ATX",
@@ -20599,6 +20626,7 @@
   "brand": "Corsair",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CP-9020295-NA",
   "makerUrl": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
   "specs": {
    "ff": "ATX",
@@ -20615,6 +20643,7 @@
   "brand": "Corsair",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CP-9020297-NA",
   "makerUrl": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
   "specs": {
    "ff": "ATX",
@@ -20631,6 +20660,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A850GL PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A850GL-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20647,6 +20677,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A1000GL PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A1000GL-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20663,6 +20694,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MPG A850G PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MPG-A850G-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20679,6 +20711,7 @@
   "brand": "be quiet!",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "BN344",
   "makerUrl": "https://www.bequiet.com/en-fr/products/pure-power-12-850w",
   "specs": {
    "ff": "ATX",
@@ -20695,6 +20728,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A750GL PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A750GL-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20711,6 +20745,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MPG A1000G PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MPG-A1000G-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -20743,6 +20778,7 @@
   "brand": "Corsair",
   "type": "SFX",
   "samplePriceCents": null,
+  "mpn": "CP-9020256-NA",
   "makerUrl": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
   "specs": {
    "ff": "SFX",
@@ -20759,6 +20795,7 @@
   "brand": "Corsair",
   "type": "SFX",
   "samplePriceCents": null,
+  "mpn": "CP-9020257-NA",
   "makerUrl": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
   "specs": {
    "ff": "SFX",
@@ -20923,6 +20960,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CORE GX-650",
   "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
   "specs": {
    "ff": "ATX",
@@ -20939,6 +20977,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CORE GX-750",
   "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
   "specs": {
    "ff": "ATX",
@@ -20955,6 +20994,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CORE GX-850",
   "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
   "specs": {
    "ff": "ATX",
@@ -20971,6 +21011,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "CORE GX-1000",
   "makerUrl": "https://seasonic.com/core-gx-atx-3-2024/",
   "specs": {
    "ff": "ATX",
@@ -21071,6 +21112,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A650BN PCIE5 III",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A650BN-PCIE5-III/Specification",
   "specs": {
    "ff": "ATX",
@@ -21152,6 +21194,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MEG AI1300P PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MEG-Ai1300P-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -21168,6 +21211,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "VERTEX GX-1000",
   "makerUrl": "https://seasonic.com/vertex-gx",
   "specs": {
    "ff": "ATX",
@@ -21184,6 +21228,7 @@
   "brand": "Seasonic",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "VERTEX GX-1200",
   "makerUrl": "https://seasonic.com/vertex-gx",
   "specs": {
    "ff": "ATX",
@@ -21200,6 +21245,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A750BN PCIE5 III",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A750BN-PCIE5-III/Specification",
   "specs": {
    "ff": "ATX",
@@ -21299,6 +21345,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A1000GLS PCIE5",
   "makerUrl": "https://www.msi.com/Power-Supply/MAG-A1000GLS-PCIE5/Specification",
   "specs": {
    "ff": "ATX",
@@ -21332,6 +21379,7 @@
   "brand": "MSI",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "MAG A1000GL PCIE5 II",
   "makerUrl": "https://us.msi.com/Power-Supply/MAG-A1000GL-PCIE5-II/Specification",
   "specs": {
    "ff": "ATX",
@@ -21415,6 +21463,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "90YE00S2-B0AA00, TUF-GAMING-850G",
   "makerUrl": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-850g/techspec/",
   "specs": {
    "ff": "ATX",
@@ -21513,6 +21562,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A12x25 G2 PWM",
   "makerUrl": "https://noctua.at/en/products/nf-a12x25-g2-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21529,6 +21579,7 @@
   "brand": "Noctua",
   "type": "140 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A14x25 G2 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-a14x25-g2-pwm/specifications",
   "specs": {
    "size": 140,
@@ -21635,6 +21686,7 @@
   "brand": "ARCTIC",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "ACFAN00231A",
   "makerUrl": "https://www.arctic.de/en/P12-PWM-PST-A-RGB-0dB",
   "specs": {
    "size": 120,
@@ -21669,6 +21721,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-P12 redux-1700 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-p12-redux-1700-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21758,6 +21811,7 @@
   "brand": "Noctua",
   "type": "140 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A14 PWM",
   "makerUrl": "https://noctua.at/en/nf-a14-pwm/specification",
   "specs": {
    "size": 140,
@@ -21774,6 +21828,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A12x25 PWM chromax.black.swap",
   "makerUrl": "https://noctua.at/en/nf-a12x25-pwm-chromax-black-swap/specification",
   "specs": {
    "size": 120,
@@ -21823,6 +21878,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A12x15 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-a12x15-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21840,6 +21896,7 @@
   "brand": "Noctua",
   "type": "140 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A15 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-a15-pwm/specifications",
   "specs": {
    "size": 140,
@@ -21928,6 +21985,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-F12 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-f12-pwm/specifications",
   "specs": {
    "size": 120,
@@ -21945,6 +22003,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-S12A PWM chromax.black.swap",
   "makerUrl": "https://www.noctua.at/en/products/nf-s12a-pwm-chromax-black-swap/specifications",
   "specs": {
    "size": 120,
@@ -21962,6 +22021,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-F12 industrialPPC-3000 PWM",
   "makerUrl": "https://www.noctua.at/en/products/nf-f12-industrialppc-3000-pwm/specifications",
   "specs": {
    "size": 120,
@@ -22016,6 +22076,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-F12 PWM chromax.black.swap",
   "makerUrl": "https://noctua.at/en/nf-f12-pwm-chromax-black-swap/specification",
   "specs": {
    "size": 120,
@@ -22033,6 +22094,7 @@
   "brand": "Noctua",
   "type": "120 mm",
   "samplePriceCents": null,
+  "mpn": "NF-A12x15 PWM chromax.black.swap",
   "makerUrl": "https://noctua.at/en/nf-a12x15-pwm-chromax-black-swap/specification",
   "specs": {
    "size": 120,
@@ -22623,6 +22685,7 @@
   "brand": "Microsoft",
   "type": "Windows",
   "samplePriceCents": 24900,
+  "mpn": "KW9-00632, HAJ-00108",
   "makerUrl": "https://www.microsoft.com/en-au/d/windows-11-home/dg7gmgf0krt0",
   "specs": {
    "fam": "Windows",
@@ -22640,6 +22703,7 @@
   "brand": "Microsoft",
   "type": "Windows",
   "samplePriceCents": 37900,
+  "mpn": "FQC-10528",
   "makerUrl": "https://www.microsoft.com/en-au/d/windows-11-pro/dg7gmgf0d8h4",
   "specs": {
    "fam": "Windows",
@@ -22673,6 +22737,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 274QRF QD E2",
   "makerUrl": "https://www.msi.com/Monitor/MAG-274QRF-QD-E2/Specification",
   "specs": {
    "in": 27,
@@ -22692,6 +22757,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MAG 271QPX QD-OLED E2",
   "makerUrl": "https://www.msi.com/Monitor/MAG-271QPX-QD-OLED-E2/Specification",
   "specs": {
    "in": 26.5,
@@ -22711,6 +22777,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MPG 321URX QD-OLED",
   "makerUrl": "https://www.msi.com/Monitor/MPG-321URX-QD-OLED/Specification",
   "specs": {
    "in": 31.5,
@@ -22730,6 +22797,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 275QF",
   "makerUrl": "https://www.msi.com/Monitor/MAG-275QF/Specification",
   "specs": {
    "in": 27,
@@ -22749,6 +22817,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "G244F E2",
   "makerUrl": "https://www.msi.com/Monitor/G244F-E2/Specification",
   "specs": {
    "in": 23.8,
@@ -22768,6 +22837,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MAG 341CQP QD-OLED",
   "makerUrl": "https://www.msi.com/Monitor/MAG-341CQP-QD-OLED/Specification",
   "specs": {
    "in": 34,
@@ -22787,6 +22857,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MPG 272URX QD-OLED",
   "makerUrl": "https://www.msi.com/Monitor/MPG-272URX-QD-OLED/Specification",
   "specs": {
    "in": 26.5,
@@ -22806,6 +22877,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 274UPF E2",
   "makerUrl": "https://www.msi.com/Monitor/MAG-274UPF-E2/Specification",
   "specs": {
    "in": 27,
@@ -22825,6 +22897,7 @@
   "brand": "MSI",
   "type": "VA",
   "samplePriceCents": null,
+  "mpn": "MAG 27C6PF",
   "makerUrl": "https://www.msi.com/Monitor/MAG-27C6PF/Specification",
   "specs": {
    "in": 27,
@@ -22844,6 +22917,7 @@
   "brand": "Dell",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "S2725DS",
   "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-qhd-monitor-s2725ds/apd/210-bmhc/monitors-monitor-accessories",
   "specs": {
    "in": 27,
@@ -22863,6 +22937,7 @@
   "brand": "Dell",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "AW2725DF",
   "makerUrl": "https://www.dell.com/en-us/shop/alienware-27-gaming-monitor-aw2725df/apd/210-bljd/monitors-monitor-accessories",
   "specs": {
    "in": 27,
@@ -22882,6 +22957,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG27AQ3A",
   "makerUrl": "https://www.asus.com/ca-en/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aq3a/techspec/",
   "specs": {
    "in": 27,
@@ -22900,6 +22976,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "27GS95QE-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-27gs95qe-b-gaming-monitor",
   "specs": {
    "in": 26.5,
@@ -22919,6 +22996,7 @@
   "brand": "AOC",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "Q27G4X",
   "makerUrl": "https://aoc.com/uk/gaming/products/monitors/q27g4x/specification",
   "specs": {
    "in": 27,
@@ -22938,6 +23016,7 @@
   "brand": "BenQ",
   "type": "TN",
   "samplePriceCents": null,
+  "mpn": "XL2546X",
   "makerUrl": "https://zowie.benq.eu/en-uk/monitor/xl2546x.html",
   "specs": {
    "in": 24.5,
@@ -22976,6 +23055,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "XG27ACS",
   "makerUrl": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-xg27acs/spec/",
   "specs": {
    "in": 27,
@@ -22994,6 +23074,7 @@
   "brand": "ASUS",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "PG27UCDM",
   "makerUrl": "https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-swift-oled-pg27ucdm/spec/",
   "specs": {
    "in": 27,
@@ -23012,6 +23093,7 @@
   "brand": "AOC",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "24G4X",
   "makerUrl": "https://aoc.com/uk/gaming/products/monitors/24g4x",
   "specs": {
    "in": 23.8,
@@ -23031,6 +23113,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "32GS95UE-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-32gs95ue-b-gaming-monitor",
   "specs": {
    "in": 32,
@@ -23049,6 +23132,7 @@
   "brand": "Dell",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "S2725QS",
   "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-4k-monitor-s2725qs/apd/210-brnd/monitors-monitor-accessories",
   "specs": {
    "in": 27,
@@ -23068,6 +23152,7 @@
   "brand": "Dell",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "AW3425DW",
   "makerUrl": "https://www.dell.com/en-us/shop/alienware-34-240hz-qd-oled-gaming-monitor-aw3425dw/apd/210-brrk/monitors-monitor-accessories",
   "specs": {
    "in": 34.2,
@@ -23087,6 +23172,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 322UPF",
   "makerUrl": "https://www.msi.com/Monitor/MAG-322UPF/Specification",
   "specs": {
    "in": 32,
@@ -23106,6 +23192,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 255XF",
   "makerUrl": "https://www.msi.com/Monitor/MAG-255XF/Specification",
   "specs": {
    "in": 24.5,
@@ -23125,6 +23212,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MPG 271QRX QD-OLED",
   "makerUrl": "https://www.msi.com/Monitor/MPG-271QRX-QD-OLED/Specification",
   "specs": {
    "in": 26.5,
@@ -23144,6 +23232,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "27GS75Q-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-27gs75q-b-gaming-monitor",
   "specs": {
    "in": 27,
@@ -23162,6 +23251,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG249Q3A",
   "makerUrl": "https://www.asus.com/us/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg249q3a/techspec/",
   "specs": {
    "in": 23.8,
@@ -23199,6 +23289,7 @@
   "brand": "AOC",
   "type": "Mini-LED",
   "samplePriceCents": null,
+  "mpn": "Q27G3XMN",
   "makerUrl": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
   "specs": {
    "in": 27,
@@ -23218,6 +23309,7 @@
   "brand": "BenQ",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "EX2710Q",
   "makerUrl": "https://www.benq.com/en-us/monitor/gaming/ex2710q/specifications.html",
   "specs": {
    "in": 27,
@@ -23236,6 +23328,7 @@
   "brand": "ASUS",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "XG27AQDMG",
   "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-oled-xg27aqdmg/spec/",
   "specs": {
    "in": 26.5,
@@ -23254,6 +23347,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG27AQM5A",
   "makerUrl": "https://asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqm5a/techspec",
   "specs": {
    "in": 27,
@@ -23272,6 +23366,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "45GS96QB-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-45gs96qb-b-gaming-monitor",
   "specs": {
    "in": 45,
@@ -23291,6 +23386,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "27GX790A-B",
   "makerUrl": "https://lg.com/ca_en/monitors/gaming/27gx790a-b",
   "specs": {
    "in": 26.5,
@@ -23329,6 +23425,7 @@
   "brand": "Dell",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "AW2525HM",
   "makerUrl": "https://www.dell.com/en-us/shop/alienware-25-320hz-gaming-monitor-aw2525hm/apd/210-bryk/monitors-monitor-accessories",
   "specs": {
    "in": 24.5,
@@ -23348,6 +23445,7 @@
   "brand": "ASUS",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "XG27UCDMG",
   "makerUrl": "https://rog.asus.com/de/monitors/27-to-31-5-inches/rog-strix-oled-xg27ucdmg/spec",
   "specs": {
    "in": 26.5,
@@ -23366,6 +23464,7 @@
   "brand": "AOC",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "27G4",
   "makerUrl": "https://www.aoc.com/au/gaming/monitors/27g4",
   "specs": {
    "in": 27,
@@ -23385,6 +23484,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "34GN850P-B",
   "makerUrl": "https://www.lg.com/uk/monitors/gaming/34gn850p-b/",
   "specs": {
    "in": 34,
@@ -23404,6 +23504,7 @@
   "brand": "BenQ",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "EX2510S",
   "makerUrl": "https://www.benq.com/en-us/monitor/gaming/ex2510s-25-inch/specifications.html",
   "specs": {
    "in": 24.5,
@@ -23422,6 +23523,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "27GS60F-B",
   "makerUrl": "https://www.lg.com/uk/monitors/gaming/27gs60f-b/",
   "specs": {
    "in": 27,
@@ -23461,6 +23563,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG259Q5A",
   "makerUrl": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg259q5a/",
   "specs": {
    "in": 24.5,
@@ -23479,6 +23582,7 @@
   "brand": "AOC",
   "type": "Mini-LED",
   "samplePriceCents": null,
+  "mpn": "Q27G40XMN",
   "makerUrl": "https://www.aoc.com/au/gaming/monitors/q27g40xmn",
   "specs": {
    "in": 27,
@@ -23498,6 +23602,7 @@
   "brand": "Gigabyte",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "GS27QA",
   "makerUrl": "https://www.gigabyte.com/Monitor/GS27QA/sp",
   "specs": {
    "in": 27,
@@ -23516,6 +23621,7 @@
   "brand": "Gigabyte",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MO27Q28G",
   "makerUrl": "https://www.gigabyte.com/Monitor/MO27Q28G/sp",
   "specs": {
    "in": 27,
@@ -23534,6 +23640,7 @@
   "brand": "ASUS",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "XG27ACDNG",
   "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-oled-xg27acdng/spec/",
   "specs": {
    "in": 26.5,
@@ -23552,6 +23659,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "VG27AQL5A",
   "makerUrl": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aql5a/techspec/",
   "specs": {
    "in": 27,
@@ -23570,6 +23678,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "27GS85Q-B",
   "makerUrl": "https://lg.com/au/monitors/ultragear-gaming/27gs85q-b",
   "specs": {
    "in": 27,
@@ -23607,6 +23716,7 @@
   "brand": "Dell",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "S2725QC",
   "makerUrl": "https://www.dell.com/en-us/shop/dell-27-plus-4k-usb-c-monitor-s2725qc/apd/210-brnc/monitors-monitor-accessories",
   "specs": {
    "in": 27,
@@ -23625,6 +23735,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "XG27UCS",
   "makerUrl": "https://rog.asus.com/uk/monitors/27-to-31-5-inches/rog-strix-xg27ucs/spec",
   "specs": {
    "in": 27,
@@ -23643,6 +23754,7 @@
   "brand": "MSI",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "MAG 272QP QD-OLED X24",
   "makerUrl": "https://www.msi.com/Monitor/MAG-272QP-QD-OLED-X24/Specification",
   "specs": {
    "in": 26.5,
@@ -23661,6 +23773,7 @@
   "brand": "LG",
   "type": "OLED",
   "samplePriceCents": null,
+  "mpn": "27GX704A-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-27gx704a-b-gaming-monitor",
   "specs": {
    "in": 27,
@@ -23679,6 +23792,7 @@
   "brand": "AOC",
   "type": "VA",
   "samplePriceCents": null,
+  "mpn": "24G15N2",
   "makerUrl": "https://aoc.com/uk/gaming/monitors/24g15n2",
   "specs": {
    "in": 23.8,
@@ -23718,6 +23832,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "24GS60F-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-24gs60f-b-gaming-monitor",
   "specs": {
    "in": 24,
@@ -23736,6 +23851,7 @@
   "brand": "MSI",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "MAG 275QF E20",
   "makerUrl": "https://www.msi.com/Monitor/MAG-275QF-E20/Specification",
   "specs": {
    "in": 27,
@@ -23755,6 +23871,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "XG27ACMG",
   "makerUrl": "https://rog.asus.com/uk/monitors/27-to-31-5-inches/rog-strix-xg27acmg/spec",
   "specs": {
    "in": 27,
@@ -23792,6 +23909,7 @@
   "brand": "LG",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "24GS65F-B",
   "makerUrl": "https://www.lg.com/us/monitors/lg-24gs65f-b-gaming-monitor",
   "specs": {
    "in": 24,
@@ -23810,6 +23928,7 @@
   "brand": "ASUS",
   "type": "IPS",
   "samplePriceCents": null,
+  "mpn": "XG27UCSR",
   "makerUrl": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-xg27ucs-gen2-xg27ucsr/spec/",
   "specs": {
    "in": 27,
@@ -23994,6 +24113,7 @@
   "brand": "HYTE",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "CS-HYTE-Y40-B",
   "makerUrl": "https://hyte.com/store/y40",
   "specs": {
    "D": 439,
@@ -26406,6 +26526,7 @@
   "brand": "NZXT",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "CM-H91FB-01, CM-H91FW-01",
   "makerUrl": "https://techpowerup.com/review/nzxt-h9-flow",
   "specs": {
    "D": 495,
