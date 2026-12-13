@@ -70,6 +70,13 @@ what to look for and `commons-picks.json` which file goes with which parts. Chan
 `tools/pictures/commons-request.txt` to `search` or `apply` on a `claude/*` branch and the "Commons pictures" workflow
 runs it (`node tools/pictures/commons.mjs search|apply`). Credits are saved in `apps/web/public/parts/commons/credits.json`.
 
+## CPU box and chip pictures from Intel
+
+Intel CPUs use Intel's own launch pictures from its newsroom (a 12th gen i9 box, a 12th to 14th gen chip render and a
+Core Ultra 200S render), picked with `tools/pictures/cpu-boxes.mjs` (write `cpu-boxes.mjs preview` or
+`cpu-boxes.mjs apply` into `tools/pictures/request.txt` on a `claude/*` branch; picks are in `box-picks.json`).
+AMD's site doesn't answer automated requests, so AMD CPUs still use the Commons photos above.
+
 ## Part pages
 
 Click a part's picture or name (in the build list or the parts picker) to open its page: the picture and where it came
