@@ -20,7 +20,7 @@ interface Props {
 export function pictureCredit(part: Pick<Part, 'image' | 'brand'>): string | null {
   if (!part.image) return null;
   if (part.image.startsWith('/parts/icecat/')) return `Picture: ${part.brand}, via Open Icecat`;
-  if (part.image.startsWith('/parts/maker/')) return `Picture: ${part.brand}'s product page`;
+  if (part.image.startsWith('/parts/maker/')) return `Picture: ${part.brand}'s website`;
   return null;
 }
 

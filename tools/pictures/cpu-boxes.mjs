@@ -101,7 +101,7 @@ async function apply() {
       if (!res.ok) { console.log(`  ✗ ${pick.url}: ${res.status}`); continue; }
       bytes = new Uint8Array(await res.arrayBuffer());
     }
-    let img = sharp(bytes);
+    let img = sharp(bytes).trim({ threshold: 12 });
     if (pick.crop) img = img.extract(pick.crop);
     const name = `${pick.key}.webp`;
     writeFileSync(dir + name, await img.resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer());
