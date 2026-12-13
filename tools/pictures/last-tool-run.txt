@@ -1,8 +1,4 @@
-  ✗ cpu-amd-ryzen-5-7600: The operation was aborted due to timeout
-  ✗ cpu-amd-ryzen-5-9600x: The operation was aborted due to timeout
-  ✗ cpu-amd-ryzen-7-7800x3d: The operation was aborted due to timeout
-  ✓ https://download.intel.com/newsroom/2023/client-computing/Intel-Core-14th-Gen-Desktop-Lineup.jpg
-  ✓ https://download.intel.com/newsroom/2024/client-computing/Intel-ARL-Chip.zip
-  ✓ https://download.intel.com/newsroom/2021/manufacturing/12th-Gen-Core-Photos.zip
-  ✓ https://download.intel.com/newsroom/2021/manufacturing/Gregory-Bryant-12th-Gen-Announcement.zip
-AMD: 0 found, Intel candidates: 19, failed: 47
+  ✓ intel-core-ultra-200s-official -> ^cpu-intel-core-ultra-
+  ✓ intel-core-12th-gen-i9-box -> ^cpu-intel-core-i9-12\d{3}
+  ✓ intel-core-lga1700-official -> ^cpu-intel-core-i[357]-12\d{3}|^cpu-intel-core-i\d-1[34]\d{3}
+Gave 60 part(s) a box picture.

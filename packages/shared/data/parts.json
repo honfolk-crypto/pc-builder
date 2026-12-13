@@ -12056,7 +12056,7 @@
    "l3": 20,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -12077,7 +12077,7 @@
    "l3": 33,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -12098,7 +12098,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -12119,7 +12119,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -12140,7 +12140,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -12893,7 +12893,7 @@
    "l3": 12,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -12914,7 +12914,7 @@
    "l3": 12,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -12935,7 +12935,7 @@
    "l3": 18,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -12956,7 +12956,7 @@
    "l3": 20,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -12977,7 +12977,7 @@
    "l3": 20,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -12998,7 +12998,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13019,7 +13019,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13040,7 +13040,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13061,7 +13061,7 @@
    "l3": 24,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13082,7 +13082,7 @@
    "l3": 33,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13103,7 +13103,7 @@
    "l3": 33,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13124,7 +13124,7 @@
    "l3": 33,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13145,7 +13145,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13166,7 +13166,7 @@
    "l3": 36,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13187,7 +13187,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13208,7 +13208,7 @@
    "l3": 36,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13229,7 +13229,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13250,7 +13250,7 @@
    "l3": 20,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13271,7 +13271,7 @@
    "l3": 20,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13292,7 +13292,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13313,7 +13313,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13334,7 +13334,7 @@
    "l3": 24,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13355,7 +13355,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13376,7 +13376,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13397,7 +13397,7 @@
    "l3": 30,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13418,7 +13418,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13439,7 +13439,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13460,7 +13460,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13481,7 +13481,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13502,7 +13502,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13523,7 +13523,7 @@
    "l3": 36,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13544,7 +13544,7 @@
    "l3": 30,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-ultra-200s.webp"
+  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
  },
  {
   "category": "cpu",
@@ -13586,7 +13586,7 @@
    "l3": 12,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13607,7 +13607,7 @@
    "l3": 18,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13628,7 +13628,7 @@
    "l3": 25,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13649,7 +13649,7 @@
    "l3": 20,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13670,7 +13670,7 @@
    "l3": 20,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13691,7 +13691,7 @@
    "l3": 20,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13712,7 +13712,7 @@
    "l3": 25,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13733,7 +13733,7 @@
    "l3": 24,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13754,7 +13754,7 @@
    "l3": 36,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13775,7 +13775,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13796,7 +13796,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13817,7 +13817,7 @@
    "l3": 30,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13838,7 +13838,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -13859,7 +13859,7 @@
    "l3": 30,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -13880,7 +13880,7 @@
    "l3": 25,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13901,7 +13901,7 @@
    "l3": 25,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13922,7 +13922,7 @@
    "l3": 12,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13943,7 +13943,7 @@
    "l3": 18,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13964,7 +13964,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -13985,7 +13985,7 @@
    "l3": 12,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -14006,7 +14006,7 @@
    "l3": 12,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-lga1700-official.webp"
  },
  {
   "category": "cpu",
@@ -14153,7 +14153,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -14174,7 +14174,7 @@
    "l3": 30,
    "igpu": 0
   },
-  "image": "/parts/commons/intel-core-lga1700.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i9-box.webp"
  },
  {
   "category": "cool",
