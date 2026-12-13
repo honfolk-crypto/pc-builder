@@ -222,6 +222,15 @@ describe('AI photo of the 3D view', () => {
     const p = renderPrompt(DESC);
     expect(p).toContain('same camera angle');
     expect(p).toContain('No RGB lighting');
-    expect(renderPrompt(`${DESC} Fans: 3 front 120 mm white blue glowing RGB fans.`)).toContain('RGB lighting glows in the colours image 0 shows');
+    expect(renderPrompt(`${DESC} Fans: 3 front 120 mm white blue glowing RGB fans.`)).toContain('glow brightly and evenly in the colours image 0 shows');
+  });
+
+  it('stages the white and dark studio looks as product shots, and keeps the old backdrop for the free angle', () => {
+    const white = renderPrompt(DESC, 'studio-light');
+    expect(white).toContain('pure white studio backdrop');
+    expect(white).toContain('posed for a product photo');
+    expect(renderPrompt(DESC, 'studio-dark')).toContain('glossy black surface');
+    expect(renderPrompt(DESC, 'view')).toContain('dark charcoal studio backdrop');
+    expect(renderPrompt(DESC, 'view')).not.toContain('pure white');
   });
 });

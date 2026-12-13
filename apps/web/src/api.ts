@@ -61,6 +61,6 @@ export const api = {
     request<{ problems: Problem[]; notes: string[]; radiatorPosition: string | null }>('POST', '/api/compat/check', { parts, radPos }),
   /** Redraw a picture of the 3D model as a realistic photo. image is a JPEG data URL under 512 × 512. */
   aiRenderStatus: () => request<AiStatus>('GET', '/api/render/status'),
-  aiRender: (image: string, description: string, aspect: number, quality: 'fast' | 'best' = 'fast', seed?: number) =>
-    request<AiPhoto>('POST', '/api/render', { image, description, aspect, quality, seed }),
+  aiRender: (image: string, description: string, aspect: number, quality: 'fast' | 'best' = 'fast', seed?: number, look?: 'studio-light' | 'studio-dark' | 'view') =>
+    request<AiPhoto>('POST', '/api/render', { image, description, aspect, quality, seed, look }),
 };
