@@ -1,2 +1,1 @@
-cpu-boxes.mjs urls
-cutout.py maker/case-cooler
+cutout.py run

@@ -7,7 +7,7 @@ import io, os, sys, json
 from PIL import Image, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-DIRS = [os.path.join(ROOT, 'apps/web/public/parts', d) for d in ('icecat', 'maker')]
+DIRS = [os.path.join(ROOT, 'apps/web/public/parts', d) for d in ('icecat', 'maker', 'commons')]
 PREVIEW = os.path.join(ROOT, 'tools/pictures/cutout-preview')
 
 def on_white(img):
@@ -52,7 +52,7 @@ def main(arg):
                 kept.append(name)
                 continue
             cut = remove(img.convert('RGB'), session=session, post_process_mask=True)
-            area = sum(1 for a in cut.getchannel('A').getdata() if a > 24) / (cut.width * cut.height)
+            area = sum(1 for a in cut.getchannel('A').tobytes() if a > 24) / (cut.width * cut.height)
             if area < 0.03:
                 print(f'  ✗ {name}: cut-out found almost nothing, left as it was')
                 continue

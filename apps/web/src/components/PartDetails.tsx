@@ -105,7 +105,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                 <PartImage part={part} size={260} />
                 <figcaption className="hint">
                   {commons ? (
-                    <>Photo of a {commons.shows}, from the same family. By {commons.author || 'unknown'}, <a href={https(commons.page) ?? undefined} target="_blank" rel="noopener noreferrer">{commons.licence}</a>, via Wikimedia Commons</>
+                    <>Photo of a {commons.shows}, from the same family. By {commons.author || 'unknown'}, <a href={https(commons.page) ?? undefined} target="_blank" rel="noopener noreferrer">{commons.licence}</a>, via Wikimedia Commons, background removed</>
                   ) : (credit ?? 'No picture yet')}
                 </figcaption>
               </figure>
