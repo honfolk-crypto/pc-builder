@@ -17,19 +17,30 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: npm install --no-save --no-package-lock sharp
+      - run: pip install "rembg[cpu]==2.0.67" pillow
       - name: Run
+        timeout-minutes: 50
         run: |
-          script=$(awk 'NR==1{print $1}' tools/pictures/request.txt)
-          mode=$(awk 'NR==1{print $2}' tools/pictures/request.txt)
-          case "$script" in *[!a-z0-9.-]*|"") echo "bad script name"; exit 1;; esac
-          node "tools/pictures/$script" "$mode" 2>&1 | tee tools/pictures/last-tool-run.txt
+          : > tools/pictures/last-tool-run.txt
+          # Each line of request.txt is "<script> <mode>"; .mjs scripts run with node, .py with python.
+          while read -r script mode _; do
+            case "$script" in ""|\#*) continue;; *[!a-z0-9.-]*) echo "bad script name: $script"; exit 1;; esac
+            echo "== $script $mode" | tee -a tools/pictures/last-tool-run.txt
+            case "$script" in
+              *.py) python3 "tools/pictures/$script" "$mode" 2>&1 | tee -a tools/pictures/last-tool-run.txt ;;
+              *) node "tools/pictures/$script" "$mode" 2>&1 | tee -a tools/pictures/last-tool-run.txt ;;
+            esac
+          done < tools/pictures/request.txt
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
