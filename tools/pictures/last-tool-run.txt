@@ -1,0 +1,4 @@
+  ✓ intel-core-ultra-200s-official -> ^cpu-intel-core-ultra-
+  ✓ intel-core-12th-gen-i9-box -> ^cpu-intel-core-i9-12\d{3}
+  ✓ intel-core-lga1700-official -> ^cpu-intel-core-i[357]-12\d{3}|^cpu-intel-core-i\d-1[34]\d{3}
+Gave 60 part(s) a box picture.

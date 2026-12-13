@@ -1,0 +1,40 @@
+# Runs one picture script from tools/pictures/ on GitHub's servers (which can reach the photo sites) and commits what
+# it saved. Starts when tools/pictures/request.txt changes on a claude/* branch. Its first line is
+# "<script> <mode>", for example "commons.mjs apply" or "cpu-boxes.mjs preview".
+name: Picture tools
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/pictures/request.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: picture-tools-${{ github.ref }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-package-lock sharp
+      - name: Run
+        run: |
+          script=$(awk 'NR==1{print $1}' tools/pictures/request.txt)
+          mode=$(awk 'NR==1{print $2}' tools/pictures/request.txt)
+          case "$script" in *[!a-z0-9.-]*|"") echo "bad script name"; exit 1;; esac
+          node "tools/pictures/$script" "$mode" 2>&1 | tee tools/pictures/last-tool-run.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tools/pictures apps/web/public/parts packages/shared/data/parts.json
+          git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+          git commit -m "Picture tools: $(head -n1 tools/pictures/request.txt)"
+          git push

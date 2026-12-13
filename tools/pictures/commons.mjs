@@ -1,3 +1,4 @@
+// Run on GitHub by writing "commons.mjs search" or "commons.mjs apply" into tools/pictures/request.txt.
 // Pictures from Wikimedia Commons, which are free to reuse under the licence each file states (CC0, CC BY or
 // CC BY-SA; the credit is shown on the part page). Two modes:
 //   node tools/pictures/commons.mjs search    finds candidate photos for the searches in commons-searches.json
