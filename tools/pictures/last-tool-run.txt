@@ -1,0 +1,8 @@
+  ✗ cpu-amd-ryzen-5-7600: The operation was aborted due to timeout
+  ✗ cpu-amd-ryzen-5-9600x: The operation was aborted due to timeout
+  ✗ cpu-amd-ryzen-7-7800x3d: The operation was aborted due to timeout
+  ✓ https://download.intel.com/newsroom/2023/client-computing/Intel-Core-14th-Gen-Desktop-Lineup.jpg
+  ✓ https://download.intel.com/newsroom/2024/client-computing/Intel-ARL-Chip.zip
+  ✓ https://download.intel.com/newsroom/2021/manufacturing/12th-Gen-Core-Photos.zip
+  ✓ https://download.intel.com/newsroom/2021/manufacturing/Gregory-Bryant-12th-Gen-Announcement.zip
+AMD: 0 found, Intel candidates: 19, failed: 47
