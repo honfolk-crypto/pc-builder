@@ -48,9 +48,13 @@ async function preview() {
   mkdirSync(dir, { recursive: true });
   const parts = JSON.parse(readFileSync(root + 'packages/shared/data/parts.json', 'utf8'));
   const out = { amd: {}, intel: [] , failed: [] };
+  let timeouts = 0;
   for (const p of parts.filter((x) => x.category === 'cpu' && x.brand === 'AMD' && x.makerUrl)) {
+    if (timeouts >= 3) { out.failed.push({ slug: p.slug, reason: 'skipped: amd.com kept timing out' }); continue; }
     try {
-      const html = await (await get(p.makerUrl)).text();
+      const res = await get(p.makerUrl, 20_000).catch((e) => { timeouts++; throw e; });
+      timeouts = 0;
+      const html = await res.text();
       const urls = [...new Set([...html.matchAll(/\/content\/dam\/amd\/[^"' )]+?\.(?:jpg|png|webp)/gi)].map((m) => 'https://www.amd.com' + m[0]))];
       const product = urls.filter((u) => /product|pib|box|packag/i.test(u));
       const pick = product[0] ?? html.match(/property="og:image"\s+content="([^"]+)"/i)?.[1];
