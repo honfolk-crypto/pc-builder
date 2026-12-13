@@ -2,6 +2,16 @@ import { CATEGORIES, FORM_FACTOR_LABEL, formatPrice, type CaseSpecs, type Catego
 
 const ffList = (a: string[]) => a.map((f) => FORM_FACTOR_LABEL[f as keyof typeof FORM_FACTOR_LABEL] ?? f).join(', ');
 
+/** Categories whose name is shown with the brand in front, because one chip is sold by many brands. */
+const BRAND_FIRST = new Set(['gpu']);
+/** A part's name as shown: graphics cards get their brand in front ("ASUS ROG Astral GeForce RTX 5090"). */
+export function partName(p: { category: string; brand: string; name: string }): string {
+  if (!BRAND_FIRST.has(p.category) || p.brand === 'Generic' || p.name.toLowerCase().startsWith(p.brand.toLowerCase())) return p.name;
+  return `${p.brand} ${p.name}`;
+}
+/** Whether the brand is already part of the shown name, so it needn't be shown again beside it. */
+export const brandInName = (p: { category: string; brand: string; name: string }) => p.brand === 'Generic' || partName(p) !== p.name || p.name.toLowerCase().startsWith(p.brand.toLowerCase());
+
 /** One-line spec summary shown under a part name. */
 export function specLine(p: PartDto): string {
   const s = p.specs as any;

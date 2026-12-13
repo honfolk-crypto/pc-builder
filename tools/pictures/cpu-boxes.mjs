@@ -113,7 +113,32 @@ async function apply() {
   console.log(`Gave ${given} part(s) a box picture.`);
 }
 
+/** urls: box-urls.json is [{ "slugs": "<regex>", "url": "<image url>", "key": "<file name>" }]; saves each to /parts/maker/. */
+async function urls() {
+  const list = JSON.parse(readFileSync(here + 'box-urls.json', 'utf8'));
+  const partsFile = root + 'packages/shared/data/parts.json';
+  const parts = JSON.parse(readFileSync(partsFile, 'utf8'));
+  const dir = root + 'apps/web/public/parts/maker/';
+  let given = 0;
+  for (const item of list) {
+    try {
+      const res = await get(item.url, 30_000);
+      if (!res.ok || !res.headers.get('content-type')?.startsWith('image/')) throw new Error(`answered ${res.status} ${res.headers.get('content-type')}`);
+      const name = `${item.key}.webp`;
+      writeFileSync(dir + name, await sharp(new Uint8Array(await res.arrayBuffer())).resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer());
+      const re = new RegExp(item.slugs);
+      for (const part of parts) if (re.test(part.slug)) { part.image = `/parts/maker/${name}`; given++; }
+      console.log(`  ✓ ${item.key} <- ${item.url}`);
+    } catch (e) {
+      console.log(`  ✗ ${item.key}: ${e.message ?? e}`);
+    }
+  }
+  writeFileSync(partsFile, JSON.stringify(parts, null, 1) + '\n');
+  console.log(`Gave ${given} part(s) a picture.`);
+}
+
 const mode = process.argv[2];
 if (mode === 'preview') await preview();
 else if (mode === 'apply') await apply();
+else if (mode === 'urls') await urls();
 else console.log('Use: node tools/pictures/cpu-boxes.mjs preview|apply');

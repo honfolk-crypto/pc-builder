@@ -19,19 +19,5 @@
   "licence": "CC0",
   "page": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_5900X_by_BugWarp_02.jpg",
   "shows": "Ryzen 9 5900X"
- },
- "intel-core-lga1700.webp": {
-  "file": "File:Intel i9-14900K.webp",
-  "author": "ArtyomK2707",
-  "licence": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Intel_i9-14900K.webp",
-  "shows": "Core i9-14900K"
- },
- "intel-core-ultra-200s.webp": {
-  "file": "File:INTEL CORE ULTRA 7 265K - DOVRESTI COMPRARLO¿ 👀 (1920p 25fps VP9 LQ-128kbit AAC)-00.01.58.800.png",
-  "author": "MoreThanTech",
-  "licence": "CC BY 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:INTEL_CORE_ULTRA_7_265K_-_DOVRESTI_COMPRARLO%C2%BF_%F0%9F%91%80_(1920p_25fps_VP9_LQ-128kbit_AAC)-00.01.58.800.png",
-  "shows": "Core Ultra 200S chip"
  }
 }
