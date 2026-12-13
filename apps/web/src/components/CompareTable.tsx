@@ -1,5 +1,5 @@
 import type { Category, PartDto } from '@pcbuilder/shared';
-import { COMPARE, priceText } from '../format';
+import { COMPARE, brandInName, partName, priceText } from '../format';
 
 interface Props {
   cat: Category;
@@ -19,7 +19,7 @@ export function CompareTable({ cat, parts, onRemove, onPick }: Props) {
             <th><span className="sr-only">Spec</span></th>
             {parts.map((p) => (
               <th key={p.slug}>
-                {p.name} <span className="hint">{p.brand}</span>
+                {partName(p)} {!brandInName(p) && <span className="hint">{p.brand}</span>}
                 <div className="row">
                   <button className="pri" onClick={() => onPick(p)}>Add</button>
                   <button onClick={() => onRemove(p.slug)} aria-label={`Stop comparing ${p.name}`}>Remove</button>

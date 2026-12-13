@@ -1,7 +1,7 @@
 import { CATEGORIES, checkCompat, formatPrice, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
-import { COMPARE, daysAgo, specLine } from '../format';
+import { COMPARE, brandInName, daysAgo, partName, specLine } from '../format';
 import { CAD_MODELS, IN_3D, hasCadModel } from '../lib/cadList';
 import { useDialog } from '../lib/useDialog';
 import { toResolved, type Parts } from '../store';
@@ -91,7 +91,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={boxRef} className="box sheet pdet" role="dialog" aria-modal="true" aria-label={part ? `${part.brand} ${part.name}` : 'Part details'}>
         <div className="mh">
-          <h2 style={{ margin: 0 }}>{part ? <>{part.name} {part.brand !== 'Generic' && <span className="hint">{part.brand}</span>}</> : 'Part details'}</h2>
+          <h2 style={{ margin: 0 }}>{part ? <>{partName(part)} {!brandInName(part) && <span className="hint">{part.brand}</span>}</> : 'Part details'}</h2>
           <button className="ghost icon" onClick={onClose} aria-label="Close" title="Close (Esc)"><svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
         </div>
         {error ? (

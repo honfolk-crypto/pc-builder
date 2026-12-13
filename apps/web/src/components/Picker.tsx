@@ -1,7 +1,7 @@
 import { CATEGORIES, checkCompat, type Category, type GpuMountKind, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDialog } from '../lib/useDialog';
-import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine } from '../format';
+import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine, partName, brandInName } from '../format';
 import { getCategory } from '../lib/catalog';
 import { IN_3D, hasCadModel } from '../lib/cadList';
 
@@ -173,7 +173,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                     </td>
                     <td className="im">{onDetails ? <button className="pic-btn" onClick={() => onDetails(p)} aria-label={`Details for ${p.name}`} title="See details"><PartImage part={p} size={44} /></button> : <PartImage part={p} size={44} />}</td>
                     <td className="info">
-                      {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{p.name}</button> : <b>{p.name}</b>} {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
+                      {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{partName(p)}</button> : <b>{partName(p)}</b>} {!brandInName(p) && <span className="hint">{p.brand}</span>}
                       {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
                       <FanTags part={p} />
                       {in3d &&

@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
-import { priceOf, priceText, specLine } from '../format';
+import { priceOf, priceText, specLine, partName, brandInName } from '../format';
 import { PartImage } from './PartImage';
 import { hasCadModel } from '../lib/cadList';
 import { pricedFanBill, useFanCatalog } from '../lib/fanCatalog';
@@ -58,7 +58,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   <div className="psel fresh" key={p.slug}>
                   {onDetails ? <button className="pic-btn" onClick={() => onDetails(p)} aria-label={`Details for ${p.name}`} title="See details"><PartImage key={p.slug} part={p} /></button> : <PartImage key={p.slug} part={p} />}
                   <div>
-                    {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{p.name}</button> : <b>{p.name}</b>} {p.brand !== 'Generic' && <span className="hint">{p.brand}</span>}
+                    {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{partName(p)}</button> : <b>{partName(p)}</b>} {!brandInName(p) && <span className="hint">{p.brand}</span>}
                     {key === 'fan' && <FanTags part={p} />}
                     {key !== 'os' && key !== 'mon' && (hasCadModel(p.slug) ? <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span> : <span className="tag nomodel" title="The 3D view draws this part from simple shapes. No detailed model yet.">No model</span>)}
                     <div className="hint">{specLine(p)}</div>
@@ -130,7 +130,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   <div className="psel">
                     {onDetails ? <button className="pic-btn" onClick={() => onDetails(d)} aria-label={`Details for ${d.name}`} title="See details"><PartImage part={d} /></button> : <PartImage part={d} />}
                     <div>
-                      {onDetails ? <button className="name-btn" onClick={() => onDetails(d)} title="See picture, specs and prices">{d.name}</button> : <b>{d.name}</b>} <span className="hint">{d.brand}</span>
+                      {onDetails ? <button className="name-btn" onClick={() => onDetails(d)} title="See picture, specs and prices">{partName(d)}</button> : <b>{partName(d)}</b>} {!brandInName(d) && <span className="hint">{d.brand}</span>}
                       <div className="hint">{specLine(d)}</div>
                       <PartLinks part={d} />
                     </div>
