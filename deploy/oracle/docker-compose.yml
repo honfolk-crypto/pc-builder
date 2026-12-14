@@ -1,0 +1,76 @@
+# Pick Me Mate on one server (the Oracle Cloud "Always Free" machine): website + API, database, price worker,
+# and Caddy for https. setup.sh creates the .env file next to this one and starts everything.
+#   docker compose -f deploy/oracle/docker-compose.yml --env-file deploy/oracle/.env up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pickmemate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in deploy/oracle/.env}
+      POSTGRES_DB: pickmemate
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pickmemate -d pickmemate"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # The website and the API in one container (same image as the Render preview), so the password lock covers
+  # every page.
+  site:
+    build: { context: ../.., dockerfile: deploy/preview.Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment: &appenv
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgres://pickmemate:${POSTGRES_PASSWORD}@db:5432/pickmemate
+      JWT_SECRET: ${JWT_SECRET:?set in deploy/oracle/.env}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:?set in deploy/oracle/.env}
+      COOKIE_SECURE: "true"
+      SITE_PASSWORD: ${SITE_PASSWORD:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CF_ACCOUNT_ID: ${CF_ACCOUNT_ID:-}
+      CF_AI_TOKEN: ${CF_AI_TOKEN:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+  # Refreshes store prices from retailer feeds every 6 hours (docs/PRICE_FEEDS.md).
+  worker:
+    build: { context: ../.., dockerfile: apps/api/Dockerfile }
+    restart: unless-stopped
+    command: ["npm", "run", "worker"]
+    depends_on:
+      site: { condition: service_healthy }
+    environment:
+      <<: *appenv
+      AUTO_MIGRATE: "false"
+      INGEST_CRON: ${INGEST_CRON:-0 */6 * * *}
+
+  # https with free certificates, renewed automatically.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [site]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?set in deploy/oracle/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

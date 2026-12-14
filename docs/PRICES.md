@@ -32,6 +32,23 @@ npm run prices -- --check
 This tells you which line has a problem and what's wrong, for example a misspelled part ID (it suggests the closest
 match), a price with letters in it, or the same part and store listed twice. Nothing is saved while there are mistakes.
 
+## Seeing what still needs a price
+
+```bash
+npm run prices -- --coverage
+```
+
+This shows, for each kind of part, how many have a store price, only a sample price, or no price at all, and how many
+have a maker part number (which store feeds need to match a part on their own). It also lists the parts used in the
+ready-made builds that have no store price yet: price those first, because every visitor sees them.
+
+```bash
+npm run prices -- --todo
+```
+
+This prints those ready-made build parts as blank rows, one per store already in the file, ready to paste into
+`prices.csv` and fill in.
+
 ## Finding a part's ID
 
 ```bash

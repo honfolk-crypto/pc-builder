@@ -92,8 +92,8 @@ A part's `mpn` can list several codes separated by commas: colour versions (`CS-
 maker code plus the model name stores put in their MPN column. The matching code is in `apps/api/src/ingest/match.ts`.
 
 In `parts.json`, most parts have an MPN. Where the maker's model name is its part number (Gigabyte, ASRock, MSI,
-Noctua, Seasonic, monitors), the model name is used. About 90 parts still have none, mostly cases and Thermalright
-coolers; the unmatched queue and `PATCH /api/admin/parts/:slug` fill those in as feeds arrive.
+Noctua, Seasonic, monitors), the model name is used. About 60 parts still have none, mostly Thermalright coolers and fans (Thermalright publishes no
+part numbers) and Montech, Antec and Corsair cases; the unmatched queue and `PATCH /api/admin/parts/:slug` fill those in as feeds arrive.
 
 Anything else goes to the **unmatched queue** instead of being guessed at:
 

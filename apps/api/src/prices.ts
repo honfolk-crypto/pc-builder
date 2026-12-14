@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseCsv } from 'csv-parse/sync';
-import type { Stock } from '@pcbuilder/shared';
+import { PRESET_BUILDS, type Stock } from '@pcbuilder/shared';
 import { createPgDb, type Db } from './db';
 import { loadDotEnv } from './env';
 import { parsePrice } from './ingest/feed';
@@ -176,10 +176,86 @@ export async function importPrices(db: Db, rows: PriceRow[], { overwrite = true 
   return stats;
 }
 
+export interface CoveragePart {
+  slug: string;
+  category: string;
+  mpn?: string | null;
+  samplePriceCents?: number | null;
+}
+
+export interface CategoryCoverage {
+  category: string;
+  parts: number;
+  /** At least one store price that isn't out of stock. */
+  storePriced: number;
+  /** No usable store price, but a sample price. */
+  sampleOnly: number;
+  /** No price at all: left out of build totals. */
+  unpriced: number;
+  /** Has a maker part number, so a retailer feed can match it on its own. */
+  withMpn: number;
+}
+
+export interface PriceCoverage {
+  categories: CategoryCoverage[];
+  total: CategoryCoverage;
+  /** Rows whose checked date is older than staleDays (or missing). */
+  stale: PriceRow[];
+  /** Parts used in the ready-made builds that have no usable store price, in build order. */
+  presetsMissing: string[];
+}
+
+/**
+ * How much of the catalogue has real store prices, per category. Feed prices in a database aren't counted, only
+ * the spreadsheet, so this is the floor of what the site shows.
+ */
+export function priceCoverage(parts: CoveragePart[], rows: PriceRow[], { today = new Date(), staleDays = 14 } = {}): PriceCoverage {
+  const live = new Set(rows.filter((r) => r.stock !== 'out').map((r) => r.part));
+  const by = new Map<string, CategoryCoverage>();
+  const blank = (category: string): CategoryCoverage => ({ category, parts: 0, storePriced: 0, sampleOnly: 0, unpriced: 0, withMpn: 0 });
+  const total = blank('all');
+  for (const p of parts) {
+    const c = by.get(p.category) ?? by.set(p.category, blank(p.category)).get(p.category)!;
+    for (const x of [c, total]) {
+      x.parts++;
+      if (live.has(p.slug)) x.storePriced++;
+      else if (p.samplePriceCents) x.sampleOnly++;
+      else x.unpriced++;
+      if (p.mpn) x.withMpn++;
+    }
+  }
+  const cutoff = today.getTime() - staleDays * 86_400_000;
+  const stale = rows.filter((r) => !r.checked || Date.parse(r.checked) < cutoff);
+  const known = new Set(parts.map((p) => p.slug));
+  const presetsMissing = [...new Set(PRESET_BUILDS.flatMap((b) => Object.values(b.parts)))].filter(
+    (s): s is string => !!s && known.has(s) && !live.has(s),
+  );
+  return { categories: [...by.values()], total, stale, presetsMissing };
+}
+
+const pct = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : '-');
+
+/** The coverage report as plain text. */
+export function formatCoverage(c: PriceCoverage, staleDays = 14): string {
+  const head = ['Category', 'Parts', 'Store price', 'Sample only', 'No price', 'Has MPN'];
+  const line = (x: CategoryCoverage) => [x.category, String(x.parts), `${x.storePriced} (${pct(x.storePriced, x.parts)})`, String(x.sampleOnly), String(x.unpriced), `${x.withMpn} (${pct(x.withMpn, x.parts)})`];
+  const table = [head, ...c.categories.map(line), line(c.total)];
+  const w = head.map((_, i) => Math.max(...table.map((r) => r[i]!.length)));
+  const out = table.map((r) => r.map((v, i) => (i ? v.padStart(w[i]!) : v.padEnd(w[i]!))).join('  '));
+  out.push('', `${c.stale.length} price row(s) were checked more than ${staleDays} days ago or have no date.`);
+  if (c.presetsMissing.length) {
+    out.push(`${c.presetsMissing.length} part(s) in the ready-made builds have no store price yet. Price these first`, '(npm run prices -- --todo prints them as rows to paste into prices.csv):');
+    out.push(...c.presetsMissing.map((s) => '  ' + s));
+  }
+  return out.join('\n');
+}
+
 /**
  * npm run prices              check the spreadsheet and save it to the database in DATABASE_URL
  * npm run prices -- --check   only check the spreadsheet for mistakes
  * npm run prices -- --parts   list every part ID you can use in the part column
+ * npm run prices -- --coverage  how many parts in each category have store prices and part numbers
+ * npm run prices -- --todo    blank rows for ready-made build parts that have no store price, to paste into prices.csv
  * npm run prices -- my.csv    use another file
  */
 async function main() {
@@ -199,6 +275,16 @@ async function main() {
     return;
   }
   console.log(`${rows.length} price(s) look good.`);
+  if (args.includes('--coverage') || args.includes('--todo')) {
+    const parts = JSON.parse(readFileSync(PARTS_JSON, 'utf8')) as CoveragePart[];
+    const c = priceCoverage(parts, rows);
+    if (args.includes('--todo')) {
+      const retailers = [...new Set(rows.map((r) => r.retailer))];
+      console.log(COLUMNS.join(','));
+      for (const s of c.presetsMissing) for (const r of retailers.length ? retailers : ['']) console.log(`${s},${r},,,,,,`);
+    } else console.log('\n' + formatCoverage(c));
+    return;
+  }
   if (args.includes('--check')) return;
 
   loadDotEnv();
