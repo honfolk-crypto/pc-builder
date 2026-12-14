@@ -42,7 +42,8 @@ export const galleryRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, send
   // Shared builds: most liked, newest or by price. Prices are in cents (AUD).
   app.get('/api/gallery', async (req) => {
     const f = galleryQuery.parse(req.query);
-    const where = ['b.is_public'];
+    // Only builds that belong to an account: a build whose owner's account is gone drops out of the gallery.
+    const where = ['b.is_public', 'b.user_id is not null'];
     const params: unknown[] = [req.userId ?? 0];
     const add = (sql: string, v: unknown) => {
       params.push(v);

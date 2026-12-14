@@ -63,7 +63,10 @@ export function PartReviews({ slug, reviews, onChange }: { slug: string; reviews
       )}
 
       {user === null ? (
-        <div><button onClick={() => setLogin(true)}>Log in to write a review</button></div>
+        <div className="row" style={{ alignItems: 'center', flexWrap: 'wrap' }}>
+          <span className="hint">You need an account to write a review.</span>
+          <button onClick={() => setLogin(true)}>Log in to write a review</button>
+        </div>
       ) : user && (editing || !mine) ? (
         <ReviewForm
           slug={slug}

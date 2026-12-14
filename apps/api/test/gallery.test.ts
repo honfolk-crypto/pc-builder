@@ -104,4 +104,16 @@ describe('build gallery', () => {
     expect((await app.inject({ url: `/api/builds/${cheapSlug}/photo`, headers: { cookie: alice } })).statusCode).toBe(200);
     expect((await app.inject({ method: 'POST', url: `/api/builds/${cheapSlug}/like`, headers: { cookie: bob } })).statusCode).toBe(404);
   });
+
+  it('needs an account that still exists, and drops builds whose account is gone', async () => {
+    const carol = sessionCookie(await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('carol@example.com', 'carols password') }));
+    const slug = await save(carol, 'Carol rig', cheap);
+    expect((await share(carol, slug, { public: true })).statusCode).toBe(200);
+    expect((await gallery()).items.map((i: any) => i.slug)).toContain(slug);
+    await db.query("delete from users where email = 'carol@example.com'");
+    expect((await gallery()).items.map((i: any) => i.slug)).not.toContain(slug);
+    const other = await save(alice, 'Another', cheap);
+    await db.query("update builds set user_id = null where slug = $1", [other]);
+    expect((await share(carol, other, { public: true })).statusCode).toBe(401);
+  });
 });

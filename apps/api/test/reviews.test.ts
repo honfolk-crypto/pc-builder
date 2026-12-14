@@ -60,4 +60,12 @@ describe('part reviews', () => {
     expect(r.items[0].body).toBe('Changed my mind');
     expect((await app.inject({ method: 'DELETE', url: `/api/parts/${CASE}/review` })).statusCode).toBe(401);
   });
+
+  it('turns away a session whose account is gone', async () => {
+    const carol = sessionCookie(await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('carol@example.com', 'carols password') }));
+    await db.query("delete from users where email = 'carol@example.com'");
+    const res = await write(carol, { rating: 5 });
+    expect(res.statusCode).toBe(401);
+    expect(json(res).error).toBe('Log in to review parts');
+  });
 });
