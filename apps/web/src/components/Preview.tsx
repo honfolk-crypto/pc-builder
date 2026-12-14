@@ -1,5 +1,5 @@
-import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, zoneReverse, type FanState, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
-import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, zoneReverse, type FanState, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type Problem } from '@pcbuilder/shared';
+import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { buildTotal } from '../lib/total';
 import { asFan, useFanCatalog } from '../lib/fanCatalog';
 import { Money } from './Money';
@@ -29,14 +29,14 @@ interface Props {
   state: BuilderState;
   problems: Problem[];
   onSelect: (id: string) => void;
-  onPreset: (p: FanPreset) => void;
-  onSpin: () => void;
   onLcd: (lcd: LcdChoice) => void;
   /** Opens the case picker from the empty preview. */
   onChooseCase?: () => void;
+  /** The fan editor, shown right under the 2D / 3D view. */
+  fanEditor?: ReactNode;
 }
 
-export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, onChooseCase }: Props) {
+export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEditor }: Props) {
   const c = caseOf(state);
   const p = state.parts;
   const fanCat = useFanCatalog();
@@ -106,14 +106,11 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
 
   let intake = 0;
   let exhaust = 0;
-  const lines: string[] = [];
   if (c) {
     for (const z of c.specs.zones) {
       const zs = state.fans[z.id];
       const on = zs?.slots.filter((f) => f.on).length ?? 0;
-      if (!zs || !on) continue;
-      if (zs.dir === 'in') intake += on; else exhaust += on;
-      lines.push(`${z.label.replace(/ \(.*\)/, '')}: ${on}×${zs.size} mm (${zs.dir === 'in' ? 'intake' : 'exhaust'})`);
+      if (zs?.dir === 'in') intake += on; else exhaust += on;
     }
   }
 
@@ -138,16 +135,17 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
           </div>
       ) : mode === '3d' ? (
           <Suspense fallback={<div className="stage three loading">Loading 3D view…</div>}>
-            <Viewer3D scene={scene} />
+            <Viewer3D scene={scene} below={fanEditor} />
           </Suspense>
       ) : (
         <>
           <div className={`stage${state.spin ? '' : ' paused'}`}>
             <svg viewBox="0 0 580 580" aria-label="Schematic of the selected case, seen from the glass side panel" onClick={click} dangerouslySetInnerHTML={{ __html: svg }} />
           </div>
-          <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan slot to edit it in the fan editor below. Arrows show which way the air goes.</p>
+          <p className="hint" style={{ margin: '8px 0 0' }}>Schematic drawn to scale (side panel view) from published specs, not a product photo. Click a fan to change it below. Arrows show which way the air goes.</p>
         </>
       )}
+      {c && mode !== '3d' && fanEditor}
       {c && flow && (
         <p className={`cool-flow${flow.clash ? ' bad' : ''}`}>
           <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h7" /></svg>
@@ -162,24 +160,11 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
           <div className="tot"><Money cents={total} /></div>
           <div className="hint small">{live} of {count} parts use the lowest retailer price (out-of-stock excluded); the rest use sample prices.{unpriced > 0 && ` ${unpriced} ${unpriced === 1 ? 'part has' : 'parts have'} no price yet and ${unpriced === 1 ? "isn't" : "aren't"} counted.`}</div>
         </div>
-        {c && (
-          <div className="fanset">
-            <span className="hint">Fan layout</span>
-            <div className="row">
-              <button onClick={() => onPreset('starter')}>{c.specs.sv ? 'Included fans' : 'Typical'}</button>
-              <button onClick={() => onPreset('silent')}>Silent</button>
-              <button onClick={() => onPreset('airflow')}>Airflow</button>
-              <button onClick={() => onPreset('show')}>Showcase</button>
-              <button className={state.spin ? 'on' : ''} aria-pressed={state.spin} onClick={onSpin} title="Animate the fans">{state.spin ? 'Fans spinning' : 'Fans still'}</button>
-            </div>
-          </div>
-        )}
       </div>
       )}
       {count > 0 && <div className="hint" style={{ marginTop: 8 }}>
         {chosen.length} of {CATEGORIES.length} parts · {fanCount(state.fans)} fans{c ? ` · ${intake} intake / ${exhaust} exhaust` : ''}
         {problems.length > 0 && <> · <span className="chk bad inline">{problems.length} issue{problems.length > 1 ? 's' : ''}</span></>}
-        {lines.map((l) => <div key={l}>{l}</div>)}
       </div>}
     </div>
   );
