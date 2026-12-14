@@ -6,13 +6,13 @@ import { ThemeToggle } from './ThemeToggle';
 
 /** The app bar for pages other than the builder: the logo and the Builder, Products and Gallery links on the left, the colour theme menu on the right. */
 export function SiteHeader({ children, hideLogin = false }: { children?: ReactNode; hideLogin?: boolean }) {
-  // A "Log in" link for visitors who aren't logged in; nothing once they are.
-  const [loggedOut, setLoggedOut] = useState(false);
+  // A "Log in" link for visitors who aren't logged in, and an "Account" link once they are.
+  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
   const { pathname, search } = useLocation();
   useEffect(() => {
     if (hideLogin) return;
     let live = true;
-    api.me().then((r) => live && setLoggedOut(!r.user), () => {});
+    api.me().then((r) => live && setLoggedIn(!!r.user), () => {});
     return () => { live = false; };
   }, [hideLogin]);
   const next = encodeURIComponent(pathname + search);
@@ -31,7 +31,8 @@ export function SiteHeader({ children, hideLogin = false }: { children?: ReactNo
       </nav>
       <div className="actions">
         {children}
-        {loggedOut && <Link className="btn" to={`/login?next=${next}`}>Log in</Link>}
+        {loggedIn === false && <Link className="btn" to={`/login?next=${next}`}>Log in</Link>}
+        {loggedIn && pathname !== '/account' && <Link className="btn" to="/account">Account</Link>}
         <ThemeToggle />
       </div>
     </header>

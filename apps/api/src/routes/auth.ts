@@ -39,7 +39,13 @@ const resetBody = z
   .object({ token: z.string().trim().min(20).max(200), password, confirmPassword: z.string() })
   .refine((b) => b.password === b.confirmPassword, { message: 'The passwords do not match', path: ['confirmPassword'] });
 
-const hashToken = (t: string) => createHash('sha256').update(t).digest('hex');
+const usernameBody = z.object({ username: z.string().trim().regex(USERNAME_RE, 'Username must be 3 to 20 letters, numbers, _ or -') });
+const changePasswordBody = z
+  .object({ currentPassword: z.string().min(1, 'Type your current password').max(200), password, confirmPassword: z.string() })
+  .refine((b) => b.password === b.confirmPassword, { message: 'The passwords do not match', path: ['confirmPassword'] });
+const changeEmailBody = z.object({ email, currentPassword: z.string().min(1, 'Type your current password').max(200) });
+
+const hashToken =(t: string) => createHash('sha256').update(t).digest('hex');
 
 type UserRow = { id: number; email: string; username: string | null; email_verified_at: Date | null };
 const userDto = (u: UserRow) => ({ id: u.id, email: u.email, username: u.username, emailVerified: !!u.email_verified_at });
@@ -185,6 +191,69 @@ export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env, se
       }
     }
     return { ok: true };
+  });
+
+  // ----- Account settings (the /account page). Each needs a logged-in user. -----
+
+  const me = async (req: FastifyRequest) => {
+    const user = req.userId ? await getUser(req.userId) : undefined;
+    if (!user) throw new HttpError(401, 'Log in first');
+    return user;
+  };
+  /** Changing the email or password needs the current password, so a left-open session can't take the account. */
+  const checkPassword = async (userId: number, given: string) => {
+    const row = (await db.query<{ password_hash: string }>('select password_hash from users where id = $1', [userId]))[0];
+    if (!row || !(await verifyPassword(given, row.password_hash))) throw new HttpError(400, 'Your current password is wrong');
+  };
+
+  app.patch('/api/auth/account', limit, async (req) => {
+    const user = await me(req);
+    const { username } = usernameBody.parse(req.body);
+    if (username !== user.username) {
+      const taken = await db.query('select 1 from users where lower(username) = lower($1) and id <> $2', [username, user.id]);
+      if (taken.length) throw new HttpError(409, 'That username is taken');
+      await db.query('update users set username = $2 where id = $1', [user.id, username]).catch((err) => {
+        if ((err as { code?: string }).code === '23505') throw new HttpError(409, 'That username is taken');
+        throw err;
+      });
+    }
+    return userDto((await getUser(user.id))!);
+  });
+
+  app.post('/api/auth/change-password', limit, async (req) => {
+    const user = await me(req);
+    const body = changePasswordBody.parse(req.body);
+    await checkPassword(user.id, body.currentPassword);
+    await db.query('update users set password_hash = $2 where id = $1', [user.id, await hashPassword(body.password)]);
+    return { ok: true };
+  });
+
+  app.post('/api/auth/change-email', mailLimit, async (req) => {
+    const user = await me(req);
+    const body = changeEmailBody.parse(req.body);
+    await checkPassword(user.id, body.currentPassword);
+    if (body.email === user.email) return { ...userDto(user), verificationSent: false };
+    if ((await db.query('select 1 from users where email = $1', [body.email])).length) throw new HttpError(409, 'An account with that email already exists');
+    await db.transaction(async (tx) => {
+      // The new address needs confirming, but only when the site can send the link; otherwise nobody could.
+      await tx.query(`update users set email = $2${sendMail ? ', email_verified_at = null' : ''} where id = $1`, [user.id, body.email]);
+      // Links already sent to the old address must not confirm the new one.
+      await tx.query(`update email_tokens set used_at = now() where user_id = $1 and purpose = 'verify' and used_at is null`, [user.id]);
+    }).catch((err) => {
+      if ((err as { code?: string }).code === '23505') throw new HttpError(409, 'An account with that email already exists');
+      throw err;
+    });
+    const updated = (await getUser(user.id))!;
+    let verificationSent = false;
+    if (sendMail) {
+      // Skip the one-a-minute hold: the earlier link went to a different address.
+      await db.query(`delete from email_tokens where user_id = $1 and purpose = 'verify' and used_at is not null and created_at > now() - make_interval(secs => $2)`, [user.id, RESEND_GAP_SECONDS]);
+      verificationSent = await sendVerification(req, updated).catch((err) => {
+        req.log.error(err, 'verification email failed');
+        return false;
+      });
+    }
+    return { ...userDto(updated), verificationSent };
   });
 
   // Set a new password from a reset link. Proves the email address too, and logs the person in.
