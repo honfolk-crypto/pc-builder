@@ -1364,6 +1364,7 @@
   "brand": "Fractal Design",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "FD-C-POA2A-02",
   "makerUrl": "https://www.fractal-design.com/products/cases/pop/pop-2-air/black-tg/",
   "specs": {
    "D": 481,
@@ -1499,6 +1500,7 @@
   "brand": "NZXT",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "CC-H61FB-01, CC-H61FW-01, CC-H61FB-R1, CC-H61FW-R1",
   "makerUrl": "https://support.nzxt.com/hc/en-us/articles/40183529624347-H6-Flow-2023-Specs",
   "specs": {
    "D": 415,
@@ -1827,6 +1829,7 @@
   "brand": "Lian Li",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "LAN207RX, LAN207RW",
   "makerUrl": "https://lian-li.com/product/lancool-207/",
   "specs": {
    "D": 456,
@@ -1990,6 +1993,7 @@
   "brand": "Lian Li",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "LANCOOL 3-X, LANCOOL 3-W, LANCOOL 3R-X, LANCOOL 3R-W",
   "makerUrl": "https://lian-li.com/product/lancool-iii/",
   "specs": {
    "D": 526,
@@ -2175,6 +2179,7 @@
   "brand": "Phanteks",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "PH-XT523P1_DBK01",
   "makerUrl": "https://phanteks.com/product/xt-pro-ultra/",
   "specs": {
    "D": 450,
@@ -2351,6 +2356,7 @@
   "brand": "DeepCool",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "R-CH560-BKAPE4-G-1",
   "makerUrl": "https://www.deepcool.com/products/Cases/fulltowercases/CH560-New-Generation-of-Airflow-Case/2023/17101.shtml",
   "specs": {
    "D": 458,
@@ -2877,6 +2883,7 @@
   "brand": "NZXT",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "CM-H92FB-01, CM-H92FW-01",
   "makerUrl": "https://support.nzxt.com/hc/en-us/articles/37159688790171",
   "specs": {
    "D": 481,
@@ -3054,6 +3061,7 @@
   "brand": "Fractal Design",
   "type": "Full tower",
   "samplePriceCents": null,
+  "mpn": "FD-C-NOR1X-03",
   "makerUrl": "https://www.fractal-design.com/products/cases/north/north-xl/",
   "specs": {
    "D": 503,
@@ -3679,6 +3687,7 @@
   "brand": "Lian Li",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "LAN217X, LAN217W",
   "makerUrl": "https://lian-li.com/product/lancool-217/",
   "specs": {
    "D": 482,
@@ -4198,6 +4207,7 @@
   "brand": "NZXT",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "CM-H72FB-01, CM-H72FW-01",
   "makerUrl": "https://support.nzxt.com/hc/en-us/articles/40379376386203-H7-Flow-2024-Specs",
   "specs": {
    "D": 468,
@@ -4372,6 +4382,7 @@
   "brand": "Fractal Design",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "FD-C-MES2C-03",
   "makerUrl": "https://www.fractal-design.com/products/cases/meshify-series/meshify-2-compact/meshify-2-compact-black-tg/",
   "specs": {
    "D": 424,
@@ -4536,6 +4547,7 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "O11VPX, O11VPW",
   "makerUrl": "https://lian-li.com/product/o11-vision-compact/",
   "specs": {
    "D": 448,
@@ -4863,6 +4875,7 @@
   "brand": "Fractal Design",
   "type": "Micro tower",
   "samplePriceCents": null,
+  "mpn": "FD-C-POR1M-06",
   "makerUrl": "https://www.fractal-design.com/products/cases/pop/pop-mini-air/black-tg-clear-tint/",
   "specs": {
    "D": 432,
@@ -5163,6 +5176,7 @@
   "brand": "DeepCool",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "R-CC560-BKGAA4-G-2",
   "makerUrl": "https://deepcool.com/products/Cases/CC560-V2-Mid-Tower-Airflow-Case/2023/17782.shtml",
   "specs": {
    "D": 432,
@@ -6304,6 +6318,7 @@
   "brand": "Fractal Design",
   "type": "Full tower",
   "samplePriceCents": null,
+  "mpn": "FD-C-POR1X-01",
   "makerUrl": "https://www.fractal-design.com/products/cases/pop/pop-xl-air/rgb-white-tg-clear/",
   "specs": {
    "D": 522,
@@ -6450,6 +6465,7 @@
   "brand": "Phanteks",
   "type": "Mid tower",
   "samplePriceCents": null,
+  "mpn": "PH-EC400GA_DMW01",
   "makerUrl": "https://phanteks.com/product/eclipse-g400a/",
   "specs": {
    "D": 495,
@@ -6920,6 +6936,7 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "O11DERGBX, O11DERGBW",
   "makerUrl": "https://lian-li.com/product/o11d-evo-rgb/",
   "specs": {
    "D": 478,
@@ -7083,6 +7100,7 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "O11VX, O11VW, O11VC",
   "makerUrl": "https://lian-li.com/product/o11-vision/",
   "specs": {
    "D": 480,
@@ -14438,6 +14456,7 @@
   "brand": "be quiet!",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "BK039",
   "makerUrl": "https://www.bequiet.com/en/cpucooler/5591",
   "specs": {
    "h": 154,
@@ -14778,6 +14797,7 @@
   "brand": "DeepCool",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "R-AK500-BKNNMT-G",
   "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK500-High-Performance-CPU-Cooler/2022/16040.shtml",
   "specs": {
    "h": 158,
@@ -14796,6 +14816,7 @@
   "brand": "DeepCool",
   "type": "Air",
   "samplePriceCents": null,
+  "mpn": "R-AK500-BKADMN-G",
   "makerUrl": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK500-DIGITAL-CPU-Cooler-With-Status-Display-1851-1700-AM5/2023/17236.shtml",
   "specs": {
    "h": 160,
@@ -15387,6 +15408,7 @@
   "brand": "be quiet!",
   "type": "AIO",
   "samplePriceCents": null,
+  "mpn": "BW029EU",
   "makerUrl": "https://www.bequiet.com/en-eu/products/pure-loop-3-360mm",
   "specs": {
    "r": 360,
@@ -21005,6 +21027,7 @@
   "brand": "Lian Li",
   "type": "SFX",
   "samplePriceCents": 22900,
+  "mpn": "SP850 BLACK, SP850 WHITE",
   "makerUrl": "https://lian-li.com/product/sp850/",
   "specs": {
    "ff": "SFX",
@@ -21287,6 +21310,7 @@
   "brand": "Thermaltake",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "TTP-850AH2FKG, TTP-0850AH2FLG",
   "makerUrl": "https://thermaltake.com/toughpower-gf-a3-gold-850w-tt-premium-edition.html",
   "specs": {
    "ff": "ATX",
@@ -21304,6 +21328,7 @@
   "brand": "NZXT",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "PA-8G2BB-AU, PA-8G2BW-AU",
   "makerUrl": "https://nzxt.com/products/c850-gold-atx?market=us",
   "specs": {
    "ff": "ATX",
@@ -21824,6 +21849,7 @@
   "brand": "Lian Li",
   "type": "SFX",
   "samplePriceCents": null,
+  "mpn": "SP750 BLACK, SP750 WHITE",
   "makerUrl": "https://lian-li.com/product/sp750/",
   "specs": {
    "ff": "SFX",
@@ -21912,6 +21938,7 @@
   "brand": "ASUS",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "90YE00P1-B0XB00",
   "makerUrl": "https://rog.asus.com/au/power-supply-units/rog-strix/rog-strix-1000g-aura-gaming-model/spec/",
   "specs": {
    "ff": "ATX",
@@ -21964,6 +21991,7 @@
   "brand": "DeepCool",
   "type": "ATX",
   "samplePriceCents": null,
+  "mpn": "R-PN850M-FC0B-AU",
   "makerUrl": "https://deepcool.com/products/PowerSupplyUnits/powersupplyunits/PN850M-ATX3.1-Modular-Power-Supply/2023/17874.shtml",
   "specs": {
    "ff": "ATX",
@@ -25084,6 +25112,7 @@
   "brand": "Corsair",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "CC-9011265-WW",
   "makerUrl": "https://www.corsair.com/eu/ro/explorer/diy-builder/cases/corsair-2500-series-cases-everything-you-need-to-know/",
   "specs": {
    "D": 479,
@@ -25724,6 +25753,7 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "O11AMX, O11AMW",
   "makerUrl": "https://lian-li.com/product/o11-air-mini/",
   "specs": {
    "D": 400,
@@ -26194,6 +26224,7 @@
   "brand": "Lian Li",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "O11DMIV2X, O11DMIV2W",
   "makerUrl": "https://lian-li.com/product/o11-dynamic-mini-v2/",
   "specs": {
    "D": 424,
@@ -26520,6 +26551,7 @@
   "brand": "Phanteks",
   "type": "Dual chamber",
   "samplePriceCents": null,
+  "mpn": "PH-ES524XTG_DBK01",
   "makerUrl": "https://phanteks.com/product/evolv-x2-black/",
   "specs": {
    "D": 454,

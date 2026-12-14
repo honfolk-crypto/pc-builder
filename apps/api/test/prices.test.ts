@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Db } from '../src/db';
-import { importPrices, parsePriceCsv, readPriceCsv } from '../src/prices';
+import { PRESET_BUILDS } from '@pcbuilder/shared';
+import { formatCoverage, importPrices, parsePriceCsv, priceCoverage, readPriceCsv } from '../src/prices';
 import { createTestDb } from './helpers';
 
 const known = ['case-lian-li-lancool-216', 'cpu-amd-ryzen-7-7800x3d'];
@@ -83,5 +84,32 @@ describe('importPrices', () => {
     const rows = parsePriceCsv(header + 'cpu-amd-ryzen-7-7800x3d,Umart,1,,,,,\n', known).rows;
     expect(await importPrices(db, rows, { overwrite: false })).toMatchObject({ unchanged: 1 });
     expect((await offers()).find((o) => o.retailer === 'Umart')?.price_cents).toBe(57900);
+  });
+});
+
+describe('priceCoverage', () => {
+  const preset = PRESET_BUILDS[0]!.parts.cpu!;
+  const parts = [
+    { slug: 'case-lian-li-lancool-216', category: 'case', mpn: 'LAN216X', samplePriceCents: null },
+    { slug: 'case-other', category: 'case', mpn: null, samplePriceCents: 9900 },
+    { slug: preset, category: 'cpu', mpn: 'X1', samplePriceCents: null },
+  ];
+  const { rows } = parsePriceCsv(
+    header + 'case-lian-li-lancool-216,Umart,149,,in,2026-12-10,,\n' + `${preset},Umart,299,,out,2026-11-01,,\n`,
+    parts.map((p) => p.slug),
+  );
+
+  it('counts store, sample and missing prices per category, ignoring out-of-stock rows', () => {
+    const c = priceCoverage(parts, rows, { today: new Date('2026-12-14') });
+    expect(c.categories.find((x) => x.category === 'case')).toEqual({ category: 'case', parts: 2, storePriced: 1, sampleOnly: 1, unpriced: 0, withMpn: 1 });
+    expect(c.categories.find((x) => x.category === 'cpu')).toMatchObject({ storePriced: 0, unpriced: 1 });
+    expect(c.total).toMatchObject({ parts: 3, storePriced: 1, sampleOnly: 1, unpriced: 1, withMpn: 2 });
+  });
+
+  it('flags old price rows and ready-made build parts without a store price', () => {
+    const c = priceCoverage(parts, rows, { today: new Date('2026-12-14') });
+    expect(c.stale.map((r) => r.part)).toEqual([preset]);
+    expect(c.presetsMissing).toEqual([preset]);
+    expect(formatCoverage(c)).toMatch(/1 part\(s\) in the ready-made builds/);
   });
 });
