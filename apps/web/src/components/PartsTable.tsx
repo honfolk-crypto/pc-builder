@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { amazonSearchUrl, CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
+import { amazonUrl, CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
 import { priceOf, priceText, specLine, partName, brandInName } from '../format';
 import { PartImage } from './PartImage';
 import { hasCadModel } from '../lib/cadList';
@@ -192,7 +192,7 @@ function PackNote({ line }: { line: { fans: number; perPack: number; packs: numb
 function PartLinks({ part }: { part: PartDto }) {
   const store = part.best?.url && /^https:\/\//.test(part.best.url) ? part.best : null;
   const maker = part.makerUrl && /^https:\/\//.test(part.makerUrl) ? part.makerUrl : null;
-  const amazon = amazonSearchUrl(part);
+  const amazon = amazonUrl(part);
   if (!store && !maker && !amazon) return null;
   return (
     <div className="plinks">
