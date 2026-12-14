@@ -1,4 +1,4 @@
-import { CATEGORIES, checkCompat, formatPrice, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
+import { amazonSearchUrl, CATEGORIES, checkCompat, formatPrice, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
 import { COMPARE, brandInName, daysAgo, partName, specLine } from '../format';
@@ -125,6 +125,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                 <div className="row">
                   {onPick && (build?.parts[part.category]?.slug === part.slug ? <button className="on" onClick={onClose}>✓ In your build</button> : <button className="pri" onClick={() => onPick(part)}>{build?.parts[part.category] ? 'Swap into build' : 'Add to build'}</button>)}
                   {lowest && https(lowest.url) && <a className="btn" href={lowest.url!} target="_blank" rel="noopener noreferrer sponsored">Buy at {lowest.retailer} ↗</a>}
+                  {amazonSearchUrl(part) && <a className="btn" href={amazonSearchUrl(part)!} target="_blank" rel="noopener noreferrer sponsored">Check price on Amazon ↗</a>}
                   {maker && <a className="btn" href={maker} target="_blank" rel="noopener noreferrer">View product ↗</a>}
                 </div>
                 {part.mpn && <div className="hint">Maker part number: {part.mpn.split(',').map((s) => s.trim()).join(', ')}</div>}

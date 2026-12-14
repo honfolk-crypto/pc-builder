@@ -13,3 +13,4 @@ export function formatPrice(cents: number): string {
   const dollars = cents / 100;
   return '$' + (Number.isInteger(dollars) ? String(dollars) : dollars.toFixed(2));
 }
+export * from './affiliate';
