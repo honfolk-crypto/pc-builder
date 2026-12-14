@@ -11,6 +11,7 @@ import { Compat } from './components/Compat';
 import { FanEditor } from './components/FanEditor';
 import { ThemeToggle } from './components/ThemeToggle';
 import { Menu } from './components/Menu';
+import { ProductsMenu } from './components/ProductsMenu';
 import { Toast } from './components/Toast';
 import { SectionNav, type NavItem } from './components/SectionNav';
 import { buildTotal } from './lib/total';
@@ -245,7 +246,7 @@ export function Builder() {
         <div className="actions">
           <input className="name hide-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
           <button className="pri" onClick={() => save()}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-sm"> build</span></span></button>
-          <Link className="btn ghost hide-sm" to="/products">Products</Link>
+          <ProductsMenu className="hide-sm" />
           <Link className="btn ghost hide-sm" to="/builds">Gallery</Link>
           <Menu label="Build options" className="hide-sm">
 <button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
