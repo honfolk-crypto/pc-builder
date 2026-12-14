@@ -37,6 +37,8 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Part reviews (star ratings on part pages) | `apps/api/src/routes/reviews.ts`, `migrations/0009_part_reviews.sql`; `apps/web/src/components/PartReviews.tsx`; tests in `apps/api/test/reviews.test.ts` |
 | Products pages (browse by category) | `apps/web/src/Products.tsx`, category names and addresses in `apps/web/src/lib/productCats.ts`; "Add to build" goes to the builder as `?add=<slug>`, and `lib/draft.ts` keeps the build on screen while visitors look at other pages |
 | Build kept between visits, and the build summary (Build button) | `apps/web/src/lib/draft.ts` (in-tab copy plus a copy in `localStorage` under `pmm-draft`, restored by `Builder.tsx` on `/`), `apps/web/src/Summary.tsx` at `/summary`, parts table shared with the build page in `components/BuildParts.tsx` |
+| Sign-up, log-in and usernames | `apps/api/src/routes/auth.ts`, `migrations/0010_usernames.sql`; `apps/web/src/components/AuthDialog.tsx`; tests in `apps/api/test/api.test.ts` (use `signUp()` from `test/helpers.ts` to register in tests) |
+| Terms of Service, Code of Conduct, Privacy Policy pages | `apps/web/src/Legal.tsx` at `/terms`, `/conduct`, `/privacy`; set `VITE_CONTACT_EMAIL` to show a contact address on them |
 | API server and routes | `apps/api/src/app.ts`, `apps/api/src/routes/` |
 | Password lock for the private site | `apps/api/src/siteGate.ts` |
 | Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |

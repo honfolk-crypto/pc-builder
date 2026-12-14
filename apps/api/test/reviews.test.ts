@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Db } from '../src/db';
-import { createTestApp, sessionCookie } from './helpers';
+import { createTestApp, sessionCookie, signUp } from './helpers';
 
 let app: FastifyInstance;
 let db: Db;
@@ -9,8 +9,8 @@ let alice: string;
 let bob: string;
 beforeAll(async () => {
   ({ app, db } = await createTestApp());
-  alice = sessionCookie(await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'alice@example.com', password: 'correct horse' } }));
-  bob = sessionCookie(await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'bob@example.com', password: 'bobs password' } }));
+  alice = sessionCookie(await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('alice@example.com', 'correct horse') }));
+  bob = sessionCookie(await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('bob@example.com', 'bobs password') }));
 }, 60_000);
 afterAll(async () => {
   await app.close();

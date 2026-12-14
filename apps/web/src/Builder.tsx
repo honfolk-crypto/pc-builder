@@ -298,7 +298,7 @@ export function Builder() {
           </Menu>
           {user ? (
             <Menu label="Account" className="hide-md" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
-              <div className="menu-note">Signed in as<br /><b>{user.email}</b></div>
+              <div className="menu-note">Signed in as<br /><b>{user.username ?? user.email}</b></div>
               <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
               <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
             </Menu>
@@ -316,7 +316,7 @@ export function Builder() {
             <hr />
             {user ? (
               <>
-                <div className="menu-note">Signed in as <b>{user.email}</b></div>
+                <div className="menu-note">Signed in as <b>{user.username ?? user.email}</b></div>
                 <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
                 <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
               </>
@@ -404,7 +404,7 @@ export function Builder() {
           />
         </div>
       </main>
-      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them. CPU photos are free-licence photos from Wikimedia Commons, credited on each part page.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p></footer>
+      <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them. CPU photos are free-licence photos from Wikimedia Commons, credited on each part page.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p><nav className="legal-links" aria-label="Site rules"><Link to="/terms">Terms of Service</Link><Link to="/conduct">Code of Conduct</Link><Link to="/privacy">Privacy Policy</Link></nav></footer>
       {dialog?.kind === 'pick' && (
         <Picker
           cat={dialog.cat} parts={state.parts} extra={state.extra} extraDrive={!!dialog.extraDrive} radPos={state.radPos} gpuMount={state.gpuMount} onPick={pick} onClose={() => setDialog(null)} onDetails={openDetails}

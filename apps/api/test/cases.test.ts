@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { analyseCasePhotos, parseAnalysis, resetSearchMemo, type AnalyseInput, type CaseAnalysis } from '../src/caseVision';
 import type { Db } from '../src/db';
-import { ADMIN_KEY, createTestApp, sessionCookie } from './helpers';
+import { ADMIN_KEY, createTestApp, sessionCookie, signUp } from './helpers';
 
 const json = (res: { body: string }) => JSON.parse(res.body);
 const admin = { 'x-admin-key': ADMIN_KEY };
@@ -130,7 +130,7 @@ describe('adding a case', () => {
     await db.close();
   });
 
-  const login = async (email: string) => sessionCookie(await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email, password: 'correct horse' } }));
+  const login = async (email: string) => sessionCookie(await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp(email, 'correct horse') }));
   const caseSlugs = async (cookie?: string) =>
     json(await app.inject({ url: '/api/parts?category=case&limit=500', headers: cookie ? { cookie } : {} })).items.map((p: any) => p.slug) as string[];
 
@@ -225,7 +225,7 @@ describe('without an AI key', () => {
   it('says photo reading is off, so the form is filled in by hand', async () => {
     const { app, db } = await createTestApp();
     expect((await app.inject({ url: '/api/cases/ai' })).json()).toEqual({ available: false });
-    const reg = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'a@example.com', password: 'correct horse' } });
+    const reg = await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('a@example.com', 'correct horse') });
     const res = await app.inject({ method: 'POST', url: '/api/cases/analyse', headers: { cookie: sessionCookie(reg) }, payload: { photos: [PHOTO] } });
     expect(res.statusCode).toBe(503);
     await app.close();
