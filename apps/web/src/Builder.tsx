@@ -288,6 +288,7 @@ export function Builder() {
           <NavLink to="/" className={() => 'navlink active'} aria-current="page">Builder</NavLink>
           <ProductsMenu />
           <NavLink to="/builds" end className="navlink">Gallery</NavLink>
+          <NavLink to="/price-history" end className="navlink">Price history</NavLink>
         </nav>
         <div className="actions">
           <input className="name hide-md" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
@@ -335,6 +336,7 @@ export function Builder() {
             )}
             <Link className="btn menu-link show-sm" to="/products"><Icon d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />Products</Link>
             <Link className="btn menu-link show-sm" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
+            <Link className="btn menu-link show-sm" to="/price-history"><Icon d="M3 3v18h18M7 15l4-4 3 3 6-7" />Price history</Link>
             <ThemeToggle className="show-xs" inline />
             <hr />
             <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>

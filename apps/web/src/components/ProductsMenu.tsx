@@ -71,6 +71,7 @@ export function ProductsMenu({ className = '' }: { className?: string }) {
           <div className="pmenu-col">
             <div className="pmenu-head">Fans, displays and software</div>
             {group('more').map(item)}
+            <Link to="/price-history" className="pmenu-all" onClick={() => setOpen(false)}>Price history and deals →</Link>
             <Link to="/products" className="pmenu-all" onClick={() => setOpen(false)}>Browse all products →</Link>
           </div>
         </nav>

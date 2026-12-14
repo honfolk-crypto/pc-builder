@@ -1,9 +1,13 @@
-import { CATEGORY_KEYS, dailyLowest } from '@pcbuilder/shared';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { CATEGORY_KEYS, dailyLowest, parsePgridHistory, pgridTrend } from '@pcbuilder/shared';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import type { AppDeps } from '../app';
 import { HttpError } from '../errors';
-import { getOffers, getPartBySlug, getPriceHistory, listParts, listRetailers } from '../repo';
+import { getOffers, getPartBySlug, getPartsBySlugs, getPriceHistory, listParts, listRetailers } from '../repo';
+
+const PGRID_HISTORY_CSV = fileURLToPath(new URL('../../../../packages/shared/data/pgrid-history.csv', import.meta.url));
 
 export const categorySchema = z.enum(CATEGORY_KEYS);
 
@@ -37,6 +41,22 @@ export const partRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => {
     const history = await getPriceHistory(db, part.id!, days);
     // `trend` is one lowest in-stock price per day, for the price history chart.
     return { history, trend: dailyLowest(history, days) };
+  });
+
+  // Pgrid's 90-day price summary for every product it prices, with our parts that use it (the Price history page).
+  const pgrid = parsePgridHistory(readFileSync(PGRID_HISTORY_CSV, 'utf8'));
+  app.get('/api/price-history', async () => {
+    const parts = new Map((await getPartsBySlugs(db, [...new Set(pgrid.flatMap((r) => r.parts))])).map((p) => [p.slug, p]));
+    const items = pgrid.map((r) => ({
+      ...r,
+      pgridUrl: `https://pgrid.app/au/${r.pgrid}`,
+      trend: pgridTrend(r),
+      parts: r.parts.flatMap((s) => {
+        const p = parts.get(s);
+        return p ? [{ slug: p.slug, name: p.name, brand: p.brand, category: p.category, image: p.image ?? null }] : [];
+      }),
+    })).filter((i) => i.parts.length);
+    return { checked: pgrid[0]?.checked ?? null, items };
   });
 
   app.get('/api/retailers', async () => ({ retailers: await listRetailers(db) }));

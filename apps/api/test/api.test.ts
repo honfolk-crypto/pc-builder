@@ -262,6 +262,16 @@ describe('admin price import', () => {
     expect((await app.inject(`/api/parts/${slug}/history?days=7`)).statusCode).toBe(400);
   });
 
+  it('lists Pgrid price history for the Price history page', async () => {
+    const body = json(await app.inject('/api/price-history'));
+    expect(body.checked).toBe('2026-12-14');
+    expect(body.items.length).toBeGreaterThan(150);
+    const cpu = body.items.find((i: any) => i.pgrid === 'cpus/ryzen-7-9800x3d');
+    expect(cpu.parts[0]).toMatchObject({ slug: 'cpu-amd-ryzen-7-9800x3d', category: 'cpu' });
+    expect(cpu.trend.verdict).toBe('below');
+    expect(cpu.pgridUrl).toBe('https://pgrid.app/au/cpus/ryzen-7-9800x3d');
+  });
+
   it('ignores a cheaper offer that is out of stock when picking the best price', async () => {
     await app.inject({ method: 'POST', url: '/api/admin/import', headers: admin, payload: { retailer: 'centrecom', offers: [{ partSlug: 'case-lian-li-lancool-216', priceCents: 9900, stock: 'out' }] } });
     const best = json(await app.inject('/api/parts?category=case&q=lancool%20216')).items[0].best;

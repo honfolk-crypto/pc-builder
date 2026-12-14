@@ -4,7 +4,7 @@ import { api } from '../api';
 import { ProductsMenu } from './ProductsMenu';
 import { ThemeToggle } from './ThemeToggle';
 
-/** The app bar for pages other than the builder: the logo and the Builder, Products and Gallery links on the left, the colour theme menu on the right. */
+/** The app bar for pages other than the builder: the logo and the Builder, Products, Gallery and Price history links on the left, the colour theme menu on the right. */
 export function SiteHeader({ children, hideLogin = false }: { children?: ReactNode; hideLogin?: boolean }) {
   // A "Log in" link for visitors who aren't logged in, and an "Account" link once they are.
   const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
@@ -28,6 +28,7 @@ export function SiteHeader({ children, hideLogin = false }: { children?: ReactNo
         <NavLink to="/" end className="navlink">Builder</NavLink>
         <ProductsMenu />
         <NavLink to="/builds" end className="navlink">Gallery</NavLink>
+        <NavLink to="/price-history" end className={({ isActive }) => `navlink hide-sm${isActive ? ' active' : ''}`}>Price history</NavLink>
       </nav>
       <div className="actions">
         {children}
