@@ -113,12 +113,24 @@ export async function getOffers(db: Db, partId: number): Promise<Offer[]> {
   }));
 }
 
+/**
+ * Price changes for a part over the last `days` days, plus each store's last change before then (its price
+ * when the period started), oldest first.
+ */
 export async function getPriceHistory(db: Db, partId: number, days = 90) {
   const rows = await db.query(
-    `select r.slug as retailer_slug, r.name as retailer, h.price_cents, h.stock, h.recorded_at
-       from price_history h join retailers r on r.id = h.retailer_id
-      where h.part_id = $1 and h.recorded_at > now() - ($2::int * interval '1 day')
-      order by h.recorded_at`,
+    `select * from (
+       select r.slug as retailer_slug, r.name as retailer, h.price_cents, h.stock, h.recorded_at
+         from price_history h join retailers r on r.id = h.retailer_id
+        where h.part_id = $1 and h.recorded_at > now() - ($2::int * interval '1 day')
+       union all
+       select * from (
+         select distinct on (h.retailer_id) r.slug, r.name, h.price_cents, h.stock, h.recorded_at
+           from price_history h join retailers r on r.id = h.retailer_id
+          where h.part_id = $1 and h.recorded_at <= now() - ($2::int * interval '1 day')
+          order by h.retailer_id, h.recorded_at desc
+       ) before_period
+     ) x order by recorded_at`,
     [partId, days],
   );
   return rows.map((r) => ({ retailer: r.retailer, retailerSlug: r.retailer_slug, priceCents: r.price_cents, stock: r.stock, recordedAt: iso(r.recorded_at) }));

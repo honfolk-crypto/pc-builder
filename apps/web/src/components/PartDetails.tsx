@@ -1,3 +1,4 @@
+import { PriceHistory } from './PriceHistory';
 import { amazonUrl, CATEGORIES, checkCompat, formatPrice, type CaseSpecs, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
@@ -173,6 +174,8 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                 <div className="hint">No Australian store prices for this part yet.</div>
               )}
             </section>
+
+            <PriceHistory slug={part.slug} />
 
             {build && fit && (
               <section>

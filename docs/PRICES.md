@@ -96,5 +96,10 @@ Pgrid's comparison page and its note says how many stores carry the part. A few 
   share one price.
 - **Left out on purpose:** CPUs and graphics cards that only one store lists at a price far above normal (marketplace
   sellers), and SSD heatsink versions that Pgrid doesn't tell apart.
+- **Price history:** each part page has a price history chart (30 days, 90 days or a year) with the lowest, highest,
+  usual and today's price, like Pgrid's. It shows the lowest in-stock price across all stores each day, built from the
+  history the site keeps whenever a price changes. Pgrid's own day-by-day prices can't be downloaded, so the chart
+  starts from the first price the site recorded and grows each time prices are refreshed. Refresh the `Pgrid` rows
+  often (daily is ideal) to get a smooth line.
 - Prices age fast. Refresh them by asking Pgrid again and replacing the `Pgrid` rows; the `checked` column shows when
   they were last pulled.

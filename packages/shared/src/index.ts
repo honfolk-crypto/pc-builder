@@ -14,3 +14,4 @@ export function formatPrice(cents: number): string {
   return '$' + (Number.isInteger(dollars) ? String(dollars) : dollars.toFixed(2));
 }
 export * from './affiliate';
+export * from './priceHistory';

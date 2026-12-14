@@ -44,6 +44,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | API server and routes | `apps/api/src/app.ts`, `apps/api/src/routes/` |
 | Password lock for the private site | `apps/api/src/siteGate.ts` |
 | Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |
+| Price history chart on part pages | `packages/shared/src/priceHistory.ts` (daily lowest price), `GET /api/parts/:slug/history?days=` in `apps/api/src/routes/parts.ts`, `apps/web/src/components/PriceHistory.tsx` |
 | Part pictures and part pages | `apps/api/src/images.ts` (Open Icecat), `makerImages.ts` (maker pages), `apps/web/public/parts/`, `components/PartImage.tsx`, `components/PartDetails.tsx`; docs in `docs/PICTURES.md` |
 | Hosting | `render.yaml`, `deploy/`, `docs/PREVIEW_HOSTING.md` |
 
