@@ -22,7 +22,8 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   return data as T;
 }
 
-export interface User { id: number; email: string }
+export interface User { id: number; email: string; username: string | null }
+export interface SignUp { username: string; email: string; password: string; confirmPassword: string; acceptTerms: boolean; acceptConduct: boolean }
 /** How a build is shared in the gallery. priceCents is the parts total the server worked out (AUD cents). */
 export interface BuildShare { public: boolean; author: string | null; description: string | null; publishedAt: string | null; priceCents: number | null; views: number; likes: number; liked: boolean; hasPhoto: boolean }
 export interface SavedBuild { slug: string; name: string; data: BuildData; createdAt: string; updatedAt: string; owned: boolean; share: BuildShare }
@@ -61,7 +62,7 @@ export const api = {
   deleteReview: (slug: string) => request<Reviews>('DELETE', `/api/parts/${slug}/review`),
   retailers: () => request<{ retailers: RetailerInfo[] }>('GET', '/api/retailers'),
   me: () => request<{ user: User | null }>('GET', '/api/auth/me'),
-  register: (email: string, password: string) => request<User>('POST', '/api/auth/register', { email, password }),
+  register: (form: SignUp) => request<User>('POST', '/api/auth/register', form),
   login: (email: string, password: string) => request<User>('POST', '/api/auth/login', { email, password }),
   logout: () => request<{ ok: true }>('POST', '/api/auth/logout'),
   saveBuild: (name: string, data: BuildData) => request<SavedBuild>('POST', '/api/builds', { name, data }),

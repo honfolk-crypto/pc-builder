@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Db } from '../src/db';
-import { ADMIN_KEY, createTestApp, sessionCookie } from './helpers';
+import { ADMIN_KEY, createTestApp, sessionCookie, signUp } from './helpers';
 
 let app: FastifyInstance;
 let db: Db;
@@ -133,20 +133,20 @@ describe('accounts and saved builds', () => {
   });
 
   it('registers, reads the session, logs out and logs back in', async () => {
-    const reg = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'Alice@Example.com', password: 'correct horse' } });
+    const reg = await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('Alice@Example.com', 'correct horse') });
     expect(reg.statusCode).toBe(201);
     const cookie = sessionCookie(reg);
     const me = await app.inject({ url: '/api/auth/me', headers: { cookie } });
     expect(json(me).user).toMatchObject({ email: 'alice@example.com' });
 
-    expect((await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'alice@example.com', password: 'another one' } })).statusCode).toBe(409);
+    expect((await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('alice@example.com', 'another one') })).statusCode).toBe(409);
     expect((await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'alice@example.com', password: 'wrong password' } })).statusCode).toBe(401);
     expect((await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'alice@example.com', password: 'correct horse' } })).statusCode).toBe(200);
     expect(json(await app.inject('/api/auth/me')).user).toBeNull();
   });
 
   it('rejects weak passwords', async () => {
-    const res = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'bob@example.com', password: 'short' } });
+    const res = await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('bob@example.com', 'short') });
     expect(res.statusCode).toBe(400);
   });
 
@@ -202,7 +202,7 @@ describe('accounts and saved builds', () => {
     const updated = await app.inject({ method: 'PUT', url: `/api/builds/${slug}`, payload: { ...build(), name: 'Renamed' }, headers: { cookie: alice } });
     expect(json(updated)).toMatchObject({ name: 'Renamed', owned: true });
 
-    const bobReg = await app.inject({ method: 'POST', url: '/api/auth/register', payload: { email: 'bob@example.com', password: 'bobs password' } });
+    const bobReg = await app.inject({ method: 'POST', url: '/api/auth/register', payload: signUp('bob@example.com', 'bobs password') });
     const bob = sessionCookie(bobReg);
     expect((await app.inject({ method: 'PUT', url: `/api/builds/${slug}`, payload: build(), headers: { cookie: bob } })).statusCode).toBe(404);
     expect((await app.inject({ method: 'DELETE', url: `/api/builds/${slug}`, headers: { cookie: bob } })).statusCode).toBe(404);
@@ -302,5 +302,34 @@ describe('admin part management', () => {
     const { part } = json(await app.inject('/api/parts/case-fractal-design-north'));
     const res = await app.inject({ method: 'PUT', url: '/api/admin/parts/case-fractal-design-north', headers: admin, payload: { category: 'case', name: part.name, brand: part.brand, type: part.type, specs: part.specs } });
     expect(res.statusCode).toBe(200);
+  });
+});
+
+describe('sign-up form', () => {
+  it('needs a username, matching passwords and both agreements to sign up', async () => {
+    // Its own app, so these attempts don't use up the shared sign-up rate limit.
+    const { app, db } = await createTestApp();
+    const reg = (body: object) => app.inject({ method: 'POST', url: '/api/auth/register', payload: body });
+    const err = async (body: object) => { const r = await reg(body); return { status: r.statusCode, msg: json(r).issues?.[0]?.message ?? json(r).error }; };
+
+    expect(await err(signUp('carol@example.com', 'correct horse', { username: undefined }))).toMatchObject({ status: 400 });
+    expect(await err(signUp('carol@example.com', 'correct horse', { username: 'no spaces' }))).toMatchObject({ status: 400, msg: expect.stringContaining('Username') });
+    expect(await err(signUp('carol@example.com', 'correct horse', { username: 'ab' }))).toMatchObject({ status: 400 });
+    expect(await err(signUp('carol@example.com', 'correct horse', { confirmPassword: 'correct horsf' }))).toEqual({ status: 400, msg: 'The passwords do not match' });
+    expect(await err(signUp('carol@example.com', 'correct horse', { acceptTerms: false }))).toEqual({ status: 400, msg: 'You need to agree to the Terms of Service' });
+    expect(await err(signUp('carol@example.com', 'correct horse', { acceptConduct: undefined }))).toEqual({ status: 400, msg: 'You need to agree to the Code of Conduct' });
+
+    const ok = await reg(signUp('carol@example.com', 'correct horse', { username: 'Carol_PC' }));
+    expect(ok.statusCode).toBe(201);
+    expect(json(ok)).toMatchObject({ email: 'carol@example.com', username: 'Carol_PC' });
+    const me = await app.inject({ url: '/api/auth/me', headers: { cookie: sessionCookie(ok) } });
+    expect(json(me).user).toMatchObject({ username: 'Carol_PC' });
+    const login = await app.inject({ method: 'POST', url: '/api/auth/login', payload: { email: 'carol@example.com', password: 'correct horse' } });
+    expect(json(login).username).toBe('Carol_PC');
+
+    // Usernames are unique whatever the letter case.
+    expect(await err(signUp('dave@example.com', 'correct horse', { username: 'carol_pc' }))).toEqual({ status: 409, msg: 'That username is taken' });
+    await app.close();
+    await db.close();
   });
 });
