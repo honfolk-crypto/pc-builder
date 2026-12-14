@@ -81,6 +81,14 @@ export function priceText(p: PartDto): string {
   return x.live ? `${formatPrice(x.cents)}` : `~${formatPrice(x.cents)}`;
 }
 
+/**
+ * Pgrid is a price-tracking site, not a store: it gives the lowest price across Australian stores without saying
+ * which one. Its prices are shown as "Lowest AU price", never as a store to buy from.
+ */
+export const isPgrid = (o: { retailer: string; retailerSlug?: string | null }) => (o.retailerSlug || o.retailer).toLowerCase() === 'pgrid';
+/** The name to show for where a price came from: the store, or "Lowest AU price" for Pgrid. */
+export const priceSource = (o: { retailer: string; retailerSlug?: string | null }) => (isPgrid(o) ? 'Lowest AU price' : o.retailer);
+
 export function daysAgo(iso: string): number {
   return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 864e5));
 }

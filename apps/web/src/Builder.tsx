@@ -19,7 +19,7 @@ import { useFanCatalog } from './lib/fanCatalog';
 import { PartsTable } from './components/PartsTable';
 import { PartDetails } from './components/PartDetails';
 import { Picker } from './components/Picker';
-import { PriceCompare } from './components/PriceCompare';
+import { PriceKey } from './components/PriceCompare';
 import { PowerUse } from './components/PowerUse';
 import { Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
@@ -253,7 +253,6 @@ export function Builder() {
     { id: 'fan-editor', label: 'Fans', badge: state.parts.case ? String(fanCount(state.fans)) : undefined },
     { id: 'checks', label: 'Checks', badge: partCount < 2 ? undefined : problems.length ? String(problems.length) : '✓', tone: problems.length ? 'bad' : 'ok' },
     { id: 'power', label: 'Power', badge: watts ? `${watts} W` : undefined },
-    { id: 'prices', label: 'Prices' },
   ];
 
   // A part's details page opens over the build as ?part=<slug>, so it can be linked to and Back closes it.
@@ -371,6 +370,7 @@ export function Builder() {
               onEditFans={() => document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
               onDetails={openDetails}
             />
+            <PriceKey parts={[...CATEGORIES.map(({ key }) => state.parts[key]).filter((x): x is PartDto => !!x), ...state.extra]} />
             {partCount > 0 && (
               <div className="build-next">
                 <span className="hint">Done picking? See everything about this build on one page.</span>
@@ -380,7 +380,6 @@ export function Builder() {
           </section>
           <section id="checks"><Compat problems={problems} warnings={warnings} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} chosen={state.parts} onChoose={(cat) => setDialog({ kind: 'pick', cat })} /></section>
           <section id="power"><PowerUse power={power} psuWatts={resolved.psu?.specs.w ?? null} /></section>
-          <section id="prices"><PriceCompare parts={state.parts} /></section>
         </div>
         <div className="col side" id="preview" ref={sideRef}>
           <Preview

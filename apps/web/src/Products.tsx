@@ -5,7 +5,7 @@ import { FanTags } from './components/FanTags';
 import { PartDetails } from './components/PartDetails';
 import { PartImage } from './components/PartImage';
 import { SiteHeader } from './components/SiteHeader';
-import { FACETS, SORTS, brandInName, compareBySpec, facetOrder, partName, priceOf, priceText, specLine } from './format';
+import { FACETS, SORTS, brandInName, compareBySpec, facetOrder, partName, priceOf, priceSource, priceText, specLine } from './format';
 import { getCategory } from './lib/catalog';
 import { builderPath } from './lib/draft';
 import { PRODUCT_CATS, productCatByPath, type ProductCat } from './lib/productCats';
@@ -255,7 +255,7 @@ export function ProductCategory() {
                         </td>
                         <td className="pr">
                           {priceText(p) || <span className="hint">No price yet</span>}
-                          {p.best && <div className="hint">{p.best.retailer}</div>}
+                          {p.best && <div className="hint">{priceSource(p.best)}</div>}
                         </td>
                         <td className="ac"><button className="pri" onClick={() => addToBuild(p)} title="Put this part in your build">Add to build</button></td>
                       </tr>

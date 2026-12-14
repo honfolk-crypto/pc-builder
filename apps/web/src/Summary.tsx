@@ -1,14 +1,14 @@
-import { buildNotes, buildWarnings, CATEGORIES, checkCompat, estimatePower, fanCount, withCurrentParts } from '@pcbuilder/shared';
+import { buildNotes, buildWarnings, CATEGORIES, checkCompat, estimatePower, fanCount, withCurrentParts, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BuildParts, dollars } from './components/BuildParts';
 import { Compat } from './components/Compat';
 import { PowerUse } from './components/PowerUse';
 import { Preview } from './components/Preview';
-import { PriceCompare } from './components/PriceCompare';
+import { PriceKey, StorePrices } from './components/PriceCompare';
 import { SiteHeader } from './components/SiteHeader';
 import { Toast } from './components/Toast';
-import { buildMarkdown } from './format';
+import { brandInName, buildMarkdown, partName } from './format';
 import { builderPath, currentDraft, readStored } from './lib/draft';
 import { pricedFanBill, useFanCatalog } from './lib/fanCatalog';
 import { loadBuildParts } from './lib/loadBuild';
@@ -67,6 +67,7 @@ export function Summary() {
   const back = builderPath();
   const partCount = state ? CATEGORIES.filter(({ key }) => state.parts[key]).length : 0;
   const missing = state ? CATEGORIES.filter(({ key }) => !state.parts[key] && key !== 'fan') : [];
+  const chosenParts = state ? [...CATEGORIES.map(({ key }) => state.parts[key]).filter((x): x is PartDto => !!x), ...state.extra] : [];
   const watts = resolved && power && (resolved.cpu || resolved.gpu) ? power.peak : null;
 
   if (loading) {
@@ -156,7 +157,17 @@ export function Summary() {
           <Compat problems={problems} warnings={warnings} notes={notes} partCount={partCount} watts={null} psuWatts={null} />
           {power && <PowerUse power={power} psuWatts={resolved?.psu?.specs.w ?? null} />}
         </div>
-        <PriceCompare parts={state.parts} />
+        <section className="card sum-buy">
+          <h2>Where to buy</h2>
+          {chosenParts.filter((p) => p.offerCount > 0).map((p, i) => (
+            <div key={`${p.slug}-${i}`} className="sum-buy-part">
+              <h3>{brandInName(p) ? partName(p) : `${p.brand} ${partName(p)}`}</h3>
+              <StorePrices part={p} />
+            </div>
+          ))}
+          {!chosenParts.some((p) => p.offerCount > 0) && <p className="hint">No store prices yet for these parts.</p>}
+          <PriceKey parts={chosenParts} />
+        </section>
       </main>
     </>
   );

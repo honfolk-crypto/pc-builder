@@ -1,7 +1,7 @@
 import { CATEGORIES, checkCompat, type Category, type GpuMountKind, type PartDto } from '@pcbuilder/shared';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useDialog } from '../lib/useDialog';
-import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine, partName, brandInName } from '../format';
+import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceSource, priceText, specLine, partName, brandInName } from '../format';
 import { getCategory } from '../lib/catalog';
 import { IN_3D, hasCadModel } from '../lib/cadList';
 
@@ -193,7 +193,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                     <td className="st">{problem ? <span className="chk bad">{problem}</span> : <span className="chk ok">Compatible</span>}</td>
                     <td className="pr">
                       {priceText(p)}
-                      {p.best && <div className="hint">{p.best.retailer}</div>}
+                      {p.best && <div className="hint">{priceSource(p.best)}</div>}
                     </td>
                     <td className="ac">{!extraDrive && parts[cat]?.slug === p.slug ? <button className="on" onClick={() => onPick(p)}>✓ Selected</button> : <button className="pri" onClick={() => onPick(p)}>Add</button>}</td>
                   </tr>

@@ -1,6 +1,6 @@
 import { CATEGORIES, formatPrice, type PartDto } from '@pcbuilder/shared';
 import { Link } from 'react-router-dom';
-import { brandInName, partName, priceOf } from '../format';
+import { brandInName, partName, priceOf, priceSource } from '../format';
 import type { PricedFanBill } from '../lib/fanCatalog';
 import type { BuilderState } from '../store';
 import { PartImage } from './PartImage';
@@ -38,7 +38,7 @@ export function BuildParts({ state, fanBill, totalCents, partLink }: Props) {
                 <Link to={partLink(part)}>{brandInName(part) ? partName(part) : `${part.brand} ${partName(part)}`}</Link>
                 {fanPrice && fanPrice.packs > 1 && <div className="hint small">{fanPrice.packs} boxes</div>}
               </td>
-              <td className="num">{cents != null ? <>{each && !each.live ? '~' : ''}{dollars(cents)}{each?.retailer && <div className="hint small">{each.retailer}</div>}</> : <span className="hint">No price</span>}</td>
+              <td className="num">{cents != null ? <>{each && !each.live ? '~' : ''}{dollars(cents)}{each?.retailer && <div className="hint small">{priceSource({ retailer: each.retailer })}</div>}</> : <span className="hint">No price</span>}</td>
             </tr>
           );
         })}
