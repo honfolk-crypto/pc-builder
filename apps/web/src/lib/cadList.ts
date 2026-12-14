@@ -1,6 +1,6 @@
 /**
  * Which catalogue parts have a detailed 3D model made from the maker's own CAD file (see docs/CAD_MODELS.md).
- * Kept apart from cadModels.ts so the parts picker can show "3D model" / "No model" without loading three.js.
+ * Kept apart from cadModels.ts so the parts picker can show the "3D model" tag without loading three.js.
  */
 
 import type { Category } from '@pcbuilder/shared';

@@ -94,6 +94,9 @@ export function radiatorOptions(c?: Part<CaseSpecs> | null, cooler?: Part<CoolSp
   return c.specs.zones.filter((z) => radiatorFit(z, len)).map((z) => z.id);
 }
 
+/** Radiator lengths (mm) the case maker lists for any position, shortest first. */
+export const caseRadiators = (c: Part<CaseSpecs>): number[] => [...new Set(c.specs.zones.flatMap((z) => z.rad))].sort((a, b) => a - b);
+
 /** Thickness of an AIO's radiator plus its fans (mm). Radiators without a maker figure count as the usual 27 mm. */
 export const radiatorStack = (cooler: Part<CoolSpecs>): number => (cooler.specs.t ?? 27) + (cooler.specs.ft ?? 25);
 
@@ -242,12 +245,12 @@ export function allDrives(b: ResolvedBuild): Part<StorSpecs>[] {
 /** Everything that stops these parts working together. */
 export function checkCompat(b: ResolvedBuild): Problem[] {
   const out: Problem[] = [];
-  const bad = (categories: Category[], message: string) => out.push({ categories, message });
+  const bad = (categories: Category[], message: string, fix?: string) => out.push(fix ? { categories, message, fix } : { categories, message });
   const { case: C, mobo: M, cpu: U, cool: L, ram: R, gpu: G, psu: W } = b;
   const rp = effectiveRadPos(b);
 
   if (C && M && !C.specs.ff.includes(M.specs.ff)) {
-    bad(['case', 'mobo'], `${FORM_FACTOR_LABEL[M.specs.ff]} board does not fit this case (it supports ${fmList(C.specs.ff)})`);
+    bad(['case', 'mobo'], `${FORM_FACTOR_LABEL[M.specs.ff]} board does not fit this case (it supports ${fmList(C.specs.ff)})`, `Pick a board size this case takes (${fmList(C.specs.ff)}), or a case that takes ${FORM_FACTOR_LABEL[M.specs.ff]} boards`);
   }
   if (C && G) {
     const mount = effectiveGpuMount(C, b.gpuMount);
@@ -255,11 +258,11 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     const how = mount === 'flat' ? '' : ` ${mount === 'vertical' ? 'vertically' : 'upright'}`;
     if (G.specs.l > lim) {
       const base = gpuMountSpec(C, mount)?.len ?? C.specs.gp;
-      bad(['case', 'gpu'], `GPU is ${G.specs.l} mm long, this case allows ${lim} mm${how}${lim < base ? ' with that radiator' : ''}`);
+      bad(['case', 'gpu'], `GPU is ${G.specs.l} mm long, this case allows ${lim} mm${how}${lim < base ? ' with that radiator' : ''}`, lim < base ? `Pick a card up to ${lim} mm long, or move the radiator to another position` : `Pick a card up to ${lim} mm long, or a roomier case`);
     }
     const th = gpuMountSpec(C, mount)?.th;
     if (th && G.specs.th && G.specs.th > th) {
-      bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm when mounted${how}`);
+      bad(['case', 'gpu'], `GPU is ${G.specs.th} mm thick, this case allows ${th} mm when mounted${how}`, `Pick a card up to ${th} mm thick${gpuMounts(C).length > 1 ? ', or mount it another way' : ''}`);
     }
   }
   if (C && L && !isAio(L)) {
@@ -269,48 +272,49 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     const h = airCoolerHeight(L, R);
     if (h > cc) {
       const raised = h > (L.specs.h ?? 0) ? ` with its front fan raised ${h - (L.specs.h ?? 0)} mm to clear the memory` : '';
-      bad(raised ? ['case', 'cool', 'ram'] : ['case', 'cool'], `Cooler is ${h} mm tall${raised}, this case allows ${cc} mm${cc < C.specs.cc ? ` with the card mounted ${m === 'vertical' ? 'vertically' : 'upright'}` : ''}`);
+      bad(raised ? ['case', 'cool', 'ram'] : ['case', 'cool'], `Cooler is ${h} mm tall${raised}, this case allows ${cc} mm${cc < C.specs.cc ? ` with the card mounted ${m === 'vertical' ? 'vertically' : 'upright'}` : ''}`, `Pick a cooler up to ${cc} mm tall${raised ? ', or lower memory' : ''}${caseRadiators(C).length ? ', or a liquid cooler' : ''}`);
     }
   }
   if (C && L && isAio(L) && radiatorOptions(C, L).length === 0) {
-    bad(['case', 'cool'], `This case has no mount for a ${L.specs.r} mm radiator`);
+    bad(['case', 'cool'], `This case has no mount for a ${L.specs.r} mm radiator`, caseRadiators(C).length ? `Pick a liquid cooler with a ${caseRadiators(C).join(', ')} mm radiator, or an air cooler` : 'Pick an air cooler, or a case with radiator mounts');
   }
   const rz = C && rp ? C.specs.zones.find((z) => z.id === rp) : undefined;
   if (rz && L && isAio(L) && L.specs.r) {
     if (radiatorTooThick(rz, L)) {
-      bad(['case', 'cool'], `The radiator and its fans are ${radiatorStack(L)} mm thick; the ${rz.label.toLowerCase()} position takes ${zoneThickness(rz, L.specs.r)} mm`);
+      bad(['case', 'cool'], `The radiator and its fans are ${radiatorStack(L)} mm thick; the ${rz.label.toLowerCase()} position takes ${zoneThickness(rz, L.specs.r)} mm`, 'Move the radiator to another position, or pick a slimmer liquid cooler');
     }
     const rl = ramLimit(rz, L.specs.r);
     if (R?.specs.ht && rl !== undefined && R.specs.ht > rl) {
-      bad(['case', 'cool', 'ram'], `Memory is ${R.specs.ht} mm tall; with a ${L.specs.r} mm radiator at the ${rz.label.toLowerCase()} this case clears ${rl} mm`);
+      bad(['case', 'cool', 'ram'], `Memory is ${R.specs.ht} mm tall; with a ${L.specs.r} mm radiator at the ${rz.label.toLowerCase()} this case clears ${rl} mm`, `Move the radiator to another position, or pick memory up to ${rl} mm tall`);
     }
   }
   if (C && W) {
     const fits = C.specs.psu.t.includes(W.specs.ff) || (C.specs.psu.sfx && (W.specs.ff === 'SFX' || W.specs.ff === 'SFX-L'));
     if (!fits) {
-      bad(['case', 'psu'], `${W.specs.ff} power supplies do not fit this case (it takes ${C.specs.psu.t.join(' / ')})`);
+      bad(['case', 'psu'], `${W.specs.ff} power supplies do not fit this case (it takes ${C.specs.psu.t.join(' / ')})`, `Pick a power supply this case takes (${C.specs.psu.t.join(' or ')})`);
     } else if (W.specs.len > C.specs.psu.len) {
-      bad(['case', 'psu'], `PSU is ${W.specs.len} mm long, this case allows ${C.specs.psu.len} mm`);
+      bad(['case', 'psu'], `PSU is ${W.specs.len} mm long, this case allows ${C.specs.psu.len} mm`, `Pick a power supply up to ${C.specs.psu.len} mm long`);
     }
   }
   if (C && b.fan) {
     const F = b.fan.specs;
     const slots = caseFanSlots(C, F.size);
-    if (slots === 0) bad(['case', 'fan'], `This case has no ${F.size} mm fan mounts`);
-    else if (F.n > slots) bad(['case', 'fan'], `This pack has ${F.n} fans but the case has room for ${slots} × ${F.size} mm`);
+    const other = F.size === 140 ? 120 : 140;
+    if (slots === 0) bad(['case', 'fan'], `This case has no ${F.size} mm fan mounts`, caseFanSlots(C, other) ? `Pick ${other} mm fans` : undefined);
+    else if (F.n > slots) bad(['case', 'fan'], `This pack has ${F.n} fans but the case has room for ${slots} × ${F.size} mm`, `Pick a smaller pack (up to ${slots} fans)`);
   }
-  if (M && U && M.specs.sk !== U.specs.sk) bad(['mobo', 'cpu'], `CPU is ${U.specs.sk}, board is ${M.specs.sk}`);
-  if (M && R && M.specs.mem !== R.specs.mem) bad(['mobo', 'ram'], `Memory is ${R.specs.mem}, board takes ${M.specs.mem}`);
-  if (M && R && R.specs.k > M.specs.ram) bad(['mobo', 'ram'], `Board has only ${M.specs.ram} memory slots`);
-  if (L && U && L.specs.tdp != null && L.specs.tdp < U.specs.tdp) bad(['cool', 'cpu'], `Cooler is rated ${L.specs.tdp} W, CPU is ${U.specs.tdp} W`);
-  if (L && U && !coolerFitsSocket(L, U.specs.sk)) bad(['cool', 'cpu'], `Cooler does not list support for ${U.specs.sk} (it lists ${L.specs.sk!.join(', ')})`);
+  if (M && U && M.specs.sk !== U.specs.sk) bad(['mobo', 'cpu'], `CPU is ${U.specs.sk}, board is ${M.specs.sk}`, `Pick an ${U.specs.sk} board, or an ${M.specs.sk} CPU`);
+  if (M && R && M.specs.mem !== R.specs.mem) bad(['mobo', 'ram'], `Memory is ${R.specs.mem}, board takes ${M.specs.mem}`, `Pick ${M.specs.mem} memory`);
+  if (M && R && R.specs.k > M.specs.ram) bad(['mobo', 'ram'], `Board has only ${M.specs.ram} memory slots`, `Pick a kit of ${M.specs.ram} sticks or fewer`);
+  if (L && U && L.specs.tdp != null && L.specs.tdp < U.specs.tdp) bad(['cool', 'cpu'], `Cooler is rated ${L.specs.tdp} W, CPU is ${U.specs.tdp} W`, `Pick a cooler rated for ${U.specs.tdp} W or more`);
+  if (L && U && !coolerFitsSocket(L, U.specs.sk)) bad(['cool', 'cpu'], `Cooler does not list support for ${U.specs.sk} (it lists ${L.specs.sk!.join(', ')})`, `Pick a cooler that lists ${U.specs.sk}, or check whether the maker sells a mounting kit for it`);
   if (M && M.specs.m2 != null) {
     const m2 = allDrives(b).filter((d) => d.specs.m === 1).length;
-    if (m2 > M.specs.m2) bad(['mobo', 'stor'], `The build has ${m2} M.2 drives but this board has ${M.specs.m2} M.2 slot${M.specs.m2 === 1 ? '' : 's'}`);
+    if (m2 > M.specs.m2) bad(['mobo', 'stor'], `The build has ${m2} M.2 drives but this board has ${M.specs.m2} M.2 slot${M.specs.m2 === 1 ? '' : 's'}`, `Remove ${m2 - M.specs.m2} M.2 drive${m2 - M.specs.m2 === 1 ? '' : 's'}, use a SATA drive instead, or pick a board with more M.2 slots`);
   }
   if (W) {
     const need = estimatedWattage(b);
-    if (W.specs.w < need) bad(['psu', 'cpu', 'gpu'], `PSU may be too small (about ${need} W needed)`);
+    if (W.specs.w < need) bad(['psu', 'cpu', 'gpu'], `PSU may be too small (about ${need} W needed)`, `Pick a power supply of at least ${Math.ceil(need / 50) * 50} W`);
   }
   return out;
 }
@@ -371,6 +375,89 @@ export function buildNotes(b: ResolvedBuild): string[] {
     notes.push('An SFX power supply in this case needs an ATX adapter bracket');
   }
   return notes;
+}
+
+/**
+ * The fastest memory the processor runs without overclocking (MT/s), from the CPU maker's spec pages. Faster kits work,
+ * but only once their XMP or EXPO profile is turned on in the BIOS. Undefined when the family isn't known.
+ */
+export function cpuMemSpeed(cpu: Part<CpuSpecs>, mem: string): number | undefined {
+  const n = cpu.name;
+  if (mem === 'DDR4') return cpu.specs.sk === 'AM4' || cpu.specs.sk === 'LGA1700' ? 3200 : undefined;
+  if (mem !== 'DDR5') return undefined;
+  switch (cpu.specs.sk) {
+    case 'AM5':
+      if (/Ryzen \d 9\d{3}/.test(n)) return 5600;
+      if (/Ryzen \d [78]\d{3}/.test(n)) return 5200;
+      return undefined;
+    case 'LGA1700': {
+      const m = /i(\d)-(1[234])(\d)\d{2}/.exec(n);
+      if (!m) return undefined;
+      const [, tier, gen, model] = m;
+      if (gen === '12') return 4800;
+      // 13th and 14th gen: the i3 and the i5s below x600 are built on the 12th gen die and keep its 4800 limit.
+      return tier === '3' || (tier === '5' && Number(model) < 6) ? 4800 : 5600;
+    }
+    case 'LGA1851':
+      return / Plus$/.test(n) ? 7200 : 6400;
+  }
+  return undefined;
+}
+
+/** Chipsets that can't raise memory above the CPU's standard speed (no XMP). */
+const NO_MEMORY_OC = ['H610'];
+/** Board chipsets with no PCIe 5.0 M.2 slot, so a PCIe 5.0 drive runs at PCIe 4.0 speed (or 3.0 on some B840 slots). */
+const NO_GEN5_M2 = ['A520', 'B550', 'X570', 'X570S', 'A620', 'B840', 'H610', 'B660', 'B760'];
+/** Ryzen 8000 desktop chips (Phoenix) have PCIe 4.0 lanes only. */
+const gen4OnlyCpu = (cpu: Part<CpuSpecs>) => cpu.specs.sk === 'AM5' && /Ryzen \d 8\d{3}/.test(cpu.name);
+
+/**
+ * Things that work together but need something done, or cost speed: shown apart from problems (which stop the build
+ * working) and plain notes. Each says which parts it is about and what to do.
+ */
+export function buildWarnings(b: ResolvedBuild): Problem[] {
+  const out: Problem[] = [];
+  const { mobo: M, cpu: U, ram: R, cool: L } = b;
+  if (R?.specs.speed && U && (!M || M.specs.mem === R.specs.mem)) {
+    const max = cpuMemSpeed(U, R.specs.mem);
+    if (max && R.specs.speed > max) {
+      if (M?.specs.chipset && NO_MEMORY_OC.includes(M.specs.chipset)) {
+        out.push({
+          categories: ['mobo', 'ram'],
+          message: `${M.specs.chipset} boards can't run memory faster than the CPU's standard ${max} MT/s, so this ${R.specs.speed} MT/s kit will run at ${max} MT/s`,
+          fix: `Fine as it is, just slower. For full speed, pick an ${U.specs.sk} board with a ${M.specs.sk === 'LGA1700' ? 'B760 or Z790' : 'B-series or Z-series'} chipset`,
+        });
+      } else {
+        const profile = U.specs.sk.startsWith('AM') ? 'EXPO' : 'XMP';
+        out.push({
+          categories: ['cpu', 'ram'],
+          message: `The memory is rated ${R.specs.speed} MT/s, above the ${max} MT/s this CPU runs as standard. It starts at ${max} MT/s until you turn on its ${profile} profile`,
+          fix: `After the first start, turn on ${profile} in the BIOS (one setting). Or pick ${max} MT/s memory`,
+        });
+      }
+    }
+  }
+  if (M || U) {
+    const slow = allDrives(b).filter((d) => d.specs.m === 1 && d.specs.if === 'PCIe 5.0');
+    const byBoard = M?.specs.chipset && NO_GEN5_M2.includes(M.specs.chipset);
+    const byCpu = U && gen4OnlyCpu(U);
+    if (slow.length && (byBoard || byCpu)) {
+      const who = byBoard ? `the ${M!.specs.chipset} board has no PCIe 5.0 M.2 slot` : `${U!.name} has PCIe 4.0 lanes only`;
+      out.push({
+        categories: byBoard ? ['mobo', 'stor'] : ['cpu', 'stor'],
+        message: `The PCIe 5.0 drive${slow.length > 1 ? 's' : ''} will run at PCIe 4.0 speed at best, because ${who}`,
+        fix: 'It still works. A PCIe 4.0 drive costs less and is just as fast here',
+      });
+    }
+  }
+  if (U && !L) {
+    out.push({
+      categories: ['cpu', 'cool'],
+      message: 'No CPU cooler picked. Many CPUs, including most unlocked (K, X and X3D) ones, come without one',
+      fix: "Add a cooler, unless the CPU's box lists one",
+    });
+  }
+  return out;
 }
 
 /** Board footprint for drawing. */

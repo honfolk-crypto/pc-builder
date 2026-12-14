@@ -1,5 +1,5 @@
 import { CATEGORIES, checkCompat, type Category, type GpuMountKind, type PartDto } from '@pcbuilder/shared';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useDialog } from '../lib/useDialog';
 import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceText, specLine, partName, brandInName } from '../format';
 import { getCategory } from '../lib/catalog';
@@ -76,17 +76,25 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
     setCmp((c) => (c.includes(slug) ? c.filter((s) => s !== slug) : c.length >= MAX_COMPARE ? c : [...c, slug]));
   const cmpParts = cmp.map((s) => items?.find((p) => p.slug === s)).filter((p): p is PartDto => !!p);
 
+  // Would each part clash with what is already chosen? Only problems that involve this slot count. This is the slow
+  // part (a full check per part), so it runs once per list, not on every key typed in the search box.
+  const checked = useMemo(
+    () =>
+      (items ?? []).map((p) => {
+        const build = extraDrive ? toResolved(parts, radPos, [...extra, p], gpuMount) : toResolved({ ...parts, [cat]: p }, radPos, extra, gpuMount);
+        const problem = checkCompat(build).find((x) => x.categories.includes(cat));
+        return { p, problem: problem?.message ?? null, text: `${p.name} ${p.brand} ${specLine(p)}`.toLowerCase() };
+      }),
+    [items, parts, extra, extraDrive, radPos, gpuMount, cat],
+  );
+  // Typing stays instant on slow phones: the list catches up a moment later instead of holding up each key.
+  const dq = useDeferredValue(q);
+
   const rows = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    const list = (items ?? []).map((p) => {
-      // Would this part clash with what is already chosen? Only problems that involve this slot count.
-      const build = extraDrive ? toResolved(parts, radPos, [...extra, p], gpuMount) : toResolved({ ...parts, [cat]: p }, radPos, extra, gpuMount);
-      const problem = checkCompat(build).find((x) => x.categories.includes(cat));
-      return { p, problem: problem?.message ?? null };
-    });
-    const out = list.filter(
-      ({ p, problem }) =>
-        (!needle || `${p.name} ${p.brand} ${specLine(p)}`.toLowerCase().includes(needle)) &&
+    const needle = dq.trim().toLowerCase();
+    const out = checked.filter(
+      ({ p, problem, text }) =>
+        (!needle || needle.split(/\s+/).every((w) => text.includes(w))) &&
         (!brand || p.brand === brand) &&
         FACETS[cat].every((f) => !picked[f.label] || f.get(p) === picked[f.label]) &&
         (!okOnly || !problem) &&
@@ -97,7 +105,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
       specSort ? compareBySpec(specSort, a.p, b.p) : sortBy === 'name' ? `${a.p.brand}${a.p.name}`.localeCompare(`${b.p.brand}${b.p.name}`) : sortBy === 'priceDesc' ? price(b.p, 0) - price(a.p, 0) : price(a.p, 1e12) - price(b.p, 1e12),
     );
     return out;
-  }, [items, q, brand, picked, sortBy, specSort, okOnly, model, parts, extra, extraDrive, radPos, gpuMount, cat]);
+  }, [checked, dq, brand, picked, sortBy, specSort, okOnly, model, cat]);
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -176,12 +184,9 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{partName(p)}</button> : <b>{partName(p)}</b>} {!brandInName(p) && <span className="hint">{p.brand}</span>}
                       {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
                       <FanTags part={p} />
-                      {in3d &&
-                        (hasCadModel(p.slug) ? (
-                          <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span>
-                        ) : (
-                          <span className="tag nomodel" title="The 3D view draws this part from simple shapes. No detailed model yet.">No model</span>
-                        ))}
+                      {in3d && hasCadModel(p.slug) && (
+                        <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span>
+                      )}
                       <div className="hint">{specLine(p)}</div>
                       {alsoSoldAs(p) && <div className="hint">{alsoSoldAs(p)}</div>}
                     </td>

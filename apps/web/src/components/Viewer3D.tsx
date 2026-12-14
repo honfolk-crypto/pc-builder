@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { setCoverCandidate } from '../lib/coverPhoto';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -35,6 +36,8 @@ export default function Viewer3D({ scene }: Props) {
     goal: THREE.Vector3 | null;
     spin: boolean;
     dist: number;
+    /** Something changed since the last frame, so draw one. */
+    dirty: boolean;
   } | null>(null);
   // Colour and side panel of the chosen case, picked from the ones it is sold with. Reset when the case changes.
   const [look, setLook] = useState<{ slug?: string; colour: number; side?: Scene3dOptions['side'] }>({ colour: 0 });
@@ -77,7 +80,9 @@ export default function Viewer3D({ scene }: Props) {
     if (!el) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      // No preserveDrawingBuffer: every picture is read straight after its own render() call, and keeping the
+      // buffer costs a copy per frame on phone GPUs.
+      renderer = new THREE.WebGLRenderer({ antialias: true });
     } catch {
       setFailed(true);
       return;
@@ -128,7 +133,10 @@ export default function Viewer3D({ scene }: Props) {
     controls.addEventListener('start', () => {
       if (ctx.current) ctx.current.goal = null;
     });
-    ctx.current = { renderer, camera, controls, root, model: null, goal: null, spin: false, dist: 1500 };
+    controls.addEventListener('change', () => {
+      if (ctx.current) ctx.current.dirty = true;
+    });
+    ctx.current = { renderer, camera, controls, root, model: null, goal: null, spin: false, dist: 1500, dirty: true };
 
     const resize = () => {
       const w = el.clientWidth;
@@ -137,21 +145,30 @@ export default function Viewer3D({ scene }: Props) {
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      if (ctx.current) ctx.current.dirty = true;
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(el);
     window.addEventListener('resize', resize);
 
+    // Frames are drawn only while something moves (dragging, gliding to a view, turntable, spinning fans, rainbow
+    // lighting) or after the build changes, and not at all while the view is scrolled off screen. A still model
+    // then costs nothing, which keeps laptops and phones cool while people work on the parts list.
     let raf = 0;
     let last = performance.now();
+    let onScreen = true;
+    let drawn = 0;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tick = (now: number) => {
-      raf = requestAnimationFrame(tick);
+      raf = onScreen ? requestAnimationFrame(tick) : 0;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const c = ctx.current!;
+      let moving = c.dirty;
+      c.dirty = false;
       if (c.goal) {
+        moving = true;
         // Glide towards the chosen view.
         camera.position.lerp(c.goal, 0.12);
         if (camera.position.distanceTo(c.goal) < 2) c.goal = null;
@@ -165,16 +182,38 @@ export default function Viewer3D({ scene }: Props) {
           for (const a of c.model.arrows) a.position.copy(a.userData.base).addScaledVector(a.userData.dir, (phase - 0.5) * 16);
           c.model.arrowMat.opacity = calm ? 0.8 : 0.25 + 0.6 * Math.sin(Math.PI * phase);
         }
-        const hue = (now / 4000) % 1;
-        for (const m of c.model.rainbow) m.emissive.setHSL(hue, 1, 0.5);
+        if ((c.spin && c.model.rotors.length) || (c.spin && c.model.arrows?.length && !reduceMotion.matches)) moving = true;
+        // Rainbow lighting drifts slowly, so when nothing else moves 15 frames a second is plenty for it.
+        if (c.model.rainbow.length && !reduceMotion.matches && (moving || now - drawn > 66)) {
+          const hue = (now / 4000) % 1;
+          for (const m of c.model.rainbow) m.emissive.setHSL(hue, 1, 0.5);
+          moving = true;
+        }
       }
-      controls.update();
-      renderer.render(root, camera);
+      // update() is true while the camera still moves (damping after a drag, or the turntable).
+      if (controls.update()) moving = true;
+      if (moving) {
+        renderer.render(root, camera);
+        drawn = now;
+      }
     };
     raf = requestAnimationFrame(tick);
+    const io =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(([e]) => {
+            onScreen = !!e?.isIntersecting;
+            if (onScreen && !raf) {
+              last = performance.now();
+              if (ctx.current) ctx.current.dirty = true;
+              raf = requestAnimationFrame(tick);
+            }
+          });
+    io?.observe(el);
 
     return () => {
       cancelAnimationFrame(raf);
+      io?.disconnect();
       ro.disconnect();
       window.removeEventListener('resize', resize);
       controls.dispose();
@@ -220,6 +259,9 @@ export default function Viewer3D({ scene }: Props) {
     }
     const m = buildPcModel(scene, { ...finish, airflow });
     c.model = m;
+    m.group.userData.redraw = () => {
+      if (ctx.current) ctx.current.dirty = true;
+    };
     c.root.add(m.group);
     const [D, H, W] = m.size;
     c.root.getObjectByName('floor')!.position.y = -H / 2 - 0.5;
@@ -232,10 +274,13 @@ export default function Viewer3D({ scene }: Props) {
       const v = VIEWS[0]!.dir;
       c.camera.position.set(v[0], v[1], v[2]).normalize().multiplyScalar(c.dist);
     }
+    c.dirty = true;
   }, [scene, finish.colour, finish.side, airflow, cadReady]);
 
   useEffect(() => {
-    if (ctx.current) ctx.current.spin = scene.spin;
+    if (!ctx.current) return;
+    ctx.current.spin = scene.spin;
+    ctx.current.dirty = true;
   }, [scene.spin]);
   useEffect(() => {
     if (!ctx.current) return;
@@ -292,6 +337,8 @@ export default function Viewer3D({ scene }: Props) {
         g.drawImage(src, 0, 0, cv.width, cv.height);
         guides.forEach((o) => (o.visible = true));
       }
+      // Draw the normal view again over the copy just taken.
+      c.dirty = true;
       const seed = another ? Math.floor(Math.random() * 2_000_000_000) : undefined;
       const res = await api.aiRender(cv.toDataURL('image/jpeg', 0.92), describeBuild(scene, finish), cv.width / cv.height, quality, seed, photoLook);
       setPhotos((p) => [{ image: res.image, quality: res.quality, at: Date.now() }, ...p].slice(0, 6));
@@ -310,6 +357,8 @@ export default function Viewer3D({ scene }: Props) {
 
   const left = aiStatus?.ready ? aiStatus.left : null;
   const photo = photos[shown];
+  // Offer the photo on show as the build's gallery cover.
+  useEffect(() => setCoverCandidate(photo?.image ?? null), [photo?.image]);
 
   if (failed) return <p className="hint">This browser can't show 3D graphics (WebGL is turned off or not supported). The flat view still works.</p>;
 

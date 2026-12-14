@@ -33,6 +33,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | AIO pump screens | `apps/web/src/lib/pumpScreen.ts`, `packages/shared/src/pump.ts` |
 | Case from photos | `apps/api/src/caseVision.ts`, `apps/api/src/routes/cases.ts`, `apps/web/src/components/AddCaseDialog.tsx`, `packages/shared/src/caseTemplate.ts`; docs in `docs/CASE_UPLOADS.md` |
 | AI photo | `apps/api/src/routes/render.ts`; docs in `docs/AI_RENDER.md` |
+| Build gallery and shared build pages | `apps/api/src/routes/gallery.ts` (share, likes, cover picture), `buildPrice.ts`, `migrations/0008_build_gallery.sql`; `apps/web/src/Gallery.tsx`, `BuildPage.tsx`, `components/ShareDialog.tsx`; tests in `apps/api/test/gallery.test.ts` |
 | API server and routes | `apps/api/src/app.ts`, `apps/api/src/routes/` |
 | Password lock for the private site | `apps/api/src/siteGate.ts` |
 | Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |

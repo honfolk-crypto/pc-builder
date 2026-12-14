@@ -879,7 +879,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       paint();
       if (s.lcd?.show === 'image' && s.lcd.image) {
         const img = new Image();
-        img.onload = () => paint(img);
+        img.onload = () => {
+          paint(img);
+          // The viewer draws only when something changes, so ask it for a frame now the picture is in.
+          (group.userData.redraw as (() => void) | undefined)?.();
+        };
         img.src = s.lcd.image;
       }
       // Screens give off their own light, so they are not shaded or tone-mapped.

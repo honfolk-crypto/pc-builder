@@ -60,7 +60,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   <div>
                     {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{partName(p)}</button> : <b>{partName(p)}</b>} {!brandInName(p) && <span className="hint">{p.brand}</span>}
                     {key === 'fan' && <FanTags part={p} />}
-                    {key !== 'os' && key !== 'mon' && (hasCadModel(p.slug) ? <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span> : <span className="tag nomodel" title="The 3D view draws this part from simple shapes. No detailed model yet.">No model</span>)}
+                    {key !== 'os' && key !== 'mon' && hasCadModel(p.slug) && <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span>}
                     <div className="hint">{specLine(p)}</div>
                     <PartLinks part={p} />
                     {key === 'fan' && caseFanLine && <PackNote line={caseFanLine} />}
