@@ -6,7 +6,7 @@
  * Set AMAZON_AU_TAG to the tracking ID from Associates Central (it ends in -22, and appears in every link, so it is
  * not a secret). While it is empty, no Amazon links or disclosure are shown.
  */
-export const AMAZON_AU_TAG = '';
+export const AMAZON_AU_TAG = 'pickmemate-22';
 
 /** The wording Amazon requires wherever its affiliate links appear. */
 export const AMAZON_DISCLOSURE = 'As an Amazon Associate, Pick Me Mate earns from qualifying purchases.';
