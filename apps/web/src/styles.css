@@ -100,7 +100,7 @@ button.link:disabled{opacity:.5;cursor:default}
 /* ==========================================================================
    App bar
    ========================================================================== */
-header.top{position:sticky;top:0;z-index:20;height:var(--header-h);padding:10px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:12px;
+header.top{position:sticky;top:0;z-index:20;height:var(--header-h);padding:10px max(20px,env(safe-area-inset-left));display:flex;justify-content:flex-start;align-items:center;gap:12px;
   background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;flex:none}
 .brand:hover{color:var(--text)}
@@ -111,6 +111,9 @@ header.top{position:sticky;top:0;z-index:20;height:var(--header-h);padding:10px 
 .brand h1{font-family:var(--font-display);font-weight:800;font-size:23px;letter-spacing:-.035em;line-height:1}
 .brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
 .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+/* Site links sit on the left, right after the logo; everything else is pushed to the right. */
+header.top .sitenav{display:flex;align-items:center;gap:2px;margin-left:8px}
+header.top .actions{margin-left:auto}
 .actions .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 2px}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
@@ -125,6 +128,17 @@ header.top{position:sticky;top:0;z-index:20;height:var(--header-h);padding:10px 
 .menu-label{margin:6px 6px 4px;font-size:12px}
 .menu-note{padding:6px 10px 8px;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
 .menu-note b{color:var(--text);font-weight:600}
+/* Colour theme menu: each choice says what it does */
+.menu button.theme-opt{align-items:flex-start;gap:10px;padding-top:8px;padding-bottom:8px;text-align:left}
+.theme-opt>span{display:flex;flex-direction:column;gap:1px;flex:1}
+.theme-opt small{font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.menu button.theme-opt.on{color:var(--accent-strong)}
+.theme-opt .tick{margin-left:auto;color:var(--accent-strong)}
+.theme-menu .menu{min-width:270px}
+.theme-row{flex-direction:column;align-items:stretch}
+.theme-seg{display:flex;gap:4px;padding:0 2px 4px}
+.menu .theme-seg button{flex:1;justify-content:center;gap:4px;padding:6px 4px;font-size:13px;border:1px solid var(--line)}
+.menu .theme-seg button.on{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}
 @keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
 
 /* Section jump links under the app bar */
@@ -147,6 +161,9 @@ header.top .actions{flex-wrap:nowrap}
 .show-xs{display:none!important}
 @media(max-width:380px){.hide-xs{display:none!important}.show-xs{display:inline-flex!important}}
 .show-sm{display:none!important}
+/* The builder's own buttons fold into its menu a little earlier, so the site links still fit beside the logo on tablets. */
+.show-md{display:none!important}
+@media(max-width:1000px){.hide-md{display:none!important}.show-md{display:inline-flex!important}.menuwrap.show-md{display:block!important}}
 @media(max-width:760px){
   .hide-sm{display:none!important}
   .show-sm{display:inline-flex!important}
@@ -679,7 +696,7 @@ h2.prod-title{font-family:var(--font-display);font-size:clamp(26px,3vw,36px);fon
   table.plist.prod-table tr{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"im info info" "im pr ac"}
 }
 /* Three site links plus the theme switch don't fit beside the full logo on a phone: keep the logo mark only. */
-@media(max-width:480px){.top:has(.sitenav) .brand h1{display:none}.sitenav .navlink{padding:6px 8px;font-size:13.5px}}
+@media(max-width:480px){.top:has(.sitenav:not(.hide-sm)) .brand h1{display:none}.sitenav .navlink{padding:6px 8px;font-size:13.5px}}
 
 /* Products dropdown in the header */
 button.navlink.pmenu-btn{display:inline-flex;align-items:center;gap:4px;min-height:0;border:0;background:transparent;box-shadow:none}
