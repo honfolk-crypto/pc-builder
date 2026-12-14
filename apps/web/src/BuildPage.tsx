@@ -1,19 +1,17 @@
-import { CATEGORIES, checkCompat, estimatePower, formatPrice, withCurrentParts, type PartDto } from '@pcbuilder/shared';
+import { checkCompat, estimatePower, withCurrentParts } from '@pcbuilder/shared';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, ApiError, buildPhotoUrl, type SavedBuild, type User } from './api';
 import { AuthDialog } from './components/AuthDialog';
+import { BuildParts, dollars } from './components/BuildParts';
 import { PartImage } from './components/PartImage';
 import { ShareDialog } from './components/ShareDialog';
 import { SiteHeader } from './components/SiteHeader';
 import { Toast } from './components/Toast';
-import { brandInName, partName, priceOf } from './format';
 import { pricedFanBill, useFanCatalog } from './lib/fanCatalog';
 import { loadBuildParts } from './lib/loadBuild';
 import { buildTotal } from './lib/total';
 import { initialState, reducer, toResolved, type BuilderState } from './store';
-
-const dollars = (cents: number) => formatPrice(Math.round(cents / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
 /**
  * A shared build's own page: the cover picture, who made it and why, every part with today's price, the total, whether
@@ -100,12 +98,6 @@ export function BuildPage() {
   }
 
   const s = build.share;
-  const rows = CATEGORIES.flatMap(({ key, label }) => {
-    const p = state.parts[key];
-    const list: { label: string; part: PartDto; price?: string }[] = p ? [{ label, part: p }] : [];
-    if (key === 'stor') state.extra.forEach((d) => list.push({ label: 'Storage', part: d }));
-    return list;
-  });
   const cover = s.hasPhoto ? buildPhotoUrl(build.slug, build.updatedAt) : null;
 
   return (
@@ -149,37 +141,7 @@ export function BuildPage() {
         </section>
         <section className="card">
           <h2>Parts</h2>
-          <table className="bp-parts">
-            <tbody>
-              {rows.map(({ label, part }, i) => {
-                const fanPrice = part.category === 'fan' && fanBill ? fanBill.lines.find((l) => l.slug === part.slug) : null;
-                const each = priceOf(part);
-                const cents = fanPrice && each ? each.cents * fanPrice.packs : each?.cents;
-                return (
-                  <tr key={`${part.slug}-${i}`}>
-                    <th scope="row">{label}</th>
-                    <td className="bp-img"><PartImage part={part} size={44} /></td>
-                    <td>
-                      <Link to={`/b/${build.slug}?part=${part.slug}`}>{brandInName(part) ? partName(part) : `${part.brand} ${partName(part)}`}</Link>
-                      {fanPrice && fanPrice.packs > 1 && <div className="hint small">{fanPrice.packs} boxes</div>}
-                    </td>
-                    <td className="num">{cents != null ? <>{each && !each.live ? '~' : ''}{dollars(cents)}{each?.retailer && <div className="hint small">{each.retailer}</div>}</> : <span className="hint">No price</span>}</td>
-                  </tr>
-                );
-              })}
-              {fanBill && fanBill.plain.fans > 0 && (
-                <tr>
-                  <th scope="row">Other fans</th>
-                  <td className="bp-img" />
-                  <td>{fanBill.plain.fans} standard fan{fanBill.plain.fans > 1 ? 's' : ''}</td>
-                  <td className="num">~{dollars(fanBill.plain.cents)}</td>
-                </tr>
-              )}
-            </tbody>
-            <tfoot>
-              <tr><th scope="row" colSpan={3}>Total</th><td className="num"><b>{dollars(total.cents)}</b></td></tr>
-            </tfoot>
-          </table>
+          <BuildParts state={state} fanBill={fanBill} totalCents={total.cents} partLink={(part) => `/b/${build.slug}?part=${part.slug}`} />
           {problems.length > 0 && (
             <div style={{ marginTop: 12 }}>
               {problems.map((p, i) => <div key={i} className="chk bad">{p.message}{p.fix && <div className="hint small">{p.fix}</div>}</div>)}

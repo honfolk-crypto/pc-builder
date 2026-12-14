@@ -36,6 +36,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Build gallery and shared build pages | `apps/api/src/routes/gallery.ts` (share, likes, cover picture), `buildPrice.ts`, `migrations/0008_build_gallery.sql`; `apps/web/src/Gallery.tsx`, `BuildPage.tsx`, `components/ShareDialog.tsx`; tests in `apps/api/test/gallery.test.ts` |
 | Part reviews (star ratings on part pages) | `apps/api/src/routes/reviews.ts`, `migrations/0009_part_reviews.sql`; `apps/web/src/components/PartReviews.tsx`; tests in `apps/api/test/reviews.test.ts` |
 | Products pages (browse by category) | `apps/web/src/Products.tsx`, category names and addresses in `apps/web/src/lib/productCats.ts`; "Add to build" goes to the builder as `?add=<slug>`, and `lib/draft.ts` keeps the build on screen while visitors look at other pages |
+| Build kept between visits, and the build summary (Build button) | `apps/web/src/lib/draft.ts` (in-tab copy plus a copy in `localStorage` under `pmm-draft`, restored by `Builder.tsx` on `/`), `apps/web/src/Summary.tsx` at `/summary`, parts table shared with the build page in `components/BuildParts.tsx` |
 | API server and routes | `apps/api/src/app.ts`, `apps/api/src/routes/` |
 | Password lock for the private site | `apps/api/src/siteGate.ts` |
 | Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |
