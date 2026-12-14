@@ -83,3 +83,18 @@ compatibility checker uses, so take them from the maker's spec page:
 | Graphics card (`gpu`) | `l` length in mm, `tdp` board power in watts, `c` colour |
 | Storage (`stor`) | `cap` capacity, `m` 1 for an M.2 drive, 0 otherwise |
 | Power supply (`psu`) | `ff` (`ATX`, `SFX`, `SFX-L`), `w` watts, `len` length in mm |
+
+## Prices from Pgrid
+
+Rows with the retailer `Pgrid` come from [Pgrid](https://pgrid.app/au), which records the lowest in-stock price across
+Australian stores in the last 24 hours. Pgrid doesn't say which store that price came from, so each row links to
+Pgrid's comparison page and its note says how many stores carry the part. A few things to know:
+
+- **Graphics cards:** Pgrid prices each GPU chip (for example "RTX 5070"), not each card model, so every card with that
+  chip gets the cheapest card's price, and the note says this exact model may cost more.
+- **RAM:** Pgrid groups kits by series, size, speed and CL, not colour, so a white or black kit of the same series
+  share one price.
+- **Left out on purpose:** CPUs and graphics cards that only one store lists at a price far above normal (marketplace
+  sellers), and SSD heatsink versions that Pgrid doesn't tell apart.
+- Prices age fast. Refresh them by asking Pgrid again and replacing the `Pgrid` rows; the `checked` column shows when
+  they were last pulled.
