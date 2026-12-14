@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, caseFanSlots, checkCompat, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
+import { airCoolerHeight, allDrives, radiatorStack, effectiveGpuMount, gpuMounts, applyRadiatorFans, buildFanState, buildNotes, buildWarnings, caseFanSlots, checkCompat, cpuMemSpeed, coolerFitsSocket, estimatedWattage, mayNeedBios, radBase, radFans, effectiveRadPos, fanCount, gpuLimit, presetFanState, radiatorFit, radiatorOptions } from './index';
 import type { CaseSpecs, Part } from './index';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -285,5 +285,90 @@ describe('radiator thickness and memory clearance', () => {
   it('warns about tall memory under a top radiator when the maker gives no figure', () => {
     expect(buildNotes({ case: lancool, cool: aio360, ram: tall, radPos: 'top' }).join(' ')).toMatch(/memory is 44 mm tall/i);
     expect(buildNotes({ case: lancool, cool: aio360, ram: low, radPos: 'top' }).join(' ')).not.toMatch(/memory is/i);
+  });
+});
+
+describe('fixes', () => {
+  it('says how to fix every problem it finds', () => {
+    const builds = [
+      { case: nr200p, mobo: atx },
+      { case: north, cool: air168 },
+      { case: nr200p, gpu: by('gpu-gigabyte-geforce-rtx-5090-gaming-32g') },
+      { mobo: atx, cpu: by('cpu-intel-core-i5-13600k') },
+      { mobo: atx, ram: by('ram-corsair-vengeance-lpx-32gb-2-16gb-ddr4-3200') },
+      { psu: by('psu-corsair-sf750'), cpu: by('cpu-intel-core-i9-14900k'), gpu: by('gpu-gigabyte-geforce-rtx-5090-gaming-32g') },
+    ];
+    for (const b of builds) {
+      const p = checkCompat(b);
+      expect(p.length).toBeGreaterThan(0);
+      for (const x of p) expect(x.fix, x.message).toMatch(/\w/);
+    }
+  });
+  it('names the board sizes and the card length to look for', () => {
+    expect(checkCompat({ case: nr200p, mobo: atx })[0].fix).toMatch(/board size this case takes \(Mini-ITX\)/);
+    expect(checkCompat({ mobo: atx, cpu: by('cpu-intel-core-i5-13600k') })[0].fix).toBe('Pick an LGA1700 board, or an AM5 CPU');
+  });
+});
+
+describe('cpuMemSpeed', () => {
+  it('uses the CPU maker figures', () => {
+    expect(cpuMemSpeed(by('cpu-amd-ryzen-5-5600x'), 'DDR4')).toBe(3200);
+    expect(cpuMemSpeed(by('cpu-amd-ryzen-7-7800x3d'), 'DDR5')).toBe(5200);
+    expect(cpuMemSpeed(by('cpu-amd-ryzen-5-8600g'), 'DDR5')).toBe(5200);
+    expect(cpuMemSpeed(by('cpu-amd-ryzen-7-9800x3d'), 'DDR5')).toBe(5600);
+    expect(cpuMemSpeed(by('cpu-intel-core-i3-12100f'), 'DDR5')).toBe(4800);
+    expect(cpuMemSpeed(by('cpu-intel-core-i5-13400f'), 'DDR5')).toBe(4800);
+    expect(cpuMemSpeed(by('cpu-intel-core-i5-14500'), 'DDR5')).toBe(4800);
+    expect(cpuMemSpeed(by('cpu-intel-core-i5-13600k'), 'DDR5')).toBe(5600);
+    expect(cpuMemSpeed(by('cpu-intel-core-i9-14900k'), 'DDR4')).toBe(3200);
+    expect(cpuMemSpeed(by('cpu-intel-core-ultra-9-285k'), 'DDR5')).toBe(6400);
+    expect(cpuMemSpeed(by('cpu-intel-core-ultra-7-270k-plus'), 'DDR5')).toBe(7200);
+  });
+  it('knows every CPU in the catalogue', () => {
+    for (const c of parts.filter((p) => p.category === 'cpu')) {
+      const mem = c.specs.sk === 'AM4' ? 'DDR4' : 'DDR5';
+      expect(cpuMemSpeed(c, mem), c.name).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('buildWarnings', () => {
+  const ddr4_3600 = by('ram-g-skill-ripjaws-v-32gb-2-16gb-ddr4-3600-cl16');
+  const ddr4_3200 = by('ram-corsair-vengeance-lpx-32gb-2-16gb-ddr4-3200');
+  const h610 = by('mobo-msi-pro-h610m-e-ddr4');
+  const b550 = by('mobo-msi-mag-b550-tomahawk');
+  const gen5 = by('stor-samsung-9100-pro-2tb');
+  const gen4 = by('stor-wd-black-sn850x-1tb');
+  const text = (b: Parameters<typeof buildWarnings>[0]) => buildWarnings(b).map((w) => `${w.message} ${w.fix}`).join(' | ');
+
+  it('says to turn on EXPO or XMP when memory is faster than the CPU standard', () => {
+    expect(text({ cpu, ram, cool: aio360 })).toMatch(/rated 6000 MT\/s, above the 5200 MT\/s.*turn on EXPO/);
+    expect(text({ cpu: by('cpu-intel-core-i5-13600k'), ram, cool: aio360 })).toMatch(/turn on XMP/);
+    expect(text({ cpu: by('cpu-amd-ryzen-5-5600x'), ram: ddr4_3200, cool: aio360 })).toBe('');
+    expect(text({ cpu: by('cpu-intel-core-ultra-9-285k'), ram, cool: aio360 })).toBe('');
+  });
+  it('skips the speed warning when the memory type is wrong (that is a problem instead)', () => {
+    expect(text({ mobo: atx, cpu, ram: ddr4_3600, cool: aio360 })).toBe('');
+  });
+  it('says H610 boards keep memory at the standard speed', () => {
+    const w = buildWarnings({ mobo: h610, cpu: by('cpu-intel-core-i5-13400f'), ram: ddr4_3600, cool: aio360 });
+    expect(w).toHaveLength(1);
+    expect(w[0].categories).toEqual(['mobo', 'ram']);
+    expect(w[0].message).toMatch(/H610 boards can't run memory faster.*3200 MT\/s/);
+  });
+  it('flags a PCIe 5.0 drive held back by the board or the CPU', () => {
+    expect(text({ mobo: b550, stor: gen5 })).toMatch(/B550 board has no PCIe 5.0 M.2 slot/);
+    expect(text({ mobo: atx, cpu: by('cpu-amd-ryzen-5-8600g'), cool: aio360, stor: gen5 })).toMatch(/PCIe 4.0 lanes only/);
+    expect(text({ mobo: by('mobo-asus-rog-strix-x870e-e-gaming-wifi'), stor: gen5 })).toBe('');
+    expect(text({ mobo: b550, stor: gen4 })).toBe('');
+    expect(text({ mobo: b550, stor: gen4, extraStor: [gen5] })).toMatch(/PCIe 5.0 drive will run/);
+  });
+  it('reminds you to add a cooler', () => {
+    expect(buildWarnings({ cpu }).map((w) => w.categories)).toContainEqual(['cpu', 'cool']);
+    expect(text({ cpu, cool: air168 })).not.toMatch(/No CPU cooler/);
+    expect(text({ mobo: atx })).toBe('');
+  });
+  it('has no warnings for the sensible build', () => {
+    expect(buildWarnings({ case: lancool, mobo: atx, cpu: by('cpu-amd-ryzen-7-9800x3d'), cool: aio360, ram: by('ram-crucial-pro-32gb-2-16gb-ddr5-5600-cl46'), gpu: gpu320, psu: psuAtx, stor: gen4 })).toEqual([]);
   });
 });

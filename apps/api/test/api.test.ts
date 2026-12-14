@@ -79,6 +79,13 @@ describe('compatibility', () => {
     expect(json(res).problems[0].message).toMatch(/168 mm tall.*145 mm/);
   });
 
+  it('returns warnings with a fix next to the problems', async () => {
+    const res = json(await check({ mobo: 'mobo-msi-mag-b550-tomahawk', stor: 'stor-samsung-9100-pro-2tb' }));
+    expect(res.problems).toEqual([]);
+    expect(res.warnings[0].message).toMatch(/PCIe 4.0 speed/);
+    expect(res.warnings[0].fix).toMatch(/still works/);
+  });
+
   it('lists case fans and checks them against the case', async () => {
     const list = json(await app.inject({ method: 'GET', url: '/api/parts?category=fan' }));
     const items = list.items ?? list;

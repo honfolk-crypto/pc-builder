@@ -438,6 +438,8 @@ export interface Problem {
   /** Categories involved, used to show the warning against the right rows. */
   categories: Category[];
   message: string;
+  /** What to change to sort it out, in plain words. */
+  fix?: string;
 }
 
 export type BuildSelection = Partial<Record<Category, string | null>>;
