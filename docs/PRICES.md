@@ -101,5 +101,13 @@ Pgrid's comparison page and its note says how many stores carry the part. A few 
   history the site keeps whenever a price changes. Pgrid's own day-by-day prices can't be downloaded, so the chart
   starts from the first price the site recorded and grows each time prices are refreshed. Refresh the `Pgrid` rows
   often (daily is ideal) to get a smooth line.
+- **Price history page:** `/price-history` (the "Price history" tab) lists every part Pgrid prices with today's price,
+  how it compares with the usual price, and its 90-day range; open a part for a graph of Pgrid's dated lows and highs.
+  The numbers live in [`packages/shared/data/pgrid-history.csv`](../packages/shared/data/pgrid-history.csv), one row
+  per Pgrid product, filled in from Pgrid's product details (`get_product`): today's price, the 30 and 90-day lows
+  with their dates, the 90-day high with its date, the usual price and how many days Pgrid has. The `parts` column
+  lists our part IDs that use that Pgrid price, matching the `Pgrid` rows in `prices.csv`. Refresh it when you
+  refresh the `Pgrid` rows. Pgrid sometimes records an impossible price (like $6 for a 16TB drive); the page leaves
+  out anything under 40% or over 250% of the usual price and says so.
 - Prices age fast. Refresh them by asking Pgrid again and replacing the `Pgrid` rows; the `checked` column shows when
   they were last pulled.

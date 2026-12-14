@@ -45,6 +45,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Password lock for the private site | `apps/api/src/siteGate.ts` |
 | Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |
 | Price history chart on part pages | `packages/shared/src/priceHistory.ts` (daily lowest price), `GET /api/parts/:slug/history?days=` in `apps/api/src/routes/parts.ts`, `apps/web/src/components/PriceHistory.tsx` |
+| Price history page (Pgrid's 90-day prices for every Pgrid-priced part) | `apps/web/src/PriceHistoryPage.tsx` at `/price-history`; data in `packages/shared/data/pgrid-history.csv`, read by `packages/shared/src/pgridHistory.ts` (tests: `pgridHistory.test.ts`); `GET /api/price-history` in `apps/api/src/routes/parts.ts` |
 | Part pictures and part pages | `apps/api/src/images.ts` (Open Icecat), `makerImages.ts` (maker pages), `apps/web/public/parts/`, `components/PartImage.tsx`, `components/PartDetails.tsx`; docs in `docs/PICTURES.md` |
 | Hosting | `render.yaml`, `deploy/`, `docs/PREVIEW_HOSTING.md` |
 

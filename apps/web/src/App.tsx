@@ -4,6 +4,7 @@ import { BuildPage } from './BuildPage';
 import { Builder } from './Builder';
 import { Gallery } from './Gallery';
 import { Conduct, Privacy, Terms } from './Legal';
+import { PriceHistoryPage } from './PriceHistoryPage';
 import { ProductCategory, Products } from './Products';
 import { SettingsPage } from './Settings';
 import { Summary } from './Summary';
@@ -15,6 +16,7 @@ export function App() {
       <Route path="/b/:slug" element={<Builder />} />
       <Route path="/builds" element={<Gallery />} />
       <Route path="/builds/:slug" element={<BuildPage />} />
+      <Route path="/price-history" element={<PriceHistoryPage />} />
       <Route path="/summary" element={<Summary />} />
       <Route path="/products" element={<Products />} />
       <Route path="/products/:cat" element={<ProductCategory />} />

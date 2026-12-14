@@ -1,4 +1,4 @@
-import type { BuildData, CaseFacts, Offer, PartDto, Part, PriceTrend, Problem } from '@pcbuilder/shared';
+import type { BuildData, CaseFacts, Category, Offer, PartDto, Part, PgridHistoryRow, PgridTrend, PriceTrend, Problem } from '@pcbuilder/shared';
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -56,7 +56,15 @@ export interface ReviewInput { rating: number; body?: string; author?: string }
 
 export interface MyCase extends Part { reviewNote: string | null; submittedAt: string }
 
+/** One Pgrid product on the Price history page, with the parts on this site that take their price from it. */
+export interface PriceHistoryItem extends Omit<PgridHistoryRow, 'parts'> {
+  pgridUrl: string;
+  trend: PgridTrend;
+  parts: { slug: string; name: string; brand: string; category: Category; image: string | null }[];
+}
+
 export const api = {
+  priceHistoryAll: () => request<{ checked: string | null; items: PriceHistoryItem[] }>('GET', '/api/price-history'),
   parts: (category: string) => request<{ items: PartDto[]; total: number }>('GET', `/api/parts?category=${category}&limit=500`),
   part: (slug: string) => request<{ part: Part; offers: Offer[] }>('GET', `/api/parts/${slug}`),
   priceHistory: (slug: string, days: number) => request<{ trend: PriceTrend }>('GET', `/api/parts/${slug}/history?days=${days}`),
