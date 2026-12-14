@@ -184,12 +184,9 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       {onDetails ? <button className="name-btn" onClick={() => onDetails(p)} title="See picture, specs and prices">{partName(p)}</button> : <b>{partName(p)}</b>} {!brandInName(p) && <span className="hint">{p.brand}</span>}
                       {p.status === 'pending' && <span className="tag" title="You added this case. Only you see it until it has been checked.">Added by you · not checked</span>}
                       <FanTags part={p} />
-                      {in3d &&
-                        (hasCadModel(p.slug) ? (
-                          <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span>
-                        ) : (
-                          <span className="tag nomodel" title="The 3D view draws this part from simple shapes. No detailed model yet.">No model</span>
-                        ))}
+                      {in3d && hasCadModel(p.slug) && (
+                        <span className="tag model" title="The 3D view shows the maker's own detailed model of this part">3D model</span>
+                      )}
                       <div className="hint">{specLine(p)}</div>
                       {alsoSoldAs(p) && <div className="hint">{alsoSoldAs(p)}</div>}
                     </td>
