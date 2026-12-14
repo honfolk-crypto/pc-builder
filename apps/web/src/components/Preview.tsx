@@ -1,5 +1,5 @@
 import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, zoneReverse, type FanState, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type FanPreset, type Problem } from '@pcbuilder/shared';
-import { lazy, Suspense, useMemo, useState, type MouseEvent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { buildTotal } from '../lib/total';
 import { asFan, useFanCatalog } from '../lib/fanCatalog';
 import { Money } from './Money';
@@ -9,7 +9,10 @@ import { PumpScreenControls } from './PumpScreen';
 import { coolerFlow } from '../lib/coolerFlow';
 
 // three.js is large, so the 3D view loads only when it is first shown.
-const Viewer3D = lazy(() => import('./Viewer3D'));
+// It is fetched ahead, once a case is chosen and the page is idle, or as soon as the pointer nears the 3D tab, so the
+// switch feels instant.
+const load3d = () => import('./Viewer3D');
+const Viewer3D = lazy(load3d);
 
 type Mode = '3d' | 'flat';
 const MODE_KEY = 'pcb-preview';
@@ -84,6 +87,15 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
     try { localStorage.setItem(MODE_KEY, m); } catch { /* private mode: just don't remember */ }
   };
 
+  const hasCase = !!c;
+  useEffect(() => {
+    if (!hasCase) return;
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1500));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => void load3d().catch(() => {}));
+    return () => cancel(id);
+  }, [hasCase]);
+
   const click = (e: MouseEvent) => {
     const el = (e.target as Element).closest('[data-id]');
     if (el) onSelect(el.getAttribute('data-id')!);
@@ -110,7 +122,7 @@ export function Preview({ state, problems, onSelect, onPreset, onSpin, onLcd, on
     <div className="card">
       <div className="seg" role="tablist" aria-label="Preview style" style={{ marginBottom: 10 }}>
         <button role="tab" aria-selected={mode === 'flat'} className={mode === 'flat' ? 'on' : ''} onClick={() => setMode('flat')}>2D view</button>
-        <button role="tab" aria-selected={mode === '3d'} className={mode === '3d' ? 'on' : ''} onClick={() => setMode('3d')}>3D view</button>
+        <button role="tab" aria-selected={mode === '3d'} className={mode === '3d' ? 'on' : ''} onPointerEnter={() => void load3d().catch(() => {})} onFocus={() => void load3d().catch(() => {})} onClick={() => setMode('3d')}>3D view</button>
       </div>
       {!c ? (
           <div className="stage empty">
