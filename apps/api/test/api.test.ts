@@ -245,6 +245,23 @@ describe('admin price import', () => {
     expect(history.map((h: any) => h.priceCents)).toEqual([13900, 14400]);
   });
 
+  it('gives a daily lowest price trend for the price history chart, starting from the price before the period', async () => {
+    const slug = 'cpu-amd-ryzen-7-9800x3d';
+    const [{ id: partId }] = await db.query<{ id: number }>('select id from parts where slug = $1', [slug]);
+    const [{ id: storeId }] = await db.query<{ id: number }>("insert into retailers (slug, name) values ('history-test', 'History Test') returning id");
+    const add = (cents: number, daysAgo: number) =>
+      db.query("insert into price_history (part_id, retailer_id, price_cents, stock, recorded_at) values ($1, $2, $3, 'in', now() - ($4::int * interval '1 day'))", [partId, storeId, cents, daysAgo]);
+    await add(50000, 200); // before a 90 day period
+    await add(40000, 10);
+    const body = json(await app.inject(`/api/parts/${slug}/history?days=90`));
+    const mine = body.history.filter((h: any) => h.retailerSlug === 'history-test');
+    expect(mine.map((h: any) => h.priceCents)).toEqual([50000, 40000]);
+    expect(body.trend.days).toHaveLength(90);
+    expect(body.trend.low.cents).toBeLessThanOrEqual(40000);
+    expect(body.trend.days.at(-1).lowestCents).toBeLessThanOrEqual(40000);
+    expect((await app.inject(`/api/parts/${slug}/history?days=7`)).statusCode).toBe(400);
+  });
+
   it('ignores a cheaper offer that is out of stock when picking the best price', async () => {
     await app.inject({ method: 'POST', url: '/api/admin/import', headers: admin, payload: { retailer: 'centrecom', offers: [{ partSlug: 'case-lian-li-lancool-216', priceCents: 9900, stock: 'out' }] } });
     const best = json(await app.inject('/api/parts?category=case&q=lancool%20216')).items[0].best;

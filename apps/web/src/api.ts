@@ -1,4 +1,4 @@
-import type { BuildData, CaseFacts, Offer, PartDto, Part, Problem } from '@pcbuilder/shared';
+import type { BuildData, CaseFacts, Offer, PartDto, Part, PriceTrend, Problem } from '@pcbuilder/shared';
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -59,6 +59,7 @@ export interface MyCase extends Part { reviewNote: string | null; submittedAt: s
 export const api = {
   parts: (category: string) => request<{ items: PartDto[]; total: number }>('GET', `/api/parts?category=${category}&limit=500`),
   part: (slug: string) => request<{ part: Part; offers: Offer[] }>('GET', `/api/parts/${slug}`),
+  priceHistory: (slug: string, days: number) => request<{ trend: PriceTrend }>('GET', `/api/parts/${slug}/history?days=${days}`),
   reviews: (slug: string) => request<Reviews>('GET', `/api/parts/${slug}/reviews`),
   writeReview: (slug: string, r: ReviewInput) => request<Reviews>('PUT', `/api/parts/${slug}/review`, r),
   deleteReview: (slug: string) => request<Reviews>('DELETE', `/api/parts/${slug}/review`),

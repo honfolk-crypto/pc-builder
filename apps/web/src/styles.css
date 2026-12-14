@@ -555,6 +555,25 @@ table.parts td.sel select{width:100%;max-width:420px}
 .pdet-sum{display:flex;flex-direction:column;gap:10px;min-width:0}
 .pdet-sum .tag:first-child{margin-left:0}
 .pdet-line{margin:0;font-size:15px}
+/* Price history chart on part pages */
+.phist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.phist-head h3{margin:0}
+.phist-head .seg button{padding:4px 10px}
+.phist-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:8px}
+.phist-stats>div{display:flex;flex-direction:column;gap:1px;padding:8px 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.phist-stats b{font-size:17px;font-variant-numeric:tabular-nums}
+.phist-stats .good .small{color:var(--ok)}
+.phist-chart{position:relative;touch-action:pan-y}
+.phist-chart svg{display:block;overflow:visible}
+.phist-grid{stroke:var(--line);stroke-width:1}
+.phist-axis{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.phist-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.phist-cross{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:3 3}
+.phist-dot{fill:var(--accent);stroke:var(--panel);stroke-width:2}
+.phist-tip{position:absolute;top:0;transform:translateX(-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:4px 8px;background:var(--panel);border:1px solid var(--line-strong);border-radius:8px;box-shadow:var(--shadow);white-space:nowrap;font-variant-numeric:tabular-nums}
+.phist-table{margin-top:6px}
+.phist-table summary{cursor:pointer}
+.phist-table .tw{max-height:220px;overflow:auto;margin-top:6px}
 .pdet-price b{font-size:22px}
 .pdet-sum .row{display:flex;gap:8px;flex-wrap:wrap}
 a.btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--btn);color:var(--text);text-decoration:none;font-weight:500;box-shadow:var(--shadow-sm)}
