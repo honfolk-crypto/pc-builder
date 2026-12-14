@@ -47,6 +47,16 @@ const schema = z.object({
    * and search engines are told not to index the site. Leave unset for a public site.
    */
   SITE_PASSWORD: z.string().trim().optional().transform((v) => v || undefined),
+  /**
+   * Optional: Resend API key (https://resend.com, free tier) for verify-your-email and password-reset emails.
+   * Unset means no email is sent, nobody has to verify, and "Forgot password" says resets aren't set up.
+   */
+  RESEND_API_KEY: z.string().optional().transform(tidySecret),
+  /** Who the emails come from. Must be on a domain verified in Resend; onboarding@resend.dev only reaches your own inbox. */
+  MAIL_FROM: z.string().trim().min(3).default('Pick Me Mate <onboarding@resend.dev>'),
+  /** The site's public address, used in emailed links (for example https://pickmemate.com). Render sets RENDER_EXTERNAL_URL itself. */
+  PUBLIC_URL: z.string().trim().url().optional().or(z.literal('').transform(() => undefined)),
+  RENDER_EXTERNAL_URL: z.string().trim().url().optional().or(z.literal('').transform(() => undefined)),
   /** Folder with the built web app (apps/web/dist). When set, the API also serves the website itself. */
   WEB_DIST: z.string().trim().optional().transform((v) => v || undefined),
   INGEST_CRON: z.string().default('0 */6 * * *'),

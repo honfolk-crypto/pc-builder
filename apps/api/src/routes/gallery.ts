@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { AppDeps } from '../app';
 import { priceBuild } from '../buildPrice';
 import { HttpError } from '../errors';
+import { requireVerifiedEmail } from '../verified';
 import { getPartsBySlugs } from '../repo';
 import { buildExtrasSql, slugParam, toDto } from './builds';
 
@@ -37,7 +38,7 @@ const galleryQuery = z.object({
 /** The parts a gallery card names: the case, the CPU and the graphics card. */
 const HIGHLIGHTS = ['case', 'cpu', 'gpu'] as const;
 
-export const galleryRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => {
+export const galleryRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, sendMail }) => {
   // Shared builds: most liked, newest or by price. Prices are in cents (AUD).
   app.get('/api/gallery', async (req) => {
     const f = galleryQuery.parse(req.query);
@@ -79,6 +80,7 @@ export const galleryRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) =>
     if (!req.userId) throw new HttpError(401, 'Log in to share builds in the gallery');
     const { slug } = slugParam.parse(req.params);
     const body = shareBody.parse(req.body);
+    if (body.public) await requireVerifiedEmail(db, sendMail, req.userId, 'share builds in the gallery');
     const row = (await db.query('select * from builds where slug = $1 and user_id = $2', [slug, req.userId]))[0];
     if (!row) throw new HttpError(404, 'Build not found');
     if (body.public && !Object.values(row.data?.parts ?? {}).some(Boolean)) throw new HttpError(400, 'Add some parts before sharing this build');

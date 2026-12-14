@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage, VerifyEmailPage } from './Account';
 import { BuildPage } from './BuildPage';
 import { Builder } from './Builder';
 import { Gallery } from './Gallery';
@@ -16,6 +17,11 @@ export function App() {
       <Route path="/summary" element={<Summary />} />
       <Route path="/products" element={<Products />} />
       <Route path="/products/:cat" element={<ProductCategory />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/conduct" element={<Conduct />} />
       <Route path="/privacy" element={<Privacy />} />

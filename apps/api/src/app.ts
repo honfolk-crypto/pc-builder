@@ -7,6 +7,7 @@ import type { AnalyseInput, CaseAnalysis } from './caseVision';
 import type { Db } from './db';
 import type { Env } from './env';
 import { HttpError } from './errors';
+import { resendMailer, type Mailer } from './mail';
 import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { buildRoutes } from './routes/builds';
@@ -24,6 +25,11 @@ export interface AppDeps {
   env: Env;
   /** Replaces the call to Gemini (tests). */
   analyseCase?: (input: AnalyseInput) => Promise<CaseAnalysis>;
+  /**
+   * Sends verify-email and password-reset emails. Left out, it is Resend when RESEND_API_KEY is set, otherwise
+   * null: no email, and nobody has to verify their address.
+   */
+  sendMail?: Mailer | null;
 }
 
 declare module 'fastify' {
@@ -33,7 +39,8 @@ declare module 'fastify' {
   }
 }
 
-export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
+export async function buildApp(input: AppDeps): Promise<FastifyInstance> {
+  const deps: AppDeps = { ...input, sendMail: input.sendMail !== undefined ? input.sendMail : resendMailer(input.env) };
   const { db, env } = deps;
   const app = Fastify({
     logger: env.NODE_ENV === 'test' ? false : { level: 'info' },

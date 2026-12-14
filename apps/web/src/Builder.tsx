@@ -5,6 +5,7 @@ import { api, type SavedBuild, type User } from './api';
 import { buildMarkdown } from './format';
 import { AddCaseDialog } from './components/AddCaseDialog';
 import { AuthDialog } from './components/AuthDialog';
+import { VerifyEmailNotice } from './components/AuthForms';
 import { BuildsDialog } from './components/BuildsDialog';
 import { ShareDialog } from './components/ShareDialog';
 import { Compat } from './components/Compat';
@@ -44,6 +45,7 @@ export function Builder() {
   const [state, dispatch] = useReducer(reducer, kept?.state ?? initialState);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [user, setUser] = useState<User | null>(null);
+  const [emailEnabled, setEmailEnabled] = useState(false);
   const [name, setName] = useState(kept?.name ?? 'My build');
   const [saved, setSaved] = useState<{ slug: string; owned: boolean } | null>(kept?.saved ?? null);
   /** The saved build as the server has it, with its gallery listing. */
@@ -58,7 +60,7 @@ export function Builder() {
   const sideRef = useStickySide();
   const [search, setSearch] = useSearchParams();
 
-  useEffect(() => { api.me().then((r) => setUser(r.user), () => {}); }, []);
+  useEffect(() => { api.me().then((r) => { setUser(r.user); setEmailEnabled(!!r.emailEnabled); }, () => {}); }, []);
 
   // Open a shared or saved build from /b/:slug.
   useEffect(() => {
@@ -303,7 +305,7 @@ export function Builder() {
               <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
             </Menu>
           ) : (
-            <button className="hide-md" onClick={() => setDialog({ kind: 'auth' })}>Log in</button>
+            <Link className="btn hide-md" to="/login">Log in</Link>
           )}
           <ThemeToggle className="hide-xs" />
           <Menu label="Menu" className="show-md" icon={<Icon d="M4 6h16M4 12h16M4 18h16" />}>
@@ -321,7 +323,10 @@ export function Builder() {
                 <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
               </>
             ) : (
-              <button onClick={() => setDialog({ kind: 'auth' })}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log in</button>
+              <>
+                <Link className="btn menu-link" to="/login"><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log in</Link>
+                <Link className="btn menu-link" to="/register"><Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />Register</Link>
+              </>
             )}
             <Link className="btn menu-link show-sm" to="/products"><Icon d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />Products</Link>
             <Link className="btn menu-link show-sm" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
@@ -332,6 +337,7 @@ export function Builder() {
         </div>
       </header>
       <SectionNav items={navItems} total={partCount ? total.cents : null} />
+      <VerifyEmailNotice user={user} emailEnabled={emailEnabled} />
       {(message || loading) && (
         <Toast key={loading ? 'loading' : message!.text} text={loading ? 'Loading build…' : message!.text} bad={!loading && message?.bad} busy={loading} onClose={dismiss} />
       )}

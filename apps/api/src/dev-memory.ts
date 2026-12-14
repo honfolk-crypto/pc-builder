@@ -6,6 +6,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { buildApp } from './app';
 import { wrapPglite } from './db';
 import { loadDotEnv, loadEnv } from './env';
+import { consoleMailer, resendMailer } from './mail';
 import { runMigrations } from './migrate';
 import { seedDatabase } from './seed';
 
@@ -27,6 +28,9 @@ const env = loadEnv({
   CF_ACCOUNT_ID: process.env.CF_ACCOUNT_ID,
   CF_AI_TOKEN: process.env.CF_AI_TOKEN,
   AI_DAILY_NEURONS: process.env.AI_DAILY_NEURONS,
+  // Optional: real emails through Resend (see docs/EMAIL.md). Without a key, emails are printed in this terminal.
+  RESEND_API_KEY: process.env.RESEND_API_KEY,
+  MAIL_FROM: process.env.MAIL_FROM,
 } as NodeJS.ProcessEnv);
-const app = await buildApp({ db, env });
+const app = await buildApp({ db, env, sendMail: resendMailer(env) ?? consoleMailer });
 await app.listen({ port: env.PORT, host: '127.0.0.1' });

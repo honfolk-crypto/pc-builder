@@ -37,7 +37,8 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Part reviews (star ratings on part pages) | `apps/api/src/routes/reviews.ts`, `migrations/0009_part_reviews.sql`; `apps/web/src/components/PartReviews.tsx`; tests in `apps/api/test/reviews.test.ts` |
 | Products pages (browse by category) | `apps/web/src/Products.tsx`, category names and addresses in `apps/web/src/lib/productCats.ts`; "Add to build" goes to the builder as `?add=<slug>`, and `lib/draft.ts` keeps the build on screen while visitors look at other pages |
 | Build kept between visits, and the build summary (Build button) | `apps/web/src/lib/draft.ts` (in-tab copy plus a copy in `localStorage` under `pmm-draft`, restored by `Builder.tsx` on `/`), `apps/web/src/Summary.tsx` at `/summary`, parts table shared with the build page in `components/BuildParts.tsx` |
-| Sign-up, log-in and usernames | `apps/api/src/routes/auth.ts`, `migrations/0010_usernames.sql`; `apps/web/src/components/AuthDialog.tsx`; tests in `apps/api/test/api.test.ts` (use `signUp()` from `test/helpers.ts` to register in tests) |
+| Sign-up, log-in and usernames | `apps/api/src/routes/auth.ts`, `migrations/0010_usernames.sql`; pages `apps/web/src/Account.tsx` (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`), forms in `components/AuthForms.tsx`, pop-up `components/AuthDialog.tsx`; tests in `apps/api/test/api.test.ts` (use `signUp()` from `test/helpers.ts` to register in tests) |
+| Email verification and password resets | `apps/api/src/mail.ts` (Resend), `verified.ts` (who may post publicly), `migrations/0011_email_verification.sql`; tests in `apps/api/test/email.test.ts`; set-up in `docs/EMAIL.md` |
 | Terms of Service, Code of Conduct, Privacy Policy pages | `apps/web/src/Legal.tsx` at `/terms`, `/conduct`, `/privacy`; set `VITE_CONTACT_EMAIL` to show a contact address on them |
 | API server and routes | `apps/api/src/app.ts`, `apps/api/src/routes/` |
 | Password lock for the private site | `apps/api/src/siteGate.ts` |
@@ -88,7 +89,7 @@ a test to make it pass. Fix the code or the data instead.
 - **The site stays private.** Don't remove or weaken the `SITE_PASSWORD` lock in `siteGate.ts`, the
   search-engine blocking, or `render.yaml`'s private setup. Don't add public links, analytics or sharing.
 - **Secrets never go into git.** Keys live only in `.env` (which git ignores) or in Render's settings. That covers
-  `GEMINI_API_KEY`, `CF_AI_TOKEN`, `JWT_SECRET`, `ADMIN_API_KEY`, database passwords and `SITE_PASSWORD`. Never
+  `GEMINI_API_KEY`, `CF_AI_TOKEN`, `RESEND_API_KEY`, `JWT_SECRET`, `ADMIN_API_KEY`, database passwords and `SITE_PASSWORD`. Never
   write a real key into code, tests, docs or `.env.example`. If you see one in a file, stop and tell the user.
 - **Work on a branch and open a pull request.** Never commit straight to `main`. Every merge to `main` redeploys
   the live private site.

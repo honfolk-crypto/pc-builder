@@ -15,7 +15,7 @@ export async function createTestDb(): Promise<Db> {
   return db;
 }
 
-export async function createTestApp(extra: Pick<AppDeps, 'analyseCase'> = {}) {
+export async function createTestApp(extra: Pick<AppDeps, 'analyseCase' | 'sendMail'> = {}) {
   const db = await createTestDb();
   const env = loadEnv({ NODE_ENV: 'test', DATABASE_URL: 'memory', JWT_SECRET: 'x'.repeat(40), ADMIN_API_KEY: ADMIN_KEY } as NodeJS.ProcessEnv);
   const app = await buildApp({ db, env, ...extra });

@@ -21,6 +21,13 @@ services:
         sync: false
       - key: CF_AI_TOKEN
         sync: false
+      # Optional: account emails through Resend (docs/EMAIL.md).
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
       # Random values Render generates once.
       - key: JWT_SECRET
         generateValue: true

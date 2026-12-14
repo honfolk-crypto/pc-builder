@@ -832,3 +832,16 @@ footer .legal-links{margin-top:8px;padding-top:0;border-top:0;font-size:12.5px}
 .legal-table th,.legal-table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 .legal-table th{font-weight:600;color:var(--muted);font-size:12.5px}
 @media (max-width:560px){.legal-table{font-size:13px}.legal-table th,.legal-table td{padding:6px 4px}}
+
+/* Log in, register, forgot and reset password pages (Account.tsx), and the confirm-your-email notice */
+.auth .pw-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.auth .pw-label a{font-size:13px}
+.auth .auth-actions{margin-top:16px;flex-wrap:wrap;gap:8px}
+main.page.account-page{display:flex;justify-content:center;align-items:flex-start;padding:48px 16px}
+.account-card{width:min(440px,100%)}
+.account-card>h2:first-child{font-size:22px;text-transform:none;letter-spacing:-.01em;color:var(--text)}
+.account-card p{line-height:1.5}
+.account-alt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.verify-note{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:14px}
+.verify-note>span:first-child{flex:1 1 320px}
+@media(max-width:640px){main.page.account-page{padding:16px 12px}}

@@ -1,8 +1,10 @@
-import type { FastifyPluginAsync, FastifyReply } from 'fastify';
+import { createHash, randomBytes } from 'node:crypto';
+import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { hashPassword, SESSION_COOKIE, SESSION_MAX_AGE, signSession, verifyPassword } from '../auth';
 import type { AppDeps } from '../app';
 import { HttpError } from '../errors';
+import { resetPasswordMail, verifyEmailMail } from '../mail';
 
 const email = z.string().trim().toLowerCase().email('Enter a valid email address').max(254);
 const password = z.string().min(8, 'Password must be at least 8 characters').max(200);
@@ -24,8 +26,69 @@ const registration = z
 // Used to spend the same time on unknown emails as on wrong passwords.
 const DUMMY_HASH = 'scrypt$AAAAAAAAAAAAAAAAAAAAAA==$' + Buffer.alloc(64).toString('base64');
 const limit = { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } };
+// Each of these sends an email, so they are held back much harder.
+const mailLimit = { config: { rateLimit: { max: 5, timeWindow: '15 minutes' } } };
 
-export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env }) => {
+const VERIFY_HOURS = 48;
+const RESET_HOURS = 1;
+/** No second email of the same kind to the same account within this many seconds. */
+const RESEND_GAP_SECONDS = 60;
+
+const tokenBody = z.object({ token: z.string().trim().min(20).max(200) });
+const resetBody = z
+  .object({ token: z.string().trim().min(20).max(200), password, confirmPassword: z.string() })
+  .refine((b) => b.password === b.confirmPassword, { message: 'The passwords do not match', path: ['confirmPassword'] });
+
+const hashToken = (t: string) => createHash('sha256').update(t).digest('hex');
+
+type UserRow = { id: number; email: string; username: string | null; email_verified_at: Date | null };
+const userDto = (u: UserRow) => ({ id: u.id, email: u.email, username: u.username, emailVerified: !!u.email_verified_at });
+
+export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env, sendMail }) => {
+  /**
+   * Where emailed links point. PUBLIC_URL (or Render's own RENDER_EXTERNAL_URL) in production; the request's own
+   * address only during development, since a forged Host header must never end up in a password-reset link.
+   */
+  const siteUrl = (req: FastifyRequest): string => {
+    const base = env.PUBLIC_URL ?? env.RENDER_EXTERNAL_URL ?? (env.NODE_ENV !== 'production' ? `${req.protocol}://${req.host}` : null);
+    if (!base) throw new HttpError(503, 'Email links are not set up on this site yet (PUBLIC_URL is missing).');
+    return base.replace(/\/+$/, '');
+  };
+
+  /** Make a one-time link token, keeping only its hash. Returns null if one was sent moments ago. */
+  const newToken = async (userId: number, purpose: 'verify' | 'reset', hours: number): Promise<string | null> => {
+    const recent = await db.query(
+      `select 1 from email_tokens where user_id = $1 and purpose = $2 and created_at > now() - make_interval(secs => $3)`,
+      [userId, purpose, RESEND_GAP_SECONDS],
+    );
+    if (recent.length) return null;
+    const token = randomBytes(32).toString('base64url');
+    await db.query(`insert into email_tokens (user_id, purpose, token_hash, expires_at) values ($1, $2, $3, now() + make_interval(hours => $4))`, [userId, purpose, hashToken(token), hours]);
+    return token;
+  };
+
+  /** Find an unused, unexpired token and mark it used. Throws a friendly 400 otherwise. */
+  const useToken = async (token: string, purpose: 'verify' | 'reset'): Promise<number> => {
+    const row = (
+      await db.query<{ user_id: number }>(
+        `update email_tokens set used_at = now() where token_hash = $1 and purpose = $2 and used_at is null and expires_at > now() returning user_id`,
+        [hashToken(token), purpose],
+      )
+    )[0];
+    if (!row) throw new HttpError(400, purpose === 'verify' ? 'This confirmation link has expired or was already used. Log in and ask for a new one.' : 'This reset link has expired or was already used. Ask for a new one.');
+    return row.user_id;
+  };
+
+  const sendVerification = async (req: FastifyRequest, user: { id: number; email: string; username: string | null }): Promise<boolean> => {
+    if (!sendMail) return false;
+    const token = await newToken(user.id, 'verify', VERIFY_HOURS);
+    if (!token) return false;
+    await sendMail(verifyEmailMail(user.email, user.username, `${siteUrl(req)}/verify-email?token=${token}`));
+    return true;
+  };
+
+  const getUser = async (id: number) => (await db.query<UserRow>('select id, email, username, email_verified_at from users where id = $1', [id]))[0];
+
   const startSession = async (reply: FastifyReply, userId: number) => {
     reply.setCookie(SESSION_COOKIE, await signSession(userId, env.JWT_SECRET), {
       httpOnly: true,
@@ -51,16 +114,21 @@ export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env }) 
         })
     )[0]!;
     await startSession(reply, row.id);
-    return reply.status(201).send({ id: row.id, email, username });
+    // The account is made either way; a failed email can be sent again from the site.
+    const verificationSent = await sendVerification(req, { id: row.id, email, username }).catch((err) => {
+      req.log.error(err, 'verification email failed');
+      return false;
+    });
+    return reply.status(201).send({ id: row.id, email, username, emailVerified: false, verificationSent });
   });
 
   app.post('/api/auth/login', limit, async (req, reply) => {
     const { email, password } = credentials.parse(req.body);
-    const user = (await db.query<{ id: number; password_hash: string; username: string | null }>('select id, password_hash, username from users where email = $1', [email]))[0];
+    const user = (await db.query<UserRow & { password_hash: string }>('select id, email, username, email_verified_at, password_hash from users where email = $1', [email]))[0];
     const ok = await verifyPassword(password, user?.password_hash ?? DUMMY_HASH);
     if (!user || !ok) throw new HttpError(401, 'Wrong email or password');
     await startSession(reply, user.id);
-    return { id: user.id, email, username: user.username };
+    return userDto(user);
   });
 
   app.post('/api/auth/logout', async (_req, reply) => {
@@ -69,8 +137,67 @@ export const authRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, env }) 
   });
 
   app.get('/api/auth/me', async (req) => {
-    if (!req.userId) return { user: null };
-    const user = (await db.query<{ id: number; email: string; username: string | null }>('select id, email, username from users where id = $1', [req.userId]))[0];
-    return { user: user ?? null };
+    if (!req.userId) return { user: null, emailEnabled: !!sendMail };
+    const user = await getUser(req.userId);
+    return { user: user ? userDto(user) : null, emailEnabled: !!sendMail };
+  });
+
+  /** Whether this site can send email (and so whether "Forgot password" and verification work). */
+  app.get('/api/auth/config', async () => ({ emailEnabled: !!sendMail }));
+
+  // Send the confirm-your-email link again, for the logged-in user.
+  app.post('/api/auth/resend-verification', mailLimit, async (req) => {
+    if (!req.userId) throw new HttpError(401, 'Log in first');
+    if (!sendMail) throw new HttpError(503, 'This site cannot send email yet.');
+    const user = await getUser(req.userId);
+    if (!user) throw new HttpError(401, 'Log in first');
+    if (user.email_verified_at) return { ok: true, alreadyVerified: true };
+    const sent = await sendVerification(req, user).catch((err) => {
+      req.log.error(err, 'verification email failed');
+      throw new HttpError(502, "The email couldn't be sent. Try again in a few minutes.");
+    });
+    if (!sent) throw new HttpError(429, 'We just sent you one. Wait a minute, and check your spam folder.');
+    return { ok: true };
+  });
+
+  // The link in the email lands on /verify-email, which posts its token here. It also logs that person in.
+  app.post('/api/auth/verify-email', limit, async (req, reply) => {
+    const { token } = tokenBody.parse(req.body);
+    const userId = await useToken(token, 'verify');
+    await db.query('update users set email_verified_at = coalesce(email_verified_at, now()) where id = $1', [userId]);
+    await startSession(reply, userId);
+    return userDto((await getUser(userId))!);
+  });
+
+  // Always answers the same way, so it can't be used to find out who has an account.
+  app.post('/api/auth/forgot-password', mailLimit, async (req) => {
+    const body = z.object({ email }).parse(req.body);
+    if (!sendMail) throw new HttpError(503, "Password reset emails aren't set up on this site yet. Ask the person who runs Pick Me Mate to reset it for you.");
+    const base = siteUrl(req);
+    const user = (await db.query<UserRow>('select id, email, username, email_verified_at from users where email = $1', [body.email]))[0];
+    if (user) {
+      const token = await newToken(user.id, 'reset', RESET_HOURS);
+      if (token) {
+        // Not awaited, so a known address answers as quickly as an unknown one.
+        void sendMail(resetPasswordMail(user.email, user.username, `${base}/reset-password?token=${token}`)).catch((err) => {
+          req.log.error(err, 'reset email failed');
+        });
+      }
+    }
+    return { ok: true };
+  });
+
+  // Set a new password from a reset link. Proves the email address too, and logs the person in.
+  app.post('/api/auth/reset-password', limit, async (req, reply) => {
+    const body = resetBody.parse(req.body);
+    const userId = await useToken(body.token, 'reset');
+    const hash = await hashPassword(body.password);
+    await db.transaction(async (tx) => {
+      await tx.query('update users set password_hash = $2, email_verified_at = coalesce(email_verified_at, now()) where id = $1', [userId, hash]);
+      // Any other reset links for this account stop working.
+      await tx.query(`update email_tokens set used_at = now() where user_id = $1 and purpose = 'reset' and used_at is null`, [userId]);
+    });
+    await startSession(reply, userId);
+    return userDto((await getUser(userId))!);
   });
 };

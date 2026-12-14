@@ -2,6 +2,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import type { AppDeps } from '../app';
 import { HttpError } from '../errors';
+import { requireVerifiedEmail } from '../verified';
 
 const slugParam = z.object({ slug: z.string().regex(/^[a-z0-9-]{1,120}$/) });
 
@@ -12,7 +13,7 @@ const reviewBody = z.object({
   author: z.string().trim().max(40).nullish(),
 });
 
-export const reviewRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => {
+export const reviewRoutes: FastifyPluginAsync<AppDeps> = async (app, { db, sendMail }) => {
   const partId = async (slug: string) => {
     const row = (await db.query<{ id: number }>('select id from parts where slug = $1', [slug]))[0];
     if (!row) throw new HttpError(404, 'Part not found');
@@ -52,6 +53,7 @@ export const reviewRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => 
     if (!req.userId) throw new HttpError(401, 'Log in to review parts');
     const id = await partId(slugParam.parse(req.params).slug);
     const b = reviewBody.parse(req.body);
+    await requireVerifiedEmail(db, sendMail, req.userId, 'review parts');
     await db.query(
       `insert into part_reviews (part_id, user_id, rating, body, author) values ($1,$2,$3,$4,$5)
        on conflict (part_id, user_id) do update set rating = excluded.rating, body = excluded.body, author = excluded.author, updated_at = now()`,
