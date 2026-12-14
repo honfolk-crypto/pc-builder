@@ -8,6 +8,7 @@ import { toResolved, type Parts } from '../store';
 import { CaseFanPositions } from './CaseFanPositions';
 import { FanTags } from './FanTags';
 import { PartImage } from './PartImage';
+import { PartReviews, Stars, useReviews } from './PartReviews';
 
 interface Props {
   slug: string;
@@ -89,6 +90,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
   const offers = data?.offers ?? [];
   const lowest = offers.find((o) => o.stock !== 'out');
   const newest = offers.reduce((m, o) => (o.checkedAt > m ? o.checkedAt : m), '');
+  const [reviews, setReviews] = useReviews(slug);
 
   return (
     <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -116,6 +118,11 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                 <div className="hint">{label}{part.type ? ` · ${part.type}` : ''}</div>
                 <FanTags part={part} />
                 <p className="pdet-line">{specLine(part)}</p>
+                {reviews && reviews.count > 0 && (
+                  <a className="pdet-rating" href="#pdet-reviews" onClick={(e) => { e.preventDefault(); document.getElementById('pdet-reviews')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                    <Stars value={reviews.average!} /> <b>{reviews.average!.toFixed(1)}</b> <span className="hint">({reviews.count} review{reviews.count === 1 ? '' : 's'})</span>
+                  </a>
+                )}
                 <div className="pdet-price">
                   {lowest ? (
                     <><b>{formatPrice(lowest.priceCents)}</b> <span className="hint">{isPgrid(lowest) ? 'lowest price at Australian stores, from Pgrid' : `lowest at ${lowest.retailer}`}</span></>
@@ -142,6 +149,30 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                   : 'Added from photos and not checked yet. The figures may be estimates, so confirm them with the maker before buying.'}
               </div>
             )}
+
+            <section className="pdet-prices">
+              <h3>Compare prices</h3>
+              {offers.length ? (
+                <>
+                  <div className="tw"><table className="zt">
+                    <thead><tr><th>Retailer</th><th>Price (AUD)</th><th>Stock</th><th>Delivery</th></tr></thead>
+                    <tbody>
+                      {offers.map((o) => (
+                        <tr key={o.retailerSlug ?? o.retailer}>
+                          <td>{isPgrid(o) ? <>Lowest AU price <span className="hint small">(from {https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer">Pgrid</a> : 'Pgrid'}, not a store)</span></> : https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer sponsored">{o.retailer}</a> : o.retailer}</td>
+                          <td className="pr">{o === lowest ? <b style={{ color: 'var(--ok)' }}>{formatPrice(o.priceCents)} · lowest</b> : formatPrice(o.priceCents)}</td>
+                          <td>{o.stock === 'out' ? 'Out of stock' : o.stock === 'in' ? 'In stock' : 'Not stated'}</td>
+                          <td>{o.shippingCents != null ? formatPrice(o.shippingCents) : 'not stated'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table></div>
+                  {newest && <div className="hint">Last checked {new Date(newest).toLocaleDateString('en-AU')} ({daysAgo(newest)} days ago). Always confirm at the retailer.</div>}
+                </>
+              ) : (
+                <div className="hint">No Australian store prices for this part yet.</div>
+              )}
+            </section>
 
             {build && fit && (
               <section>
@@ -185,6 +216,11 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
               </div>
             )}
 
+            <section id="pdet-reviews">
+              <h3>Reviews</h3>
+              <PartReviews slug={part.slug} reviews={reviews} onChange={setReviews} />
+            </section>
+
             <section>
               <h3>In the 3D view</h3>
               {!IN_3D.has(part.category) ? (
@@ -196,29 +232,6 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
               )}
             </section>
 
-            <section>
-              <h3>Prices</h3>
-              {offers.length ? (
-                <>
-                  <div className="tw"><table className="zt">
-                    <thead><tr><th>Retailer</th><th>Price (AUD)</th><th>Stock</th><th>Delivery</th></tr></thead>
-                    <tbody>
-                      {offers.map((o) => (
-                        <tr key={o.retailerSlug ?? o.retailer}>
-                          <td>{isPgrid(o) ? <>Lowest AU price <span className="hint small">(from {https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer">Pgrid</a> : 'Pgrid'}, not a store)</span></> : https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer sponsored">{o.retailer}</a> : o.retailer}</td>
-                          <td className="pr">{o === lowest ? <b style={{ color: 'var(--ok)' }}>{formatPrice(o.priceCents)} · lowest</b> : formatPrice(o.priceCents)}</td>
-                          <td>{o.stock === 'out' ? 'Out of stock' : o.stock === 'in' ? 'In stock' : 'Not stated'}</td>
-                          <td>{o.shippingCents != null ? formatPrice(o.shippingCents) : 'not stated'}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table></div>
-                  {newest && <div className="hint">Last checked {new Date(newest).toLocaleDateString('en-AU')} ({daysAgo(newest)} days ago). Always confirm at the retailer.</div>}
-                </>
-              ) : (
-                <div className="hint">No Australian store prices for this part yet.</div>
-              )}
-            </section>
           </div>
         )}
       </div>

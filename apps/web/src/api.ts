@@ -47,11 +47,18 @@ export interface CaseAnalysis {
   estimated: string[];
   sources: { title: string; url: string }[];
 }
+export interface Review { id: number; rating: number; body: string; author: string | null; createdAt: string; updatedAt: string; mine: boolean }
+export interface Reviews { average: number | null; count: number; counts: number[]; items: Review[] }
+export interface ReviewInput { rating: number; body?: string; author?: string }
+
 export interface MyCase extends Part { reviewNote: string | null; submittedAt: string }
 
 export const api = {
   parts: (category: string) => request<{ items: PartDto[]; total: number }>('GET', `/api/parts?category=${category}&limit=500`),
   part: (slug: string) => request<{ part: Part; offers: Offer[] }>('GET', `/api/parts/${slug}`),
+  reviews: (slug: string) => request<Reviews>('GET', `/api/parts/${slug}/reviews`),
+  writeReview: (slug: string, r: ReviewInput) => request<Reviews>('PUT', `/api/parts/${slug}/review`, r),
+  deleteReview: (slug: string) => request<Reviews>('DELETE', `/api/parts/${slug}/review`),
   retailers: () => request<{ retailers: RetailerInfo[] }>('GET', '/api/retailers'),
   me: () => request<{ user: User | null }>('GET', '/api/auth/me'),
   register: (email: string, password: string) => request<User>('POST', '/api/auth/register', { email, password }),

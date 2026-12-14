@@ -15,6 +15,7 @@ import { caseRoutes } from './routes/cases';
 import { compatRoutes } from './routes/compat';
 import { partRoutes } from './routes/parts';
 import { renderRoutes } from './routes/render';
+import { reviewRoutes } from './routes/reviews';
 import { installSiteGate } from './siteGate';
 import { installWebApp, wantsWebApp } from './webApp';
 
@@ -79,6 +80,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(caseRoutes, deps);
   await app.register(adminRoutes, deps);
   await app.register(renderRoutes, deps);
+  await app.register(reviewRoutes, deps);
   await installWebApp(app, env);
   return app;
 }
