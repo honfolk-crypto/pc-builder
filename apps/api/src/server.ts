@@ -12,9 +12,9 @@ async function main() {
   if (env.AUTO_MIGRATE) {
     const applied = await runMigrations(db);
     if (applied.length) console.log('Applied migrations:', applied.join(', '));
-    // First boot: fill the catalogue so the site is usable immediately.
-    const count = (await db.query<{ n: number }>('select count(*)::int as n from parts'))[0]!.n;
-    if (count === 0) console.log('Seeded empty database:', await seedDatabase(db));
+    // Load the catalogue on every start: an empty database is filled, and a kept database (Neon, the Oracle server)
+    // picks up parts added or changed in parts.json since the last deploy. Safe to repeat; feed prices are kept.
+    console.log('Loaded catalogue:', await seedDatabase(db));
   }
   const app = await buildApp({ db, env });
   await app.listen({ port: env.PORT, host: '0.0.0.0' });

@@ -1,0 +1,9 @@
+# DOMAIN comes from deploy/oracle/.env (for example pickmemate.com).
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy site:3001
+}
