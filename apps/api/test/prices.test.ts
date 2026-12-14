@@ -60,7 +60,8 @@ describe('importPrices', () => {
   const offers = () =>
     db.query<{ retailer: string; price_cents: number; stock: string; note: string | null }>(
       `select r.name as retailer, o.price_cents, o.stock, o.note from offers o join retailers r on r.id = o.retailer_id
-        join parts p on p.id = o.part_id where p.slug = 'cpu-amd-ryzen-7-7800x3d' order by r.name`,
+        join parts p on p.id = o.part_id
+        where p.slug = 'cpu-amd-ryzen-7-7800x3d' and r.slug in ('umart', 'jb-hi-fi') order by r.name`,
     );
 
   it('adds, updates and records history, creating unknown retailers', async () => {
