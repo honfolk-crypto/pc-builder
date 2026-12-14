@@ -59,7 +59,7 @@ export function AuthDialog({ onDone, onClose }: { onDone: (u: User) => void; onC
             <input id="pw2" type="password" required autoComplete="new-password" aria-invalid={mismatch || undefined} aria-describedby={mismatch ? 'pw2-err' : undefined} value={confirm} onChange={(e) => setConfirm(e.target.value)} />
             {mismatch && <div id="pw2-err" className="chk bad">The passwords do not match</div>}
             <div className="agree">
-              <label className="tick"><input type="checkbox" required checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} /> <span>I agree to the {doc('/terms', 'Terms of Service')} and have read the {doc('/privacy', 'Privacy Policy')}</span></label>
+              <label className="tick"><input type="checkbox" required checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} /> <span>I'm 13 or older, I agree to the {doc('/terms', 'Terms of Service')}, and I've read the {doc('/privacy', 'Privacy Policy')}</span></label>
               <label className="tick"><input type="checkbox" required checked={acceptConduct} onChange={(e) => setAcceptConduct(e.target.checked)} /> <span>I'll follow the {doc('/conduct', 'Code of Conduct')}</span></label>
             </div>
           </>
