@@ -86,13 +86,19 @@ function Timeline({ item }: { item: PriceHistoryItem }) {
       {usual != null && (
         <g>
           <line className="ph-usual-line" x1={L} x2={W - R} y1={y(usual)} y2={y(usual)} />
-          <text className="phist-axis" x={W - R} y={y(usual) - 5} textAnchor="end">usual {money(usual)}</text>
+          <text className="phist-axis" x={L + 6} y={y(usual) - 5}>usual {money(usual)}</text>
         </g>
       )}
+      {t.points.length > 1 && (
+        <>
+          <path className="ph-area" d={`M${x(t.points[0]!.date)},${H - B} ${t.points.map((p) => `L${x(p.date)},${y(p.cents)}`).join(' ')} L${x(t.points[t.points.length - 1]!.date)},${H - B}Z`} />
+          <polyline className="ph-line" points={t.points.map((p) => `${x(p.date)},${y(p.cents)}`).join(' ')} />
+        </>
+      )}
       {t.points.map((p, i) => {
-        const prev = t.points[i - 1];
-        const crowded = prev != null && Math.abs(x(p.date) - x(prev.date)) < 70 && Math.abs(y(p.cents) - y(prev.cents)) < 24;
-        const below = p.cents === t.rangeLow || crowded;
+        // Put the label on the side away from the line: below a dip, above a peak.
+        const near = [t.points[i - 1], t.points[i + 1]].filter((n) => n != null);
+        const below = near.length ? near.reduce((a, n) => a + n.cents, 0) / near.length > p.cents : p.cents === t.rangeLow;
         return (
         <g key={p.date + p.cents}>
           <circle className={`ph-dot ${p.label === 'Today' ? 'today' : ''}`} cx={x(p.date)} cy={y(p.cents)} r={6}><title>{`${p.label}: ${money(p.cents)} on ${day(p.date, true)}`}</title></circle>
@@ -119,7 +125,7 @@ function Detail({ item }: { item: PriceHistoryItem }) {
       <h4>Pgrid's 90 days</h4>
       <Timeline item={item} />
       <p className="hint small">
-        Pgrid shares the lowest and highest prices with their dates, the usual price and today's price, not every day, so these are dots rather than a line.
+        Pgrid shares the lowest and highest prices with their dates, the usual price and today's price, not every day. The line joins those known prices, so the price on days between them is not shown.
         {t.suspect.length > 0 && ` Left out as a listing mistake: ${t.suspect.map((s) => `${money(s.cents)} on ${day(s.date)}`).join(', ')}.`}
         {' '}Each part's page also keeps its own day-by-day graph from the prices this site records.
         {' '}<a href={item.pgridUrl} target="_blank" rel="noopener noreferrer">Compare stores on Pgrid ↗</a>
