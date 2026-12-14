@@ -1,4 +1,4 @@
-import { buildNotes, checkCompat, effectiveRadPos, type Category, type Part, type ResolvedBuild } from '@pcbuilder/shared';
+import { buildNotes, buildWarnings, checkCompat, effectiveRadPos, type Category, type Part, type ResolvedBuild } from '@pcbuilder/shared';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import type { AppDeps } from '../app';
@@ -39,6 +39,6 @@ export const compatRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => 
   app.post('/api/compat/check', async (req) => {
     const { parts, radPos, extraStor } = body.parse(req.body);
     const build = await resolveBuild(db, parts, radPos, extraStor);
-    return { problems: checkCompat(build), notes: buildNotes(build), radiatorPosition: effectiveRadPos(build) };
+    return { problems: checkCompat(build), warnings: buildWarnings(build), notes: buildNotes(build), radiatorPosition: effectiveRadPos(build) };
   });
 };

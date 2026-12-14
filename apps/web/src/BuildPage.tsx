@@ -182,7 +182,7 @@ export function BuildPage() {
           </table>
           {problems.length > 0 && (
             <div style={{ marginTop: 12 }}>
-              {problems.map((p, i) => <div key={i} className="chk bad">{p.message}</div>)}
+              {problems.map((p, i) => <div key={i} className="chk bad">{p.message}{p.fix && <div className="hint small">{p.fix}</div>}</div>)}
             </div>
           )}
         </section>

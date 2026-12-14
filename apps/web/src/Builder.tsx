@@ -1,4 +1,4 @@
-import { buildNotes, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
+import { buildNotes, buildWarnings, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api, type SavedBuild, type User } from './api';
@@ -76,6 +76,7 @@ export function Builder() {
 
   const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra, state.gpuMount), [state.parts, state.radPos, state.extra, state.gpuMount]);
   const problems = useMemo(() => checkCompat(resolved), [resolved]);
+  const warnings = useMemo(() => buildWarnings(resolved), [resolved]);
   const notes = useMemo(() => buildNotes(resolved), [resolved]);
   const power = useMemo(() => estimatePower(resolved, state.fans), [resolved, state.fans]);
   const watts = resolved.cpu || resolved.gpu ? power.peak : null;
@@ -294,7 +295,7 @@ export function Builder() {
               onDetails={openDetails}
             />
           </section>
-          <section id="checks"><Compat problems={problems} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} /></section>
+          <section id="checks"><Compat problems={problems} warnings={warnings} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} chosen={state.parts} onChoose={(cat) => setDialog({ kind: 'pick', cat })} /></section>
           <section id="power"><PowerUse power={power} psuWatts={resolved.psu?.specs.w ?? null} /></section>
           <section id="prices"><PriceCompare parts={state.parts} /></section>
           <section id="case"><CaseDetails state={state} onZone={(id) => { dispatch({ type: 'select', id: `${id}:0` }); document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }} /></section>
