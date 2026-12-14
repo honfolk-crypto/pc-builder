@@ -316,15 +316,6 @@ export function Builder() {
                 <li><b>3. Make it yours</b>Move fans, change their colour and direction, and watch the airflow.</li>
                 <li className="buy"><b>Ready to buy?</b>Only if you want to: we'll show where Aussie stores have each part.</li>
               </ol>
-              <h2 className="guides-title">Or start from an idea</h2>
-              <div className="guides">
-                {PRESET_BUILDS.map((b) => (
-                  <button key={b.id} className="guide" onClick={() => loadPreset(b)}>
-                    <b>{b.name}</b>
-                    <span className="hint">{b.blurb}</span>
-                  </button>
-                ))}
-              </div>
             </section>
           )}
           <section className="card" id="parts">
