@@ -4,6 +4,8 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:n
 
 /** Open dialogs, newest last: only the top one answers Escape and Tab when one opens over another. */
 const stack: object[] = [];
+/** The page's own overflow from before the first dialog opened, put back when the last one closes. */
+let pageOverflow = '';
 
 /**
  * Dialog behaviour shared by every pop-up: Escape closes it (unless `locked`), Tab stays inside it,
@@ -18,7 +20,10 @@ export function useDialog(box: RefObject<HTMLElement>, onClose: () => void, lock
   const [before] = useState(() => (typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null)));
 
   useEffect(() => {
-    const overflow = document.body.style.overflow;
+    // The page scroll lock follows the whole stack, not each dialog: two dialogs can close in the same
+    // render in either order (picking a part from its details page closes the details and the picker),
+    // and a per-dialog save and restore would then leave the page locked with nothing open.
+    if (!stack.length) pageOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     // Focus the first field, or the dialog itself, unless something inside already has focus.
     const el = box.current;
@@ -52,7 +57,7 @@ export function useDialog(box: RefObject<HTMLElement>, onClose: () => void, lock
     return () => {
       document.removeEventListener('keydown', onKey);
       stack.splice(stack.indexOf(me), 1);
-      document.body.style.overflow = overflow;
+      if (!stack.length) document.body.style.overflow = pageOverflow;
       if (before && document.contains(before)) before.focus({ preventScroll: true });
     };
   }, [box, before]);
