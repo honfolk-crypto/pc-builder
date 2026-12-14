@@ -36,7 +36,7 @@ describe('email verification', () => {
     const mail = sent.at(-1)!;
     expect(mail.to).toBe('dana@example.com');
     expect(mail.subject).toMatch(/confirm/i);
-    expect(mail.text).toMatch(/^Hi dana,/);
+    expect(mail.text).toContain("G'day dana,");
     expect(mail.html).toContain('/verify-email?token=');
     const me = json(await app.inject({ url: '/api/auth/me', headers: { cookie } }));
     expect(me).toMatchObject({ user: { email: 'dana@example.com', emailVerified: false }, emailEnabled: true });

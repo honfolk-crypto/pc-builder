@@ -34,6 +34,22 @@ Accounts made before this change count as confirmed. Following a reset link also
 Links in emails never use the address a request came in on in production, so a forged `Host` header can't
 redirect a reset link.
 
+## No email address for the site yet?
+
+You don't need a mailbox. Resend sends *from* an address on a domain you own, and nobody has to read that address:
+`MAIL_FROM=Pick Me Mate <no-reply@pickmemate.com>` works once `pickmemate.com` is verified in Resend, even if no
+inbox exists for it. What you do need is the domain, with access to its DNS settings.
+
+Before then you can test with Resend's shared sender (leave `MAIL_FROM` unset, it defaults to
+`onboarding@resend.dev`), but Resend only delivers those to the email you signed up to Resend with. Other people
+won't get them, so leave `RESEND_API_KEY` out of the live site until the domain is verified.
+
+## What the emails look like
+
+Both are built by `linkMail()` in `apps/api/src/mail.ts`: the Pick Me Mate badge (drawn in HTML, so it shows even
+with images blocked), a cream card in the site's colours, one orange button and the plain link under it, plus a
+plain-text version. Change the wording in `verifyEmailMail()` and `resetPasswordMail()`.
+
 ## Running locally
 
 `npm run dev:memory` prints each email in its terminal instead of sending it, so the links can be clicked. Set

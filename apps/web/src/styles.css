@@ -842,8 +842,6 @@ main.page.account-page{display:flex;justify-content:center;align-items:flex-star
 .account-card>h2:first-child{font-size:22px;text-transform:none;letter-spacing:-.01em;color:var(--text)}
 .account-card p{line-height:1.5}
 .account-alt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-a.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
-a.btn.pri:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
 .verify-note{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:14px}
 .verify-note>span:first-child{flex:1 1 320px}
 @media(max-width:640px){main.page.account-page{padding:16px 12px}}
