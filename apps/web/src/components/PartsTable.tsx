@@ -1,10 +1,11 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { amazonUrl, CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
-import { isPgrid, priceOf, priceText, specLine, partName, brandInName } from '../format';
+import { isPgrid, priceOf, specLine, partName, brandInName } from '../format';
 import { PartImage } from './PartImage';
 import { hasCadModel } from '../lib/cadList';
 import { pricedFanBill, useFanCatalog } from '../lib/fanCatalog';
 import { FanTags } from './FanTags';
+import { PriceCell, StorePrices } from './PriceCompare';
 import { caseOf, typed, type BuilderState } from '../store';
 
 interface Props {
@@ -38,6 +39,14 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
   const zoneName = (id: string) => c?.specs.zones.find((z) => z.id === id)?.label.replace(/ \(.*\)/, '').toLowerCase() ?? id;
   const fanName = (slug: string) => { const p = fanCat.get(slug); return p ? `${p.brand} ${p.name}` : slug; };
   const layoutCents = bill.cents - (caseFanLine && state.parts.fan && priceOf(state.parts.fan) ? priceOf(state.parts.fan)!.cents * caseFanLine.packs : 0);
+  const [openPrices, setOpenPrices] = useState<Record<string, boolean>>({});
+  const togglePrices = (slug: string) => setOpenPrices((o) => ({ ...o, [slug]: !o[slug] }));
+  const pricesRow = (part: PartDto, key: string) => openPrices[part.slug] && (
+    <tr key={`prices-${key}`} className="prices-row">
+      <td className="blank" />
+      <td className="sel" colSpan={3}><StorePrices part={part} /></td>
+    </tr>
+  );
   const mounts = gpuMounts(c);
   const mount = effectiveGpuMount(c, state.gpuMount);
   return (
@@ -113,7 +122,7 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                   <button className="choose" onClick={() => onChoose(key)}><span aria-hidden="true">+</span> Choose {label}</button>
                 )}
               </td>
-              <td className="pr">{p && key === 'fan' && caseFanLine && caseFanLine.packs > 1 ? <>{caseFanLine.packs} × {priceText(p)}</> : p && priceText(p)}{p && (() => { const x = priceOf(p); return !x ? <div className="hint">no price yet</div> : !x.live && x.cents > 0 && <div className="hint">sample</div>; })()}</td>
+              <td className="pr">{p && <PriceCell part={p} prefix={key === 'fan' && caseFanLine && caseFanLine.packs > 1 ? `${caseFanLine.packs} × ` : undefined} open={!!openPrices[p.slug]} onToggle={() => togglePrices(p.slug)} />}</td>
               <td className="ac">
                 {p && (
                   <>
@@ -123,8 +132,10 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                 )}
               </td>
             </tr>
+            {p && pricesRow(p, key)}
             {key === 'stor' && state.extra.map((d, i) => (
-              <tr key={`${d.slug}-${i}`}>
+              <Fragment key={`${d.slug}-${i}`}>
+              <tr>
                 <td className="cat hint">Extra drive</td>
                 <td className="sel">
                   <div className="psel">
@@ -136,9 +147,11 @@ export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, on
                     </div>
                   </div>
                 </td>
-                <td className="pr">{priceText(d) || <div className="hint">no price yet</div>}</td>
+                <td className="pr"><PriceCell part={d} open={!!openPrices[d.slug]} onToggle={() => togglePrices(d.slug)} /></td>
                 <td className="ac"><button onClick={() => onRemoveDrive(i)} title="Remove" aria-label={`Remove extra drive ${d.name}`}>✕</button></td>
               </tr>
+              {pricesRow(d, `extra-${i}`)}
+              </Fragment>
             ))}
             {key === 'stor' && p && state.extra.length < 7 && (
               <tr>
