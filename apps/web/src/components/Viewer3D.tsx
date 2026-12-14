@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { setCoverCandidate } from '../lib/coverPhoto';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -310,6 +311,8 @@ export default function Viewer3D({ scene }: Props) {
 
   const left = aiStatus?.ready ? aiStatus.left : null;
   const photo = photos[shown];
+  // Offer the photo on show as the build's gallery cover.
+  useEffect(() => setCoverCandidate(photo?.image ?? null), [photo?.image]);
 
   if (failed) return <p className="hint">This browser can't show 3D graphics (WebGL is turned off or not supported). The flat view still works.</p>;
 

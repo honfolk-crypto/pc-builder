@@ -1,11 +1,12 @@
 import { buildNotes, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { api, type User } from './api';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { api, type SavedBuild, type User } from './api';
 import { buildMarkdown } from './format';
 import { AddCaseDialog } from './components/AddCaseDialog';
 import { AuthDialog } from './components/AuthDialog';
 import { BuildsDialog } from './components/BuildsDialog';
+import { ShareDialog } from './components/ShareDialog';
 import { CaseDetails } from './components/CaseDetails';
 import { Compat } from './components/Compat';
 import { FanEditor } from './components/FanEditor';
@@ -22,15 +23,13 @@ import { PriceCompare } from './components/PriceCompare';
 import { PowerUse } from './components/PowerUse';
 import { Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
+import { loadBuildParts } from './lib/loadBuild';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
 /** The build behind "Try a sample build" on the welcome card. */
 const SAMPLE_BUILD = PRESET_BUILDS.find((b) => /1440p/.test(b.name)) ?? PRESET_BUILDS[0]!;
 
-type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { kind: 'auth'; then?: 'addCase' } | { kind: 'builds' } | { kind: 'addCase' };
-
-/** A part that isn't in the lists, such as a case someone added from photos that hasn't been checked yet. */
-const unlisted = (slug: string): Promise<PartDto | null> => api.part(slug).then((r) => ({ ...r.part, best: null, offerCount: 0 }), () => null);
+type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { kind: 'auth'; then?: 'addCase' | 'share' } | { kind: 'builds' } | { kind: 'addCase' } | { kind: 'share'; build: SavedBuild };
 
 export function Builder() {
   const { slug } = useParams();
@@ -40,6 +39,8 @@ export function Builder() {
   const [user, setUser] = useState<User | null>(null);
   const [name, setName] = useState('My build');
   const [saved, setSaved] = useState<{ slug: string; owned: boolean } | null>(null);
+  /** The saved build as the server has it, with its gallery listing. */
+  const [savedBuild, setSavedBuild] = useState<SavedBuild | null>(null);
   const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null);
   const [loading, setLoading] = useState(false);
   const justSaved = useRef<string | null>(null);
@@ -49,7 +50,7 @@ export function Builder() {
 
   // Open a shared or saved build from /b/:slug.
   useEffect(() => {
-    if (!slug) { setSaved(null); return; }
+    if (!slug) { setSaved(null); setSavedBuild(null); return; }
     if (justSaved.current === slug) { justSaved.current = null; return; }
     let alive = true;
     setLoading(true);
@@ -58,19 +59,12 @@ export function Builder() {
       try {
         const got = await api.getBuild(slug);
         const b = { ...got, data: withCurrentParts(got.data) };
-        const parts: Parts = {};
-        await Promise.all(
-          CATEGORIES.map(async ({ key }) => {
-            const want = b.data.parts[key];
-            parts[key] = want ? ((await getCategory(key)).find((p) => p.slug === want) ?? (await unlisted(want))) : null;
-          }),
-        );
-        const drives = b.data.extraStor?.length ? await getCategory('stor') : [];
-        const extra = (b.data.extraStor ?? []).map((s) => drives.find((p) => p.slug === s)).filter((p): p is PartDto => !!p);
+        const { parts, extra } = await loadBuildParts(b.data);
         if (!alive) return;
         dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, fans: b.data.fans, lcd: b.data.lcd });
         setName(b.name);
         setSaved({ slug: b.slug, owned: b.owned });
+        setSavedBuild(got);
       } catch (e) {
         if (alive) setMessage({ text: e instanceof Error ? e.message : 'Could not open that build', bad: true });
       } finally {
@@ -100,23 +94,37 @@ export function Builder() {
     );
     dispatch({ type: 'load', parts, radPos: null });
     setSaved(null);
+    setSavedBuild(null);
     setName(preset.name);
     navigate('/');
     setMessage({ text: missing ? `Loaded “${preset.name}”. ${missing} part${missing > 1 ? 's are' : ' is'} no longer listed, so choose a replacement.` : `Loaded “${preset.name}”: ${preset.blurb}`, bad: missing > 0 });
   }, [navigate]);
 
-  const save = async () => {
+  /** Save (or update) the build and return it as the server has it, or null if saving failed. */
+  const save = async (quiet = false): Promise<SavedBuild | null> => {
     setMessage(null);
     try {
       const data = toBuildData(state);
       const res = saved?.owned ? await api.updateBuild(saved.slug, name, data) : await api.saveBuild(name, data);
       justSaved.current = res.slug;
-      setSaved({ slug: res.slug, owned: res.owned });
+      const full = res.share ? res : await api.getBuild(res.slug);
+      setSaved({ slug: full.slug, owned: full.owned });
+      setSavedBuild(full);
       navigate(`/b/${res.slug}`, { replace: true });
-      setMessage({ text: user ? 'Saved to your account.' : 'Saved. Anyone with the link can open it; log in to keep it listed under your account.' });
+      if (!quiet) setMessage({ text: user ? (full.share.public ? 'Saved. Its gallery page shows the new parts too.' : 'Saved to your account.') : 'Saved. Anyone with the link can open it; log in to keep it listed under your account.' });
+      return full;
     } catch (e) {
       setMessage({ text: e instanceof Error ? e.message : 'Could not save', bad: true });
+      return null;
     }
+  };
+
+  /** Put the build in the gallery: log in first if needed, then save it so the gallery shows what is on screen. */
+  const shareToGallery = async (who: User | null = user) => {
+    if (!who) return setDialog({ kind: 'auth', then: 'share' });
+    if (partCount === 0) return setMessage({ text: 'Add some parts before sharing your build.', bad: true });
+    const b = await save(true);
+    if (b) setDialog({ kind: 'share', build: b });
   };
 
   const copyLink = async () => {
@@ -152,7 +160,7 @@ export function Builder() {
   };
 
   const dismiss = useCallback(() => setMessage(null), []);
-  const clearAll = () => { dispatch({ type: 'clear' }); setSaved(null); setName('My build'); navigate('/'); };
+  const clearAll = () => { dispatch({ type: 'clear' }); setSaved(null); setSavedBuild(null); setName('My build'); navigate('/'); };
 
   const fanCat = useFanCatalog();
   const total = useMemo(() => buildTotal(state, fanCat), [state, fanCat]);
@@ -193,8 +201,10 @@ export function Builder() {
         </a>
         <div className="actions">
           <input className="name hide-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
-          <button className="pri" onClick={save}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-sm"> build</span></span></button>
+          <button className="pri" onClick={() => save()}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-sm"> build</span></span></button>
+          <Link className="btn ghost hide-sm" to="/builds">Gallery</Link>
           <Menu label="Build options" className="hide-sm">
+<button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
             {saved && <button onClick={copyLink}><Icon d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />Copy link</button>}
             <button onClick={copyText} disabled={partCount === 0} title="Copy the parts list as a Markdown table"><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
             <GuideSelect onPick={loadPreset} />
@@ -214,6 +224,7 @@ export function Builder() {
           <Menu label="Menu" className="show-sm" icon={<Icon d="M4 6h16M4 12h16M4 18h16" />}>
             <label htmlFor="bn-sm" className="menu-label">Build name</label>
             <input id="bn-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} onClick={(e) => e.stopPropagation()} />
+<button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
             {saved && <button onClick={copyLink}><Icon d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />Copy link</button>}
             <button onClick={copyText} disabled={partCount === 0}><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
             <GuideSelect onPick={loadPreset} />
@@ -227,6 +238,7 @@ export function Builder() {
             ) : (
               <button onClick={() => setDialog({ kind: 'auth' })}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log in</button>
             )}
+            <Link className="btn menu-link" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
             <ThemeToggle className="show-xs" withLabel />
             <hr />
             <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>
@@ -247,6 +259,7 @@ export function Builder() {
               <div className="hero-cta">
                 <button className="go" onClick={() => setDialog({ kind: 'pick', cat: 'case' })}>Start imagining</button>
                 <button className="alt" onClick={() => loadPreset(SAMPLE_BUILD)}>Try a sample build</button>
+                <Link className="btn alt" to="/builds">See other people's builds</Link>
               </div>
               <ol className="steps">
                 <li><b>1. Pick your bits</b>Choose parts from the list, or add the case you already own from photos.</li>
@@ -322,7 +335,8 @@ export function Builder() {
       {dialog?.kind === 'auth' && (
         <>
           {dialog.then === 'addCase' && <div className="banner modal-note" role="status">Log in or create an account to add a case. Your added cases are kept under your account.</div>}
-          <AuthDialog onDone={(u) => { setUser(u); refreshCatalog(); setDialog(dialog.then === 'addCase' ? { kind: 'addCase' } : null); }} onClose={() => setDialog(null)} />
+          {dialog.then === 'share' && <div className="banner modal-note" role="status">Log in or create an account to share your build in the gallery. You can change or remove it later.</div>}
+          <AuthDialog onDone={(u) => { setUser(u); refreshCatalog(); if (dialog.then === 'share') void shareToGallery(u); else setDialog(dialog.then === 'addCase' ? { kind: 'addCase' } : null); }} onClose={() => setDialog(null)} />
         </>
       )}
       {dialog?.kind === 'addCase' && (
@@ -337,6 +351,7 @@ export function Builder() {
         />
       )}
       {dialog?.kind === 'builds' && <BuildsDialog onClose={() => setDialog(null)} />}
+      {dialog?.kind === 'share' && <ShareDialog build={dialog.build} onClose={() => setDialog(null)} onShared={(b) => setSavedBuild(b)} />}
     </>
   );
 }
