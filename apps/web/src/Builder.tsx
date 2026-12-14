@@ -44,6 +44,7 @@ export function Builder() {
   const [loading, setLoading] = useState(false);
   const justSaved = useRef<string | null>(null);
   const sideRef = useStickySide();
+  const [search, setSearch] = useSearchParams();
 
   useEffect(() => { api.me().then((r) => setUser(r.user), () => {}); }, []);
 
@@ -152,6 +153,11 @@ export function Builder() {
   };
 
   const dismiss = useCallback(() => setMessage(null), []);
+  // A good-news note (such as "Loaded the sample build") would otherwise sit over a list or part page just opened.
+  const overlayOpen = !!dialog || !!search.get('part');
+  useEffect(() => {
+    if (overlayOpen) setMessage((m) => (m && !m.bad ? null : m));
+  }, [overlayOpen]);
   const clearAll = () => { dispatch({ type: 'clear' }); setSaved(null); setName('My build'); navigate('/'); };
 
   const fanCat = useFanCatalog();
@@ -167,7 +173,6 @@ export function Builder() {
   ];
 
   // A part's details page opens over the build as ?part=<slug>, so it can be linked to and Back closes it.
-  const [search, setSearch] = useSearchParams();
   const detailSlug = /^[a-z0-9-]{1,120}$/.test(search.get('part') ?? '') ? search.get('part') : null;
   const openDetails = (p: PartDto) => setSearch((s) => { const n = new URLSearchParams(s); n.set('part', p.slug); return n; });
   const closeDetails = () => setSearch((s) => { const n = new URLSearchParams(s); n.delete('part'); return n; }, { replace: true });
