@@ -141,3 +141,22 @@ export async function listRetailers(db: Db) {
     offerCount: r.offer_count,
   }));
 }
+
+/** Parts by slug with their cheapest available offer (any status, so a build's own added case is included). */
+export async function getPricedPartsBySlugs(db: Db, slugs: string[]): Promise<PartDto[]> {
+  if (!slugs.length) return [];
+  const rows = await db.query(
+    `select p.*, b.price_cents as best_price, b.retailer_name as best_retailer, b.retailer_slug as best_retailer_slug,
+            b.url as best_url, b.checked_at as best_checked, 0 as offer_count
+       from parts p
+       left join lateral (
+         select o.price_cents, o.url, o.checked_at, r.name as retailer_name, r.slug as retailer_slug
+           from offers o join retailers r on r.id = o.retailer_id
+          where o.part_id = p.id and o.stock <> 'out'
+          order by o.price_cents asc, r.name asc
+          limit 1) b on true
+      where p.slug = any($1::text[])`,
+    [slugs],
+  );
+  return rows.map(rowToPartDto);
+}

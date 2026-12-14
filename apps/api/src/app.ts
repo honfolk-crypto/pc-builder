@@ -10,6 +10,7 @@ import { HttpError } from './errors';
 import { adminRoutes } from './routes/admin';
 import { authRoutes } from './routes/auth';
 import { buildRoutes } from './routes/builds';
+import { galleryRoutes } from './routes/gallery';
 import { caseRoutes } from './routes/cases';
 import { compatRoutes } from './routes/compat';
 import { partRoutes } from './routes/parts';
@@ -74,6 +75,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(compatRoutes, deps);
   await app.register(authRoutes, deps);
   await app.register(buildRoutes, deps);
+  await app.register(galleryRoutes, deps);
   await app.register(caseRoutes, deps);
   await app.register(adminRoutes, deps);
   await app.register(renderRoutes, deps);

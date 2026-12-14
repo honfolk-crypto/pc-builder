@@ -23,7 +23,16 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 }
 
 export interface User { id: number; email: string }
-export interface SavedBuild { slug: string; name: string; data: BuildData; createdAt: string; updatedAt: string; owned: boolean }
+/** How a build is shared in the gallery. priceCents is the parts total the server worked out (AUD cents). */
+export interface BuildShare { public: boolean; author: string | null; description: string | null; publishedAt: string | null; priceCents: number | null; views: number; likes: number; liked: boolean; hasPhoto: boolean }
+export interface SavedBuild { slug: string; name: string; data: BuildData; createdAt: string; updatedAt: string; owned: boolean; share: BuildShare }
+export interface GalleryPart { slug: string; name: string; image: string | null }
+export interface GalleryItem { slug: string; name: string; updatedAt: string; owned: boolean; share: BuildShare; partCount: number; highlights: { case: GalleryPart | null; cpu: GalleryPart | null; gpu: GalleryPart | null } }
+export type GallerySort = 'popular' | 'new' | 'price-low' | 'price-high';
+export interface GalleryFilter { sort: GallerySort; q?: string; min?: number; max?: number; offset?: number }
+export interface ShareInput { public: boolean; author?: string; description?: string; photo?: string | null }
+/** The address of a build's cover picture; the version busts the browser cache after a new picture is chosen. */
+export const buildPhotoUrl = (slug: string, version = '') => `/api/builds/${slug}/photo${version ? `?v=${encodeURIComponent(version)}` : ''}`;
 export interface RetailerInfo { slug: string; name: string; website: string | null; enabled: boolean; hasFeed: boolean; lastSuccessfulIngest: string | null; offerCount: number }
 
 export interface AiLeft { fast: number; best: number }
@@ -52,6 +61,15 @@ export const api = {
   updateBuild: (slug: string, name: string, data: BuildData) => request<SavedBuild>('PUT', `/api/builds/${slug}`, { name, data }),
   getBuild: (slug: string) => request<SavedBuild>('GET', `/api/builds/${slug}`),
   myBuilds: () => request<{ builds: SavedBuild[] }>('GET', '/api/me/builds'),
+  shareBuild: (slug: string, share: ShareInput) => request<SavedBuild>('PUT', `/api/builds/${slug}/share`, share),
+  likeBuild: (slug: string, like: boolean) => request<{ liked: boolean; likes: number }>(like ? 'POST' : 'DELETE', `/api/builds/${slug}/like`),
+  gallery: (f: GalleryFilter) => {
+    const qs = new URLSearchParams({ sort: f.sort, limit: '24', offset: String(f.offset ?? 0) });
+    if (f.q) qs.set('q', f.q);
+    if (f.min != null) qs.set('min', String(f.min));
+    if (f.max != null) qs.set('max', String(f.max));
+    return request<{ items: GalleryItem[]; total: number }>('GET', `/api/gallery?${qs}`);
+  },
   deleteBuild: (slug: string) => request<{ ok: true }>('DELETE', `/api/builds/${slug}`),
   caseAi: () => request<{ available: boolean }>('GET', '/api/cases/ai'),
   analyseCase: (photos: Photo[], hint?: string, heightMm?: number) => request<CaseAnalysis>('POST', '/api/cases/analyse', { photos, hint, heightMm }),
