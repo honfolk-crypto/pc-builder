@@ -131,13 +131,16 @@ function Detail({ item }: { item: PriceHistoryItem }) {
         {' '}Each part's page also keeps its own day-by-day graph from the prices this site records.
         {' '}<a href={item.pgridUrl} target="_blank" rel="noopener noreferrer">Compare stores on Pgrid ↗</a>
       </p>
-      <h4>{item.parts.length > 1 ? `${item.parts.length} parts on this site use this price` : 'On this site'}</h4>
-      {!item.parts.length && <p className="hint small">Not sold on this site. It's here so you can see how its price has moved.</p>}
-      <ul className="ph-parts">
-        {item.parts.map((p) => (
-          <li key={p.slug}><Link to={`/products/${productCatByKey(p.category).path}?part=${p.slug}`}>{partName(p)}</Link></li>
-        ))}
-      </ul>
+      {item.parts.length > 0 && (
+        <>
+          <h4>{item.parts.length > 1 ? `${item.parts.length} parts on this site use this price` : 'On this site'}</h4>
+          <ul className="ph-parts">
+            {item.parts.map((p) => (
+              <li key={p.slug}><Link to={`/products/${productCatByKey(p.category).path}?part=${p.slug}`}>{partName(p)}</Link></li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }
@@ -246,7 +249,7 @@ export function PriceHistoryPage() {
                       <PartImage part={i.parts[0] ?? { category: KIND_CATEGORY[i.pgrid.split('/')[0]!] ?? 'gpu', name: itemName(i), image: null }} size={44} />
                       <span className="ph-name">
                         <b>{itemName(i)}</b>
-                        <span className="hint small">{!i.parts.length ? 'cheapest of any card, not sold on this site' : i.parts.length > 1 && i.pgrid.startsWith('gpus/') ? `cheapest of any card, ${i.parts.length} on this site` : i.parts[0]!.brand}</span>
+                        <span className="hint small">{!i.parts.length ? 'cheapest of any card' : i.parts.length > 1 && i.pgrid.startsWith('gpus/') ? `cheapest of any card, ${i.parts.length} on this site` : i.parts[0]!.brand}</span>
                       </span>
                       <span className="ph-price">{i.priceCents != null ? money(i.priceCents) : '–'}</span>
                       <span className="ph-delta">
