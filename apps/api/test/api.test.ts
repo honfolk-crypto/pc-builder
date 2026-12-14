@@ -270,6 +270,8 @@ describe('admin price import', () => {
     expect(cpu.parts[0]).toMatchObject({ slug: 'cpu-amd-ryzen-7-9800x3d', category: 'cpu' });
     expect(cpu.trend.verdict).toBe('below');
     expect(cpu.pgridUrl).toBe('https://pgrid.app/au/cpus/ryzen-7-9800x3d');
+    // Older GPUs the site doesn't sell still show, with no parts.
+    expect(body.items.find((i: any) => i.pgrid === 'gpus/geforce-rtx-4060')).toMatchObject({ parts: [], priceCents: 135764 });
   });
 
   it('ignores a cheaper offer that is out of stock when picking the best price', async () => {

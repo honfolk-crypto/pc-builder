@@ -1,4 +1,4 @@
-import { formatPrice, type PgridTrend, type PriceVerdict } from '@pcbuilder/shared';
+import { formatPrice, type Category, type PgridTrend, type PriceVerdict } from '@pcbuilder/shared';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, type PriceHistoryItem } from './api';
@@ -43,7 +43,8 @@ function chipName(path: string) {
     .map((w) => words[w] ?? (/^\d+gb$/.test(w) ? w.toUpperCase() : w.toUpperCase())).join(' ');
 }
 
-const itemName = (i: PriceHistoryItem) => (i.parts.length > 1 && i.pgrid.startsWith('gpus/') ? chipName(i.pgrid) : partName(i.parts[0]!));
+const itemName = (i: PriceHistoryItem) => (!i.parts.length || (i.parts.length > 1 && i.pgrid.startsWith('gpus/')) ? chipName(i.pgrid) : partName(i.parts[0]!));
+const KIND_CATEGORY: Record<string, Category> = { cpus: 'cpu', gpus: 'gpu', rams: 'ram', ssds: 'stor', hdds: 'stor' };
 
 /** A Pgrid-style "where is today's price" bar: the 90-day range, the usual price as a tick and today as a dot. */
 function RangeBar({ t, today, usual }: { t: PgridTrend; today: number | null; usual: number | null }) {
@@ -130,12 +131,16 @@ function Detail({ item }: { item: PriceHistoryItem }) {
         {' '}Each part's page also keeps its own day-by-day graph from the prices this site records.
         {' '}<a href={item.pgridUrl} target="_blank" rel="noopener noreferrer">Compare stores on Pgrid ↗</a>
       </p>
-      <h4>{item.parts.length > 1 ? `${item.parts.length} parts on this site use this price` : 'On this site'}</h4>
-      <ul className="ph-parts">
-        {item.parts.map((p) => (
-          <li key={p.slug}><Link to={`/products/${productCatByKey(p.category).path}?part=${p.slug}`}>{partName(p)}</Link></li>
-        ))}
-      </ul>
+      {item.parts.length > 0 && (
+        <>
+          <h4>{item.parts.length > 1 ? `${item.parts.length} parts on this site use this price` : 'On this site'}</h4>
+          <ul className="ph-parts">
+            {item.parts.map((p) => (
+              <li key={p.slug}><Link to={`/products/${productCatByKey(p.category).path}?part=${p.slug}`}>{partName(p)}</Link></li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }
@@ -241,10 +246,10 @@ export function PriceHistoryPage() {
                 return (
                   <div key={i.pgrid} className={`ph-item ${isOpen ? 'open' : ''}`}>
                     <button className="ph-row" aria-expanded={isOpen} onClick={() => set('open', isOpen ? '' : i.pgrid)}>
-                      <PartImage part={i.parts[0]!} size={44} />
+                      <PartImage part={i.parts[0] ?? { category: KIND_CATEGORY[i.pgrid.split('/')[0]!] ?? 'gpu', name: itemName(i), image: null }} size={44} />
                       <span className="ph-name">
                         <b>{itemName(i)}</b>
-                        <span className="hint small">{i.parts.length > 1 && i.pgrid.startsWith('gpus/') ? `cheapest of any card, ${i.parts.length} on this site` : i.parts[0]!.brand}</span>
+                        <span className="hint small">{!i.parts.length ? 'cheapest of any card' : i.parts.length > 1 && i.pgrid.startsWith('gpus/') ? `cheapest of any card, ${i.parts.length} on this site` : i.parts[0]!.brand}</span>
                       </span>
                       <span className="ph-price">{i.priceCents != null ? money(i.priceCents) : '–'}</span>
                       <span className="ph-delta">
