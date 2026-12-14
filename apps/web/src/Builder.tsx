@@ -7,7 +7,6 @@ import { AddCaseDialog } from './components/AddCaseDialog';
 import { AuthDialog } from './components/AuthDialog';
 import { BuildsDialog } from './components/BuildsDialog';
 import { ShareDialog } from './components/ShareDialog';
-import { CaseDetails } from './components/CaseDetails';
 import { Compat } from './components/Compat';
 import { FanEditor } from './components/FanEditor';
 import { ThemeToggle } from './components/ThemeToggle';
@@ -217,7 +216,6 @@ export function Builder() {
     { id: 'checks', label: 'Checks', badge: partCount < 2 ? undefined : problems.length ? String(problems.length) : '✓', tone: problems.length ? 'bad' : 'ok' },
     { id: 'power', label: 'Power', badge: watts ? `${watts} W` : undefined },
     { id: 'prices', label: 'Prices' },
-    { id: 'case', label: 'Case' },
   ];
 
   // A part's details page opens over the build as ?part=<slug>, so it can be linked to and Back closes it.
@@ -344,7 +342,6 @@ export function Builder() {
           <section id="checks"><Compat problems={problems} warnings={warnings} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} chosen={state.parts} onChoose={(cat) => setDialog({ kind: 'pick', cat })} /></section>
           <section id="power"><PowerUse power={power} psuWatts={resolved.psu?.specs.w ?? null} /></section>
           <section id="prices"><PriceCompare parts={state.parts} /></section>
-          <section id="case"><CaseDetails state={state} onZone={(id) => { dispatch({ type: 'select', id: `${id}:0` }); document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }} /></section>
         </div>
         <div className="col side" id="preview" ref={sideRef}>
           <Preview
@@ -393,7 +390,7 @@ export function Builder() {
             refreshCatalog();
             dispatch({ type: 'setPart', cat: 'case', part: p });
             setDialog(null);
-            setMessage({ text: `Added ${p.brand} ${p.name} to your build. It is marked "not checked" and only you see it in the list until it has been reviewed. Check the case details below.` });
+            setMessage({ text: `Added ${p.brand} ${p.name} to your build. It is marked "not checked" and only you see it in the list until it has been reviewed. Click its name in the parts list to check its details.` });
           }}
         />
       )}
