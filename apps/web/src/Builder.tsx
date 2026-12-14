@@ -1,6 +1,6 @@
 import { AMAZON_AU_TAG, AMAZON_DISCLOSURE, buildNotes, buildWarnings, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api, type SavedBuild, type User } from './api';
 import { buildMarkdown } from './format';
 import { AddCaseDialog } from './components/AddCaseDialog';
@@ -243,12 +243,15 @@ export function Builder() {
           </span>
           <span><h1>pick me mate</h1><small>See your dream PC before you buy a thing</small></span>
         </a>
+        <nav className="sitenav hide-sm" aria-label="Site">
+          <NavLink to="/" className={() => 'navlink active'} aria-current="page">Builder</NavLink>
+          <ProductsMenu />
+          <NavLink to="/builds" end className="navlink">Gallery</NavLink>
+        </nav>
         <div className="actions">
-          <input className="name hide-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
-          <button className="pri" onClick={() => save()}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-sm"> build</span></span></button>
-          <ProductsMenu className="hide-sm" />
-          <Link className="btn ghost hide-sm" to="/builds">Gallery</Link>
-          <Menu label="Build options" className="hide-sm">
+          <input className="name hide-md" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+          <button className="pri" onClick={() => save()}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-md"> build</span></span></button>
+          <Menu label="Build options" className="hide-md">
 <button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
             {saved && <button onClick={copyLink}><Icon d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />Copy link</button>}
             <button onClick={copyText} disabled={partCount === 0} title="Copy the parts list as a Markdown table"><Icon d="M9 9h10v12H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />Copy parts list</button>
@@ -257,16 +260,16 @@ export function Builder() {
             <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>
           </Menu>
           {user ? (
-            <Menu label="Account" className="hide-sm" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
+            <Menu label="Account" className="hide-md" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
               <div className="menu-note">Signed in as<br /><b>{user.email}</b></div>
               <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
               <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
             </Menu>
           ) : (
-            <button className="hide-sm" onClick={() => setDialog({ kind: 'auth' })}>Log in</button>
+            <button className="hide-md" onClick={() => setDialog({ kind: 'auth' })}>Log in</button>
           )}
-          <ThemeToggle className="ghost icon hide-xs" />
-          <Menu label="Menu" className="show-sm" icon={<Icon d="M4 6h16M4 12h16M4 18h16" />}>
+          <ThemeToggle className="hide-xs" />
+          <Menu label="Menu" className="show-md" icon={<Icon d="M4 6h16M4 12h16M4 18h16" />}>
             <label htmlFor="bn-sm" className="menu-label">Build name</label>
             <input id="bn-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} onClick={(e) => e.stopPropagation()} />
 <button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
@@ -283,9 +286,9 @@ export function Builder() {
             ) : (
               <button onClick={() => setDialog({ kind: 'auth' })}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log in</button>
             )}
-            <Link className="btn menu-link" to="/products"><Icon d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />Products</Link>
-            <Link className="btn menu-link" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
-            <ThemeToggle className="show-xs" withLabel />
+            <Link className="btn menu-link show-sm" to="/products"><Icon d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />Products</Link>
+            <Link className="btn menu-link show-sm" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
+            <ThemeToggle className="show-xs" inline />
             <hr />
             <button className="danger" onClick={clearAll}><Icon d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />Clear all parts</button>
           </Menu>
