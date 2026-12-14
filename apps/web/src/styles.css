@@ -631,3 +631,52 @@ main.page{display:block;max-width:1240px;margin:0 auto;padding:20px}
   .sitenav .navlink{padding:6px 8px}
 }
 .chk.bad.issue{border-left:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--panel))}.chk.warn.issue{border-left:3px solid var(--warn)}
+
+/* ==========================================================================
+   Products: category tiles and the list for one category
+   ========================================================================== */
+h2.prod-group{margin:22px 4px 10px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cat-tile{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;color:var(--text);text-decoration:none;box-shadow:var(--shadow);
+  transition:transform .15s var(--ease),box-shadow .15s var(--ease),border-color .15s var(--ease)}
+.cat-tile:hover{color:var(--text);transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-lg)}
+.cat-pics{display:flex;align-items:center;justify-content:center;gap:6px;height:116px;background:#fff;border-bottom:1px solid var(--line);padding:10px}
+.cat-pics .pimg{background:transparent;border:0;color:#5e574a;max-width:calc((100% - 12px) / 3);flex:0 1 auto}
+.cat-pics .pimg:only-child{max-width:none}
+.cat-pics .pimg img{width:100%;height:100%;object-fit:contain}
+.cat-body{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;flex:1}
+.cat-name{font-family:var(--font-display);font-size:19px;letter-spacing:-.02em;line-height:1.2}
+.cat-meta{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.cat-head p{margin:2px 0 0}
+h2.prod-title{font-family:var(--font-display);font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;text-transform:none;color:var(--text);margin:0;line-height:1.1}
+.prod-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+.prod-filters{position:sticky;top:calc(var(--header-h) + 12px);padding:14px}
+.prod-filters label{margin:0 0 4px}
+.prod-filters .fld+.fld{margin-top:12px}
+.prod-filters input,.prod-filters select{width:100%}
+.prod-filters .clear{margin-top:12px}
+.prod-list{padding:12px 16px}
+.prod-table{width:100%;border-collapse:collapse}
+.prod-table td{vertical-align:middle}
+.prod-table th.pr,.prod-table td.pr{text-align:right;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.prod-table td.pr .hint{font-weight:400}
+.prod-table td.im{width:64px}
+.prod-table td.ac{width:1%;white-space:nowrap}
+@media(max-width:760px){
+  .prod-layout{grid-template-columns:1fr}
+  .prod-filters{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+  .prod-filters>*{min-width:0}
+  .prod-filters .fld+.fld{margin-top:0}
+  .prod-filters .wide,.prod-filters .clear{grid-column:1/-1}
+  .prod-filters .clear{margin-top:0;justify-self:start}
+  .prod-list{padding:10px 12px}
+  .cat-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .cat-pics{height:92px}
+}
+@media(max-width:640px){
+  .prod-table thead{display:none}
+  table.plist.prod-table tr{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"im info info" "im pr ac"}
+}
+/* Three site links plus the theme switch don't fit beside the full logo on a phone: keep the logo mark only. */
+@media(max-width:480px){.top:has(.sitenav) .brand h1{display:none}.sitenav .navlink{padding:6px 8px;font-size:13.5px}}

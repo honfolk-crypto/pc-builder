@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ThemeToggle } from './ThemeToggle';
 
-/** The app bar for pages other than the builder: the logo, Builder and Gallery links, and the theme switch. */
+/** The app bar for pages other than the builder: the logo, Builder, Products and Gallery links, and the theme switch. */
 export function SiteHeader({ children }: { children?: ReactNode }) {
   return (
     <header className="top">
@@ -14,6 +14,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
       </Link>
       <nav className="actions sitenav" aria-label="Site">
         <NavLink to="/" end className="navlink">Builder</NavLink>
+        <NavLink to="/products" className="navlink">Products</NavLink>
         <NavLink to="/builds" end className="navlink">Gallery</NavLink>
         {children}
         <ThemeToggle className="ghost icon" />

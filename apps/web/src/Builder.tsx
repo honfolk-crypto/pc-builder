@@ -1,6 +1,6 @@
 import { AMAZON_AU_TAG, AMAZON_DISCLOSURE, buildNotes, buildWarnings, CATEGORIES, fanCount, checkCompat, estimatePower, PRESET_BUILDS, currentSlug, withCurrentParts, type Category, type PartDto, type PresetBuild } from '@pcbuilder/shared';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api, type SavedBuild, type User } from './api';
 import { buildMarkdown } from './format';
 import { AddCaseDialog } from './components/AddCaseDialog';
@@ -24,6 +24,7 @@ import { PowerUse } from './components/PowerUse';
 import { Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
 import { loadBuildParts } from './lib/loadBuild';
+import { draftFor, keepDraft } from './lib/draft';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
 /** The build behind "Try a sample build" on the welcome card. */
@@ -34,13 +35,20 @@ type Dialog = null | { kind: 'pick'; cat: Category; extraDrive?: boolean } | { k
 export function Builder() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const { pathname } = useLocation();
+  // Coming back from the Products or Gallery pages: carry on with the build that was on screen.
+  const [kept] = useState(() => draftFor(pathname));
+  const [state, dispatch] = useReducer(reducer, kept?.state ?? initialState);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [user, setUser] = useState<User | null>(null);
-  const [name, setName] = useState('My build');
-  const [saved, setSaved] = useState<{ slug: string; owned: boolean } | null>(null);
+  const [name, setName] = useState(kept?.name ?? 'My build');
+  const [saved, setSaved] = useState<{ slug: string; owned: boolean } | null>(kept?.saved ?? null);
   /** The saved build as the server has it, with its gallery listing. */
-  const [savedBuild, setSavedBuild] = useState<SavedBuild | null>(null);
+  const [savedBuild, setSavedBuild] = useState<SavedBuild | null>(kept?.savedBuild ?? null);
+  /** A saved build put back from the kept copy, so it isn't fetched again (that would drop unsaved changes). */
+  const restored = useRef<string | null>(kept && slug ? slug : null);
+  /** The saved build that has finished loading, so a part added from the Products page lands after it, not under it. */
+  const [loadedSlug, setLoadedSlug] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null);
   const [loading, setLoading] = useState(false);
   const justSaved = useRef<string | null>(null);
@@ -51,6 +59,8 @@ export function Builder() {
 
   // Open a shared or saved build from /b/:slug.
   useEffect(() => {
+    if (restored.current && restored.current !== slug) restored.current = null;
+    if (restored.current) return;
     if (!slug) { setSaved(null); setSavedBuild(null); return; }
     if (justSaved.current === slug) { justSaved.current = null; return; }
     let alive = true;
@@ -69,11 +79,40 @@ export function Builder() {
       } catch (e) {
         if (alive) setMessage({ text: e instanceof Error ? e.message : 'Could not open that build', bad: true });
       } finally {
-        if (alive) setLoading(false);
+        if (alive) { setLoading(false); setLoadedSlug(slug); }
       }
     })();
     return () => { alive = false; };
   }, [slug, user?.id]);
+
+  // Keep what is on screen, so a trip to the Products or Gallery page and back doesn't lose it.
+  useEffect(() => { keepDraft({ path: pathname, state, name, saved, savedBuild }); }, [pathname, state, name, saved, savedBuild]);
+
+  // "Add to build" on the Products pages comes here as ?add=<slug>.
+  const addSlug = /^[a-z0-9-]{1,120}$/.test(search.get('add') ?? '') ? search.get('add') : null;
+  const buildReady = !slug || restored.current === slug || loadedSlug === slug || saved?.slug === slug;
+  useEffect(() => {
+    if (!addSlug || !buildReady) return;
+    let alive = true;
+    (async () => {
+      try {
+        const { part } = await api.part(addSlug);
+        const p = (await getCategory(part.category)).find((x) => x.slug === addSlug);
+        if (!alive) return;
+        if (!p) throw new Error('That part is no longer listed.');
+        const had = state.parts[p.category];
+        if (had?.slug !== p.slug) dispatch({ type: 'setPart', cat: p.category, part: p });
+        const label = CATEGORIES.find((c) => c.key === p.category)!.label.toLowerCase();
+        setMessage({ text: had?.slug === p.slug ? `${p.name} is already in your build.` : had ? `Swapped your ${label} for ${p.name}.` : `Added ${p.name} to your build.` });
+      } catch (e) {
+        if (alive) setMessage({ text: e instanceof Error ? e.message : 'Could not add that part', bad: true });
+      } finally {
+        if (alive) setSearch((s) => { const n = new URLSearchParams(s); n.delete('add'); return n; }, { replace: true });
+      }
+    })();
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addSlug, buildReady]);
 
   const resolved = useMemo(() => toResolved(state.parts, state.radPos, state.extra, state.gpuMount), [state.parts, state.radPos, state.extra, state.gpuMount]);
   const problems = useMemo(() => checkCompat(resolved), [resolved]);
@@ -208,6 +247,7 @@ export function Builder() {
         <div className="actions">
           <input className="name hide-sm" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
           <button className="pri" onClick={() => save()}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-sm"> build</span></span></button>
+          <Link className="btn ghost hide-sm" to="/products">Products</Link>
           <Link className="btn ghost hide-sm" to="/builds">Gallery</Link>
           <Menu label="Build options" className="hide-sm">
 <button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
@@ -244,6 +284,7 @@ export function Builder() {
             ) : (
               <button onClick={() => setDialog({ kind: 'auth' })}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log in</button>
             )}
+            <Link className="btn menu-link" to="/products"><Icon d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />Products</Link>
             <Link className="btn menu-link" to="/builds"><Icon d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />Build gallery</Link>
             <ThemeToggle className="show-xs" withLabel />
             <hr />

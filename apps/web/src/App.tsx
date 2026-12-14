@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import { BuildPage } from './BuildPage';
 import { Builder } from './Builder';
 import { Gallery } from './Gallery';
+import { ProductCategory, Products } from './Products';
 
 export function App() {
   return (
@@ -10,6 +11,8 @@ export function App() {
       <Route path="/b/:slug" element={<Builder />} />
       <Route path="/builds" element={<Gallery />} />
       <Route path="/builds/:slug" element={<BuildPage />} />
+      <Route path="/products" element={<Products />} />
+      <Route path="/products/:cat" element={<ProductCategory />} />
       <Route path="*" element={<Builder />} />
     </Routes>
   );
