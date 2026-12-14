@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { setCoverCandidate } from '../lib/coverPhoto';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -22,10 +22,12 @@ const VIEWS: { id: View; label: string; dir: [number, number, number] }[] = [
 
 interface Props {
   scene: SceneInput;
+  /** Shown right under the view controls, above the AI photo (the fan editor). */
+  below?: ReactNode;
 }
 
 /** A 3D model of the build that can be turned to any angle, with an optional AI photo of the current view. */
-export default function Viewer3D({ scene }: Props) {
+export default function Viewer3D({ scene, below }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const ctx = useRef<{
     renderer: THREE.WebGLRenderer;
@@ -390,6 +392,7 @@ export default function Viewer3D({ scene }: Props) {
       <p className="hint" style={{ margin: '8px 0 0' }}>
         Drag to turn the build, scroll or pinch to zoom. Built to scale from published sizes; parts makers don't publish (card height, cooler fins) use typical sizes.
       </p>
+      {below}
       {aiStatus && !aiStatus.ready ? (
         <details className="ai-off">
           <summary>✨ AI photos are not set up yet</summary>

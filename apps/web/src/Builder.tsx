@@ -344,15 +344,21 @@ export function Builder() {
             problems={problems}
             onSelect={(id) => {
               dispatch({ type: 'select', id });
-              // The fan editor sits just under the preview; bring it into view if it is off screen.
+              // The fan editor sits right under the view; bring it into view if it is off screen.
               document.getElementById('fan-editor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }}
-            onPreset={(preset) => dispatch({ type: 'preset', preset })}
-            onSpin={() => dispatch({ type: 'spin' })}
             onLcd={(lcd) => dispatch({ type: 'setLcd', lcd })}
             onChooseCase={() => setDialog({ kind: 'pick', cat: 'case' })}
+            fanEditor={
+              <FanEditor
+                state={state}
+                onFans={(fans) => dispatch({ type: 'setFans', fans })}
+                onSelect={(id) => dispatch({ type: 'select', id })}
+                onPreset={(preset) => dispatch({ type: 'preset', preset })}
+                onSpin={() => dispatch({ type: 'spin' })}
+              />
+            }
           />
-          <FanEditor state={state} onFans={(fans) => dispatch({ type: 'setFans', fans })} onSelect={(id) => dispatch({ type: 'select', id })} />
         </div>
       </main>
       <footer><p>Prices are indicative, in AUD, and come from retailer feeds where configured. Case diagrams are schematics from published specs, not product photos. Product pictures come from the makers, via <a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Open Icecat</a> or the makers' own product pages, and belong to them. CPU photos are free-licence photos from Wikimedia Commons, credited on each part page.{AMAZON_AU_TAG && ` ${AMAZON_DISCLOSURE}`}</p></footer>
