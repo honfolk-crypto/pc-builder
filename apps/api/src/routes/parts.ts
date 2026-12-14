@@ -55,7 +55,7 @@ export const partRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => {
         const p = parts.get(s);
         return p ? [{ slug: p.slug, name: p.name, brand: p.brand, category: p.category, image: p.image ?? null }] : [];
       }),
-    })).filter((i) => i.parts.length);
+    })).filter((i, k) => i.parts.length || !pgrid[k]!.parts.length); // rows with no parts are Pgrid-only (older GPUs)
     return { checked: pgrid[0]?.checked ?? null, items };
   });
 

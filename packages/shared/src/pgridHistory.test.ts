@@ -11,12 +11,19 @@ const row = (p: string) => rows.find((r) => r.pgrid === p)!;
 describe('pgrid-history.csv', () => {
   it('has one row for every Pgrid product in prices.csv, pointing at real parts', () => {
     const pgridUrls = new Set(prices.split('\n').filter((l) => l.split(',')[1] === 'Pgrid').map((l) => l.split(',')[6]!.replace('https://pgrid.app/au/', '')));
-    expect(new Set(rows.map((r) => r.pgrid))).toEqual(pgridUrls);
+    expect(new Set(rows.filter((r) => r.parts.length).map((r) => r.pgrid))).toEqual(pgridUrls);
     const slugs = new Set(parts.map((p) => p.slug));
-    for (const r of rows) {
+    for (const r of rows.filter((r) => pgridUrls.has(r.pgrid))) {
       expect(r.parts.length).toBeGreaterThan(0);
       for (const s of r.parts) expect(slugs.has(s), s).toBe(true);
     }
+  });
+
+  it('keeps Pgrid-only rows (older GPUs the site does not sell) to GPUs, with no parts', () => {
+    const only = rows.filter((r) => !r.parts.length);
+    expect(only.map((r) => r.pgrid)).toContain('gpus/geforce-rtx-4060');
+    for (const r of only) expect(r.pgrid.startsWith('gpus/'), r.pgrid).toBe(true);
+    expect(new Set(rows.map((r) => r.pgrid)).size).toBe(rows.length);
   });
 
   it('reads prices and dates', () => {
