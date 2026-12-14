@@ -24,7 +24,7 @@ import { PowerUse } from './components/PowerUse';
 import { Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
 import { loadBuildParts } from './lib/loadBuild';
-import { draftFor, keepDraft } from './lib/draft';
+import { draftFor, keepDraft, readStored } from './lib/draft';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
 /** The build behind "Try a sample build" on the welcome card. */
@@ -38,6 +38,9 @@ export function Builder() {
   const { pathname } = useLocation();
   // Coming back from the Products or Gallery pages: carry on with the build that was on screen.
   const [kept] = useState(() => draftFor(pathname));
+  // Coming back another day: the build left in this browser, put back even if it was never saved.
+  const [stored] = useState(() => (kept ? null : readStored()));
+  const [restoring, setRestoring] = useState(() => !slug && !!stored);
   const [state, dispatch] = useReducer(reducer, kept?.state ?? initialState);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [user, setUser] = useState<User | null>(null);
@@ -69,11 +72,14 @@ export function Builder() {
     (async () => {
       try {
         const got = await api.getBuild(slug);
-        const b = { ...got, data: withCurrentParts(got.data) };
+        // Changes made here after the last save, and kept in this browser, win over the saved copy.
+        const local = stored && stored.path === `/b/${slug}` && stored.at > Date.parse(got.updatedAt) ? stored : null;
+        const b = { ...got, name: local?.name ?? got.name, data: withCurrentParts(local?.data ?? got.data) };
         const { parts, extra } = await loadBuildParts(b.data);
         if (!alive) return;
         dispatch({ type: 'load', parts, extra, radPos: b.data.radPos, radTubes: b.data.radTubes, gpuMount: b.data.gpuMount, fans: b.data.fans, lcd: b.data.lcd });
         setName(b.name);
+        if (local) setMessage({ text: 'Welcome back. Your changes since the last save are still here.' });
         setSaved({ slug: b.slug, owned: b.owned });
         setSavedBuild(got);
       } catch (e) {
@@ -85,12 +91,43 @@ export function Builder() {
     return () => { alive = false; };
   }, [slug, user?.id]);
 
+  // Put back the build left in this browser last time, if the builder opens at / with nothing else to show.
+  useEffect(() => {
+    if (!restoring || !stored) return;
+    let alive = true;
+    setLoading(true);
+    (async () => {
+      try {
+        const data = withCurrentParts(stored.data);
+        const { parts, extra } = await loadBuildParts(data);
+        if (!alive) return;
+        dispatch({ type: 'load', parts, extra, radPos: data.radPos, radTubes: data.radTubes, gpuMount: data.gpuMount, fans: data.fans, lcd: data.lcd });
+        setName(stored.name || 'My build');
+        const savedSlug = stored.saved && /^\/b\/[\w-]+$/.test(stored.path) ? stored.saved.slug : null;
+        if (savedSlug) {
+          // It was a saved build: carry on with it there, without fetching the saved copy over these changes.
+          restored.current = savedSlug;
+          setSaved(stored.saved);
+          navigate({ pathname: `/b/${savedSlug}`, search: window.location.search }, { replace: true });
+          api.getBuild(savedSlug).then((b) => { if (alive) { setSavedBuild(b); setSaved({ slug: b.slug, owned: b.owned }); } }, () => {});
+        }
+        setMessage({ text: 'Welcome back. Here are the parts you picked last time.' });
+      } catch {
+        /* Couldn't look the parts up: start with an empty builder. */
+      } finally {
+        if (alive) { setLoading(false); setRestoring(false); }
+      }
+    })();
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Keep what is on screen, so a trip to the Products or Gallery page and back doesn't lose it.
-  useEffect(() => { keepDraft({ path: pathname, state, name, saved, savedBuild }); }, [pathname, state, name, saved, savedBuild]);
+  useEffect(() => { if (!restoring) keepDraft({ path: pathname, state, name, saved, savedBuild }); }, [pathname, state, name, saved, savedBuild, restoring]);
 
   // "Add to build" on the Products pages comes here as ?add=<slug>.
   const addSlug = /^[a-z0-9-]{1,120}$/.test(search.get('add') ?? '') ? search.get('add') : null;
-  const buildReady = !slug || restored.current === slug || loadedSlug === slug || saved?.slug === slug;
+  const buildReady = !restoring && (!slug || restored.current === slug || loadedSlug === slug || saved?.slug === slug);
   useEffect(() => {
     if (!addSlug || !buildReady) return;
     let alive = true;
@@ -249,6 +286,7 @@ export function Builder() {
         </nav>
         <div className="actions">
           <input className="name hide-md" aria-label="Build name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+          <button className="build-btn" onClick={() => navigate('/summary')} disabled={partCount === 0} title="See a summary of the whole build: parts, total price, fit checks and power"><span>Build</span><Icon d="M5 12h14M13 6l6 6-6 6" /></button>
           <button className="pri" onClick={() => save()}><span>{saved?.owned ? 'Update' : 'Save'}<span className="hide-md"> build</span></span></button>
           <Menu label="Build options" className="hide-md">
 <button onClick={() => shareToGallery()} disabled={partCount === 0} title="List this build in the gallery with its own page"><Icon d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" />{savedBuild?.share.public ? 'Gallery listing' : 'Share in the gallery'}</button>
@@ -333,6 +371,12 @@ export function Builder() {
               onDetails={openDetails}
             />
             <PriceKey parts={[...CATEGORIES.map(({ key }) => state.parts[key]).filter((x): x is PartDto => !!x), ...state.extra]} />
+            {partCount > 0 && (
+              <div className="build-next">
+                <span className="hint">Done picking? See everything about this build on one page.</span>
+                <button className="pri" onClick={() => navigate('/summary')}>Build<Icon d="M5 12h14M13 6l6 6-6 6" /></button>
+              </div>
+            )}
           </section>
           <section id="checks"><Compat problems={problems} warnings={warnings} notes={notes} partCount={partCount} watts={watts} psuWatts={resolved.psu?.specs.w ?? null} chosen={state.parts} onChoose={(cat) => setDialog({ kind: 'pick', cat })} /></section>
           <section id="power"><PowerUse power={power} psuWatts={resolved.psu?.specs.w ?? null} /></section>

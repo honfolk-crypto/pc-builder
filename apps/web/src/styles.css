@@ -785,3 +785,28 @@ tr.prices-row td{border-top:0;padding-top:0}
 .rv-pick button{background:none;border:none;box-shadow:none;min-height:0;padding:0 2px;font-size:26px;line-height:1;color:var(--line-strong);cursor:pointer}
 .rv-pick button.on{color:var(--accent)}
 .rv-pick .hint{margin-left:8px}
+
+/* ==========================================================================
+   Build summary (the Build button)
+   ========================================================================== */
+.summary>section,.summary>.card,.summary>.sum-grid{margin-bottom:20px}
+.sum-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.sum-info.bp-info{padding:22px}
+.sum-facts .warn{color:var(--warn)}
+.sum-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.summary .stage{max-height:560px}
+@media(max-width:900px){.sum-hero,.sum-grid{grid-template-columns:1fr}.sum-info{order:-1}.sum-info.bp-info{padding:16px}}
+@media print{
+  header.top,.toasts,.summary .seg,.summary .crumbs,.summary .row button{display:none!important}
+  .summary .card{box-shadow:none}
+}
+.build-btn{gap:6px}
+.build-btn .ico,.build-next .ico{width:16px;height:16px}
+.build-next{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.build-next button{gap:6px}
+.sum-view .between,.sum-view .between~.hint{display:none}
+.sum-buy-part{padding:10px 0;border-bottom:1px solid var(--line)}
+.sum-buy-part h3{margin:0 0 6px;font-size:15px}
+.sum-buy-part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:start}
+.sum-buy .pc-more{margin-left:0;max-width:none}
+@media(max-width:760px){.sum-buy-part{grid-template-columns:1fr;gap:4px}}
