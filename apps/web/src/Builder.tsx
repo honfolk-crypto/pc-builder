@@ -28,6 +28,9 @@ import { loadBuildParts } from './lib/loadBuild';
 import { draftFor, keepDraft, readStored } from './lib/draft';
 import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
+/** A cog, for the Account settings link. */
+const GEAR_ICON = 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z';
+
 /** The build behind "Try a sample build" on the welcome card. */
 const SAMPLE_BUILD = PRESET_BUILDS.find((b) => /1440p/.test(b.name)) ?? PRESET_BUILDS[0]!;
 
@@ -302,6 +305,7 @@ export function Builder() {
             <Menu label="Account" className="hide-md" icon={<Icon d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />}>
               <div className="menu-note">Signed in as<br /><b>{user.username ?? user.email}</b></div>
               <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
+              <Link className="btn menu-link" to="/account"><Icon d={GEAR_ICON} />Account settings</Link>
               <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
             </Menu>
           ) : (
@@ -320,6 +324,7 @@ export function Builder() {
               <>
                 <div className="menu-note">Signed in as <b>{user.username ?? user.email}</b></div>
                 <button onClick={() => setDialog({ kind: 'builds' })}><Icon d="M4 4h16v16H4zM4 9h16M9 4v16" />My builds</button>
+                <Link className="btn menu-link" to="/account"><Icon d={GEAR_ICON} />Account settings</Link>
                 <button onClick={logout}><Icon d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />Log out</button>
               </>
             ) : (

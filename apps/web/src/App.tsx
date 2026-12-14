@@ -5,6 +5,7 @@ import { Builder } from './Builder';
 import { Gallery } from './Gallery';
 import { Conduct, Privacy, Terms } from './Legal';
 import { ProductCategory, Products } from './Products';
+import { SettingsPage } from './Settings';
 import { Summary } from './Summary';
 
 export function App() {
@@ -21,6 +22,7 @@ export function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/account" element={<SettingsPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/conduct" element={<Conduct />} />

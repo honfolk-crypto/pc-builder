@@ -9,7 +9,7 @@ export function safeNext(next: string | null): string {
   return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : '/';
 }
 
-function AccountPage({ title, children }: { title: string; children: ReactNode }) {
+export function AccountPage({ title, children, wide = false }: { title: string; children: ReactNode; wide?: boolean }) {
   useEffect(() => {
     document.title = `${title} · Pick Me Mate`;
     return () => { document.title = 'Pick Me Mate'; };
@@ -18,7 +18,7 @@ function AccountPage({ title, children }: { title: string; children: ReactNode }
     <>
       <SiteHeader hideLogin />
       <main className="page account-page">
-        <section className="card account-card">
+        <section className={`card account-card${wide ? ' wide' : ''}`}>
           <h2>{title}</h2>
           {children}
         </section>

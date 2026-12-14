@@ -845,3 +845,12 @@ main.page.account-page{display:flex;justify-content:center;align-items:flex-star
 .verify-note{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:14px}
 .verify-note>span:first-child{flex:1 1 320px}
 @media(max-width:640px){main.page.account-page{padding:16px 12px}}
+/* Account settings page (Settings.tsx at /account) */
+.account-card.wide{width:min(520px,100%)}
+.settings-section{padding:16px 0 4px;border-top:1px solid var(--line)}
+.settings-section:first-of-type{border-top:0;padding-top:4px}
+.settings-section>h3{margin:0 0 8px;font-size:16px;text-transform:none;letter-spacing:0;color:var(--text)}
+.settings-status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;margin-bottom:4px;overflow-wrap:anywhere}
+.settings-status .tag{margin-left:0}
+.settings-status .tag.ok{border-color:transparent;color:var(--ok);background:var(--ok-soft)}
+.settings-note{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius-sm);background:var(--panel)}
