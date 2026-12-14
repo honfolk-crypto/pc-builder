@@ -22,7 +22,9 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   return data as T;
 }
 
-export interface User { id: number; email: string; username: string | null }
+/** emailVerified is false until the person follows the link emailed at sign-up (only asked for when the site can send email). */
+export interface User { id: number; email: string; username: string | null; emailVerified?: boolean }
+export interface SignUpResult extends User { verificationSent: boolean }
 export interface SignUp { username: string; email: string; password: string; confirmPassword: string; acceptTerms: boolean; acceptConduct: boolean }
 /** How a build is shared in the gallery. priceCents is the parts total the server worked out (AUD cents). */
 export interface BuildShare { public: boolean; author: string | null; description: string | null; publishedAt: string | null; priceCents: number | null; views: number; likes: number; liked: boolean; hasPhoto: boolean }
@@ -61,8 +63,13 @@ export const api = {
   writeReview: (slug: string, r: ReviewInput) => request<Reviews>('PUT', `/api/parts/${slug}/review`, r),
   deleteReview: (slug: string) => request<Reviews>('DELETE', `/api/parts/${slug}/review`),
   retailers: () => request<{ retailers: RetailerInfo[] }>('GET', '/api/retailers'),
-  me: () => request<{ user: User | null }>('GET', '/api/auth/me'),
-  register: (form: SignUp) => request<User>('POST', '/api/auth/register', form),
+  me: () => request<{ user: User | null; emailEnabled?: boolean }>('GET', '/api/auth/me'),
+  authConfig: () => request<{ emailEnabled: boolean }>('GET', '/api/auth/config'),
+  register: (form: SignUp) => request<SignUpResult>('POST', '/api/auth/register', form),
+  verifyEmail: (token: string) => request<User>('POST', '/api/auth/verify-email', { token }),
+  resendVerification: () => request<{ ok: true; alreadyVerified?: boolean }>('POST', '/api/auth/resend-verification', {}),
+  forgotPassword: (email: string) => request<{ ok: true }>('POST', '/api/auth/forgot-password', { email }),
+  resetPassword: (token: string, password: string, confirmPassword: string) => request<User>('POST', '/api/auth/reset-password', { token, password, confirmPassword }),
   login: (email: string, password: string) => request<User>('POST', '/api/auth/login', { email, password }),
   logout: () => request<{ ok: true }>('POST', '/api/auth/logout'),
   saveBuild: (name: string, data: BuildData) => request<SavedBuild>('POST', '/api/builds', { name, data }),

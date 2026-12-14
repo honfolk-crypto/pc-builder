@@ -1,10 +1,21 @@
-import type { ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { api } from '../api';
 import { ProductsMenu } from './ProductsMenu';
 import { ThemeToggle } from './ThemeToggle';
 
 /** The app bar for pages other than the builder: the logo and the Builder, Products and Gallery links on the left, the colour theme menu on the right. */
-export function SiteHeader({ children }: { children?: ReactNode }) {
+export function SiteHeader({ children, hideLogin = false }: { children?: ReactNode; hideLogin?: boolean }) {
+  // A "Log in" link for visitors who aren't logged in; nothing once they are.
+  const [loggedOut, setLoggedOut] = useState(false);
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    if (hideLogin) return;
+    let live = true;
+    api.me().then((r) => live && setLoggedOut(!r.user), () => {});
+    return () => { live = false; };
+  }, [hideLogin]);
+  const next = encodeURIComponent(pathname + search);
   return (
     <header className="top">
       <Link className="brand" to="/">
@@ -20,6 +31,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
       </nav>
       <div className="actions">
         {children}
+        {loggedOut && <Link className="btn" to={`/login?next=${next}`}>Log in</Link>}
         <ThemeToggle />
       </div>
     </header>

@@ -295,7 +295,7 @@ export function Privacy() {
         <table className="legal-table">
           <thead><tr><th>What</th><th>Why</th></tr></thead>
           <tbody>
-            <tr><td><b>Account details:</b> username, email address, a hashed copy of your password, when you signed up and when you agreed to the terms</td><td>To log you in, show your username on what you share, and keep a record that you agreed to the rules</td></tr>
+            <tr><td><b>Account details:</b> username, email address, a hashed copy of your password, when you signed up, when you agreed to the terms and when you confirmed your email</td><td>To log you in, show your username on what you share, keep a record that you agreed to the rules, and send you account emails (confirming your address and resetting your password). We don't send newsletters or marketing</td></tr>
             <tr><td><b>Builds:</b> parts, fan layout and name of builds you save; for gallery builds also the description, cover picture, the name you chose to show, view count and price total</td><td>To keep your builds and show shared ones in the gallery</td></tr>
             <tr><td><b>Reviews and likes:</b> star ratings, review text, the name shown, and which builds you liked</td><td>To show reviews on part pages and rank the gallery</td></tr>
             <tr><td><b>Cases from photos:</b> smaller copies of the photos you upload, and what the AI read from them</td><td>So we can check a case before it's added to the catalogue</td></tr>
@@ -326,6 +326,7 @@ export function Privacy() {
       <Sec id="others" title="5. Who else handles it">
         <ul>
           <li><b>Render</b> hosts the site and its server logs, and a hosted PostgreSQL provider stores the database. They hold the data in section 2 on our behalf.</li>
+          <li><b>Resend</b> sends our account emails (confirm your email, reset your password), so it receives your email address, username and the email itself. Nothing else is sent.</li>
           <li><b>Google Gemini</b> receives the photos you upload when you add a case from photos, to read the case's sizes. No account details are sent.</li>
           <li><b>Cloudflare Workers AI</b> receives a picture of your build's 3D view when you press AI photo. No account details are sent.</li>
           <li>Google and Cloudflare handle what they receive under their own terms, which can allow them to use it to improve their services. Don't upload case photos that show people, faces or anything personal.</li>
