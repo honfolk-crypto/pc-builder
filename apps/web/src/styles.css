@@ -743,3 +743,4 @@ button.navlink.pmenu-btn.active{color:var(--accent-strong);background:var(--acce
 .pc-stores li.best .pr{color:var(--ok)}
 .pc-stores li.best .pr::after{content:" lowest";font-weight:500;font-size:11.5px}
 .pc-stores li.out{opacity:.7}
+.pc-buy{display:inline-block;font-size:13px;margin:4px 12px 0 0}

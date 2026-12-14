@@ -1,7 +1,7 @@
 import { amazonUrl, CATEGORIES, checkCompat, formatPrice, type CaseSpecs, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
-import { COMPARE, brandInName, daysAgo, partName, specLine } from '../format';
+import { COMPARE, brandInName, daysAgo, isPgrid, partName, specLine } from '../format';
 import { CAD_MODELS, IN_3D, hasCadModel } from '../lib/cadList';
 import { useDialog } from '../lib/useDialog';
 import { toResolved, type Parts } from '../store';
@@ -118,7 +118,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                 <p className="pdet-line">{specLine(part)}</p>
                 <div className="pdet-price">
                   {lowest ? (
-                    <><b>{formatPrice(lowest.priceCents)}</b> <span className="hint">lowest at {lowest.retailer}</span></>
+                    <><b>{formatPrice(lowest.priceCents)}</b> <span className="hint">{isPgrid(lowest) ? 'lowest price at Australian stores, from Pgrid' : `lowest at ${lowest.retailer}`}</span></>
                   ) : part.samplePriceCents ? (
                     <><b>{formatPrice(part.samplePriceCents)}</b> <span className="hint">sample price, no store prices yet</span></>
                   ) : (
@@ -127,7 +127,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                 </div>
                 <div className="row">
                   {onPick && (build?.parts[part.category]?.slug === part.slug ? <button className="on" onClick={onClose}>✓ In your build</button> : <button className="pri" onClick={() => onPick(part)}>{build?.parts[part.category] ? 'Swap into build' : 'Add to build'}</button>)}
-                  {lowest && https(lowest.url) && <a className="btn" href={lowest.url!} target="_blank" rel="noopener noreferrer sponsored">Buy at {lowest.retailer} ↗</a>}
+                  {lowest && https(lowest.url) && !isPgrid(lowest) && <a className="btn" href={lowest.url!} target="_blank" rel="noopener noreferrer sponsored">Buy at {lowest.retailer} ↗</a>}
                   {amazonUrl(part) && <a className="btn" href={amazonUrl(part)!} target="_blank" rel="noopener noreferrer sponsored">Check price on Amazon ↗</a>}
                   {maker && <a className="btn" href={maker} target="_blank" rel="noopener noreferrer">View product ↗</a>}
                 </div>
@@ -205,7 +205,7 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                     <tbody>
                       {offers.map((o) => (
                         <tr key={o.retailerSlug ?? o.retailer}>
-                          <td>{https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer sponsored">{o.retailer}</a> : o.retailer}</td>
+                          <td>{isPgrid(o) ? <>Lowest AU price <span className="hint small">(from {https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer">Pgrid</a> : 'Pgrid'}, not a store)</span></> : https(o.url) ? <a href={o.url!} target="_blank" rel="noopener noreferrer sponsored">{o.retailer}</a> : o.retailer}</td>
                           <td className="pr">{o === lowest ? <b style={{ color: 'var(--ok)' }}>{formatPrice(o.priceCents)} · lowest</b> : formatPrice(o.priceCents)}</td>
                           <td>{o.stock === 'out' ? 'Out of stock' : o.stock === 'in' ? 'In stock' : 'Not stated'}</td>
                           <td>{o.shippingCents != null ? formatPrice(o.shippingCents) : 'not stated'}</td>

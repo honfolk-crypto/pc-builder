@@ -1,7 +1,7 @@
-import { CATEGORIES, formatPrice, type Offer, type PartDto } from '@pcbuilder/shared';
+import { amazonUrl, CATEGORIES, formatPrice, type Offer, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useState } from 'react';
 import { api, type RetailerInfo } from '../api';
-import { daysAgo, partName } from '../format';
+import { daysAgo, isPgrid, partName } from '../format';
 import type { Parts } from '../store';
 import { PartImage } from './PartImage';
 
@@ -22,7 +22,6 @@ interface Line {
 }
 
 const OLD_AFTER_DAYS = 3;
-const isPgrid = (o: Offer) => (o.retailerSlug ?? o.retailer).toLowerCase() === 'pgrid';
 const stockText = (o: Offer) => (o.stock === 'out' ? 'Out of stock' : o.stock === 'in' ? 'In stock' : 'Stock not stated');
 const ageText = (d: number) => (d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`);
 const storesIn = (note: string | null) => note?.match(/across (\d+) AU stores?/)?.[1];
@@ -38,7 +37,7 @@ function lineFor(key: string, label: string, part: PartDto, got: Offer[] | 'erro
   return { key, label, part, offers, best: null, source: 'none', cents: null, age: null };
 }
 
-const SOURCE_TAG: Record<Source, string> = { store: 'Store price', pgrid: 'Pgrid lowest', sample: 'Sample price', none: 'No price' };
+const SOURCE_TAG: Record<Source, string> = { store: 'Store price', pgrid: 'Lowest AU price', sample: 'Sample price', none: 'No price' };
 function SourceTag({ source }: { source: Source }) {
   return <span className={`pc-tag ${source}`}>{SOURCE_TAG[source]}</span>;
 }
@@ -49,10 +48,10 @@ function Where({ line }: { line: Line }) {
   if (!o) return <span className="hint">{line.source === 'sample' ? 'No store prices yet' : 'No price yet'}</span>;
   if (isPgrid(o)) {
     const n = storesIn(o.note);
-    const text = n ? `Lowest of ${n} AU store${n === '1' ? '' : 's'}` : 'Lowest AU price';
-    return <>{o.url ? <a href={o.url} target="_blank" rel="noopener noreferrer">{text} ↗</a> : text}</>;
+    const text = n ? `Cheapest of ${n} AU store${n === '1' ? '' : 's'}` : 'Cheapest AU store';
+    return <>{text}, via {o.url ? <a href={o.url} target="_blank" rel="noopener noreferrer">Pgrid</a> : 'Pgrid'}</>;
   }
-  return <>{o.url ? <a href={o.url} target="_blank" rel="noopener noreferrer">{o.retailer} ↗</a> : o.retailer}</>;
+  return <>{o.url ? <a href={o.url} target="_blank" rel="noopener noreferrer sponsored">{o.retailer} ↗</a> : o.retailer}</>;
 }
 
 function Checked({ age }: { age: number | null }) {
@@ -69,7 +68,7 @@ function StoreList({ line }: { line: Line }) {
     <ul className="pc-stores">
       {line.offers.map((o) => (
         <li key={o.retailerSlug ?? o.retailer} className={o === line.best ? 'best' : o.stock === 'out' ? 'out' : ''}>
-          <span className="st">{o.url ? <a href={o.url} target="_blank" rel="noopener noreferrer">{o.retailer}</a> : o.retailer}</span>
+          <span className="st">{isPgrid(o) ? 'Lowest AU price (Pgrid)' : o.url ? <a href={o.url} target="_blank" rel="noopener noreferrer sponsored">{o.retailer}</a> : o.retailer}</span>
           <span className="pr">{formatPrice(o.priceCents)}</span>
           <span className="sub">
             <span className={o.stock === 'out' ? 'bad' : ''}>{stockText(o)}{o.stock === 'out' && o.note ? ` (${o.note})` : ''}</span>
@@ -100,6 +99,7 @@ function PriceList({ lines }: { lines: Line[] }) {
                 {l.best && <span className={l.best.stock === 'in' ? 'ok' : l.best.stock === 'out' ? 'bad' : ''}>{stockText(l.best)}</span>}
                 {l.age != null && <span><Checked age={l.age} /></span>}
               </div>
+              {l.source !== 'store' && amazonUrl(l.part) && <a className="pc-buy" href={amazonUrl(l.part)!} target="_blank" rel="noopener noreferrer sponsored">Check price on Amazon ↗</a>}
               {caveat && <div className="pc-note">{caveat}</div>}
               {more > 0 && (
                 <button className="link pc-toggle" aria-expanded={!!open[l.key]} onClick={() => setOpen((s) => ({ ...s, [l.key]: !s[l.key] }))}>
@@ -143,7 +143,7 @@ export function PriceCompare({ parts }: { parts: Parts }) {
   const lines = CATEGORIES.filter(({ key: k }) => parts[k]).map(({ key: k, label }) => lineFor(k, label, parts[k]!, offers[parts[k]!.slug]));
   const real = lines.filter((l) => l.source === 'store' || l.source === 'pgrid').length;
   const stale = lines.some((l) => l.age != null && l.age > OLD_AFTER_DAYS);
-  const live = retailers.filter((r) => r.offerCount > 0).map((r) => r.name);
+  const live = retailers.filter((r) => r.offerCount > 0 && !isPgrid({ retailer: r.name, retailerSlug: r.slug })).map((r) => r.name);
 
   return (
     <div className="card">
@@ -158,7 +158,7 @@ export function PriceCompare({ parts }: { parts: Parts }) {
           </p>
           <PriceList lines={lines} />
           <p className="hint pc-key">
-            <SourceTag source="store" /> a named store's price. <SourceTag source="pgrid" /> the lowest price at any Australian store in the last 24 hours, from Pgrid (it doesn't say which store). <SourceTag source="sample" /> a rough guide until a store price comes in.
+            <SourceTag source="store" /> a named store's price. <SourceTag source="pgrid" /> the cheapest price at any Australian store in the last 24 hours. It comes from Pgrid, a price-tracking site that doesn't say which store, so search for the part at your usual store. <SourceTag source="sample" /> a rough guide until a store price comes in.
           </p>
         </>
       )}

@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { amazonUrl, CATEGORIES, GPU_MOUNT_LABEL, radiatorTooThick, effectiveGpuMount, gpuMountSpec, gpuMounts, fanCount, formatPrice, radiatorFit, radiatorOptions, tubeEnds, effectiveTubeEnd, type TubeEnd, type GpuMountKind, type Category, type CoolSpecs, type CaseSpecs, type Part, type PartDto, type Problem } from '@pcbuilder/shared';
-import { priceOf, priceText, specLine, partName, brandInName } from '../format';
+import { isPgrid, priceOf, priceText, specLine, partName, brandInName } from '../format';
 import { PartImage } from './PartImage';
 import { hasCadModel } from '../lib/cadList';
 import { pricedFanBill, useFanCatalog } from '../lib/fanCatalog';
@@ -190,7 +190,7 @@ function PackNote({ line }: { line: { fans: number; perPack: number; packs: numb
 
 /** "Buy at <store>" for the cheapest offer that has a link, and the maker's page. */
 function PartLinks({ part }: { part: PartDto }) {
-  const store = part.best?.url && /^https:\/\//.test(part.best.url) ? part.best : null;
+  const store = part.best?.url && /^https:\/\//.test(part.best.url) && !isPgrid(part.best) ? part.best : null;
   const maker = part.makerUrl && /^https:\/\//.test(part.makerUrl) ? part.makerUrl : null;
   const amazon = amazonUrl(part);
   if (!store && !maker && !amazon) return null;

@@ -7,7 +7,7 @@ import { PartImage } from './components/PartImage';
 import { ShareDialog } from './components/ShareDialog';
 import { SiteHeader } from './components/SiteHeader';
 import { Toast } from './components/Toast';
-import { brandInName, partName, priceOf } from './format';
+import { brandInName, partName, priceOf, priceSource } from './format';
 import { pricedFanBill, useFanCatalog } from './lib/fanCatalog';
 import { loadBuildParts } from './lib/loadBuild';
 import { buildTotal } from './lib/total';
@@ -163,7 +163,7 @@ export function BuildPage() {
                       <Link to={`/b/${build.slug}?part=${part.slug}`}>{brandInName(part) ? partName(part) : `${part.brand} ${partName(part)}`}</Link>
                       {fanPrice && fanPrice.packs > 1 && <div className="hint small">{fanPrice.packs} boxes</div>}
                     </td>
-                    <td className="num">{cents != null ? <>{each && !each.live ? '~' : ''}{dollars(cents)}{each?.retailer && <div className="hint small">{each.retailer}</div>}</> : <span className="hint">No price</span>}</td>
+                    <td className="num">{cents != null ? <>{each && !each.live ? '~' : ''}{dollars(cents)}{each?.retailer && <div className="hint small">{priceSource({ retailer: each.retailer })}</div>}</> : <span className="hint">No price</span>}</td>
                   </tr>
                 );
               })}
