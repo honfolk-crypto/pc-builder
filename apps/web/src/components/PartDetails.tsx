@@ -1,10 +1,11 @@
-import { amazonUrl, CATEGORIES, checkCompat, formatPrice, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
+import { amazonUrl, CATEGORIES, checkCompat, formatPrice, type CaseSpecs, type GpuMountKind, type Offer, type Part, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
 import { COMPARE, brandInName, daysAgo, partName, specLine } from '../format';
 import { CAD_MODELS, IN_3D, hasCadModel } from '../lib/cadList';
 import { useDialog } from '../lib/useDialog';
 import { toResolved, type Parts } from '../store';
+import { CaseFanPositions } from './CaseFanPositions';
 import { FanTags } from './FanTags';
 import { PartImage } from './PartImage';
 
@@ -80,6 +81,8 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
 
   const specs = part ? COMPARE[part.category].map((r) => ({ label: r.label, value: r.get(part) })).filter((r) => r.value != null && r.value !== '' && r.value !== '-') : [];
   const notes = part ? ((part.specs as { notes?: string[] }).notes ?? []) : [];
+  /** A case's own spec fields, for its fan positions and spec source. */
+  const cs = part?.category === 'case' ? (part.specs as unknown as CaseSpecs) : null;
   const credit = part ? pictureCredit(part) : null;
   const commons = useCommonsCredit(part?.image);
   const maker = https(part?.makerUrl);
@@ -132,6 +135,14 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
               </div>
             </div>
 
+            {part.category === 'case' && part.status && (
+              <div className="chk bad">
+                {part.status === 'rejected'
+                  ? 'This case was added from photos and did not pass review, so its figures may be wrong.'
+                  : 'Added from photos and not checked yet. The figures may be estimates, so confirm them with the maker before buying.'}
+              </div>
+            )}
+
             {build && fit && (
               <section>
                 <h3>Fit with your build</h3>
@@ -154,11 +165,24 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
               </section>
             )}
 
+            {cs && cs.zones?.length > 0 && (
+              <section>
+                <h3>Fan and radiator positions</h3>
+                <CaseFanPositions specs={cs} />
+              </section>
+            )}
+
             {notes.length > 0 && (
               <section>
                 <h3>Good to know</h3>
                 <ul className="pdet-notes">{notes.map((n) => <li key={n}>{n}</li>)}</ul>
               </section>
+            )}
+
+            {cs?.src?.[0] && (
+              <div className="hint">
+                Specs from: {https(cs.src[1]) ? <a href={cs.src[1]} target="_blank" rel="noopener noreferrer">{cs.src[0]}</a> : cs.src[0]}. Check them against the maker's current page before buying.
+              </div>
             )}
 
             <section>

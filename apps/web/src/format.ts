@@ -263,6 +263,7 @@ export const COMPARE: Record<Category, CompareRow[]> = {
     { label: 'Graphics card mounting', get: (p) => [sp(p).noFlat ? null : 'standard', ...(sp(p).gm ?? []).map((m: { kind: string; riser: number }) => `${m.kind}${m.riser ? ' (riser included)' : ' (riser extra)'}`)].filter(Boolean).join(', ') },
     { label: 'Cooler up to', get: (p) => mm(sp(p).cc) },
     { label: 'Power supply up to', get: (p) => mm(sp(p).psu?.len) },
+    { label: 'Power supply fits', get: (p) => (sp(p).psu ? `${sp(p).psu.t.join(' / ')} · ${sp(p).psu.pos}${sp(p).psu.sfx ? ' · SFX with an adapter bracket' : ''}` : null) },
     { label: 'Fans included', get: (p) => sp(p).inc },
   ],
   mobo: [
