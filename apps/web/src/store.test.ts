@@ -34,3 +34,13 @@ describe('flat plan airflow', () => {
     expect(struts(rev)).not.toEqual(struts(std));
   });
 });
+
+describe('opening a saved build', () => {
+  it('gives an AIO radiator its fans even where the saved layout has them off, keeping the saved direction', () => {
+    const p = { case: by('case-lian-li-lancool-216'), cool: by('cool-arctic-liquid-freezer-iii-360') };
+    const off = { on: false, color: 'Black', rgb: 'none', glow: '#00e5ff' } as const;
+    const s = reducer(initialState, { type: 'load', parts: p, radPos: 'top', fans: { top: { size: 120, dir: 'in', slots: [off, off, off] } } });
+    expect(s.fans.top!.slots.map((f) => f.on)).toEqual([true, true, true]);
+    expect(s.fans.top!.dir).toBe('in');
+  });
+});

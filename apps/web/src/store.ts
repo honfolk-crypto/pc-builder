@@ -144,10 +144,11 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
         }
       }
       const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, gpuMount: a.gpuMount ?? null, lcd: a.lcd ?? null, fans };
-      // A saved layout already includes radiator fans, so only fix selection and radiator position.
+      // A saved layout already has the radiator fans where the user set them, so keep their direction; only make sure
+      // the radiator has its fans (an AIO always comes with them, and older or empty layouts may have them off).
       const rp = effectiveRadPos(toResolved(next.parts, next.radPos));
-      const out = fixSelection({ ...next, radPos: rp });
-      return a.fans ? out : normalize(out);
+      if (!a.fans) return normalize({ ...next, radPos: rp });
+      return fixSelection({ ...next, radPos: rp, fans: c ? applyRadiatorFans(c.specs, fans, typed<CoolSpecs>(a.parts.cool), rp) : fans });
     }
     case 'clear':
       return { ...initialState, spin: s.spin };
