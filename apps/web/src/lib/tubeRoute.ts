@@ -80,39 +80,25 @@ export function routeTubes(r: TubeRouteInput): TubeRoute | null {
     const pts = g.pull([r.start, a, ...path, goals[goal]!, fit[goal]!]);
     const near = others.map((b) => b.clone().expandByScalar(Math.min(clear, 11)));
     const ok = (p: THREE.Vector3) => r.bounds.containsPoint(p) && !near.some((b) => b.containsPoint(p));
-    return { points: sag(pts, ok), pumpSide: sides[goal]!, clear: ok };
+    return { points: tidy(pts, ok), pumpSide: sides[goal]!, clear: ok };
   }
   return null;
 }
 
 /**
- * Tubes are soft and heavy: where a run slopes down across the case, they really hang straight down first and then
- * swing across at the lower height. Each such run becomes a drop and a crossing, where both stay clear.
+ * Drops the route's corners that only make a small detour (the grid path can step past the pump's way in and come
+ * back), where the straight line past them stays clear. The arms at either end are kept.
  */
-function sag(pts: THREE.Vector3[], ok: (p: THREE.Vector3) => boolean): THREE.Vector3[] {
+function tidy(pts: THREE.Vector3[], ok: (p: THREE.Vector3) => boolean): THREE.Vector3[] {
   const segOk = (a: THREE.Vector3, b: THREE.Vector3) => {
     const n = Math.ceil(a.distanceTo(b) / 4);
     for (let i = 1; i < n; i++) if (!ok(a.clone().lerp(b, i / n))) return false;
     return true;
   };
-  const out = [pts[0]!];
-  for (let i = 1; i < pts.length; i++) {
-    const p = out[out.length - 1]!;
-    const q = pts[i]!;
-    const drop = p.y - q.y;
-    const across = Math.hypot(q.x - p.x, q.z - p.z);
-    // Only long, sloping runs in the middle of the route (the straight arms at either end stay as they are).
-    if (i >= 2 && i <= pts.length - 2 && drop > 40 && across > 40) {
-      // The corner sits under the run's start, or as little way along it as keeps clear.
-      for (const k of [0, 0.15, 0.3, 0.45]) {
-        const c = new THREE.Vector3(p.x + (q.x - p.x) * k, q.y, p.z + (q.z - p.z) * k);
-        if (segOk(p, c) && segOk(c, q)) {
-          out.push(c);
-          break;
-        }
-      }
-    }
-    out.push(q);
+  const out = [...pts];
+  for (let i = 2; i < out.length - 2; ) {
+    if (segOk(out[i - 1]!, out[i + 1]!)) out.splice(i, 1);
+    else i++;
   }
   return out;
 }
@@ -329,7 +315,7 @@ export function roundedPath(pts: THREE.Vector3[], bend = 60, clear: (p: THREE.Ve
     const b = pts[i + 1]!;
     // The widest bend that still keeps clear of the parts the route went round (a wide bend cuts the corner).
     let q: THREE.QuadraticBezierCurve3 | null = null;
-    for (const k of [1, 0.6, 0.3, 0.1]) {
+    for (const k of [1, 0.5, 0.25, 0.12, 0.05]) {
       const r = Math.min(bend * k, a.distanceTo(p) / 2, b.distanceTo(p) / 2);
       q = new THREE.QuadraticBezierCurve3(p.clone().addScaledVector(a.clone().sub(p).normalize(), r), p.clone(), p.clone().addScaledVector(b.clone().sub(p).normalize(), r));
       if (q.getPoints(8).every(clear)) break;
@@ -344,26 +330,85 @@ export function roundedPath(pts: THREE.Vector3[], bend = 60, clear: (p: THREE.Ve
 
 /**
  * The two tubes of the pair, side by side along the centre curve, spread `spread` mm either side. At the tank they sit
- * across `atStart`, at the pump across `atEnd`, turning gradually between.
+ * across `atStart`; from there the pair is carried along the curve without twisting (each step turns it only as much as
+ * the curve turns), as two tubes held together do, so they never wrap round each other in a tight bend, rolling
+ * slowly to lie side by side as seen through the glass.
  */
-export function tubePair(centre: THREE.Curve<THREE.Vector3>, atStart: THREE.Vector3, atEnd: THREE.Vector3, spread = 9): [THREE.CatmullRomCurve3, THREE.CatmullRomCurve3] {
-  const n = Math.max(12, Math.ceil(centre.getLength() / 8));
+export function tubePair(centre: THREE.Curve<THREE.Vector3>, atStart: THREE.Vector3, spread = 9): [THREE.CatmullRomCurve3, THREE.CatmullRomCurve3] {
+  const n = Math.max(12, Math.ceil(centre.getLength() / 6));
   const a: THREE.Vector3[] = [];
   const b: THREE.Vector3[] = [];
-  let prev: THREE.Vector3 | null = null;
+  let t = centre.getTangentAt(0).normalize();
+  let side = atStart.clone().addScaledVector(t, -atStart.dot(t));
+  if (side.lengthSq() < 0.05) side = new THREE.Vector3().crossVectors(t, new THREE.Vector3(0, 0, 1));
+  if (side.lengthSq() < 0.05) side = new THREE.Vector3().crossVectors(t, new THREE.Vector3(0, 1, 0));
+  side.normalize();
+  const q = new THREE.Quaternion();
+  const z = new THREE.Vector3(0, 0, 1);
+  const len = centre.getLength();
   for (let i = 0; i <= n; i++) {
     const u = i / n;
     const p = centre.getPointAt(u);
-    const t = centre.getTangentAt(u).normalize();
-    let side = atStart.clone().lerp(atEnd, u);
-    side.addScaledVector(t, -side.dot(t));
-    if (side.lengthSq() < 0.05) side = new THREE.Vector3().crossVectors(t, new THREE.Vector3(0, 0, 1));
-    if (side.lengthSq() < 0.05) side = new THREE.Vector3().crossVectors(t, new THREE.Vector3(0, 1, 0));
-    side.normalize();
-    if (prev && side.dot(prev) < 0) side.negate();
-    prev = side;
+    const nt = centre.getTangentAt(u).normalize();
+    q.setFromUnitVectors(t, nt);
+    side.applyQuaternion(q);
+    // Clear of the tank, the pair slowly rolls to lie side by side as seen through the glass (as tubes settle).
+    const flat = new THREE.Vector3().crossVectors(nt, z);
+    if (u * len > 50 && flat.lengthSq() > 0.1) side.lerp(flat.normalize().multiplyScalar(Math.sign(flat.dot(side)) || 1), 0.12);
+    side.addScaledVector(nt, -side.dot(nt)).normalize();
+    t = nt;
     a.push(p.clone().addScaledVector(side, spread));
     b.push(p.clone().addScaledVector(side, -spread));
   }
   return [new THREE.CatmullRomCurve3(a, false, 'centripetal'), new THREE.CatmullRomCurve3(b, false, 'centripetal')];
+}
+
+/**
+ * A tube that curves along nearly its whole length, as a real one does: a smooth spline that uses the route's corners
+ * as guide points (it leaves the tank and meets the pump square, sweeps round each corner in a long arc, and sags a
+ * little along long runs). Where the sweep would cut too close past a part, the sag goes and the corners pull it in
+ * tighter, and as a last resort the tube takes rounded corners (roundedPath).
+ */
+export function smoothPath(pts: THREE.Vector3[], clear: (p: THREE.Vector3) => boolean = () => true): THREE.Curve<THREE.Vector3> {
+  // Tubes are soft and heavy, so a long run between two corners sags in the middle; doubling the corners holds the
+  // spline closer to them where a wide sweep would clip a part.
+  // The route itself may pass close to parts (its arms by the tank's fans and the pump's neighbours, or where it had
+  // to squeeze out of a tight spot), so only where the sweep leaves the route is it checked.
+  const arms = pts.slice(1).map((q, i) => new THREE.Line3(pts[i]!, q));
+  const tmp = new THREE.Vector3();
+  const ok = (p: THREE.Vector3) => clear(p) || arms.some((l) => l.closestPointToPoint(p, true, tmp).distanceTo(p) < 3);
+  const tries: [number, number][] = [[1, 0.18], [1, 0.1], [2, 0.1], [2, 0], [3, 0]];
+  for (const [hold, droop] of tries) {
+    // The straight arms out of the tank and into the pump are held exactly (a point given three times is passed
+    // through); the corners between are swept round.
+    const n = pts.length;
+    const ctrl: THREE.Vector3[] = [pts[0]!, pts[0]!, pts[0]!];
+    for (let i = 1; i < n - 1; i++) {
+      const arm = i === 1 || i === n - 2;
+      for (let k = 0; k < (arm ? 3 : hold); k++) ctrl.push(pts[i]!);
+      const q = pts[i + 1]!;
+      const span = pts[i]!.distanceTo(q);
+      if (i < n - 2 && span > 80 && droop) ctrl.push(pts[i]!.clone().lerp(q, 0.5).add(new THREE.Vector3(0, -droop * span, 0)));
+    }
+    const last = pts[n - 1]!;
+    ctrl.push(last, last, last);
+    const out: THREE.Vector3[] = [];
+    for (let i = 0; i + 3 < ctrl.length; i++) {
+      const [p0, p1, p2, p3] = [ctrl[i]!, ctrl[i + 1]!, ctrl[i + 2]!, ctrl[i + 3]!];
+      const n = Math.max(4, Math.ceil(p1.distanceTo(p2) / 10));
+      for (let j = 0; j < n; j++) {
+        const t = j / n;
+        // Uniform cubic B-spline basis.
+        const b0 = (1 - t) ** 3 / 6;
+        const b1 = (3 * t ** 3 - 6 * t ** 2 + 4) / 6;
+        const b2 = (-3 * t ** 3 + 3 * t ** 2 + 3 * t + 1) / 6;
+        const b3 = t ** 3 / 6;
+        out.push(new THREE.Vector3().addScaledVector(p0, b0).addScaledVector(p1, b1).addScaledVector(p2, b2).addScaledVector(p3, b3));
+      }
+    }
+    out.push(last.clone());
+    const pruned = out.filter((p, i) => i === 0 || p.distanceTo(out[i - 1]!) > 0.5);
+    if (pruned.every(ok)) return new THREE.CatmullRomCurve3(pruned, false, 'centripetal');
+  }
+  return roundedPath(pts, 400, clear);
 }

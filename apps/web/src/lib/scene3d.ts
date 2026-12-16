@@ -43,7 +43,7 @@ import type { SceneInput } from './renderSvg';
 import { placeGpu, shroudEnd } from './gpuPlace';
 import { paintScreen } from './pumpScreen';
 import { fanGeometry, type FanGeometry } from './fanModel';
-import { roundedPath, routeTubes, tubePair } from './tubeRoute';
+import { routeTubes, smoothPath, tubePair } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
 
@@ -926,21 +926,16 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : undefined;
     const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpReach: reach, startArm, bounds, obstacles });
     let curve: THREE.Curve<THREE.Vector3>;
-    let side: THREE.Vector3;
-    if (route) {
-      curve = roundedPath(route.points, 60, route.clear);
-      side = route.pumpSide;
-    } else {
+    if (route) curve = smoothPath(route.points, route.clear);
+    else {
       const dx = a0.x - pumpAt.x;
       const dy = a0.y - pumpAt.y;
-      side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
+      const side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
       const e = pumpAt.clone().addScaledVector(side, reach);
       const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
       curve = new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e);
     }
-    // At the pump the pair sits side by side along the block's face, across the way they come in.
-    const atPump = side.x !== 0 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
-    for (const c of tubePair(curve, across, atPump, 9)) {
+    for (const c of tubePair(curve, across, 9)) {
       const tg = new THREE.TubeGeometry(c, Math.max(48, Math.ceil(c.getLength() / 6)), 6, 12, false);
       geos.add(tg);
       const tube = new THREE.Mesh(tg, tubeM);
