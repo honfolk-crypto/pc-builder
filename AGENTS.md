@@ -49,6 +49,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Daily Pgrid update (prices and price history, once a day) | `apps/api/src/pgrid.ts` (started in `server.ts`), `migrations/0012_pgrid_snapshots.sql`, `.github/workflows/daily-prices.yml` (wakes the sleeping free server); tests in `apps/api/test/pgrid.test.ts`; docs in `docs/PRICES.md` |
 | Part pictures and part pages | `apps/api/src/images.ts` (Open Icecat), `makerImages.ts` (maker pages), `apps/web/public/parts/`, `components/PartImage.tsx`, `components/PartDetails.tsx`; docs in `docs/PICTURES.md` |
 | Hosting | `render.yaml`, `deploy/`, `docs/PREVIEW_HOSTING.md` |
+| Claude Code helper agents (3D, screenshots, review, tests) | `.claude/agents/`; when to use each in `docs/CLAUDE_AGENTS.md` |
 
 ## Saving context (you have a small window)
 
