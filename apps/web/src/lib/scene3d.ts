@@ -922,11 +922,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     for (const o of group.children) if (avoid.has(o.userData.part as string) && !o.userData.guide) obstacles.push(new THREE.Box3().setFromObject(o));
     // The open space of the main chamber: inside the panels, in front of the tray.
     const bounds = new THREE.Box3(P(R + t, H - t, trayZ), P(D - R - t, R + t, W - t - 1));
-    const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpReach: reach, bounds, obstacles });
+    // Out of a flat radiator the tubes hang most of the way down (or up) to the pump's height before turning.
+    const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : undefined;
+    const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpReach: reach, startArm, bounds, obstacles });
     let curve: THREE.Curve<THREE.Vector3>;
     let side: THREE.Vector3;
     if (route) {
-      curve = roundedPath(route.points);
+      curve = roundedPath(route.points, 60, route.clear);
       side = route.pumpSide;
     } else {
       const dx = a0.x - pumpAt.x;

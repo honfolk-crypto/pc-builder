@@ -16,6 +16,12 @@ export interface TubeRouteInput {
   pump: THREE.Vector3;
   /** Half the pump block's width: how far from its centre the fittings sit. */
   pumpReach: number;
+  /**
+   * How far the tubes run straight out of the tank before they may turn (default 22 mm). Tubes leaving a top radiator
+   * hang down most of the way to the pump before swinging across, as real tubes do under their own weight; the run is
+   * cut short where a part is in the way.
+   */
+  startArm?: number;
   /** The open space inside the case that tubes may use. */
   bounds: THREE.Box3;
   /** Parts the tubes must stay clear of. */
@@ -27,6 +33,8 @@ export interface TubeRoute {
   points: THREE.Vector3[];
   /** The way the tubes come into the pump, pointing out from it (the side they plug in). */
   pumpSide: THREE.Vector3;
+  /** True where the centre line keeps the pair clear of the parts (for rounding the route's corners). */
+  clear: (p: THREE.Vector3) => boolean;
 }
 
 const CELL = 8;
@@ -39,7 +47,16 @@ const CLEAR = [15, 11, 7];
 
 export function routeTubes(r: TubeRouteInput): TubeRoute | null {
   const dir = r.startDir.clone().normalize();
-  const a = r.start.clone().addScaledVector(dir, ARM);
+  const blocked = (v: THREE.Vector3) => !r.bounds.containsPoint(v) || r.obstacles.some((b) => b.distanceToPoint(v) < 8);
+  let arm = Math.max(ARM, r.startArm ?? ARM);
+  while (arm > ARM) {
+    const end = r.start.clone().addScaledVector(dir, arm);
+    let ok = !blocked(end);
+    for (let k = ARM; ok && k < arm; k += 6) ok = !blocked(r.start.clone().addScaledVector(dir, k));
+    if (ok) break;
+    arm -= 10;
+  }
+  const a = r.start.clone().addScaledVector(dir, Math.max(ARM, arm));
   // The pump takes tubes on any of its four sides; the route picks the one with the easiest way in.
   // Each side can be taken straight out, or rising towards the glass to clear tall memory or heatsinks beside the pump.
   const flat = [new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)];
@@ -61,9 +78,43 @@ export function routeTubes(r: TubeRouteInput): TubeRoute | null {
     if (!found) continue;
     const { path, goal } = found;
     const pts = g.pull([r.start, a, ...path, goals[goal]!, fit[goal]!]);
-    return { points: pts, pumpSide: sides[goal]! };
+    const near = others.map((b) => b.clone().expandByScalar(Math.min(clear, 11)));
+    const ok = (p: THREE.Vector3) => r.bounds.containsPoint(p) && !near.some((b) => b.containsPoint(p));
+    return { points: sag(pts, ok), pumpSide: sides[goal]!, clear: ok };
   }
   return null;
+}
+
+/**
+ * Tubes are soft and heavy: where a run slopes down across the case, they really hang straight down first and then
+ * swing across at the lower height. Each such run becomes a drop and a crossing, where both stay clear.
+ */
+function sag(pts: THREE.Vector3[], ok: (p: THREE.Vector3) => boolean): THREE.Vector3[] {
+  const segOk = (a: THREE.Vector3, b: THREE.Vector3) => {
+    const n = Math.ceil(a.distanceTo(b) / 4);
+    for (let i = 1; i < n; i++) if (!ok(a.clone().lerp(b, i / n))) return false;
+    return true;
+  };
+  const out = [pts[0]!];
+  for (let i = 1; i < pts.length; i++) {
+    const p = out[out.length - 1]!;
+    const q = pts[i]!;
+    const drop = p.y - q.y;
+    const across = Math.hypot(q.x - p.x, q.z - p.z);
+    // Only long, sloping runs in the middle of the route (the straight arms at either end stay as they are).
+    if (i >= 2 && i <= pts.length - 2 && drop > 40 && across > 40) {
+      // The corner sits under the run's start, or as little way along it as keeps clear.
+      for (const k of [0, 0.15, 0.3, 0.45]) {
+        const c = new THREE.Vector3(p.x + (q.x - p.x) * k, q.y, p.z + (q.z - p.z) * k);
+        if (segOk(p, c) && segOk(c, q)) {
+          out.push(c);
+          break;
+        }
+      }
+    }
+    out.push(q);
+  }
+  return out;
 }
 
 class Grid {
@@ -266,22 +317,26 @@ class Heap {
 }
 
 /**
- * A smooth curve through a route's corners: straight runs joined by bends of up to `bend` mm radius, as a flexible
- * tube lies.
+ * A smooth curve through a route's corners: straight runs joined by wide bends (up to `bend` mm), as a flexible tube
+ * lies.
  */
-export function roundedPath(pts: THREE.Vector3[], bend = 40): THREE.CurvePath<THREE.Vector3> {
+export function roundedPath(pts: THREE.Vector3[], bend = 60, clear: (p: THREE.Vector3) => boolean = () => true): THREE.CurvePath<THREE.Vector3> {
   const path = new THREE.CurvePath<THREE.Vector3>();
   let cur = pts[0]!.clone();
   for (let i = 1; i < pts.length - 1; i++) {
     const p = pts[i]!;
     const a = pts[i - 1]!;
     const b = pts[i + 1]!;
-    const r = Math.min(bend, a.distanceTo(p) / 2, b.distanceTo(p) / 2);
-    const inP = p.clone().addScaledVector(a.clone().sub(p).normalize(), r);
-    const outP = p.clone().addScaledVector(b.clone().sub(p).normalize(), r);
-    if (cur.distanceTo(inP) > 0.01) path.add(new THREE.LineCurve3(cur, inP));
-    path.add(new THREE.QuadraticBezierCurve3(inP, p.clone(), outP));
-    cur = outP;
+    // The widest bend that still keeps clear of the parts the route went round (a wide bend cuts the corner).
+    let q: THREE.QuadraticBezierCurve3 | null = null;
+    for (const k of [1, 0.6, 0.3, 0.1]) {
+      const r = Math.min(bend * k, a.distanceTo(p) / 2, b.distanceTo(p) / 2);
+      q = new THREE.QuadraticBezierCurve3(p.clone().addScaledVector(a.clone().sub(p).normalize(), r), p.clone(), p.clone().addScaledVector(b.clone().sub(p).normalize(), r));
+      if (q.getPoints(8).every(clear)) break;
+    }
+    if (cur.distanceTo(q!.v0) > 0.01) path.add(new THREE.LineCurve3(cur, q!.v0));
+    path.add(q!);
+    cur = q!.v2;
   }
   path.add(new THREE.LineCurve3(cur, pts[pts.length - 1]!.clone()));
   return path;
