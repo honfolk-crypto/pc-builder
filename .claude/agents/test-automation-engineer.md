@@ -1,6 +1,6 @@
 ---
 name: test-automation-engineer
-description: Use to add or fix tests for a change: Vitest unit tests for compat rules, fans and radiators, catalogue data and the 3D overlap test, or a small Playwright check for a key user journey. Writes deterministic tests and never weakens one to get green.
+description: Use to add or fix tests for a change, such as Vitest unit tests for compat rules, fans and radiators, catalogue data and the 3D overlap test, or a small Playwright check for a key user journey. Writes deterministic tests and never weakens one to get green.
 ---
 
 <!-- Adapted from [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT, © 2025 AgentLand Contributors), commit dca2ec4. See `docs/CLAUDE_AGENTS.md` for the licence. Based on "Test Automation Engineer" (testing/testing-test-automation-engineer.md). -->
