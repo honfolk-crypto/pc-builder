@@ -17858,7 +17858,8 @@
    "vram": 16,
    "psu": 600,
    "th": 41,
-   "h": 126
+   "h": 126,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus.webp"
  },
@@ -17878,7 +17879,10 @@
    "vram": 12,
    "psu": 650,
    "th": 40,
-   "h": 112
+   "h": 112,
+   "fans": 2,
+   "led": "white",
+   "fe": 1
   },
   "image": "/parts/maker/gpu-nvidia-geforce-rtx-5070-founders-edition.webp"
  },
@@ -17899,7 +17903,9 @@
    "vram": 16,
    "psu": 850,
    "th": 62.5,
-   "h": 140
+   "h": 140,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-asus-tuf-gaming-geforce-rtx-5070-ti.webp"
  },
@@ -17920,7 +17926,8 @@
    "vram": 16,
    "psu": 750,
    "th": 61.6,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 3
   }
  },
  {
@@ -17939,7 +17946,10 @@
    "vram": 16,
    "psu": 850,
    "th": 40,
-   "h": 137
+   "h": 137,
+   "fans": 2,
+   "led": "white",
+   "fe": 1
   },
   "image": "/parts/maker/gpu-nvidia-geforce-rtx-5080-founders-edition.webp"
  },
@@ -17959,7 +17969,10 @@
    "vram": 32,
    "psu": 1000,
    "th": 40,
-   "h": 137
+   "h": 137,
+   "fans": 2,
+   "led": "white",
+   "fe": 1
   },
   "image": "/parts/maker/gpu-nvidia-geforce-rtx-5090-founders-edition.webp"
  },
@@ -17980,7 +17993,9 @@
    "vram": 32,
    "psu": 1000,
    "th": 76,
-   "h": 149.3
+   "h": 149.3,
+   "fans": 4,
+   "led": "rgb"
   },
   "image": "/parts/maker/gpu-asus-rog-astral-geforce-rtx-5090.webp"
  },
@@ -18001,7 +18016,8 @@
    "vram": 8,
    "psu": 550,
    "th": 41,
-   "h": 120
+   "h": 120,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5050-8g-ventus-2x-oc.webp"
  },
@@ -18022,7 +18038,8 @@
    "vram": 8,
    "psu": 550,
    "th": 41,
-   "h": 120
+   "h": 120,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-8g-ventus-2x-oc.webp"
  },
@@ -18043,7 +18060,8 @@
    "vram": 8,
    "psu": 600,
    "th": 41,
-   "h": 126
+   "h": 126,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus.webp"
  },
@@ -18064,7 +18082,9 @@
    "vram": 16,
    "psu": 600,
    "th": 44,
-   "h": 125
+   "h": 125,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-16g-gaming-trio-oc.webp"
  },
@@ -18085,7 +18105,8 @@
    "vram": 12,
    "psu": 650,
    "th": 49,
-   "h": 121
+   "h": 121,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5070-12g-ventus-3x-oc.webp"
  },
@@ -18106,7 +18127,9 @@
    "vram": 12,
    "psu": 650,
    "th": 50,
-   "h": 140
+   "h": 140,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5070-12g-gaming-trio-oc.webp"
  },
@@ -18127,7 +18150,8 @@
    "vram": 16,
    "psu": 750,
    "th": 49,
-   "h": 121
+   "h": 121,
+   "fans": 3
   }
  },
  {
@@ -18147,7 +18171,9 @@
    "vram": 16,
    "psu": 750,
    "th": 50,
-   "h": 140
+   "h": 140,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5070-ti-16g-gaming-trio-oc.webp"
  },
@@ -18168,7 +18194,9 @@
    "vram": 16,
    "psu": 850,
    "th": 50,
-   "h": 140
+   "h": 140,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -18188,7 +18216,9 @@
    "vram": 32,
    "psu": 1000,
    "th": 76,
-   "h": 150
+   "h": 150,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5090-32g-suprim-soc.webp"
  },
@@ -18209,7 +18239,8 @@
    "vram": 8,
    "psu": 550,
    "th": 40,
-   "h": 120.2
+   "h": 120.2,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-asus-dual-geforce-rtx-5050-oc.webp"
  },
@@ -18230,7 +18261,8 @@
    "vram": 8,
    "psu": 550,
    "th": 50,
-   "h": 123
+   "h": 123,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-asus-dual-geforce-rtx-5060-oc.webp"
  },
@@ -18251,7 +18283,8 @@
    "vram": 16,
    "psu": 550,
    "th": 50,
-   "h": 120
+   "h": 120,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-asus-dual-geforce-rtx-5060-ti-16gb-oc.webp"
  },
@@ -18272,7 +18305,8 @@
    "vram": 12,
    "psu": 750,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-asus-prime-geforce-rtx-5070-oc.webp"
  },
@@ -18293,7 +18327,8 @@
    "vram": 16,
    "psu": 750,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-asus-prime-geforce-rtx-5070-ti-oc.webp"
  },
@@ -18314,7 +18349,8 @@
    "vram": 16,
    "psu": 850,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-asus-prime-geforce-rtx-5080-oc.webp"
  },
@@ -18335,7 +18371,9 @@
    "vram": 16,
    "psu": 850,
    "th": 72,
-   "h": 146
+   "h": 146,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-asus-tuf-gaming-geforce-rtx-5080-oc.webp"
  },
@@ -18356,7 +18394,9 @@
    "vram": 32,
    "psu": 1000,
    "th": 72,
-   "h": 146
+   "h": 146,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -18376,7 +18416,8 @@
    "vram": 16,
    "psu": 550,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-asus-prime-radeon-rx-9060-xt-16gb-oc.webp"
  },
@@ -18397,7 +18438,8 @@
    "vram": 16,
    "psu": 750,
    "th": 50,
-   "h": 130
+   "h": 130,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-asus-prime-radeon-rx-9070-xt-oc.webp"
  },
@@ -18418,7 +18460,9 @@
    "vram": 16,
    "psu": 850,
    "th": 62.5,
-   "h": 140
+   "h": 140,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-asus-tuf-gaming-radeon-rx-9070-xt-oc.webp"
  },
@@ -18439,7 +18483,9 @@
    "vram": 16,
    "psu": 850,
    "th": 65.68,
-   "h": 128.5
+   "h": 128.5,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -18454,12 +18500,13 @@
   "specs": {
    "l": 320,
    "tdp": 317,
-   "c": "#2b2f3a",
+   "c": "#e6e7ea",
    "chip": "Radeon RX 9070 XT",
    "vram": 16,
    "psu": 750,
    "th": 61.6,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 3
   }
  },
  {
@@ -18479,7 +18526,8 @@
    "vram": 16,
    "psu": 650,
    "th": 51.5,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 2
   }
  },
  {
@@ -18499,7 +18547,8 @@
    "vram": 16,
    "psu": 450,
    "th": 46.08,
-   "h": 111.25
+   "h": 111.25,
+   "fans": 2
   }
  },
  {
@@ -18518,7 +18567,9 @@
    "vram": 12,
    "psu": 600,
    "th": 45,
-   "h": 115
+   "h": 115,
+   "fans": 2,
+   "led": "white"
   }
  },
  {
@@ -18538,7 +18589,9 @@
    "vram": 16,
    "psu": 650,
    "th": 65.68,
-   "h": 128.5
+   "h": 128.5,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -18553,12 +18606,13 @@
   "specs": {
    "l": 320,
    "tdp": 245,
-   "c": "#2b2f3a",
+   "c": "#e6e7ea",
    "chip": "Radeon RX 9070",
    "vram": 16,
    "psu": 650,
    "th": 61.6,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 3
   }
  },
  {
@@ -18578,7 +18632,8 @@
    "vram": 8,
    "psu": 450,
    "th": 46.1,
-   "h": 111.25
+   "h": 111.25,
+   "fans": 2
   }
  },
  {
@@ -18598,7 +18653,9 @@
    "vram": 16,
    "psu": 450,
    "th": 55,
-   "h": 131
+   "h": 131,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -18613,12 +18670,13 @@
   "specs": {
    "l": 240,
    "tdp": 170,
-   "c": "#2b2f3a",
+   "c": "#e6e7ea",
    "chip": "Radeon RX 9060 XT",
    "vram": 16,
    "psu": 450,
    "th": 46.1,
-   "h": 124
+   "h": 124,
+   "fans": 2
   }
  },
  {
@@ -18638,7 +18696,9 @@
    "vram": 16,
    "psu": 850,
    "th": 66,
-   "h": 151
+   "h": 151,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -18658,7 +18718,8 @@
    "vram": 32,
    "psu": 1000,
    "th": 67,
-   "h": 139
+   "h": 139,
+   "fans": 3
   }
  },
  {
@@ -18678,7 +18739,8 @@
    "vram": 16,
    "psu": 750,
    "th": 49,
-   "h": 121
+   "h": 121,
+   "fans": 3
   }
  },
  {
@@ -18698,7 +18760,8 @@
    "vram": 8,
    "psu": 550,
    "th": 41,
-   "h": 135
+   "h": 135,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-8g-gaming-oc.webp"
  },
@@ -18719,7 +18782,8 @@
    "vram": 16,
    "psu": 600,
    "th": 44,
-   "h": 121
+   "h": 121,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-msi-geforce-rtx-5060-ti-16g-ventus-3x-oc.webp"
  },
@@ -18740,7 +18804,9 @@
    "vram": 12,
    "psu": 750,
    "th": 62.5,
-   "h": 140
+   "h": 140,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-asus-tuf-gaming-geforce-rtx-5070-oc.webp"
  },
@@ -18761,7 +18827,8 @@
    "vram": 12,
    "psu": 750,
    "th": 50.6,
-   "h": 126
+   "h": 126,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-asus-dual-geforce-rtx-5070-oc.webp"
  },
@@ -18782,7 +18849,8 @@
    "vram": 16,
    "psu": 550,
    "th": 50,
-   "h": 120
+   "h": 120,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-asus-prime-geforce-rtx-5060-ti-16gb-oc.webp"
  },
@@ -18803,7 +18871,9 @@
    "vram": 16,
    "psu": 750,
    "th": 62.5,
-   "h": 140
+   "h": 140,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-asus-tuf-gaming-radeon-rx-9070-oc.webp"
  },
@@ -18819,12 +18889,14 @@
   "specs": {
    "l": 298,
    "tdp": 304,
-   "c": "#2b2f3a",
+   "c": "#e6e7ea",
    "chip": "Radeon RX 9070 XT",
    "vram": 16,
    "psu": 800,
    "th": 58,
-   "h": 131
+   "h": 131,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -18839,12 +18911,14 @@
   "specs": {
    "l": 298,
    "tdp": 220,
-   "c": "#2b2f3a",
+   "c": "#e6e7ea",
    "chip": "Radeon RX 9070",
    "vram": 16,
    "psu": 700,
    "th": 58,
-   "h": 131
+   "h": 131,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -18864,7 +18938,8 @@
    "vram": 10,
    "psu": 600,
    "th": 41,
-   "h": 132
+   "h": 132,
+   "fans": 2
   }
  },
  {
@@ -18884,7 +18959,8 @@
    "vram": 12,
    "psu": 650,
    "th": 48,
-   "h": 120
+   "h": 120,
+   "fans": 3
   }
  },
  {
@@ -18904,7 +18980,8 @@
    "vram": 16,
    "psu": 750,
    "th": 59.6,
-   "h": 120
+   "h": 120,
+   "fans": 3
   }
  },
  {
@@ -18924,7 +19001,8 @@
    "vram": 16,
    "psu": 750,
    "th": 40,
-   "h": 150
+   "h": 150,
+   "fans": 3
   }
  },
  {
@@ -18944,7 +19022,8 @@
    "vram": 16,
    "psu": 850,
    "th": 59.7,
-   "h": 137.7
+   "h": 137.7,
+   "fans": 3
   }
  },
  {
@@ -18964,7 +19043,8 @@
    "vram": 16,
    "psu": 850,
    "th": 40,
-   "h": 150
+   "h": 150,
+   "fans": 3
   }
  },
  {
@@ -18984,7 +19064,8 @@
    "vram": 32,
    "psu": 1000,
    "th": 70,
-   "h": 137.7
+   "h": 137.7,
+   "fans": 3
   }
  },
  {
@@ -19004,7 +19085,8 @@
    "vram": 8,
    "psu": 550,
    "th": 41.6,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 2
   }
  },
  {
@@ -19024,7 +19106,8 @@
    "vram": 16,
    "psu": 650,
    "th": 41.6,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 2
   }
  },
  {
@@ -19044,7 +19127,8 @@
    "vram": 16,
    "psu": 600,
    "th": 41.6,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 2
   }
  },
  {
@@ -19064,7 +19148,8 @@
    "vram": 8,
    "psu": 600,
    "th": 41.6,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 2
   }
  },
  {
@@ -19084,7 +19169,8 @@
    "vram": 12,
    "psu": 650,
    "th": 40.6,
-   "h": 120.1
+   "h": 120.1,
+   "fans": 2
   }
  },
  {
@@ -19104,7 +19190,8 @@
    "vram": 12,
    "psu": 650,
    "th": 41.6,
-   "h": 115.8
+   "h": 115.8,
+   "fans": 3
   }
  },
  {
@@ -19125,6 +19212,7 @@
    "psu": 750,
    "th": 41.6,
    "h": 115.8,
+   "fans": 3,
    "notes": [
     "Also sold as GAMING GeForce RTX 5070 Ti SOLID SFF OC (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -19147,7 +19235,8 @@
    "vram": 16,
    "psu": 700,
    "th": 52.57,
-   "h": 128.75
+   "h": 128.75,
+   "fans": 2
   }
  },
  {
@@ -19167,7 +19256,9 @@
    "vram": 16,
    "psu": 700,
    "th": 61.57,
-   "h": 134.85
+   "h": 134.85,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19187,7 +19278,8 @@
    "vram": 8,
    "psu": 550,
    "th": 44.07,
-   "h": 107.1
+   "h": 107.1,
+   "fans": 2
   }
  },
  {
@@ -19206,7 +19298,8 @@
    "chip": "Arc B580",
    "vram": 12,
    "th": 41,
-   "h": 132
+   "h": 132,
+   "fans": 2
   }
  },
  {
@@ -19221,11 +19314,13 @@
   "specs": {
    "l": 298,
    "tdp": 190,
-   "c": "#2b2f3a",
+   "c": "#e6e7ea",
    "chip": "Arc B580",
    "vram": 12,
    "th": 51,
-   "h": 131
+   "h": 131,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19245,7 +19340,8 @@
    "vram": 16,
    "psu": 850,
    "th": 65,
-   "h": 150
+   "h": 150,
+   "fans": 3
   },
   "image": "/parts/maker/gpu-xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition.webp"
  },
@@ -19266,7 +19362,8 @@
    "vram": 16,
    "psu": 850,
    "th": 67,
-   "h": 140
+   "h": 140,
+   "fans": 3
   },
   "image": "/parts/maker/gpu-xfx-quicksilver-radeon-rx-9070-xt-gaming-edition.webp"
  },
@@ -19287,7 +19384,9 @@
    "vram": 16,
    "psu": 850,
    "th": 72,
-   "h": 155
+   "h": 155,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/maker/gpu-xfx-mercury-radeon-rx-9070-xt-oc-gaming-edition-with-rgb.webp"
  },
@@ -19303,12 +19402,13 @@
   "specs": {
    "l": 325,
    "tdp": 220,
-   "c": "#e8e8ea",
+   "c": "#e6e7ea",
    "chip": "Radeon RX 9070",
    "vram": 16,
    "psu": 800,
    "th": 65,
-   "h": 150
+   "h": 150,
+   "fans": 3
   },
   "image": "/parts/maker/gpu-xfx-swift-radeon-rx-9070-oc-white-triple-fan-gaming-edition.webp"
  },
@@ -19329,7 +19429,8 @@
    "vram": 16,
    "psu": 450,
    "th": 48,
-   "h": 124
+   "h": 124,
+   "fans": 2
   },
   "image": "/parts/maker/gpu-xfx-swift-radeon-rx-9060-xt-oc-gaming-edition-16gb.webp"
  },
@@ -19350,7 +19451,8 @@
    "vram": 16,
    "psu": 450,
    "th": 55,
-   "h": 135
+   "h": 135,
+   "fans": 3
   },
   "image": "/parts/maker/gpu-xfx-swift-radeon-rx-9060-xt-oc-triple-fan-gaming-edition-16gb.webp"
  },
@@ -19371,7 +19473,8 @@
    "vram": 16,
    "psu": 650,
    "th": 40,
-   "h": 120
+   "h": 120,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5060-ti-windforce-oc-16g.webp"
  },
@@ -19392,7 +19495,8 @@
    "vram": 12,
    "psu": 750,
    "th": 50,
-   "h": 110
+   "h": 110,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5070-windforce-oc-sff-12g.webp"
  },
@@ -19413,7 +19517,8 @@
    "vram": 16,
    "psu": 750,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5070-ti-windforce-oc-sff-16g.webp"
  },
@@ -19434,7 +19539,8 @@
    "vram": 16,
    "psu": 850,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5080-windforce-oc-sff-16g.webp"
  },
@@ -19455,7 +19561,9 @@
    "vram": 16,
    "psu": 850,
    "th": 56,
-   "h": 132
+   "h": 132,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-gigabyte-radeon-rx-9070-xt-gaming-oc-16g.webp"
  },
@@ -19476,7 +19584,8 @@
    "vram": 8,
    "psu": 550,
    "th": 40,
-   "h": 116
+   "h": 116,
+   "fans": 2
   },
   "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5060-windforce-oc-8g.webp"
  },
@@ -19497,7 +19606,8 @@
    "vram": 8,
    "psu": 550,
    "th": 36,
-   "h": 69
+   "h": 69,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-gigabyte-geforce-rtx-5060-oc-low-profile-8g.webp"
  },
@@ -19518,7 +19628,9 @@
    "vram": 16,
    "psu": 450,
    "th": 40,
-   "h": 118
+   "h": 118,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19538,7 +19650,9 @@
    "vram": 16,
    "psu": 750,
    "th": 50,
-   "h": 132
+   "h": 132,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19558,7 +19672,8 @@
    "vram": 16,
    "psu": 550,
    "th": 41,
-   "h": 132
+   "h": 132,
+   "fans": 2
   }
  },
  {
@@ -19573,12 +19688,14 @@
   "specs": {
    "l": 298,
    "tdp": 160,
-   "c": "#2b2f3a",
+   "c": "#e6e7ea",
    "chip": "Radeon RX 9060 XT",
    "vram": 16,
    "psu": 550,
    "th": 51,
-   "h": 131
+   "h": 131,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19598,7 +19715,9 @@
    "vram": 16,
    "psu": 850,
    "th": 61,
-   "h": 140
+   "h": 140,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19618,7 +19737,8 @@
    "vram": 8,
    "psu": 550,
    "th": 41.6,
-   "h": 120.25
+   "h": 120.25,
+   "fans": 2
   }
  },
  {
@@ -19638,7 +19758,8 @@
    "vram": 16,
    "psu": 850,
    "th": 55.7,
-   "h": 115.8
+   "h": 115.8,
+   "fans": 3
   }
  },
  {
@@ -19658,7 +19779,9 @@
    "vram": 32,
    "psu": 1000,
    "th": 70,
-   "h": 149
+   "h": 149,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19678,7 +19801,8 @@
    "vram": 16,
    "psu": 650,
    "th": 50,
-   "h": 130
+   "h": 130,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-asus-prime-radeon-rx-9070-oc.webp"
  },
@@ -19699,7 +19823,9 @@
    "vram": 16,
    "psu": 550,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-asus-tuf-gaming-radeon-rx-9060-xt-16gb-oc.webp"
  },
@@ -19720,7 +19846,9 @@
    "vram": 16,
    "psu": 600,
    "th": 40,
-   "h": 120
+   "h": 120,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19740,7 +19868,8 @@
    "vram": 8,
    "psu": 550,
    "th": 39.8,
-   "h": 120
+   "h": 120,
+   "fans": 2
   }
  },
  {
@@ -19760,7 +19889,8 @@
    "vram": 8,
    "psu": 600,
    "th": 39.9,
-   "h": 120
+   "h": 120,
+   "fans": 2
   }
  },
  {
@@ -19780,7 +19910,8 @@
    "vram": 8,
    "psu": 550,
    "th": 40,
-   "h": 125
+   "h": 125,
+   "fans": 1
   }
  },
  {
@@ -19800,7 +19931,9 @@
    "vram": 32,
    "psu": 1000,
    "th": 75,
-   "h": 150
+   "h": 150,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -19821,6 +19954,7 @@
    "psu": 1000,
    "th": 65,
    "h": 150,
+   "fans": 3,
    "notes": [
     "Also sold as GeForce RTX 5090 WINDFORCE OC 32G (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -19845,6 +19979,8 @@
    "psu": 1000,
    "th": 70,
    "h": 152,
+   "fans": 3,
+   "led": "rgb",
    "notes": [
     "Also sold as GeForce RTX 5090 GAMING OC 32G (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -19868,7 +20004,8 @@
    "vram": 16,
    "psu": 650,
    "th": 50,
-   "h": 126
+   "h": 126,
+   "fans": 3
   },
   "image": "/parts/icecat/gpu-asus-prime-radeon-rx-9070-evo-oc.webp"
  },
@@ -19890,6 +20027,7 @@
    "psu": 750,
    "th": 50,
    "h": 126,
+   "fans": 3,
    "notes": [
     "Also sold as GeForce RTX 5070 Ti EAGLE OC SFF 16G and GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -19914,6 +20052,8 @@
    "psu": 750,
    "th": 70,
    "h": 142,
+   "fans": 3,
+   "led": "rgb",
    "notes": [
     "Also sold as GeForce RTX 5070 Ti GAMING OC 16G (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -19938,6 +20078,7 @@
    "psu": 850,
    "th": 49,
    "h": 121,
+   "fans": 3,
    "notes": [
     "Also sold as GeForce RTX 5080 16G Ventus 3X OC and GeForce RTX 5080 16G Ventus 3X OC White (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -19960,7 +20101,8 @@
    "vram": 12,
    "psu": 700,
    "th": 52.57,
-   "h": 128.75
+   "h": 128.75,
+   "fans": 2
   }
  },
  {
@@ -19980,7 +20122,8 @@
    "vram": 16,
    "psu": 600,
    "th": 45,
-   "h": 129
+   "h": 129,
+   "fans": 2
   }
  },
  {
@@ -20000,7 +20143,9 @@
    "vram": 24,
    "psu": 800,
    "th": 72,
-   "h": 136
+   "h": 136,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -20020,7 +20165,8 @@
    "vram": 20,
    "psu": 750,
    "th": 52.67,
-   "h": 133.75
+   "h": 133.75,
+   "fans": 3
   }
  },
  {
@@ -20040,7 +20186,8 @@
    "vram": 24,
    "psu": 800,
    "th": 52.67,
-   "h": 133.75
+   "h": 133.75,
+   "fans": 3
   }
  },
  {
@@ -20060,7 +20207,8 @@
    "vram": 16,
    "psu": 700,
    "th": 53,
-   "h": 134
+   "h": 134,
+   "fans": 3
   }
  },
  {
@@ -20080,7 +20228,9 @@
    "vram": 12,
    "psu": 700,
    "th": 62,
-   "h": 135
+   "h": 135,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -20100,7 +20250,9 @@
    "vram": 20,
    "psu": 750,
    "th": 71.6,
-   "h": 135.75
+   "h": 135.75,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -20120,7 +20272,9 @@
    "vram": 16,
    "psu": 700,
    "th": 61.57,
-   "h": 134.85
+   "h": 134.85,
+   "fans": 3,
+   "led": "rgb"
   }
  },
  {
@@ -20140,7 +20294,9 @@
    "vram": 16,
    "psu": 850,
    "th": 76,
-   "h": 149.3
+   "h": 149.3,
+   "fans": 4,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-asus-rog-astral-geforce-rtx-5080-oc.webp"
  },
@@ -20161,7 +20317,9 @@
    "vram": 16,
    "psu": 850,
    "th": 59,
-   "h": 136
+   "h": 136,
+   "fans": 3,
+   "led": "rgb"
   },
   "image": "/parts/icecat/gpu-gigabyte-aorus-radeon-rx-9070-xt-elite-16g.webp"
  },
