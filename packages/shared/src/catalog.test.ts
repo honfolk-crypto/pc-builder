@@ -199,6 +199,27 @@ describe('parts.json', () => {
     expect(bad).toEqual([]);
   });
 
+  it('gives air coolers a look the 3D view can draw', () => {
+    const bad = parts
+      .filter((p) => p.category === 'cool' && p.specs.air !== undefined)
+      .filter((p) => {
+        const a = p.specs.air;
+        return (
+          p.type !== 'Air' ||
+          ![1, 2, 'down'].includes(a.tw) ||
+          !Array.isArray(a.fans) ||
+          a.fans.length < 1 ||
+          a.fans.length > (a.tw === 'down' ? 1 : 2) ||
+          !a.fans.every((f: unknown) => [92, 120, 130, 135, 140].includes(f as number)) ||
+          !['alu', 'alu-black', 'black', 'white'].includes(a.col) ||
+          !['noctua', 'black', 'white', 'grey', 'argb'].includes(a.fc) ||
+          !optFlag(a.scr)
+        );
+      })
+      .map((p) => p.slug);
+    expect(bad).toEqual([]);
+  });
+
   it('only uses known categories and has a name and brand for every part', () => {
     const cats = CATEGORIES.map((c) => c.key as string);
     const bad = parts.filter((p) => !cats.includes(p.category) || !p.name?.trim() || !p.brand?.trim()).map((p) => p.slug);

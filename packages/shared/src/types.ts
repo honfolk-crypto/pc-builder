@@ -270,6 +270,24 @@ export interface CoolSpecs {
   lcd?: PumpScreen;
   /** The AIO pump block as seen from the glass side, from the maker's dimensions. Left out when not checked. */
   pump?: PumpBlock;
+  /** Air coolers: how the cooler looks, for the 3D view. Left out when not checked (drawn as a plain single tower). */
+  air?: AirLook;
+}
+
+/**
+ * How an air cooler looks. tw: towers of fins (1 or 2), or 'down' for a top-down cooler whose fan blows onto the
+ * board. fans: the size (mm) of each fan in the box: on a single tower the first sits at the front and the second at
+ * the back; on a dual tower the first sits between the towers and the second at the front. col: fins and top cover,
+ * 'alu' (bare aluminium, as Noctua), 'alu-black' (aluminium fins under a black top cover), 'black' or 'white'.
+ * fc: fan look, 'noctua' (beige frame, brown blades), 'black', 'white', 'grey' or 'argb' (black with a lit ring).
+ * scr: 1 when the top cover has a temperature display.
+ */
+export interface AirLook {
+  tw: 1 | 2 | 'down';
+  fans: number[];
+  col: 'alu' | 'alu-black' | 'black' | 'white';
+  fc: 'noctua' | 'black' | 'white' | 'grey' | 'argb';
+  scr?: 1;
 }
 
 /**

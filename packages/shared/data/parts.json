@@ -14208,6 +14208,14 @@
    "sk": [
     "AM5"
    ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   },
    "notes": [
     "Also sold as NH-L9a-AM5 chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -14222,7 +14230,15 @@
   "samplePriceCents": 6900,
   "specs": {
    "h": 155,
-   "tdp": 150
+   "tdp": 150,
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -14241,6 +14257,15 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   },
    "notes": [
     "Also sold as Phantom Spirit 120 SE ARGB (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -14262,6 +14287,15 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   },
    "notes": [
     "Also sold as Peerless Assassin 120 SE ARGB and Peerless Assassin 120 SE White ARGB (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -14285,7 +14319,16 @@
     "LGA1700",
     "LGA1851"
    ],
-   "rc": 43
+   "rc": 43,
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -14305,7 +14348,16 @@
     "LGA1700",
     "LGA1851"
    ],
-   "rc": 32
+   "rc": 32,
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     140
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -14424,7 +14476,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
   },
   "image": "/parts/icecat/cool-be-quiet-dark-rock-5.webp"
  },
@@ -14445,7 +14505,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     135,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
   },
   "image": "/parts/icecat/cool-be-quiet-dark-rock-pro-5.webp"
  },
@@ -14466,7 +14535,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   },
   "image": "/parts/maker/cool-be-quiet-pure-rock-3.webp"
  },
@@ -14487,7 +14564,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   },
   "image": "/parts/icecat/cool-be-quiet-pure-rock-pro-3.webp"
  },
@@ -14507,7 +14592,15 @@
     "AM4",
     "AM5",
     "LGA1700"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -14525,7 +14618,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -14545,6 +14647,15 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   },
    "notes": [
     "Also sold as Freezer 36 A-RGB White (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -14567,7 +14678,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -14586,7 +14705,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "grey"
+   }
   }
  },
  {
@@ -14605,7 +14732,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -14744,6 +14879,15 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   },
    "notes": [
     "Also sold as NH-U12A chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -14765,7 +14909,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -14785,6 +14937,14 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   },
    "notes": [
     "Also sold as NH-U9S chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -14806,7 +14966,15 @@
     "AM4",
     "AM5",
     "LGA1700"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -14825,7 +14993,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black",
+    "scr": 1
+   }
   }
  },
  {
@@ -14885,7 +15062,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -14903,7 +15088,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     140
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -15021,7 +15215,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -15107,6 +15309,14 @@
     "LGA1851"
    ],
    "rc": 66,
+   "air": {
+    "tw": 2,
+    "fans": [
+     140
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   },
    "notes": [
     "Also sold as NH-D15S chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -15128,7 +15338,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "argb"
+   }
   },
   "image": "/parts/maker/cool-cooler-master-hyper-212-halo-black.webp"
  },
@@ -15202,6 +15420,15 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     130,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   },
    "notes": [
     "Also sold as Royal Pretor 130 Ultra Black and Royal Pretor 130 Ultra White (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -15222,7 +15449,17 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black",
+    "scr": 1
+   }
   }
  },
  {
@@ -15355,7 +15592,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     140
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -15375,6 +15620,14 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   },
    "notes": [
     "Also sold as NH-D12L chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -15397,7 +15650,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     135,
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
   },
   "image": "/parts/icecat/cool-be-quiet-dark-rock-elite.webp"
  },
@@ -15457,7 +15719,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -15476,6 +15747,16 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     130,
+     120
+    ],
+    "col": "black",
+    "fc": "black",
+    "scr": 1
+   },
    "notes": [
     "Also sold as Royal Pretor 130 Digital White (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -15496,7 +15777,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -15514,7 +15803,17 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white",
+    "scr": 1
+   }
   }
  },
  {
@@ -15609,7 +15908,17 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black",
+    "scr": 1
+   }
   }
  },
  {
@@ -15668,6 +15977,14 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   },
    "notes": [
     "Also sold as NH-U12S chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -15688,6 +16005,14 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   },
    "notes": [
     "Also sold as NH-L9i-17xx chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -15709,7 +16034,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     120
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -15729,7 +16062,15 @@
     "LGA1700",
     "LGA1851"
    ],
-   "rc": 66.5
+   "rc": 66.5,
+   "air": {
+    "tw": "down",
+    "fans": [
+     140
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -15747,7 +16088,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "white",
+    "fc": "white"
+   }
   }
  },
  {
@@ -15765,7 +16115,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 1,
+    "fans": [
+     120
+    ],
+    "col": "black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -15932,6 +16290,15 @@
     "LGA1851"
    ],
    "rc": 32,
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     140
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   },
    "notes": [
     "Also sold as NH-D15 chromax.black (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -15953,7 +16320,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": "down",
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -15972,7 +16347,15 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     92
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -15990,7 +16373,16 @@
     "AM4",
     "AM5"
    ],
-   "rc": 32
+   "rc": 32,
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     140
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -16008,7 +16400,16 @@
     "LGA1700",
     "LGA1851"
    ],
-   "rc": 32
+   "rc": 32,
+   "air": {
+    "tw": 2,
+    "fans": [
+     140,
+     140
+    ],
+    "col": "alu",
+    "fc": "noctua"
+   }
   }
  },
  {
@@ -16027,6 +16428,16 @@
     "LGA1700",
     "LGA1851"
    ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "black",
+    "fc": "black",
+    "scr": 1
+   },
    "notes": [
     "Also sold as Peerless Assassin 120 Digital White (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -16218,7 +16629,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
@@ -16237,7 +16657,16 @@
     "AM5",
     "LGA1700",
     "LGA1851"
-   ]
+   ],
+   "air": {
+    "tw": 2,
+    "fans": [
+     120,
+     120
+    ],
+    "col": "alu-black",
+    "fc": "black"
+   }
   }
  },
  {
