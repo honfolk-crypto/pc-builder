@@ -349,6 +349,12 @@ export interface GpuSpecs {
   th?: number;
   /** Height in mm across the slot (from the slot to the top of the cooler), where the maker lists it. */
   h?: number;
+  /** Fans on the cooler, from the maker's pictures. Left out when not checked (the 3D view guesses from the length). */
+  fans?: number;
+  /** Lighting the card has: 'rgb' (an RGB bar or logo) or 'white' (a white-lit logo or bar). Left out when it has none. */
+  led?: 'rgb' | 'white';
+  /** 1 for NVIDIA Founders Edition cards: two fans at the ends blowing straight through the card. */
+  fe?: 1;
 }
 export interface StorSpecs {
   cap: string;

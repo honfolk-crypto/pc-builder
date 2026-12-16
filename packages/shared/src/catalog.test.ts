@@ -199,6 +199,14 @@ describe('parts.json', () => {
     expect(bad).toEqual([]);
   });
 
+  it('gives every graphics card a fan count, and only known lighting', () => {
+    const bad = parts
+      .filter((p) => p.category === 'gpu')
+      .filter((p) => !num(p.specs.fans, 1, 4) || ![undefined, 'rgb', 'white'].includes(p.specs.led) || ![undefined, 1].includes(p.specs.fe) || !HEX.test(p.specs.c))
+      .map((p) => p.slug);
+    expect(bad).toEqual([]);
+  });
+
   it('gives air coolers a look the 3D view can draw', () => {
     const bad = parts
       .filter((p) => p.category === 'cool' && p.specs.air !== undefined)

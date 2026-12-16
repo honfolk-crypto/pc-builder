@@ -343,11 +343,11 @@ export function renderScene(s: SceneInput): string {
       h += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="5" rx="2" fill="#2b303c"/>`;
       h += `<rect x="${p.x}" y="${p.y + 5}" width="${p.w}" height="${p.h - 5}" rx="6" fill="${G.specs.c}" ${edge} ${itx ? 'stroke-dasharray="6 4"' : ''}/>`;
       for (let x = p.x + 14; x < p.x + p.w - 10; x += 9) h += `<line x1="${x}" y1="${p.y + p.h - 16}" x2="${x}" y2="${p.y + p.h - 4}" stroke="#0007"/>`;
-      h += `<rect class="rgbr" x="${p.x + p.w * 0.55}" y="${p.y + 12}" width="${p.w * 0.38}" height="4" rx="2" fill="#ff2d95"/>`;
+      if (G.specs.led) h += `<rect class="${G.specs.led === 'rgb' ? 'rgbr' : ''}" x="${p.x + p.w * 0.55}" y="${p.y + 12}" width="${p.w * 0.38}" height="4" rx="2" fill="${G.specs.led === 'rgb' ? '#ff2d95' : '#ffffff'}"/>`;
     } else if (mount === 'vertical') {
       // Turned to face the glass: the whole fan side shows.
       h += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8" fill="${G.specs.c}" ${edge}/>`;
-      const n = p.w >= 260 ? 3 : 2;
+      const n = Math.max(1, G.specs.fans ?? (p.w >= 260 ? 3 : 2));
       const r = Math.min(p.h / 2 - 10, (p.w - 24) / n / 2 - 4);
       for (let i = 0; i < n; i++) {
         const cx = p.x + 12 + (p.w - 24) * ((i + 0.5) / n);
@@ -355,7 +355,7 @@ export function renderScene(s: SceneInput): string {
         h += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#14161c" stroke="#0009"/><circle cx="${cx}" cy="${cy}" r="${r * 0.28}" fill="#2b303c"/>`;
         for (let k = 0; k < 7; k++) h += `<line x1="${cx}" y1="${cy}" x2="${cx + r * 0.9 * Math.cos((k * 2 * Math.PI) / 7)}" y2="${cy + r * 0.9 * Math.sin((k * 2 * Math.PI) / 7)}" stroke="#3a4050" stroke-width="3"/>`;
       }
-      h += `<rect class="rgbr" x="${p.x + 10}" y="${p.y + 6}" width="${p.w * 0.5}" height="4" rx="2" fill="#ff2d95"/>`;
+      if (G.specs.led) h += `<rect class="${G.specs.led === 'rgb' ? 'rgbr' : ''}" x="${p.x + 10}" y="${p.y + 6}" width="${p.w * 0.5}" height="4" rx="2" fill="${G.specs.led === 'rgb' ? '#ff2d95' : '#ffffff'}"/>`;
       // Rotated slot covers at the rear.
       h += `<rect x="${p.x - 6}" y="${p.y + 4}" width="6" height="${p.h - 8}" rx="1" fill="#9aa0aa"/>`;
     } else {
@@ -363,7 +363,7 @@ export function renderScene(s: SceneInput): string {
       h += `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="6" fill="${G.specs.c}" ${edge}/>`;
       h += `<rect x="${p.x}" y="${p.y}" width="5" height="${p.h}" rx="2" fill="#2b303c"/>`;
       for (let y = p.y + 14; y < p.y + p.h - 10; y += 9) h += `<line x1="${p.x + p.w - 16}" y1="${y}" x2="${p.x + p.w - 4}" y2="${y}" stroke="#0007"/>`;
-      h += `<rect class="rgbr" x="${p.x + 12}" y="${p.y + p.h * 0.1}" width="4" height="${p.h * 0.38}" rx="2" fill="#ff2d95"/>`;
+      if (G.specs.led) h += `<rect class="${G.specs.led === 'rgb' ? 'rgbr' : ''}" x="${p.x + 12}" y="${p.y + p.h * 0.1}" width="4" height="${p.h * 0.38}" rx="2" fill="${G.specs.led === 'rgb' ? '#ff2d95' : '#ffffff'}"/>`;
     }
     h += `</g>`;
     const label = `GPU ${G.specs.l} mm${mount === 'vertical' ? ' (vertical)' : mount === 'upright' ? '' : itx ? ' (separate compartment)' : ''}`;
