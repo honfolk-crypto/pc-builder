@@ -5,6 +5,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import type { AppDeps } from '../app';
 import { HttpError } from '../errors';
+import { readPgridSnapshots } from '../pgrid';
 import { getOffers, getPartBySlug, getPartsBySlugs, getPriceHistory, listParts, listRetailers } from '../repo';
 
 const PGRID_HISTORY_CSV = fileURLToPath(new URL('../../../../packages/shared/data/pgrid-history.csv', import.meta.url));
@@ -45,18 +46,22 @@ export const partRoutes: FastifyPluginAsync<AppDeps> = async (app, { db }) => {
 
   // Pgrid's 90-day price summary for every product it prices, with our parts that use it (the Price history page).
   const pgrid = parsePgridHistory(readFileSync(PGRID_HISTORY_CSV, 'utf8'));
+  // The daily refresh (apps/api/src/pgrid.ts) saves a snapshot each day; the newest one replaces the CSV's numbers.
   app.get('/api/price-history', async () => {
     const parts = new Map((await getPartsBySlugs(db, [...new Set(pgrid.flatMap((r) => r.parts))])).map((p) => [p.slug, p]));
-    const items = pgrid.map((r) => ({
+    const { latest, daily } = await readPgridSnapshots(db);
+    const rows = pgrid.map((r) => ({ ...r, ...latest.get(r.pgrid), parts: r.parts }));
+    const items = rows.map((r) => ({
       ...r,
       pgridUrl: `https://pgrid.app/au/${r.pgrid}`,
-      trend: pgridTrend(r),
+      trend: pgridTrend(r, daily.get(r.pgrid)),
       parts: r.parts.flatMap((s) => {
         const p = parts.get(s);
         return p ? [{ slug: p.slug, name: p.name, brand: p.brand, category: p.category, image: p.image ?? null }] : [];
       }),
     })).filter((i, k) => i.parts.length || !pgrid[k]!.parts.length); // rows with no parts are Pgrid-only (older GPUs)
-    return { checked: pgrid[0]?.checked ?? null, items };
+    const checked = rows.reduce<string | null>((a, r) => (r.checked && (!a || r.checked > a) ? r.checked : a), null);
+    return { checked, items };
   });
 
   app.get('/api/retailers', async () => ({ retailers: await listRetailers(db) }));

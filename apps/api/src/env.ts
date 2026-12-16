@@ -59,6 +59,11 @@ const schema = z.object({
   RENDER_EXTERNAL_URL: z.string().trim().url().optional().or(z.literal('').transform(() => undefined)),
   /** Folder with the built web app (apps/web/dist). When set, the API also serves the website itself. */
   WEB_DIST: z.string().trim().optional().transform((v) => v || undefined),
+  /** Refresh Pgrid prices once a day while the server runs (apps/api/src/pgrid.ts). Pgrid needs no key. */
+  PGRID_DAILY: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((v) => v === 'true'),
   INGEST_CRON: z.string().default('0 */6 * * *'),
   INGEST_ON_START: z
     .enum(['true', 'false'])

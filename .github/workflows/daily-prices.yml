@@ -1,0 +1,29 @@
+# Wake the site once a day so it refreshes Pgrid prices and saves the day's price snapshot (apps/api/src/pgrid.ts).
+# The free Render plan puts the server to sleep when nobody visits; a visit to /api/health wakes it, and on waking
+# the server refreshes prices if the last refresh is more than 20 hours old. No secrets needed: /api/health is the
+# one page the password lock leaves open. Runs at 3 am Sydney summer time (16:00 UTC), or from Actions > Run workflow.
+name: Daily prices
+
+on:
+  schedule:
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Wake the site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://pc-builder-preview.onrender.com' }}
+        run: |
+          # A sleeping free server takes about a minute to start, so allow a few tries.
+          for i in 1 2 3 4 5; do
+            if curl -fsS --max-time 120 "$SITE_URL/api/health"; then echo; echo "Site is awake"; exit 0; fi
+            sleep 30
+          done
+          echo "The site did not answer" >&2
+          exit 1

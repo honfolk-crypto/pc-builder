@@ -71,8 +71,11 @@ export function parsePgridHistory(text: string): PgridHistoryRow[] {
   });
 }
 
-/** How today's price compares with Pgrid's last 90 days, and what to draw. */
-export function pgridTrend(r: PgridHistoryRow): PgridTrend {
+/**
+ * How today's price compares with Pgrid's last 90 days, and what to draw. `daily` is the site's own record of
+ * Pgrid's price, one per day (saved by the daily refresh), drawn between Pgrid's dated lows and highs.
+ */
+export function pgridTrend(r: PgridHistoryRow, daily: PricePoint[] = []): PgridTrend {
   const usual = r.usualCents;
   // A price under 40% or over 250% of the usual one is a listing mistake (Pgrid has recorded $6 for a 16TB drive).
   const odd = (p: PricePoint | null) => p != null && usual != null && (p.cents < usual * 0.4 || p.cents > usual * 2.5);
@@ -89,7 +92,8 @@ export function pgridTrend(r: PgridHistoryRow): PgridTrend {
   const low90 = keep(r.low90);
   const high90 = keep(r.high90);
   const today = r.priceCents;
-  const values = [low30?.cents, low90?.cents, high90?.cents, usual, today].filter((x): x is number => x != null);
+  const days = daily.filter((p) => p.date !== r.checked && !odd(p));
+  const values = [low30?.cents, low90?.cents, high90?.cents, usual, today, ...days.map((p) => p.cents)].filter((x): x is number => x != null);
   const rangeLow = values.length ? Math.min(...values) : null;
   const rangeHigh = values.length ? Math.max(...values) : null;
 
@@ -119,6 +123,7 @@ export function pgridTrend(r: PgridHistoryRow): PgridTrend {
   add(notToday(low30), 'Lowest in 30 days');
   add(notToday(high90), 'Highest in 90 days');
   if (today != null && r.checked) add({ cents: today, date: r.checked }, 'Today');
+  for (const p of days) if (!points.some((x) => x.date === p.date)) points.push({ ...p, label: 'Daily price' });
   points.sort((a, b) => a.date.localeCompare(b.date));
 
   return { vsUsualCents, vsUsualPct, verdict, suspect, rangeLow, rangeHigh, points };

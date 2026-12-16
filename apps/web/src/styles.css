@@ -915,6 +915,7 @@ button.ph-row:hover:not(:disabled){background:var(--rowhov);border:0}
 .ph-area{fill:var(--accent);opacity:.08}
 .ph-dot{fill:var(--panel);stroke:var(--accent);stroke-width:2}
 .ph-dot.today{fill:var(--accent)}
+.ph-dot.daily{fill:var(--accent);stroke-width:0}
 .ph-dot-label{fill:var(--text);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
 .ph-parts{margin:0;padding-left:18px;columns:2;font-size:14px}
 @media(max-width:760px){
