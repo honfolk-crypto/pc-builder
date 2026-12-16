@@ -98,9 +98,8 @@ Pgrid's comparison page and its note says how many stores carry the part. A few 
   sellers), and SSD heatsink versions that Pgrid doesn't tell apart.
 - **Price history:** each part page has a price history chart (30 days, 90 days or a year) with the lowest, highest,
   usual and today's price, like Pgrid's. It shows the lowest in-stock price across all stores each day, built from the
-  history the site keeps whenever a price changes. Pgrid's own day-by-day prices can't be downloaded, so the chart
-  starts from the first price the site recorded and grows each time prices are refreshed. Refresh the `Pgrid` rows
-  often (daily is ideal) to get a smooth line.
+  history the site keeps whenever a price changes. The chart starts from the first price the site recorded and grows
+  each day with the daily update below.
 - **Price history page:** `/price-history` (the "Price history" tab) lists every part Pgrid prices with today's price,
   how it compares with the usual price, and its 90-day range; open a part for a graph of Pgrid's dated lows and highs.
   The numbers live in [`packages/shared/data/pgrid-history.csv`](../packages/shared/data/pgrid-history.csv), one row
@@ -113,3 +112,23 @@ Pgrid's comparison page and its note says how many stores carry the part. A few 
   out anything under 40% or over 250% of the usual price and says so.
 - Prices age fast. Refresh them by asking Pgrid again and replacing the `Pgrid` rows; the `checked` column shows when
   they were last pulled.
+
+## Daily Pgrid update (automatic)
+
+The site updates the Pgrid prices and price history on its own once a day (`apps/api/src/pgrid.ts`):
+
+- **What it does:** for every product in `pgrid-history.csv` it asks Pgrid's public MCP server
+  (`https://www.pgrid.app/mcp`, no key or account needed) for today's lowest price, the store count, the 90-day
+  summary and the last 90 days of daily prices. It updates each part's `Pgrid` price (and keeps the price change in
+  the part's history, so part page charts grow by a day), saves the summary in the `pgrid_snapshots` table, and saves
+  the daily prices in `pgrid_daily`, which keeps growing past 90 days. A part no store has today keeps its last price
+  marked out of stock.
+- **When:** the server checks when it starts and every hour, and refreshes when the last refresh is more than 20
+  hours old. The free Render plan sleeps the server when nobody visits, so the `Daily prices` GitHub Action
+  (`.github/workflows/daily-prices.yml`) opens `/api/health` at 3 am Sydney time to wake it. It needs no secrets.
+  Run it by hand from GitHub > Actions > Daily prices > Run workflow. Set a repository variable `SITE_URL` if the
+  site moves from `https://pc-builder-preview.onrender.com`.
+- **Turn it off:** set `PGRID_DAILY=false` in Render's environment settings.
+- **Needs a kept database:** with `DATABASE_URL=memory` the refresh still runs, but everything is lost on restart.
+- The CSV files are still the starting point: a new database, or a product the refresh couldn't reach, shows the
+  numbers from `prices.csv` and `pgrid-history.csv`. Adding a new Pgrid product still means adding its rows there.

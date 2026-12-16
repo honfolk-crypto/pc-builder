@@ -100,10 +100,16 @@ function Timeline({ item }: { item: PriceHistoryItem }) {
         // Put the label on the side away from the line: below a dip, above a peak.
         const near = [t.points[i - 1], t.points[i + 1]].filter((n) => n != null);
         const below = near.length ? near.reduce((a, n) => a + n.cents, 0) / near.length > p.cents : p.cents === t.rangeLow;
+        // The site's own daily record: a small dot with no price label, so a full 90 days stays readable.
+        if (p.label === 'Daily price') {
+          return <circle key={p.date + p.cents} className="ph-dot daily" cx={x(p.date)} cy={y(p.cents)} r={2}><title>{`${p.label}: ${money(p.cents)} on ${day(p.date, true)}`}</title></circle>;
+        }
+        // Two labelled dots with the same price close together would print the price twice on top of each other.
+        const repeat = t.points.some((n, k) => k > i && n.label !== 'Daily price' && n.cents === p.cents && x(n.date) - x(p.date) < 70);
         return (
         <g key={p.date + p.cents}>
           <circle className={`ph-dot ${p.label === 'Today' ? 'today' : ''}`} cx={x(p.date)} cy={y(p.cents)} r={6}><title>{`${p.label}: ${money(p.cents)} on ${day(p.date, true)}`}</title></circle>
-          <text className="ph-dot-label" x={Math.min(W - R - 4, Math.max(L + 4, x(p.date)))} y={y(p.cents) + (below ? 20 : -11)} textAnchor="middle">{money(p.cents)}</text>
+          {!repeat && <text className="ph-dot-label" x={Math.min(W - R - 4, Math.max(L + 4, x(p.date)))} y={y(p.cents) + (below ? 20 : -11)} textAnchor="middle">{money(p.cents)}</text>}
         </g>
         );
       })}
@@ -126,7 +132,9 @@ function Detail({ item }: { item: PriceHistoryItem }) {
       <h4>Pgrid's 90 days</h4>
       <Timeline item={item} />
       <p className="hint small">
-        Pgrid shares the lowest and highest prices with their dates, the usual price and today's price, not every day. The line joins those known prices, so the price on days between them is not shown.
+        {t.points.some((p) => p.label === 'Daily price')
+          ? 'The line is the lowest price at any Australian store each day, from Pgrid, updated every day. The labelled dots are the lowest and highest in 90 days and today.'
+          : "Pgrid shares the lowest and highest prices with their dates, the usual price and today's price. The line joins those known prices; the daily prices fill in after the next daily update."}
         {t.suspect.length > 0 && ` Left out as a listing mistake: ${t.suspect.map((s) => `${money(s.cents)} on ${day(s.date)}`).join(', ')}.`}
         {' '}Each part's page also keeps its own day-by-day graph from the prices this site records.
         {' '}<a href={item.pgridUrl} target="_blank" rel="noopener noreferrer">Compare stores on Pgrid ↗</a>
@@ -204,7 +212,7 @@ export function PriceHistoryPage() {
           <h2 className="hero-title">Is now a good time to <span className="glow">buy</span>?</h2>
           <p className="hero-sub">
             The lowest Australian price for {data ? data.items.length : 'each'} parts over the last 90 days, from <a href="https://pgrid.app/au" target="_blank" rel="noopener noreferrer">Pgrid</a>.
-            {data?.checked && <> Checked {day(data.checked, true)}.</>} Open any part to see its graph.
+            {data?.checked && <> Checked {day(data.checked, true)}, updated daily.</>} Open any part to see its graph.
           </p>
         </section>
 

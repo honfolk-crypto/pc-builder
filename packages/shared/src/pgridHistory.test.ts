@@ -59,4 +59,12 @@ describe('pgridTrend', () => {
   it('says new when Pgrid has too little history', () => {
     expect(pgridTrend(row('hdds/seagate-barracuda-3-5in-2tb-7200rpm-smr-sata')).verdict).toBe('new');
   });
+
+  it('draws the daily prices the site saved between Pgrid\'s dated prices, leaving out mistakes and today', () => {
+    const r = row('cpus/ryzen-7-9800x3d');
+    const t = pgridTrend(r, [{ cents: 57000, date: '2026-12-01' }, { cents: 100, date: '2026-12-02' }, { cents: 1, date: r.checked }]);
+    expect(t.points).toContainEqual({ cents: 57000, date: '2026-12-01', label: 'Daily price' });
+    expect(t.points.some((p) => p.cents === 100 || p.cents === 1)).toBe(false);
+    expect(t.points.map((p) => p.date)).toEqual([...t.points.map((p) => p.date)].sort());
+  });
 });

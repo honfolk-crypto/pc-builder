@@ -46,6 +46,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Prices and retailer feeds | `apps/api/src/prices.ts`, `apps/api/src/ingest/`; `docs/PRICES.md` |
 | Price history chart on part pages | `packages/shared/src/priceHistory.ts` (daily lowest price), `GET /api/parts/:slug/history?days=` in `apps/api/src/routes/parts.ts`, `apps/web/src/components/PriceHistory.tsx` |
 | Price history page (Pgrid's 90-day prices for every Pgrid-priced part) | `apps/web/src/PriceHistoryPage.tsx` at `/price-history`; data in `packages/shared/data/pgrid-history.csv`, read by `packages/shared/src/pgridHistory.ts` (tests: `pgridHistory.test.ts`); `GET /api/price-history` in `apps/api/src/routes/parts.ts` |
+| Daily Pgrid update (prices and price history, once a day) | `apps/api/src/pgrid.ts` (started in `server.ts`), `migrations/0012_pgrid_snapshots.sql`, `.github/workflows/daily-prices.yml` (wakes the sleeping free server); tests in `apps/api/test/pgrid.test.ts`; docs in `docs/PRICES.md` |
 | Part pictures and part pages | `apps/api/src/images.ts` (Open Icecat), `makerImages.ts` (maker pages), `apps/web/public/parts/`, `components/PartImage.tsx`, `components/PartDetails.tsx`; docs in `docs/PICTURES.md` |
 | Hosting | `render.yaml`, `deploy/`, `docs/PREVIEW_HOSTING.md` |
 

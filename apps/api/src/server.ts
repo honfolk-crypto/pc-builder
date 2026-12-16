@@ -2,6 +2,7 @@ import { buildApp } from './app';
 import { createPgDb, wrapPglite, type Db } from './db';
 import { loadDotEnv, loadEnv } from './env';
 import { runMigrations } from './migrate';
+import { startDailyPgrid } from './pgrid';
 import { seedDatabase } from './seed';
 
 async function main() {
@@ -18,6 +19,8 @@ async function main() {
   }
   const app = await buildApp({ db, env });
   await app.listen({ port: env.PORT, host: '0.0.0.0' });
+  // Refresh Pgrid prices once a day and save a daily snapshot for the price history charts (docs/PRICES.md).
+  if (env.PGRID_DAILY) startDailyPgrid(db);
 
   const stop = async () => {
     await app.close();
