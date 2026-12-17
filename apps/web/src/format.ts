@@ -89,6 +89,14 @@ export const isPgrid = (o: { retailer: string; retailerSlug?: string | null }) =
 /** The name to show for where a price came from: the store, or "Lowest AU price" for Pgrid. */
 export const priceSource = (o: { retailer: string; retailerSlug?: string | null }) => (isPgrid(o) ? 'Lowest AU price' : o.retailer);
 
+/** Where a part's shown price comes from: a store, Pgrid's lowest AU price, the sample price list, or nowhere. */
+export type Source = 'store' | 'pgrid' | 'sample' | 'none';
+export type PricedSource = Exclude<Source, 'none'>;
+export function sourceOf(p: PartDto): Source {
+  if (p.best) return isPgrid(p.best) ? 'pgrid' : 'store';
+  return p.samplePriceCents != null ? 'sample' : 'none';
+}
+
 export function daysAgo(iso: string): number {
   return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 864e5));
 }

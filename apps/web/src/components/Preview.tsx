@@ -1,6 +1,6 @@
 import { CATEGORIES, fanCount, formatPrice, zoneFanSlug, zoneReverse, type FanState, type LcdChoice, type CaseSpecs, type CoolSpecs, type GpuSpecs, type MoboSpecs, type Part, type PsuSpecs, type RamSpecs, type StorSpecs, type Problem } from '@pcbuilder/shared';
 import { lazy, Suspense, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
-import { buildTotal } from '../lib/total';
+import { buildTotal, totalNote } from '../lib/total';
 import { asFan, useFanCatalog } from '../lib/fanCatalog';
 import { Money } from './Money';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
@@ -102,7 +102,8 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
   };
 
   const chosen = CATEGORIES.filter(({ key }) => p[key]);
-  const { cents: total, count, live, unpriced } = buildTotal(state, fanCat);
+  const totals = buildTotal(state, fanCat);
+  const { cents: total, count } = totals;
 
   let intake = 0;
   let exhaust = 0;
@@ -158,7 +159,7 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
         <div>
           <div className="hint">Estimated parts total</div>
           <div className="tot"><Money cents={total} /></div>
-          <div className="hint small">{live} of {count} parts use the lowest retailer price (out-of-stock excluded); the rest use sample prices.{unpriced > 0 && ` ${unpriced} ${unpriced === 1 ? 'part has' : 'parts have'} no price yet and ${unpriced === 1 ? "isn't" : "aren't"} counted.`}</div>
+          <div className="hint small">{totalNote(totals)} Each part's price is labelled in the parts list.</div>
         </div>
       </div>
       )}
