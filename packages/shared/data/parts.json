@@ -12373,7 +12373,7 @@
    "l3": 32,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r5-9000-box.webp"
  },
  {
   "category": "cpu",
@@ -12394,7 +12394,7 @@
    "l3": 96,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r7-7000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -12415,7 +12415,7 @@
    "l3": 96,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r7-9000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -12436,7 +12436,7 @@
    "l3": 64,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r9-9000-box.webp"
  },
  {
   "category": "cpu",
@@ -12499,7 +12499,7 @@
    "l3": 20,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -12520,7 +12520,7 @@
    "l3": 33,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -13022,7 +13022,7 @@
    "l3": 128,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r9-7000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -13064,7 +13064,7 @@
    "l3": 128,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r9-7000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -13105,7 +13105,7 @@
    "l3": 16,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r5-8000g-box.webp"
  },
  {
   "category": "cpu",
@@ -13126,7 +13126,7 @@
    "l3": 16,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r5-8000g-box.webp"
  },
  {
   "category": "cpu",
@@ -13168,7 +13168,7 @@
    "l3": 16,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r7-8000g-box.webp"
  },
  {
   "category": "cpu",
@@ -13189,7 +13189,7 @@
    "l3": 32,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r5-9000-box.webp"
  },
  {
   "category": "cpu",
@@ -13210,7 +13210,7 @@
    "l3": 32,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r7-9000-box.webp"
  },
  {
   "category": "cpu",
@@ -13231,7 +13231,7 @@
    "l3": 96,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r7-9000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -13252,7 +13252,7 @@
    "l3": 64,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r9-9000-box.webp"
  },
  {
   "category": "cpu",
@@ -13273,7 +13273,7 @@
    "l3": 128,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r9-9000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -13294,7 +13294,7 @@
    "l3": 128,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r9-9000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -13315,7 +13315,7 @@
    "l3": 192,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r9-9000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -13378,7 +13378,7 @@
    "l3": 18,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -13399,7 +13399,7 @@
    "l3": 20,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -13420,7 +13420,7 @@
    "l3": 20,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -13441,7 +13441,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -13462,7 +13462,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -13483,7 +13483,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -13504,7 +13504,7 @@
    "l3": 24,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -13525,7 +13525,7 @@
    "l3": 33,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -13546,7 +13546,7 @@
    "l3": 33,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -13567,7 +13567,7 @@
    "l3": 33,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -13588,7 +13588,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -13609,7 +13609,7 @@
    "l3": 36,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -13630,7 +13630,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -13651,7 +13651,7 @@
    "l3": 36,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -13672,7 +13672,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -13903,7 +13903,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -13924,7 +13924,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -13945,7 +13945,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -13966,7 +13966,7 @@
    "l3": 36,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -14050,7 +14050,7 @@
    "l3": 18,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -14071,7 +14071,7 @@
    "l3": 25,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -14092,7 +14092,7 @@
    "l3": 20,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -14113,7 +14113,7 @@
    "l3": 20,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -14134,7 +14134,7 @@
    "l3": 20,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -14155,7 +14155,7 @@
    "l3": 25,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -14176,7 +14176,7 @@
    "l3": 24,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -14197,7 +14197,7 @@
    "l3": 36,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -14218,7 +14218,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i9-box.webp"
  },
  {
   "category": "cpu",
@@ -14239,7 +14239,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -14260,7 +14260,7 @@
    "l3": 30,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -14323,7 +14323,7 @@
    "l3": 25,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -14344,7 +14344,7 @@
    "l3": 25,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i7-box.webp"
  },
  {
   "category": "cpu",
@@ -14386,7 +14386,7 @@
    "l3": 18,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-12th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -14407,7 +14407,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-13-14th-gen-i5-box.webp"
  },
  {
   "category": "cpu",
@@ -14491,7 +14491,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r7-9000-box.webp"
  },
  {
   "category": "cpu",
@@ -14512,7 +14512,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-9000.webp"
+  "image": "/parts/maker/amd-r5-9000-box.webp"
  },
  {
   "category": "cpu",

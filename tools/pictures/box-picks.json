@@ -13,7 +13,7 @@
  },
  {
   "key": "intel-core-lga1700-official",
-  "slugs": "^cpu-intel-core-i[357]-12\\d{3}|^cpu-intel-core-i\\d-1[34]\\d{3}",
+  "slugs": "^cpu-intel-core-i3-1[234]\\d{3}",
   "url": "https://download.intel.com/newsroom/2021/manufacturing/12th-Gen-Core-Photos.zip",
   "inZip": "12th-Gen-Core-Photos/Intel-12th-Gen-Core-1.jpg"
  }
