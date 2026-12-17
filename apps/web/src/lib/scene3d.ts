@@ -73,6 +73,8 @@ export interface PcModel {
    */
   arrows?: THREE.Object3D[];
   arrowMat?: THREE.MeshStandardMaterial;
+  /** The top panel (and its vents), which the viewer hides when looking straight down so the parts under it show. */
+  lid?: THREE.Object3D[];
   /** Overall size in mm: [depth, height, width]. */
   size: [number, number, number];
   dispose: () => void;
@@ -290,10 +292,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const topM = LK.tp === 'glass' ? glass : LK.tp === 'solid' ? shell : perf;
   const top = box(R, D - R, 0, t, R, W - R, topM);
   top.castShadow = LK.tp === 'solid';
+  const lid: THREE.Object3D[] = [top];
   if (LK.tp === 'solid') {
     // Closed tops still breathe: a vent slot along each long edge.
-    box(R + 20, D - R - 20, -0.5, t + 0.5, R + 4, R + 14, perfFor(D, 10));
-    box(R + 20, D - R - 20, -0.5, t + 0.5, W - R - 14, W - R - 4, perfFor(D, 10));
+    lid.push(box(R + 20, D - R - 20, -0.5, t + 0.5, R + 4, R + 14, perfFor(D, 10)));
+    lid.push(box(R + 20, D - R - 20, -0.5, t + 0.5, W - R - 14, W - R - 4, perfFor(D, 10)));
   }
   // Rear: perforated around the slots, as on nearly every case.
   box(0, t, R, H - R, R, W - R, perfFor(W, H));
@@ -636,15 +639,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const arrows: THREE.Object3D[] = [];
   const arrowM = mat({ color: '#4f8cff', emissive: '#2f6bff', emissiveIntensity: 0.8, transparent: true, opacity: 0.8 });
   const arrow = (from: THREE.Vector3, dir: THREE.Vector3, len: number) => {
-    const shaft = new THREE.CylinderGeometry(3, 3, len * 0.7, 10);
-    const head = new THREE.ConeGeometry(9, len * 0.3, 14);
+    const shaft = new THREE.CylinderGeometry(4.5, 4.5, len * 0.65, 10);
+    const head = new THREE.ConeGeometry(13, len * 0.35, 16);
     geos.add(shaft);
     geos.add(head);
     const a = new THREE.Group();
     const m1 = new THREE.Mesh(shaft, arrowM);
-    m1.position.y = len * 0.35;
+    m1.position.y = len * 0.325;
     const m2 = new THREE.Mesh(head, arrowM);
-    m2.position.y = len * 0.85;
+    m2.position.y = len * 0.825;
     a.add(m1, m2);
     a.position.copy(from);
     a.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
@@ -840,8 +843,11 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       group.children[group.children.length - 1]!.userData.zone = z.id;
       if (opt.airflow) {
         const c = P(cx, cy, cz);
-        const start = zs.dir === 'in' ? c.clone().addScaledVector(inward, -55) : c.clone().addScaledVector(inward, -20);
-        arrow(start, flow, 40);
+        // Intake arrows sit outside the case pointing in. Exhaust arrows sit just inside, on the fan's inner face,
+        // pointing out at it: outside they would be hidden behind the panel (or inside a radiator) from most angles.
+        const len = 56;
+        const start = zs.dir === 'in' ? c.clone().addScaledVector(inward, -(len + 18 + (withRad ? radT + 2 : 0))) : c.clone().addScaledVector(inward, 12.5 + 8 + len);
+        arrow(start, flow, len);
       }
     });
   }
@@ -1208,6 +1214,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     rainbow,
     arrows,
     arrowMat: arrowM,
+    lid,
     size: [D, H + 10, W],
     dispose: () => {
       geos.forEach((g) => g.dispose());

@@ -36,6 +36,8 @@ export default function Viewer3D({ scene, below }: Props) {
     root: THREE.Scene;
     model: PcModel | null;
     goal: THREE.Vector3 | null;
+    /** Where the camera looks while gliding to a view (the top view looks at the top of the case). */
+    aim: THREE.Vector3 | null;
     spin: boolean;
     dist: number;
     /** Something changed since the last frame, so draw one. */
@@ -133,12 +135,12 @@ export default function Viewer3D({ scene, below }: Props) {
     controls.minDistance = 250;
     controls.maxDistance = 3500;
     controls.addEventListener('start', () => {
-      if (ctx.current) ctx.current.goal = null;
+      if (ctx.current) ctx.current.goal = ctx.current.aim = null;
     });
     controls.addEventListener('change', () => {
       if (ctx.current) ctx.current.dirty = true;
     });
-    ctx.current = { renderer, camera, controls, root, model: null, goal: null, spin: false, dist: 1500, dirty: true };
+    ctx.current = { renderer, camera, controls, root, model: null, goal: null, aim: null, spin: false, dist: 1500, dirty: true };
 
     const resize = () => {
       const w = el.clientWidth;
@@ -175,6 +177,11 @@ export default function Viewer3D({ scene, below }: Props) {
         camera.position.lerp(c.goal, 0.12);
         if (camera.position.distanceTo(c.goal) < 2) c.goal = null;
       }
+      if (c.aim) {
+        moving = true;
+        controls.target.lerp(c.aim, 0.12);
+        if (controls.target.distanceTo(c.aim) < 1) c.aim = null;
+      }
       if (c.model) {
         if (c.spin) for (const r of c.model.rotors) r.rotation.z += dt * 18 * (r.userData.dir ?? 1);
         // Airflow arrows drift a little way along the air's path, fading in and out, while the fans spin.
@@ -195,6 +202,13 @@ export default function Viewer3D({ scene, below }: Props) {
       // update() is true while the camera still moves (damping after a drag, or the turntable).
       if (controls.update()) moving = true;
       if (moving) {
+        // Looking straight down, the top panel would hide everything under it and the floor shadow would show as a
+        // big dark shape beside the case, so both are left out of that view.
+        const fromAbove = camera.position.clone().sub(controls.target).normalize().y > 0.85;
+        floor.visible = !fromAbove;
+        for (const o of c.model?.lid ?? []) o.visible = !fromAbove;
+        // Mostly dark radiators and fan frames face up, so let a little more light in.
+        renderer.toneMappingExposure = fromAbove ? 1.7 : 1.25;
         renderer.render(root, camera);
         drawn = now;
       }
@@ -271,8 +285,8 @@ export default function Viewer3D({ scene, below }: Props) {
     const glow = scene.fans && Object.values(scene.fans).flatMap((z) => z.slots).find((f) => f.on && f.rgb === 'static');
     (c.root.getObjectByName('inside') as THREE.PointLight).color.set(glow ? glow.glow : '#ffffff').lerp(new THREE.Color('#ffffff'), 0.6);
     c.dist = Math.hypot(D, H, W) * 1.9;
-    c.controls.target.set(0, 0, 0);
     if (first) {
+      c.controls.target.set(0, 0, 0);
       const v = VIEWS[0]!.dir;
       c.camera.position.set(v[0], v[1], v[2]).normalize().multiplyScalar(c.dist);
     }
@@ -294,7 +308,9 @@ export default function Viewer3D({ scene, below }: Props) {
     const c = ctx.current;
     if (!c) return;
     setTurn(false);
-    c.goal = new THREE.Vector3(...v.dir).normalize().multiplyScalar(c.dist);
+    // Seen from above, the top of the case is nearest, so look at it to keep the case in the middle of the picture.
+    c.aim = new THREE.Vector3(0, v.id === 'top' && c.model ? c.model.size[1] * 0.4 : 0, 0);
+    c.goal = new THREE.Vector3(...v.dir).normalize().multiplyScalar(v.id === 'top' ? c.dist * 0.8 : c.dist).add(c.aim);
   };
 
   const savePicture = () => {
@@ -320,6 +336,9 @@ export default function Viewer3D({ scene, below }: Props) {
       if (photoLook !== 'view' && c.model) {
         const lit = Object.values(scene.fans ?? {}).flatMap((z) => z.slots).filter((f) => f.on && f.rgb !== 'none');
         const one = lit.length && lit.every((f) => f.rgb === 'static' && f.glow === lit[0]!.glow) ? lit[0]!.glow : undefined;
+        // The studio shot is taken from its own angle, so put back anything the top view leaves out.
+        for (const o of c.model.lid ?? []) o.visible = true;
+        c.root.getObjectByName('floor')!.visible = true;
         cv = studioReference(c.renderer, c.root, c.model.group, photoLook, one ? { colour: one, strips: c.model.rainbow } : undefined);
       } else {
         const guides: THREE.Object3D[] = [];
