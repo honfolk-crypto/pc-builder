@@ -44,6 +44,7 @@ import type { SceneInput } from './renderSvg';
 import { placeGpu, shroudEnd } from './gpuPlace';
 import { paintScreen } from './pumpScreen';
 import { fanGeometry, type FanGeometry } from './fanModel';
+import { routeTubes, smoothPath, tubePair } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
 
@@ -668,7 +669,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
 
   // ----- radiator -----
   /** Where the radiator's core and end tanks are drawn, and where the tubes leave it. */
-  let radTube: { at: THREE.Vector3; dir: THREE.Vector3 } | null = null;
+  let radTube: { at: THREE.Vector3; dir: THREE.Vector3; across: THREE.Vector3 } | null = null;
   if (rz && L?.specs.r && !hidden(rz)) {
     const fz = s.fans[rz.id]!;
     const rr = radiatorRect(rz, L.specs.r, fz.size, fz.slots.length, fz.shift, radT);
@@ -701,6 +702,17 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     span([t0[1], t1[0]], core);
     span(t0, tank);
     span(t1, tank);
+    // A radiator against a side panel is seen face-on through it: show the flat water channels running between the
+    // end tanks, about every 9 mm across the core, with the fins between them, as on a real radiator's face.
+    if (face) {
+      const fz = rz.back || rz.tray ? z0 - 0.6 : z1 + 0.6;
+      const chan = mat({ color: '#3a3f49', metalness: 0.6, roughness: 0.45 });
+      const [c0, c1] = long ? [rr.y + 4, rr.y + rr.h - 4] : [rr.x + 4, rr.x + rr.w - 4];
+      for (let c = c0; c <= c1; c += 9) {
+        if (long) box(t0[1], t1[0], c, c + 1.6, fz - 0.4, fz + 0.4, chan);
+        else box(c, c + 1.6, t0[1], t1[0], fz - 0.4, fz + 0.4, chan);
+      }
+    }
 
     // Tubes leave the end tank the user picked (or the recommended one), from the face towards the inside of the case.
     const end = effectiveTubeEnd(rz, s.radTubes);
@@ -721,7 +733,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       [px, py, pz] = long ? [along, rr.y + rr.h / 2, toward > 0 ? z1 : z0] : [rr.x + rr.w / 2, along, toward > 0 ? z1 : z0];
       dir = new THREE.Vector3(0, 0, toward);
     }
-    radTube = { at: P(px, py, pz), dir };
+    // The two fittings sit side by side across the end tank: across the radiator's width, square to the way they point.
+    const across = rz.ax === 'v' || rz.ax === 'h' ? new THREE.Vector3(0, 0, 1) : long ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+    radTube = { at: P(px, py, pz), dir, across };
   }
 
   mark('radiator');
@@ -973,31 +987,37 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       group.add(capM);
     }
     mark('pump');
-    if (radTube) addTubes(radTube.at, radTube.dir, P(sx, sy, z0 + pb.h * 0.45), pb.w / 2 + 2);
+    if (radTube) addTubes(radTube.at, radTube.dir, P(sx, sy, z0 + pb.h * 0.6), pb.w / 2 + 2, radTube.across);
   }
   mark('tubes');
 
   /**
-   * The two tubes, from the radiator's end tank to the pump. They leave the tank square to its face, then bend round to
-   * come into the side of the pump that faces the radiator, as real AIO tubes do.
+   * The two tubes, from the radiator's end tank to the pump. They leave the tank square to its face, find their way
+   * through the open space of the case around the other parts (see tubeRoute.ts), and come into whichever side of the
+   * pump has a clear way in, as a builder would lay them. Should no clear way exist, they take a simple bend.
    */
-  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, reach: number) {
+  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, reach: number, across: THREE.Vector3) {
     const tubeM = mat({ color: '#121318', roughness: 0.75 });
-    const dist = a0.distanceTo(pumpAt);
-    const arm = Math.max(30, Math.min(110, dist * 0.4));
-    // Enter the pump on the side the tubes come from: from the rear or front for most mounts, from above or below
-    // when the radiator is straight above or below the pump.
-    const dx = a0.x - pumpAt.x;
-    const dy = a0.y - pumpAt.y;
-    const side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
-    for (const o of [-9, 9]) {
-      // Spread the pair across the direction they leave the tank, and across the way they come into the pump.
-      const off = d.z !== 0 ? new THREE.Vector3(0, o, 0) : new THREE.Vector3(0, 0, o);
-      const pOff = side.x !== 0 ? new THREE.Vector3(0, o * 0.8, 0) : new THREE.Vector3(o * 0.8, 0, 0);
-      const a = a0.clone().add(off);
-      const e = pumpAt.clone().addScaledVector(side, reach).add(pOff);
-      const curve = new THREE.CubicBezierCurve3(a, a.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e);
-      const tg = new THREE.TubeGeometry(curve, 48, 6, 12, false);
+    const avoid = new Set(['gpu', 'ram', 'fans', 'radiator', 'psu', 'shroud', 'board', 'pump', 'drive', 'cooler']);
+    const obstacles: THREE.Box3[] = [];
+    for (const o of group.children) if (avoid.has(o.userData.part as string) && !o.userData.guide) obstacles.push(new THREE.Box3().setFromObject(o));
+    // The open space of the main chamber: inside the panels, in front of the tray.
+    const bounds = new THREE.Box3(P(R + t, H - t, trayZ), P(D - R - t, R + t, W - t - 1));
+    // Out of a flat radiator the tubes hang most of the way down (or up) to the pump's height before turning.
+    const startArm = d.y !== 0 ? Math.abs(a0.y - pumpAt.y) * 0.8 : undefined;
+    const route = routeTubes({ start: a0, startDir: d, pump: pumpAt, pumpReach: reach, startArm, bounds, obstacles });
+    let curve: THREE.Curve<THREE.Vector3>;
+    if (route) curve = smoothPath(route.points, route.clear);
+    else {
+      const dx = a0.x - pumpAt.x;
+      const dy = a0.y - pumpAt.y;
+      const side = Math.abs(dx) >= Math.abs(dy) * 0.6 ? new THREE.Vector3(Math.sign(dx) || 1, 0, 0) : new THREE.Vector3(0, Math.sign(dy) || 1, 0);
+      const e = pumpAt.clone().addScaledVector(side, reach);
+      const arm = Math.max(30, Math.min(110, a0.distanceTo(pumpAt) * 0.4));
+      curve = new THREE.CubicBezierCurve3(a0, a0.clone().addScaledVector(d, arm), e.clone().addScaledVector(side, arm), e);
+    }
+    for (const c of tubePair(curve, across, 9)) {
+      const tg = new THREE.TubeGeometry(c, Math.max(48, Math.ceil(c.getLength() / 6)), 6, 12, false);
       geos.add(tg);
       const tube = new THREE.Mesh(tg, tubeM);
       tube.castShadow = true;

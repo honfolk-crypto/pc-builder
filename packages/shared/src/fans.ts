@@ -144,11 +144,16 @@ export function slotRect(z: Zone, size: number, i: number, n = 1, shift?: number
 }
 
 /**
- * Tube ends a radiator in this zone can use, recommended first. Upright radiators: tubes at the bottom, so the pump is
- * never the highest point of the loop (trapped air collects at the top). Flat radiators: tubes at the rear, nearer the CPU.
+ * Tube ends a radiator in this zone can use, recommended first. Front radiators: tubes at the top, the short way across
+ * to the pump, as most front-mounted builds have it (the radiator's top still sits above the pump). Side brackets:
+ * tubes at the bottom, so the pump is never the highest point of the loop (trapped air collects at the top), as in
+ * most O11-style builds. Flat radiators: tubes at the front, as Arctic's
+ * manual shows for a top mount and most build photos have it: the tubes drop past the front of the memory and curve
+ * into the pump, clear of the rear fan and the board's I/O cover (and, for a bottom radiator, of the graphics card).
  */
 export function tubeEnds(z: Zone): TubeEnd[] {
-  return z.ax === 'v' || z.ax === 'fv' ? ['bottom', 'top'] : ['rear', 'front'];
+  if (z.ax === 'v') return ['top', 'bottom'];
+  return z.ax === 'fv' ? ['bottom', 'top'] : ['front', 'rear'];
 }
 
 /** The tube end actually used: the requested one if this zone allows it, else the recommended one. */
