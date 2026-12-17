@@ -87,60 +87,22 @@ const overlap = (a: THREE.Box3, b: THREE.Box3) => {
  */
 const KNOWN: string[] = [
   /*
-   * The NH-D15 G2's front fan slides up past the side panel over tall memory: the model lifts it to clear the whole
-   * memory height (about 25 mm) where the maker's 32 mm clearance means it only needs to go up 11 mm, so a cooler
-   * the checks pass (179 mm in a 180 mm case) is drawn about 14 mm too tall.
+   * A front or top radiator's 18 mm end tank still meets the first fan of the next position (the front-top corner)
+   * after both have slid as far along their rails as the model lets them. Needs the real rail positions and lengths
+   * from the maker (or a measured photo) to tell whether these pairs fit together at all.
    */
-  'case-corsair-2500x: cooler pokes out',
-  'case-corsair-6500x: cooler pokes out',
-  'case-hyte-y70: cooler pokes out',
-  'case-lian-li-lancool-207: cooler pokes out',
-  'case-phanteks-nv5-mkii: cooler pokes out',
-  'case-phanteks-nv7: cooler pokes out',
-  'case-thermaltake-view-270-tg-argb: cooler pokes out',
-  /*
-   * A front or top radiator's 18 mm end tank is drawn into the first fan of the next position (the front-top corner).
-   */
-  'case-corsair-frame-4000d front radiator: fans (top)',
-  'case-corsair-frame-4000d top radiator: fans (front)',
   'case-deepcool-ch510 front radiator: fans (top)',
   'case-deepcool-ch510 top radiator: fans (front)',
-  'case-deepcool-ch560 front radiator: fans (top)',
-  'case-deepcool-ch560 top radiator: fans (front)',
-  'case-fractal-design-define-7-xl front radiator: fans (top)',
-  'case-fractal-design-define-7-xl top radiator: fans (front)',
-  'case-fractal-design-pop-2-air top radiator: fans (front)',
   'case-lian-li-lancool-207 top radiator: fans (front)',
-  'case-lian-li-lancool-216 front radiator: fans (top)',
-  'case-lian-li-lancool-216 top radiator: fans (front)',
-  'case-lian-li-lancool-217 top radiator: fans (front)',
-  'case-montech-air-903-max front radiator: fans (top)',
-  'case-montech-air-903-max top radiator: fans (front)',
-  'case-nzxt-h7-flow-2024 front radiator: fans (top)',
-  'case-nzxt-h7-flow-2024 top radiator: fans (front)',
   'case-phanteks-eclipse-g360a front radiator: fans (top)',
   'case-phanteks-eclipse-g360a top radiator: fans (front)',
-  'case-phanteks-eclipse-g400a top radiator: fans (front)',
-  'case-phanteks-xt-pro front radiator: fans (top)',
-  'case-phanteks-xt-pro top radiator: fans (front)',
-  'case-phanteks-xt-pro-ultra front radiator: fans (top)',
-  'case-phanteks-xt-pro-ultra top radiator: fans (front)',
   /*
-   * A bottom radiator is drawn a few mm into the PSU shroud (26 to 37 mm in the CH780).
+   * A bottom radiator in the CH780 and NV7 is drawn 26 to 31 mm into a power supply shroud these cases don't have: the
+   * power supply is in the rear chamber and the bottom fans sit on the floor, but the rear chamber is drawn too
+   * shallow to hold it, so the model puts it under a shroud. Needs each case's measured rear-chamber depth.
    */
-  'case-antec-flux-pro bottom radiator: psu',
-  'case-antec-flux-pro bottom radiator: shroud',
   'case-deepcool-ch780 bottom radiator: psu',
   'case-deepcool-ch780 bottom radiator: shroud',
-  'case-fractal-design-define-7 bottom radiator: psu',
-  'case-fractal-design-define-7 bottom radiator: shroud',
-  'case-fractal-design-define-7-xl bottom radiator: shroud',
-  'case-fractal-design-meshify-2 bottom radiator: psu',
-  'case-fractal-design-meshify-2 bottom radiator: shroud',
-  'case-lian-li-lancool-216 bottom radiator: psu',
-  'case-lian-li-lancool-216 bottom radiator: shroud',
-  'case-lian-li-lancool-iii bottom radiator: psu',
-  'case-lian-li-lancool-iii bottom radiator: shroud',
   'case-phanteks-nv7 bottom radiator: psu',
   'case-phanteks-nv7 bottom radiator: shroud',
   /*
