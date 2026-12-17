@@ -50,7 +50,9 @@ export default function Viewer3D({ scene, below }: Props) {
   // Fans on a bracket that needs the mesh side panel (Fractal North) show that panel until another is picked.
   const meshFans = !!scene.case?.specs.zones.some((z) => z.need === 'mesh' && scene.fans[z.id]?.slots.some((f) => f.on));
   const autoSide: Scene3dOptions['side'] = meshFans && L?.sd.includes('mesh') ? 'mesh' : undefined;
-  const finish: Pick<Scene3dOptions, 'colour' | 'side'> = look.slug === caseSlug ? { colour: look.colour, side: look.side ?? autoSide } : { colour: 0, side: autoSide };
+  // Until a colour is picked, show the one the case's picture shows, so the picture and the model agree.
+  const picColour = L?.pic ?? 0;
+  const finish: Pick<Scene3dOptions, 'colour' | 'side'> = look.slug === caseSlug ? { colour: look.colour, side: look.side ?? autoSide } : { colour: picColour, side: autoSide };
   const shownSide = L && (finish.side && L.sd.includes(finish.side) ? finish.side : L.sd[0]);
   const [airflow, setAirflow] = useState(false);
   const [turn, setTurn] = useState(false);

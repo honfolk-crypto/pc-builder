@@ -22,9 +22,12 @@ function lookOk(l: any): boolean {
     l.col.length > 0 &&
     l.col.every((c: unknown[]) => Array.isArray(c) && typeof c[0] === 'string' && HEX.test(String(c[1])) && (c[2] === undefined || HEX.test(String(c[2]))));
   const woodOk = l.fr !== 'wood' && !l.trim ? true : l.col.every((c: unknown[]) => c[2] !== undefined);
+  // pic: which colour the part's picture shows, so the 3D view can start in it.
+  const picOk = l.pic === undefined || (Number.isInteger(l.pic) && l.pic > 0 && l.pic < l.col.length);
   return (
     colsOk &&
     woodOk &&
+    picOk &&
     ['mesh', 'glass', 'solid', 'wood'].includes(l.fr) &&
     Array.isArray(l.sd) && l.sd.length > 0 && l.sd.every((x: string) => ['glass', 'mesh', 'solid'].includes(x)) &&
     ['mesh', 'solid', 'glass'].includes(l.tp) &&

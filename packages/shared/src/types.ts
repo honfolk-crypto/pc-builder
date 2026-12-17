@@ -140,6 +140,11 @@ export type CasePanel = 'mesh' | 'glass' | 'solid' | 'wood';
 export interface CaseLook {
   /** Colours it is sold in: [name, panel colour, wood colour where the front has wood]. The first is shown first. */
   col: [string, string, string?][];
+  /**
+   * Which of col the part's picture shows (index), when it isn't the first. The 3D view starts in this colour so the
+   * picture and the model agree.
+   */
+  pic?: number;
   /** Front panel. 'wood': wooden slats over mesh. 'solid': a closed panel (see gap). */
   fr: CasePanel;
   /** Side panels sold for the main (window) side, the usual one first. */
