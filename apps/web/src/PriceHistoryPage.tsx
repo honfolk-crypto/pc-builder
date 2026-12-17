@@ -257,7 +257,7 @@ export function PriceHistoryPage() {
                       <PartImage part={i.parts[0] ?? { category: KIND_CATEGORY[i.pgrid.split('/')[0]!] ?? 'gpu', name: itemName(i), image: null }} size={44} />
                       <span className="ph-name">
                         <b>{itemName(i)}</b>
-                        <span className="hint small">{!i.parts.length ? 'cheapest of any card' : i.parts.length > 1 && i.pgrid.startsWith('gpus/') ? `cheapest of any card, ${i.parts.length} on this site` : i.parts[0]!.brand}</span>
+                        <span className="hint small">{!i.parts.length ? 'cheapest of any card' : i.parts.length > 1 && i.pgrid.startsWith('gpus/') ? `cheapest of any card, ${i.parts.length} on this site` : i.parts[0]!.brand}{i.priceCents != null && i.stores === 1 && ' · only 1 store has it'}</span>
                       </span>
                       <span className="ph-price">{i.priceCents != null ? money(i.priceCents) : '–'}</span>
                       <span className="ph-delta">
