@@ -343,7 +343,7 @@ export function Builder() {
           </Menu>
         </div>
       </header>
-      <SectionNav items={navItems} total={partCount ? total.cents : null} />
+      <SectionNav items={navItems} total={partCount ? total : null} />
       <VerifyEmailNotice user={user} emailEnabled={emailEnabled} />
       {(message || loading) && (
         <Toast key={loading ? 'loading' : message!.text} text={loading ? 'Loading build…' : message!.text} bad={!loading && message?.bad} busy={loading} onClose={dismiss} />

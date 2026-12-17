@@ -12,7 +12,7 @@ import { brandInName, buildMarkdown, partName } from './format';
 import { builderPath, currentDraft, readStored } from './lib/draft';
 import { pricedFanBill, useFanCatalog } from './lib/fanCatalog';
 import { loadBuildParts } from './lib/loadBuild';
-import { buildTotal } from './lib/total';
+import { buildTotal, totalNote } from './lib/total';
 import { caseOf, initialState, reducer, toResolved, type BuilderState } from './store';
 
 /**
@@ -129,8 +129,7 @@ export function Summary() {
               <span className="hint">Parts total today</span>
               <b>{dollars(total.cents)}</b>
               <span className="hint small">
-                {total.live ? `${total.live} of ${total.count} parts at live Australian prices, the rest at sample prices.` : 'Sample prices; live prices show once retailers report them.'}
-                {total.unpriced > 0 && ` ${total.unpriced} part${total.unpriced > 1 ? 's have' : ' has'} no price yet and ${total.unpriced > 1 ? 'are' : 'is'} not counted.`}
+                {totalNote(total)}
               </span>
             </div>
             <ul className="bp-facts sum-facts">
