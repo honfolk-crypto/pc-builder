@@ -5,22 +5,32 @@ import { FanTags } from './components/FanTags';
 import { PartDetails } from './components/PartDetails';
 import { PartImage } from './components/PartImage';
 import { SiteHeader } from './components/SiteHeader';
-import { FACETS, SORTS, brandInName, compareBySpec, facetOrder, partName, priceOf, priceSource, priceText, specLine } from './format';
+import { FACETS, SORTS, brandInName, compareBySpec, facetOrder, partName, priceOf, priceSource, priceText, sourceOf, specLine, type PricedSource } from './format';
 import { getCategory } from './lib/catalog';
 import { builderPath } from './lib/draft';
 import { PRODUCT_CATS, productCatByPath, type ProductCat } from './lib/productCats';
 
 const dollars = (cents: number) => formatPrice(Math.round(cents / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
-interface Summary { count: number; from: number | null; pics: Pick<PartDto, 'category' | 'name' | 'image'>[] }
+interface Summary { count: number; from: { cents: number; source: PricedSource } | null; pics: Pick<PartDto, 'category' | 'name' | 'image'>[] }
+
+/** What a tile's "from" price is, so a sample price is never shown as a real one. */
+const FROM_LABEL: Record<PricedSource, string> = { store: 'store price', pgrid: 'Pgrid lowest', sample: 'sample price' };
 
 /** Count, lowest price and a few pictures for a category tile. */
 function summarise(items: PartDto[]): Summary {
-  const prices = items.map((p) => priceOf(p)?.cents).filter((c): c is number => c != null && c > 0);
+  // The cheapest priced part, with where its price comes from.
+  let from: Summary['from'] = null;
+  for (const p of items) {
+    const cents = priceOf(p)?.cents;
+    const source = sourceOf(p);
+    if (cents == null || cents <= 0 || source === 'none') continue;
+    if (!from || cents < from.cents) from = { cents, source };
+  }
   // Show a spread of pictures (cheap to dear) rather than three of the same range.
   const withPic = items.filter((p) => p.image).sort((a, b) => (priceOf(a)?.cents ?? 0) - (priceOf(b)?.cents ?? 0));
   const pics = withPic.length <= 3 ? withPic : [0.15, 0.5, 0.85].map((f) => withPic[Math.floor(f * (withPic.length - 1))]!);
-  return { count: items.length, from: prices.length ? Math.min(...prices) : null, pics };
+  return { count: items.length, from, pics };
 }
 
 /** /products: every category as a tile, with how many parts it has and the lowest price. */
@@ -74,7 +84,7 @@ function CatTile({ c, s }: { c: ProductCat; s: Summary | undefined }) {
         <b className="cat-name">{c.label}</b>
         <span className="hint small">{c.blurb}</span>
         <span className="cat-meta">
-          {s ? <><span>{s.count} part{s.count === 1 ? '' : 's'}</span>{s.from != null && <span className="hint">from {dollars(s.from)}</span>}</> : <span className="hint">Loading…</span>}
+          {s ? <><span>{s.count} part{s.count === 1 ? '' : 's'}</span>{s.from != null && <span className="hint">from {s.from.source === 'sample' ? '~' : ''}{dollars(s.from.cents)} <span className={`pc-tag ${s.from.source}`}>{FROM_LABEL[s.from.source]}</span></span>}</> : <span className="hint">Loading…</span>}
         </span>
       </div>
     </Link>

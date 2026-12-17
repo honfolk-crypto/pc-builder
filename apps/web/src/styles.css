@@ -154,6 +154,9 @@ header.top .actions{margin-left:auto}
 .badge.bad{background:var(--warn-soft);color:var(--warn)}
 .subtotal{flex:none;font-size:14px;font-variant-numeric:tabular-nums}
 .subtotal b{font-size:16px}
+.subtotal-src{display:block;text-align:right;font-size:11px;line-height:1.2;white-space:nowrap}
+.show-sm-src{display:none}
+@media(max-width:640px){.hide-sm-src{display:none}.show-sm-src{display:block}}
 
 header.top .actions{flex-wrap:nowrap}
 @media(max-width:1060px){.brand small{display:none}input.name{width:170px}}
@@ -689,6 +692,8 @@ h2.prod-group{margin:22px 4px 10px}
 .cat-body{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;flex:1}
 .cat-name{font-family:var(--font-display);font-size:19px;letter-spacing:-.02em;line-height:1.2}
 .cat-meta{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.cat-meta>span:first-child{white-space:nowrap}
+.cat-meta>.hint{text-align:right}
 .cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 .cat-head p{margin:2px 0 0}
 h2.prod-title{font-family:var(--font-display);font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;text-transform:none;color:var(--text);margin:0;line-height:1.1}

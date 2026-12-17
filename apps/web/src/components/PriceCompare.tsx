@@ -1,24 +1,17 @@
 import { formatPrice, type Offer, type PartDto } from '@pcbuilder/shared';
 import { useEffect, useState } from 'react';
 import { api, type RetailerInfo } from '../api';
-import { daysAgo, isPgrid } from '../format';
+import { daysAgo, isPgrid, sourceOf, type Source } from '../format';
 
 /**
  * Prices shown in the build's parts list: each part's price cell says where its price comes from, and its stores fold
  * out underneath. Pgrid is a price-tracking site, not a store, so its prices are "Lowest AU price".
  */
 
-/** Where a part's shown price comes from. */
-export type Source = 'store' | 'pgrid' | 'sample' | 'none';
 
 const OLD_AFTER_DAYS = 3;
 const stockText = (o: Offer) => (o.stock === 'out' ? 'Out of stock' : o.stock === 'in' ? 'In stock' : 'Stock not stated');
 const ageText = (d: number) => (d === 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`);
-
-export function sourceOf(p: PartDto): Source {
-  if (p.best) return isPgrid(p.best) ? 'pgrid' : 'store';
-  return p.samplePriceCents != null ? 'sample' : 'none';
-}
 
 const SOURCE_TAG: Record<Source, string> = { store: 'Store price', pgrid: 'Lowest AU price', sample: 'Sample price', none: 'No price' };
 export function SourceTag({ source }: { source: Source }) {

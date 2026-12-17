@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Money } from './Money';
+import { totalNote, totalSourceShort, totalSourceTiny, type BuildTotal } from '../lib/total';
 
 export interface NavItem { id: string; label: string; badge?: string; tone?: 'ok' | 'bad' }
 
 /** Sticky jump links to each part of the page. The one in view is highlighted. */
-export function SectionNav({ items, total }: { items: NavItem[]; total: number | null }) {
+export function SectionNav({ items, total }: { items: NavItem[]; total: BuildTotal | null }) {
   const [active, setActive] = useState(items[0]?.id ?? '');
   const ids = items.map((i) => i.id).join(',');
   useEffect(() => {
@@ -61,7 +62,13 @@ export function SectionNav({ items, total }: { items: NavItem[]; total: number |
             </a>
           ))}
         </div>
-        {total && <div className="subtotal" aria-label="Estimated total"><span className="hint">Total</span> <b><Money cents={total} /></b></div>}
+        {total && total.cents > 0 && (
+          <div className="subtotal" aria-label="Estimated total" title={totalNote(total)}>
+            <span className="hint">Total</span> <b><Money cents={total.cents} /></b>
+            <span className="subtotal-src hint small hide-sm-src">{totalSourceShort(total.sources)}</span>
+            <span className="subtotal-src hint small show-sm-src">{totalSourceTiny(total.sources)}</span>
+          </div>
+        )}
       </div>
     </nav>
   );
