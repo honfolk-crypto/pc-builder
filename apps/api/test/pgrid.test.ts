@@ -78,7 +78,21 @@ describe('daily Pgrid refresh', () => {
 
   it('marks a part out of stock, keeping its last price, when no store has it', async () => {
     await refreshPgrid(ctx.db, { client: fakeClient(null), now: new Date('2026-12-18T01:00:00Z'), pauseMs: 0 });
-    expect(await pgridOffer()).toMatchObject({ stock: 'out', note: 'No AU store has it in stock right now' });
+    // The last refreshed price ($548), not the older one in prices.csv.
+    expect(await pgridOffer()).toMatchObject({ priceCents: 54800, stock: 'out', note: 'No AU store has it in stock right now' });
+  });
+
+  it('keeps a listing mistake out of the live price', async () => {
+    await refreshPgrid(ctx.db, { client: fakeClient(549), now: new Date('2026-12-18T02:00:00Z'), pauseMs: 0 });
+    const s = await refreshPgrid(ctx.db, { client: fakeClient(6), now: new Date('2026-12-18T03:00:00Z'), pauseMs: 0 });
+    expect(s.failed.some((f) => f.startsWith('cpus/ryzen-7-9800x3d: price 6 '))).toBe(true);
+    expect(await pgridOffer()).toMatchObject({ priceCents: 54900, stock: 'in' });
+  });
+
+  it('skips a product the database refuses instead of stopping the run', async () => {
+    const bad: PgridClient = { async getProduct() { return { ...product(549), daily: [{ date: '2026-02-31', price: 549 }] }; } };
+    const s = await refreshPgrid(ctx.db, { client: bad, now: new Date('2026-12-18T04:00:00Z'), pauseMs: 0 });
+    expect(s.failed.length).toBe(s.products);
   });
 
   it('only refreshes when the last refresh is more than 20 hours old', async () => {

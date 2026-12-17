@@ -75,10 +75,14 @@ export function parsePgridHistory(text: string): PgridHistoryRow[] {
  * How today's price compares with Pgrid's last 90 days, and what to draw. `daily` is the site's own record of
  * Pgrid's price, one per day (saved by the daily refresh), drawn between Pgrid's dated lows and highs.
  */
+/** A price under 40% or over 250% of the usual one is a listing mistake (Pgrid has recorded $6 for a 16TB drive). */
+export function isOddPrice(cents: number, usualCents: number | null): boolean {
+  return usualCents != null && (cents < usualCents * 0.4 || cents > usualCents * 2.5);
+}
+
 export function pgridTrend(r: PgridHistoryRow, daily: PricePoint[] = []): PgridTrend {
   const usual = r.usualCents;
-  // A price under 40% or over 250% of the usual one is a listing mistake (Pgrid has recorded $6 for a 16TB drive).
-  const odd = (p: PricePoint | null) => p != null && usual != null && (p.cents < usual * 0.4 || p.cents > usual * 2.5);
+  const odd = (p: PricePoint | null) => p != null && isOddPrice(p.cents, usual);
   const suspect: PricePoint[] = [];
   const keep = (p: PricePoint | null) => {
     if (!p) return null;
