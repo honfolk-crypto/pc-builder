@@ -9093,7 +9093,11 @@
    "wifi": 1,
    "notes": [
     "Also sold as B650 Aorus Elite AX ICE (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   ],
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b650-aorus-elite-ax.webp"
  },
@@ -9113,7 +9117,11 @@
    "ram": 4,
    "chipset": "X870E",
    "m2": 5,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-x870e-e-gaming-wifi.webp"
  },
@@ -9133,7 +9141,11 @@
    "ram": 4,
    "chipset": "X870E",
    "m2": 5,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-meg-x870e-godlike.webp"
  },
@@ -9153,7 +9165,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-tuf-gaming-b650m-plus-wifi.webp"
  },
@@ -9173,7 +9189,11 @@
    "ram": 2,
    "chipset": "B650E",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/maker/mobo-asus-rog-strix-b650e-i-gaming-wifi.webp"
  },
@@ -9193,7 +9213,11 @@
    "ram": 4,
    "chipset": "B550",
    "m2": 2,
-   "wifi": 0
+   "wifi": 0,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-b550-tomahawk.webp"
  },
@@ -9213,7 +9237,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 2,
-   "wifi": 0
+   "wifi": 0,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b760m-ds3h-ddr4.webp"
  },
@@ -9233,7 +9261,11 @@
    "ram": 4,
    "chipset": "Z790",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-z790-a-wifi.webp"
  },
@@ -9254,7 +9286,11 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1,
-   "sd": 94
+   "sd": 94,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-z890-tomahawk-wifi.webp"
  },
@@ -9274,7 +9310,11 @@
    "ram": 2,
    "chipset": "Z890",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-z890-i-gaming-wifi.webp"
  },
@@ -9294,7 +9334,11 @@
    "ram": 4,
    "chipset": "X870",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-x870-tomahawk-wifi.webp"
  },
@@ -9314,7 +9358,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b650m-a-wifi.webp"
  },
@@ -9335,7 +9383,11 @@
    "chipset": "B850",
    "m2": 4,
    "wifi": 1,
-   "sd": 91
+   "sd": 91,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-b850-tomahawk-max-wifi.webp"
  },
@@ -9355,7 +9407,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-msi-b850-gaming-plus-wifi.webp"
  },
@@ -9376,7 +9432,11 @@
    "chipset": "X870E",
    "m2": 4,
    "wifi": 1,
-   "sd": 91
+   "sd": 91,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mpg-x870e-carbon-wifi.webp"
  },
@@ -9396,7 +9456,11 @@
    "ram": 2,
    "chipset": "B650",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mpg-b650i-edge-wifi.webp"
  },
@@ -9416,7 +9480,11 @@
    "ram": 2,
    "chipset": "A620",
    "m2": 1,
-   "wifi": 0
+   "wifi": 0,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-a620m-e.webp"
  },
@@ -9436,7 +9504,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-b650m-mortar-wifi.webp"
  },
@@ -9456,7 +9528,11 @@
    "ram": 4,
    "chipset": "B840",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b840-p-wifi.webp"
  },
@@ -9477,7 +9553,11 @@
    "chipset": "Z890",
    "m2": 5,
    "wifi": 1,
-   "sd": 94
+   "sd": 94,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mpg-z890-carbon-wifi.webp"
  },
@@ -9497,7 +9577,11 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-z890-a-wifi.webp"
  },
@@ -9518,7 +9602,11 @@
    "chipset": "B860",
    "m2": 3,
    "wifi": 1,
-   "sd": 94
+   "sd": 94,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-b860-tomahawk-wifi.webp"
  },
@@ -9538,7 +9626,11 @@
    "ram": 4,
    "chipset": "B860",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b860m-a-wifi.webp"
  },
@@ -9558,7 +9650,11 @@
    "ram": 2,
    "chipset": "Z890",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "white",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mpg-z890i-edge-ti-wifi.webp"
  },
@@ -9578,7 +9674,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-b760-tomahawk-wifi.webp"
  },
@@ -9598,7 +9698,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b760m-a-wifi.webp"
  },
@@ -9618,7 +9722,11 @@
    "ram": 4,
    "chipset": "Z790",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-z790-tomahawk-wifi.webp"
  },
@@ -9638,7 +9746,11 @@
    "ram": 4,
    "chipset": "Z790",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-z790-p-wifi-ddr4.webp"
  },
@@ -9658,7 +9770,11 @@
    "ram": 4,
    "chipset": "B550",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-b550m-mortar-wifi.webp"
  },
@@ -9678,7 +9794,11 @@
    "ram": 4,
    "chipset": "B550",
    "m2": 2,
-   "wifi": 0
+   "wifi": 0,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-b550-a-pro.webp"
  },
@@ -9698,7 +9818,11 @@
    "ram": 4,
    "chipset": "X570S",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-x570s-tomahawk-max-wifi.webp"
  },
@@ -9718,7 +9842,11 @@
    "ram": 2,
    "chipset": "A520",
    "m2": 1,
-   "wifi": 0
+   "wifi": 0,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-a520m-a-pro.webp"
  },
@@ -9738,7 +9866,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-b650-a-gaming-wifi.webp"
  },
@@ -9758,7 +9890,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-tuf-gaming-b650-plus-wifi.webp"
  },
@@ -9778,7 +9914,11 @@
    "ram": 4,
    "chipset": "X870",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "white",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-x870-a-gaming-wifi.webp"
  },
@@ -9799,7 +9939,11 @@
    "chipset": "X870",
    "m2": 4,
    "wifi": 1,
-   "sd": 91
+   "sd": 91,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-tuf-gaming-x870-plus-wifi.webp"
  },
@@ -9819,7 +9963,11 @@
    "ram": 4,
    "chipset": "X870E",
    "m2": 5,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-crosshair-x870e-hero.webp"
  },
@@ -9839,7 +9987,11 @@
    "ram": 4,
    "chipset": "X870",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-asus-prime-x870-p-wifi.webp"
  },
@@ -9859,7 +10011,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "white",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-b850-a-gaming-wifi.webp"
  },
@@ -9879,7 +10035,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-tuf-gaming-b850-plus-wifi.webp"
  },
@@ -9899,7 +10059,11 @@
    "ram": 2,
    "chipset": "B850",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-b850-i-gaming-wifi.webp"
  },
@@ -9919,7 +10083,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-tuf-gaming-b850m-plus-wifi.webp"
  },
@@ -9939,7 +10107,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-asus-prime-b650m-a-wifi-ii.webp"
  },
@@ -9978,7 +10150,11 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 7,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-z890-e-gaming-wifi.webp"
  },
@@ -9998,7 +10174,11 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 5,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "white",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-z890-a-gaming-wifi.webp"
  },
@@ -10037,7 +10217,11 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-asus-prime-z890-p-wifi.webp"
  },
@@ -10057,7 +10241,11 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 6,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-maximus-z890-hero.webp"
  },
@@ -10115,7 +10303,11 @@
    "ram": 2,
    "chipset": "B860",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-b860-i-gaming-wifi.webp"
  },
@@ -10135,7 +10327,11 @@
    "ram": 4,
    "chipset": "Z790",
    "m2": 5,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-z790-e-gaming-wifi-ii.webp"
  },
@@ -10174,7 +10370,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-asus-prime-b760m-a-wifi-d4.webp"
  },
@@ -10195,7 +10395,11 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 1,
-   "sd": 92
+   "sd": 92,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/maker/mobo-asus-rog-strix-b760-i-gaming-wifi.webp"
  },
@@ -10215,7 +10419,11 @@
    "ram": 4,
    "chipset": "B550",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-tuf-gaming-b550-plus-wifi-ii.webp"
  },
@@ -10235,7 +10443,11 @@
    "ram": 4,
    "chipset": "B550",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-b550-f-gaming-wifi-ii.webp"
  },
@@ -10255,7 +10467,11 @@
    "ram": 4,
    "chipset": "B550",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-prime-b550m-a-wifi-ii.webp"
  },
@@ -10275,7 +10491,11 @@
    "ram": 2,
    "chipset": "B550",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/maker/mobo-asus-rog-strix-b550-i-gaming.webp"
  },
@@ -10296,7 +10516,11 @@
    "chipset": "Z890",
    "m2": 4,
    "wifi": 1,
-   "sd": 90
+   "sd": 90,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-z890-aorus-elite-wifi7.webp"
  },
@@ -10315,7 +10539,11 @@
    "mem": "DDR5",
    "ram": 4,
    "chipset": "Z890",
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-z890-aorus-master.webp"
  },
@@ -10334,7 +10562,11 @@
    "mem": "DDR5",
    "ram": 4,
    "chipset": "X870E",
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-x870e-aorus-master.webp"
  },
@@ -10374,7 +10606,11 @@
    "chipset": "Z790",
    "m2": 4,
    "wifi": 1,
-   "sd": 90
+   "sd": 90,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-z790-aorus-elite-ax.webp"
  },
@@ -10584,7 +10820,11 @@
    "ram": 2,
    "chipset": "H610",
    "m2": 1,
-   "wifi": 0
+   "wifi": 0,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-h610m-e-ddr4.webp"
  },
@@ -10623,7 +10863,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b760-p-wifi-ddr4.webp"
  },
@@ -10681,7 +10925,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-b850m-mortar-wifi.webp"
  },
@@ -10720,7 +10968,11 @@
    "ram": 4,
    "chipset": "X870",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-x870-p-wifi.webp"
  },
@@ -10740,7 +10992,11 @@
    "ram": 4,
    "chipset": "X870E",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-x870e-tomahawk-wifi.webp"
  },
@@ -10760,7 +11016,11 @@
    "ram": 4,
    "chipset": "B860",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-b860m-mortar-wifi.webp"
  },
@@ -10780,7 +11040,11 @@
    "ram": 4,
    "chipset": "B860",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b860-p-wifi.webp"
  },
@@ -10800,7 +11064,11 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-z890-p-wifi.webp"
  },
@@ -10897,7 +11165,11 @@
    "ram": 4,
    "chipset": "X870E",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-x870e-aorus-elite-wifi7.webp"
  },
@@ -10917,7 +11189,11 @@
    "ram": 4,
    "chipset": "X870",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-x870-eagle-wifi7.webp"
  },
@@ -10937,7 +11213,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b850-gaming-x-wifi6e.webp"
  },
@@ -10957,7 +11237,11 @@
    "ram": 4,
    "chipset": "B860",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b860-eagle-wifi6e.webp"
  },
@@ -10977,7 +11261,11 @@
    "ram": 4,
    "chipset": "B860",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b860m-gaming-x-wifi6e.webp"
  },
@@ -10997,7 +11285,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b650-gaming-x-ax-v2.webp"
  },
@@ -11020,7 +11312,11 @@
    "wifi": 0,
    "notes": [
     "Also sold as B850M DS3H ICE (same size and specs; colour, lighting or factory overclock differs)."
-   ]
+   ],
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b850m-ds3h.webp"
  },
@@ -11041,7 +11337,11 @@
    "chipset": "A620",
    "m2": 1,
    "wifi": 0,
-   "sd": 80
+   "sd": 80,
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-a620m-gaming-x.webp"
  },
@@ -11061,7 +11361,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b650m-aorus-elite-ax.webp"
  },
@@ -11081,7 +11385,11 @@
    "ram": 4,
    "chipset": "Z890",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-z890-eagle-wifi7.webp"
  },
@@ -11101,7 +11409,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b760m-gaming-x-ax-ddr4.webp"
  },
@@ -11121,7 +11433,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b760-gaming-x-ax-ddr4.webp"
  },
@@ -11141,7 +11457,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-asus-prime-b850m-a-wifi.webp"
  },
@@ -11161,7 +11481,11 @@
    "ram": 4,
    "chipset": "X870E",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-x870e-h-gaming-wifi7.webp"
  },
@@ -11181,7 +11505,11 @@
    "ram": 4,
    "chipset": "B860",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-asus-prime-b860-plus-wifi.webp"
  },
@@ -11258,7 +11586,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b850m-a-wifi.webp"
  },
@@ -11278,7 +11610,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b850-p-wifi.webp"
  },
@@ -11298,7 +11634,11 @@
    "ram": 4,
    "chipset": "B850",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-msi-pro-b850m-p-wifi.webp"
  },
@@ -11318,7 +11658,11 @@
    "ram": 4,
    "chipset": "A620",
    "m2": 1,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-a620m-gaming-x-ax.webp"
  },
@@ -11337,7 +11681,11 @@
    "mem": "DDR5",
    "ram": 4,
    "chipset": "Z890",
-   "m2": 4
+   "m2": 4,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-z890-eagle.webp"
  },
@@ -11357,7 +11705,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b760m-gaming-x-ax.webp"
  },
@@ -11453,7 +11805,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b650-gaming-x-ax.webp"
  },
@@ -11474,7 +11830,11 @@
    "chipset": "X870",
    "m2": 4,
    "wifi": 1,
-   "sd": 89
+   "sd": 89,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-x870-aorus-elite-wifi7.webp"
  },
@@ -11532,7 +11892,11 @@
    "ram": 4,
    "chipset": "B860",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b860m-ds3h-wifi6e.webp"
  },
@@ -11552,7 +11916,11 @@
    "ram": 4,
    "chipset": "B650",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "silver"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b650m-gaming-x-ax.webp"
  },
@@ -11572,7 +11940,11 @@
    "ram": 4,
    "chipset": "B760",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "grey"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b760m-ds3h-ax-ddr4.webp"
  },
@@ -11592,7 +11964,11 @@
    "ram": 4,
    "chipset": "X870E",
    "m2": 4,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-x870e-aorus-pro.webp"
  },
@@ -11612,7 +11988,11 @@
    "ram": 2,
    "chipset": "B850",
    "m2": 2,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b850i-aorus-pro.webp"
  },
@@ -11632,7 +12012,11 @@
    "ram": 4,
    "chipset": "X870",
    "m2": 3,
-   "wifi": 1
+   "wifi": 1,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-x870-gaming-x-wifi7.webp"
  },
@@ -11673,7 +12057,11 @@
    "chipset": "B650",
    "m2": 2,
    "wifi": 1,
-   "sd": 105
+   "sd": 105,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-b650-gaming-plus-wifi.webp"
  },
@@ -11694,7 +12082,11 @@
    "chipset": "B850",
    "m2": 4,
    "wifi": 1,
-   "sd": 91
+   "sd": 91,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-b850-f-gaming-wifi.webp"
  },
@@ -11715,7 +12107,11 @@
    "chipset": "Z890",
    "m2": 5,
    "wifi": 1,
-   "sd": 96
+   "sd": 96,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-z890-f-gaming-wifi.webp"
  },
@@ -11736,7 +12132,11 @@
    "chipset": "B860",
    "m2": 4,
    "wifi": 1,
-   "sd": 83
+   "sd": 83,
+   "look": {
+    "pcb": "white",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-b860-g-gaming-wifi.webp"
  },
@@ -11757,7 +12157,11 @@
    "chipset": "B650E",
    "m2": 4,
    "wifi": 1,
-   "sd": 89
+   "sd": 89,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-b650e-aorus-pro-x-usb4.webp"
  },
@@ -11778,7 +12182,11 @@
    "chipset": "Z790",
    "m2": 4,
    "wifi": 1,
-   "sd": 94
+   "sd": 94,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-z790-tomahawk-max-wifi.webp"
  },
@@ -11799,7 +12207,11 @@
    "chipset": "Z890",
    "m2": 5,
    "wifi": 1,
-   "sd": 96
+   "sd": 96,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-meg-z890-ace.webp"
  },
@@ -11820,7 +12232,11 @@
    "chipset": "X870E",
    "m2": 5,
    "wifi": 1,
-   "sd": 91
+   "sd": 91,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-meg-x870e-ace-max.webp"
  },
@@ -11841,7 +12257,11 @@
    "chipset": "X670E",
    "m2": 4,
    "wifi": 1,
-   "sd": 91
+   "sd": 91,
+   "look": {
+    "pcb": "black",
+    "hs": "black"
+   }
   },
   "image": "/parts/icecat/mobo-msi-mag-x670e-tomahawk-wifi.webp"
  },
@@ -11862,7 +12282,11 @@
    "chipset": "Z790",
    "m2": 5,
    "wifi": 1,
-   "sd": 96
+   "sd": 96,
+   "look": {
+    "pcb": "white",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-asus-rog-strix-z790-a-gaming-wifi-ii.webp"
  },
@@ -11883,7 +12307,11 @@
    "chipset": "B760",
    "m2": 2,
    "wifi": 1,
-   "sd": 83
+   "sd": 83,
+   "look": {
+    "pcb": "black",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-msi-b760m-gaming-plus-wifi.webp"
  },
@@ -11904,7 +12332,11 @@
    "chipset": "Z790",
    "m2": 5,
    "wifi": 1,
-   "sd": 90
+   "sd": 90,
+   "look": {
+    "pcb": "white",
+    "hs": "white"
+   }
   },
   "image": "/parts/icecat/mobo-gigabyte-z790-aorus-pro-x.webp"
  },
