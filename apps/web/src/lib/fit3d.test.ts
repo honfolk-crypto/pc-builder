@@ -100,7 +100,9 @@ const KNOWN: string[] = [
   'case-thermaltake-view-270-tg-argb: cooler pokes out',
   /*
    * A front or top radiator's 18 mm end tank is drawn into the first fan of the next position (the front-top corner).
+   * The TD500 Mesh V2 only meets it with the Kraken Elite 240, whose maker length (281 mm) gives 20.5 mm tanks.
    */
+  'case-cooler-master-td500-mesh-v2 top radiator: fans (front)',
   'case-corsair-frame-4000d front radiator: fans (top)',
   'case-corsair-frame-4000d top radiator: fans (front)',
   'case-deepcool-ch510 front radiator: fans (top)',

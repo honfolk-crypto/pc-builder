@@ -173,6 +173,18 @@ export function radiatorRect(z: Zone, len: number, fanSize: number, n = 1, shift
   return { x: z.from === 'f' ? x0 + fanSize * n - len : x0, y: z.inw[1] > 0 ? z.y : z.y + (z.h ?? 25) - t, w: len, h: t };
 }
 
+/** Typical end tank (mm) past the fan row at each end of an AIO radiator, when the maker's full length isn't known. */
+export const TYPICAL_TANK = 18;
+
+/**
+ * How far (mm) each end tank of this AIO's radiator sticks out past its fan row: half the difference between the
+ * maker's full length (rl) and the fan-row length (r), or TYPICAL_TANK when rl isn't recorded.
+ */
+export function radTank(cooler: Pick<Part<CoolSpecs>, 'specs'>): number {
+  const { r, rl } = cooler.specs;
+  return r && rl && rl > r ? (rl - r) / 2 : TYPICAL_TANK;
+}
+
 /**
  * How far (case mm) the fans of an edge-on position move inwards when a radiator of thickness t is mounted there, since
  * the radiator takes the spot against the wall. Face-on positions keep their outline (the radiator sits behind the fans).

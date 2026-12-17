@@ -7,7 +7,9 @@ import {
   radFanOffset,
   radiatorFanDir,
   radiatorRect,
+  radTank,
   recommendedRadPos,
+  TYPICAL_TANK,
   slotRect,
   type CaseSpecs,
   type CoolSpecs,
@@ -87,5 +89,38 @@ describe('fan positions match the real cases', () => {
   it('leaves room behind the tray for fans mounted there', () => {
     const bad = cases.filter((c) => c.specs.zones.some((z) => z.back) && !((c.specs.tz ?? 0) >= 27)).map((c) => c.slug);
     expect(bad).toEqual([]);
+  });
+});
+
+describe('AIO radiator real length', () => {
+  const aios = parts.filter((p) => p.category === 'cool' && p.type === 'AIO') as Part<CoolSpecs>[];
+
+  it('records maker lengths that are a real radiator, a little longer than the fan row', () => {
+    // Maker figures run 276 to 282 mm for a 240, 317 to 320 for a 280, 394 to 402 for a 360 and 458 for a 420.
+    const bad = aios.filter((p) => p.specs.rl != null && !(p.specs.rl - p.specs.r! >= 30 && p.specs.rl - p.specs.r! <= 45)).map((p) => p.slug);
+    expect(bad).toEqual([]);
+  });
+
+  it('draws end tanks from the maker length, or typical ones when it is not known', () => {
+    expect(radTank(by('cool-nzxt-kraken-360'))).toBe(17); // 394 mm
+    expect(radTank(by('cool-deepcool-lt720'))).toBe(21); // 402 mm
+    expect(radTank({ specs: { r: 360 } })).toBe(TYPICAL_TANK);
+  });
+});
+
+describe('case fan and radiator data from the maker', () => {
+  it('starts the Lancool 216 with its included 2× 160 mm front and 1× 140 mm rear fans', () => {
+    const c = by('case-lian-li-lancool-216').specs as CaseSpecs;
+    expect(c.stock).toEqual([['front', 2, 160], ['rear', 1, 140]]);
+    expect(c.sv).toBe(1);
+  });
+
+  it('adds no fans to the O11 Dynamic EVO, which ships without any', () => {
+    expect((by('case-lian-li-o11-dynamic-evo').specs as CaseSpecs).stock).toEqual([]);
+  });
+
+  it('lists the NR200P rear 92 mm radiator mount', () => {
+    const rear = (by('case-cooler-master-nr200p').specs as CaseSpecs).zones.find((z) => z.id === 'rear')!;
+    expect(rear.rad).toContain(92);
   });
 });

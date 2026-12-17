@@ -132,7 +132,7 @@
     [
      "front",
      2,
-     140
+     160
     ],
     [
      "rear",
@@ -140,8 +140,8 @@
      140
     ]
    ],
-   "sv": 0,
-   "inc": "Varies by variant and not listed on the spec page used (RX variant: 2×160 mm front + 1×140 mm rear)",
+   "sv": 1,
+   "inc": "2× 160 mm PWM front + 1× 140 mm PWM rear (the RGB version has 160 mm ARGB fans at the front)",
    "notes": [
     "E-ATX fits up to 280 mm wide (flip the cable bar).",
     "Up to 6 SSDs, or 4 SSDs plus 2 HDDs.",
@@ -367,7 +367,7 @@
   "type": "Mid tower",
   "samplePriceCents": null,
   "mpn": "CC-9011200-WW",
-  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011240-ww/icue-4000d-rgb-airflow-mid-tower-case-black-3x-af120-rgb-elite-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011240-ww",
+  "makerUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww",
   "specs": {
    "D": 453,
    "W": 230,
@@ -384,7 +384,7 @@
     "t": [
      "ATX"
     ],
-    "len": 180,
+    "len": 220,
     "sfx": 1,
     "pos": "bottom rear, under the PSU shroud"
    },
@@ -486,7 +486,7 @@
    ],
    "src": [
     "Corsair product page",
-    "https://www.corsair.com/us/en/p/pc-cases/cc-9011240-ww/icue-4000d-rgb-airflow-mid-tower-case-black-3x-af120-rgb-elite-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011240-ww"
+    "https://www.corsair.com/us/en/p/pc-cases/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww"
    ],
    "gm": [
     {
@@ -956,20 +956,9 @@
      }
     }
    ],
-   "stock": [
-    [
-     "bottom",
-     3,
-     120
-    ],
-    [
-     "rear",
-     1,
-     120
-    ]
-   ],
-   "sv": 0,
-   "inc": "Not listed on the spec page used",
+   "stock": [],
+   "sv": 1,
+   "inc": "None: Lian Li lists no included fans (sold separately)",
    "notes": [
     "Top and bottom radiators: up to 87.5 mm total thickness.",
     "Side radiator thickness depends on fan size (63 to 83 mm inside the chamber).",
@@ -1275,7 +1264,9 @@
       0
      ],
      "dir": "out",
-     "rad": [],
+     "rad": [
+      92
+     ],
      "opts": {
       "92": 1
      }
@@ -14803,6 +14794,7 @@
   "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-240/ACFRE00134A",
   "specs": {
    "r": 240,
+   "rl": 277,
    "sk": [
     "AM4",
     "AM5",
@@ -14824,6 +14816,7 @@
   "makerUrl": "https://www.arctic.de/en/Liquid-Freezer-III-280",
   "specs": {
    "r": 280,
+   "rl": 317,
    "sk": [
     "AM4",
     "AM5",
@@ -14845,6 +14838,7 @@
   "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-360/ACFRE00136A",
   "specs": {
    "r": 360,
+   "rl": 398,
    "sk": [
     "AM4",
     "AM5",
@@ -14869,6 +14863,7 @@
   "makerUrl": "https://nzxt.com/product/kraken-360",
   "specs": {
    "r": 360,
+   "rl": 394,
    "sk": [
     "AM4",
     "AM5",
@@ -14886,7 +14881,7 @@
    },
    "pump": {
     "sh": "round",
-    "w": 73,
+    "w": 74.7,
     "h": 56
    }
   }
@@ -15186,6 +15181,7 @@
   "makerUrl": "https://deepcool.com/products/Cooling/cpuliquidcoolers/LT720-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/16286.shtml",
   "specs": {
    "r": 360,
+   "rl": 402,
    "sk": [
     "AM4",
     "AM5",
@@ -15206,6 +15202,7 @@
   "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE720-360mm-Liquid-CPU-Cooler-1700-AM5/2023/16983.shtml",
   "specs": {
    "r": 360,
+   "rl": 402,
    "tdp": 250,
    "sk": [
     "AM4",
@@ -15226,6 +15223,7 @@
   "makerUrl": "https://nzxt.com/products/kraken-360-elite-aio?market=us",
   "specs": {
    "r": 360,
+   "rl": 401,
    "sk": [
     "AM4",
     "AM5",
@@ -15260,13 +15258,14 @@
   "makerUrl": "https://lian-li.com/product/galahad-ii-trinity/",
   "specs": {
    "r": 360,
+   "rl": 397.5,
    "sk": [
     "AM4",
     "AM5",
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32,
+   "t": 27,
    "notes": [
     "Also sold as Galahad II Trinity 360 White (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -15284,13 +15283,14 @@
   "makerUrl": "https://lian-li.com/product/galahad-ii-trinity/",
   "specs": {
    "r": 240,
+   "rl": 277.5,
    "sk": [
     "AM4",
     "AM5",
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32
+   "t": 27
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-240.webp"
  },
@@ -15448,6 +15448,7 @@
   "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-420/ACFRE00137A",
   "specs": {
    "r": 420,
+   "rl": 458,
    "sk": [
     "AM4",
     "AM5",
@@ -15469,6 +15470,7 @@
   "makerUrl": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-420-A-RGB/ACFRE00185A",
   "specs": {
    "r": 420,
+   "rl": 458,
    "sk": [
     "AM4",
     "AM5",
@@ -15562,6 +15564,7 @@
   "makerUrl": "https://www.bequiet.com/en-us/products/light-loop-360mm",
   "specs": {
    "r": 360,
+   "rl": 397,
    "sk": [
     "AM4",
     "AM5",
@@ -15583,6 +15586,7 @@
   "makerUrl": "https://www.bequiet.com/en-us/products/silent-loop-3-360mm",
   "specs": {
    "r": 360,
+   "rl": 397,
    "sk": [
     "AM4",
     "AM5",
@@ -15604,6 +15608,7 @@
   "makerUrl": "https://nzxt.com/products/kraken-plus-240",
   "specs": {
    "r": 240,
+   "rl": 281,
    "sk": [
     "AM4",
     "AM5",
@@ -15688,6 +15693,7 @@
   "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/",
   "specs": {
    "r": 240,
+   "rl": 276,
    "sk": [
     "AM4",
     "AM5",
@@ -15711,6 +15717,7 @@
   "makerUrl": "https://www.corsair.com/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/",
   "specs": {
    "r": 360,
+   "rl": 396,
    "sk": [
     "AM4",
     "AM5",
@@ -15905,6 +15912,7 @@
   "makerUrl": "https://www.arctic.de/us/Liquid-Freezer-III-Pro-360/ACFRE00180A",
   "specs": {
    "r": 360,
+   "rl": 398,
    "sk": [
     "AM4",
     "AM5",
@@ -15929,6 +15937,7 @@
   "makerUrl": "https://deepcool.com/products/Cooling/cpuliquidcoolers/LE520-240mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/16608.shtml",
   "specs": {
    "r": 240,
+   "rl": 282,
    "sk": [
     "AM4",
     "AM5",
@@ -15949,6 +15958,7 @@
   "makerUrl": "https://lian-li.com/product/hydroshift-ii/",
   "specs": {
    "r": 360,
+   "rl": 400,
    "sk": [
     "AM4",
     "AM5",
@@ -15984,6 +15994,7 @@
   "makerUrl": "https://lian-li.com/product/hydroshift-ii/",
   "specs": {
    "r": 360,
+   "rl": 400,
    "sk": [
     "AM4",
     "AM5",
@@ -16106,6 +16117,7 @@
   "makerUrl": "https://www.bequiet.com/en-eu/products/pure-loop-3-360mm",
   "specs": {
    "r": 360,
+   "rl": 397,
    "sk": [
     "AM4",
     "AM5",
@@ -16126,6 +16138,7 @@
   "makerUrl": "https://www.bequiet.com/en-eur/products/pure-loop-3-lx-360mm",
   "specs": {
    "r": 360,
+   "rl": 397,
    "sk": [
     "AM4",
     "AM5",
@@ -16259,6 +16272,7 @@
   "makerUrl": "https://nzxt.com/products/kraken-core-240-rgb",
   "specs": {
    "r": 240,
+   "rl": 277,
    "sk": [
     "AM4",
     "AM5",
@@ -16280,6 +16294,7 @@
   "makerUrl": "https://nzxt.com/en-intl/products/kraken-240-elite",
   "specs": {
    "r": 240,
+   "rl": 281,
    "sk": [
     "AM4",
     "AM5",
@@ -16317,6 +16332,7 @@
   "makerUrl": "https://global.deepcool.com/products/Cooling/cpuliquidcoolers/LS520-High-Performance-240mm-Liquid-CPU-Cooler/2022/15827.shtml",
   "specs": {
    "r": 240,
+   "rl": 282,
    "sk": [
     "AM4",
     "AM5",
@@ -16364,6 +16380,7 @@
   "makerUrl": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT520-240mm-Liquid-CPU-Cooler-1700-AM5/2022/16271.shtml",
   "specs": {
    "r": 240,
+   "rl": 282,
    "sk": [
     "AM4",
     "AM5",
@@ -16383,6 +16400,7 @@
   "makerUrl": "https://uk.deepcool.com/products/Cooling/cpuliquidcoolers/LS520-SE-Liquid-CPU-Cooler-1851-1700-AM5/2022/16476.shtml",
   "specs": {
    "r": 240,
+   "rl": 282,
    "sk": [
     "AM4",
     "AM5",
@@ -16610,13 +16628,14 @@
   "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
   "specs": {
    "r": 360,
+   "rl": 399.5,
    "sk": [
     "AM4",
     "AM5",
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32,
+   "t": 30,
    "lcd": {
     "sh": "square",
     "in": 2.88,
@@ -16645,13 +16664,14 @@
   "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
   "specs": {
    "r": 360,
+   "rl": 399.5,
    "sk": [
     "AM4",
     "AM5",
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32,
+   "t": 30,
    "lcd": {
     "sh": "square",
     "in": 2.88,
@@ -16680,13 +16700,14 @@
   "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
   "specs": {
    "r": 280,
+   "rl": 319.5,
    "sk": [
     "AM4",
     "AM5",
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32,
+   "t": 30,
    "lcd": {
     "sh": "square",
     "in": 2.88,
@@ -16918,6 +16939,7 @@
   "makerUrl": "https://lian-li.com/product/galahad-ii-trinity-performance/",
   "specs": {
    "r": 360,
+   "rl": 396,
    "sk": [
     "AM4",
     "AM5",
@@ -16940,6 +16962,7 @@
   "makerUrl": "https://lian-li.com/product/hydroshift-ii-lcd/",
   "specs": {
    "r": 360,
+   "rl": 400,
    "sk": [
     "AM4",
     "AM5",
@@ -16976,6 +16999,7 @@
   "makerUrl": "https://lian-li.com/product/hydroshift-ii-lcd/",
   "specs": {
    "r": 360,
+   "rl": 400,
    "sk": [
     "AM4",
     "AM5",
@@ -17012,13 +17036,14 @@
   "makerUrl": "https://lian-li.com/product/galahad-ii-trinity/",
   "specs": {
    "r": 360,
+   "rl": 397.5,
    "sk": [
     "AM4",
     "AM5",
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32,
+   "t": 27,
    "notes": [
     "Also sold as Galahad II Trinity 360 SL-INF White (same size and specs; colour, lighting or factory overclock differs)."
    ]
@@ -17036,13 +17061,14 @@
   "makerUrl": "https://lian-li.com/product/galahad-ii-trinity/",
   "specs": {
    "r": 240,
+   "rl": 277.5,
    "sk": [
     "AM4",
     "AM5",
     "LGA1700",
     "LGA1851"
    ],
-   "t": 32
+   "t": 27
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-trinity-240-sl-inf.webp"
  },
@@ -17131,6 +17157,7 @@
   "makerUrl": "https://deepcool.com/products/Cooling/cpuliquidcoolers/LS720-High-Performance-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/15826.shtml",
   "specs": {
    "r": 360,
+   "rl": 402,
    "sk": [
     "AM4",
     "AM5",
@@ -17151,6 +17178,7 @@
   "makerUrl": "https://us.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-360/Specification",
   "specs": {
    "r": 360,
+   "rl": 394,
    "sk": [
     "AM4",
     "AM5",

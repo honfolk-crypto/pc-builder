@@ -26,6 +26,7 @@ import {
   trayDepth,
   PSU_UP_Y,
   radiatorRect,
+  radTank,
   radFanOffset,
   radFans,
   pumpBlock,
@@ -709,12 +710,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const cz = fanZ(rz, fz.size, true);
       [z0, z1] = [cz - fz.size / 2 - 2, cz + fz.size / 2 + 2];
     }
-    // The fins cover the fan row; the end tanks stick out past it at both ends (about 18 mm each on real radiators),
-    // where the case has room, so the tubes leave clear of the fans.
+    // The fins cover the fan row; the end tanks stick out past it at both ends (the maker's full length, or about
+    // 18 mm each when that isn't known), where the case has room, so the tubes leave clear of the fans.
     const long = rr.w > rr.h;
     const [a0, a1] = long ? [rr.x, rr.x + rr.w] : [rr.y, rr.y + rr.h];
     const [lo, hi] = long ? [R + 1, D - R - 1] : [R + 1, H - R - 1];
-    const tk = 18;
+    const tk = radTank(L);
     const t0: [number, number] = a0 - lo >= 8 ? [Math.max(lo, a0 - tk), a0] : [a0, a0 + tk];
     const t1: [number, number] = hi - a1 >= 8 ? [a1, Math.min(hi, a1 + tk)] : [a1 - tk, a1];
     const ftx = fins('black').clone();
