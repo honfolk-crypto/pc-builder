@@ -2,6 +2,7 @@ import { placeGpu, shroudEnd } from './gpuPlace';
 import { screenSvg } from './pumpScreen';
 import {
   BOARD_SIZE,
+  PCIE_X16_MM,
   effectiveGpuMount,
   hasShroud,
   GPU_REAR_X,
@@ -252,7 +253,7 @@ export function renderScene(s: SceneInput): string {
     sx = b.x + b.w * 0.4;
     // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
     sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
-    h += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="var(--board)" stroke="#2c3346"/><rect x="${b.x + 6}" y="${b.y + 8}" width="52" height="${Math.min(100, b.h * 0.4)}" rx="3" fill="#232a3c"/>`;
+    h += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" fill="${M.specs.look?.pcb === 'white' ? '#b8bcc3' : 'var(--board)'}" stroke="#2c3346"/><rect x="${b.x + 6}" y="${b.y + 8}" width="52" height="${Math.min(100, b.h * 0.4)}" rx="3" fill="#232a3c"/>`;
     if (R) {
       for (let i = 0; i < R.specs.k; i++) {
         const x = M.specs.ff === 'ITX' ? b.x + b.w - 20 - (R.specs.k - i) * 11 : b.x + b.w * 0.62 + i * 11;
@@ -266,8 +267,8 @@ export function renderScene(s: SceneInput): string {
     {
       const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
       gy = Math.round(slotY - 6);
-      h += `<rect x="${b.x + 50}" y="${slotY - 3}" width="${Math.min(90, b.w * 0.37)}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
-      slot = { x: b.x + 50 + Math.min(90, b.w * 0.37) / 2, y: slotY };
+      h += `<rect x="${b.x + 50}" y="${slotY - 3}" width="${PCIE_X16_MM}" height="6" rx="1" fill="#0b0d12" stroke="#4a5166"/>`;
+      slot = { x: b.x + 50 + PCIE_X16_MM / 2, y: slotY };
     }
   }
 

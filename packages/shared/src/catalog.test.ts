@@ -207,6 +207,14 @@ describe('parts.json', () => {
     expect(bad).toEqual([]);
   });
 
+  it('gives motherboards only board and heatsink colours the 3D view can draw', () => {
+    const bad = parts
+      .filter((p) => p.category === 'mobo' && p.specs.look !== undefined)
+      .filter((p) => !['black', 'white'].includes(p.specs.look.pcb) || !['black', 'grey', 'silver', 'white'].includes(p.specs.look.hs))
+      .map((p) => p.slug);
+    expect(bad).toEqual([]);
+  });
+
   it('gives air coolers a look the 3D view can draw', () => {
     const bad = parts
       .filter((p) => p.category === 'cool' && p.specs.air !== undefined)

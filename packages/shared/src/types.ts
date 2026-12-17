@@ -31,6 +31,8 @@ export const FORM_FACTOR_LABEL: Record<FormFactor, string> = {
  * board's top edge to the position-1 slot.
  */
 export const SLOT_PITCH_MM = 20.32;
+/** Length of a PCIe x16 slot connector on the board (PCI Express CEM spec). */
+export const PCIE_X16_MM = 89;
 export const SLOT1_MM = 165;
 /**
  * A Mini-ITX board's one slot sits about 15 mm above its bottom edge (155 mm below its top). In an ATX case that slot
@@ -230,6 +232,15 @@ export interface MoboSpecs {
    * measured it. Slots sit at fixed ATX positions, so the preview moves the socket to match. Leave it out when unknown.
    */
   sd?: number;
+  /**
+   * How the board looks, from the maker's product pictures, for the 3D view: the circuit board colour and the colour
+   * of the heatsinks and covers (VRM, rear I/O, chipset, M.2). Left out when not checked; the 3D view then draws black.
+   */
+  look?: MoboLook;
+}
+export interface MoboLook {
+  pcb: 'black' | 'white';
+  hs: 'black' | 'grey' | 'silver' | 'white';
 }
 /**
  * tdp: the power figure used for cooler and PSU checks. AMD: the rated TDP. Intel: Maximum Turbo Power (PL2),

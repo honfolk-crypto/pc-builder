@@ -16,6 +16,7 @@ import {
   slotFromTop,
   SLOT_PITCH_MM,
   SOCKET_TO_SLOT_MM,
+  PCIE_X16_MM,
   describeLcdContent,
   describeScreen,
   effectiveGpuMount,
@@ -441,14 +442,31 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     sx = b.x + b.w * 0.4;
     // Slots sit at fixed ATX positions; the socket sits the measured (or typical) distance above the first x16 slot.
     sy = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM - (M.specs.sd ?? SOCKET_TO_SLOT_MM);
-    box(b.x, b.x + b.w, b.y, b.y + b.h, boardZ - 2, boardZ, mat({ color: '#15181f', roughness: 0.7 }));
-    // Rear I/O cover and VRM heatsinks
-    box(b.x + 2, b.x + 30, b.y + 6, b.y + Math.min(120, b.h * 0.45), boardZ, boardZ + 24, mat({ color: '#30353f', metalness: 0.7, roughness: 0.35 }));
-    box(b.x + 40, b.x + b.w * 0.55, b.y + 4, b.y + 22, boardZ, boardZ + 18, mat({ color: '#30353f', metalness: 0.7, roughness: 0.35 }));
-    // Chipset heatsink and M.2 cover
-    box(b.x + b.w * 0.6, b.x + b.w * 0.85, b.y + b.h * 0.7, b.y + b.h * 0.9, boardZ, boardZ + 8, mat({ color: '#2a2f39', metalness: 0.7, roughness: 0.35 }));
-    // CPU socket
-    box(sx - 22, sx + 22, sy - 22, sy + 22, boardZ, boardZ + 5, mat({ color: '#8c929e', metalness: 0.9, roughness: 0.3 }));
+    // Colours from the maker's product pictures (specs.look); boards not checked yet are drawn black.
+    const lk = M.specs.look ?? { pcb: 'black', hs: 'black' };
+    const pcbWhite = lk.pcb === 'white';
+    box(b.x, b.x + b.w, b.y, b.y + b.h, boardZ - 2, boardZ, mat({ color: pcbWhite ? '#b8bcc3' : '#15181f', roughness: pcbWhite ? 0.6 : 0.7 }));
+    const hsCol = { black: '#2c3038', grey: '#5f656f', silver: '#9ea3ab', white: '#eceef1' }[lk.hs];
+    const hs = mat({ color: hsCol, metalness: lk.hs === 'white' ? 0.15 : 0.7, roughness: lk.hs === 'white' ? 0.45 : 0.35 });
+    // VRM heatsinks are finned: a light stripe map tinted by the heatsink colour (one texture, shared by both blocks).
+    const vrmTex = fins('white').clone();
+    vrmTex.repeat.set(5, 1);
+    textures.add(vrmTex);
+    const vrm = mat({ color: hsCol, map: vrmTex, metalness: lk.hs === 'white' ? 0.15 : 0.7, roughness: lk.hs === 'white' ? 0.45 : 0.35 });
+    // Heatsink and cover heights and outlines aren't published by makers: these are typical (I/O cover 24 mm, VRM 18 mm,
+    // chipset 8 mm). The VRM block beside the socket is 14 mm, where a low-profile cooler's fins start, so they sit on it.
+    // Rear I/O cover along the back edge, above the first slot.
+    box(b.x + 2, b.x + 30, b.y + 4, b.y + Math.min(120, b.h * 0.45), boardZ, boardZ + 24, hs);
+    // VRM heatsinks in an L round the socket: along the top edge, and between the I/O cover and the socket.
+    box(b.x + 32, Math.min(b.x + b.w * 0.55, sx + 40), b.y + 4, b.y + 22, boardZ, boardZ + 18, vrm);
+    if (sx - 30 - (b.x + 32) >= 10) box(b.x + 32, sx - 30, b.y + 24, Math.min(sy + 36, b.y + b.h * 0.5), boardZ, boardZ + 14, vrm);
+    // Chipset heatsink and M.2 cover, lower right.
+    box(b.x + b.w * 0.6, b.x + b.w * 0.85, b.y + b.h * 0.7, b.y + b.h * 0.9, boardZ, boardZ + 8, hs);
+    // CPU socket at the package's real size: AMD AM4/AM5 40 x 40 mm, Intel LGA1700/1851 37.5 x 45 mm (long side
+    // top to bottom), on a dark socket body, under a steel load plate.
+    const [pw, ph] = /^LGA/.test(M.specs.sk) ? [37.5, 45] : [40, 40];
+    box(sx - pw / 2 - 4, sx + pw / 2 + 4, sy - ph / 2 - 4, sy + ph / 2 + 4, boardZ, boardZ + 3, mat({ color: '#23262c', roughness: 0.8 }));
+    box(sx - pw / 2, sx + pw / 2, sy - ph / 2, sy + ph / 2, boardZ + 3, boardZ + 5, mat({ color: '#8c929e', metalness: 0.9, roughness: 0.3 }));
     // 24-pin power connector
     box(b.x + b.w - 14, b.x + b.w - 4, b.y + b.h * 0.3, b.y + b.h * 0.3 + 52, boardZ, boardZ + 14, mat({ color: '#1b1b1b' }));
 
@@ -462,9 +480,15 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const ht = Rm ? (Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34)) : 4;
       ramArea = { x0: Math.min(ramX(0), ramX(slots - 1)) - 1, x1: Math.max(ramX(0), ramX(slots - 1)) + 7, y0: b.y + 14, y1: b.y + 14 + Math.min(133, b.h * 0.6), top: boardZ + ht };
     }
+    const slotMat = mat({ color: '#22252b', roughness: 0.6 });
+    const latch = mat({ color: pcbWhite ? '#b8bcc3' : '#3a3f49', roughness: 0.5 });
     for (let i = 0; i < slots; i++) {
       const x = ramX(i);
-      box(x, x + 6, b.y + 14, b.y + 14 + Math.min(133, b.h * 0.6), boardZ, boardZ + 4, mat({ color: '#2c313c' }));
+      const y1 = b.y + 14 + Math.min(133, b.h * 0.6);
+      box(x, x + 6, b.y + 14, y1, boardZ, boardZ + 4, slotMat);
+      // Clips at each end of the slot.
+      box(x, x + 6, b.y + 9, b.y + 14, boardZ, boardZ + 8, latch);
+      if (y1 + 5 < b.y + b.h) box(x, x + 6, y1, y1 + 5, boardZ, boardZ + 8, latch);
     }
     if (Rm) {
       // Fill slots 2 and 4 first, as boards recommend for two sticks.
@@ -487,8 +511,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     // height there, which put it through the CPU cooler).
     const slotY = b.y + slotFromTop(M.specs.ff) + ((M.specs.pcie ?? 1) - 1) * SLOT_PITCH_MM;
     gy = Math.round(slotY - 6);
-    box(b.x + 50, b.x + 50 + Math.min(90, b.w * 0.37), slotY - 3, slotY + 3, boardZ, boardZ + 10, mat({ color: '#0b0d12' }));
-    slotAt = P(b.x + 50 + Math.min(90, b.w * 0.37) / 2, slotY, boardZ + 10);
+    // A x16 connector is 89 mm long (PCI Express CEM spec), with its retention clip at the front end.
+    box(b.x + 50, b.x + 50 + PCIE_X16_MM, slotY - 3, slotY + 3, boardZ, boardZ + 10, mat({ color: '#0b0d12' }));
+    box(b.x + 50 + PCIE_X16_MM, b.x + 56 + PCIE_X16_MM, slotY - 3.5, slotY + 3.5, boardZ, boardZ + 11, mat({ color: pcbWhite ? '#b8bcc3' : '#3a3f49' }));
+    slotAt = P(b.x + 50 + PCIE_X16_MM / 2, slotY, boardZ + 10);
   }
   mark('board');
   if (s.stor && !s.stor.specs.m) {
