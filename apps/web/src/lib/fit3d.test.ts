@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { buildFanState, checkCompat, type CaseSpecs, type Part } from '@pcbuilder/shared';
+import { buildFanState, checkCompat, gpuMounts, zoneBlockedByGpu, type CaseSpecs, type GpuMountKind, type Part } from '@pcbuilder/shared';
 import type { SceneInput } from './renderSvg';
 
 // The model paints a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -45,23 +45,26 @@ const INSIDE = ['board', 'ram', 'cooler', 'pump', 'gpu', 'psu', 'drive', 'fans',
 /** What a radiator must never share space with (the cooler is the AIO's own pump block, checked as 'pump'). */
 const RAD_AVOID = ['board', 'ram', 'gpu', 'psu', 'shroud', 'pump'];
 
-type Build = { c: Part<CaseSpecs>; ff: string; cool: Part<any>; gpu: Part<any>; radPos: string | null };
+type Build = { c: Part<CaseSpecs>; ff: string; cool: Part<any>; gpu: Part<any>; radPos: string | null; gpuMount: GpuMountKind | null };
 
 /** Every compatible build, with the AIO radiator in each position it fits (positions needing another panel left out). */
 function* builds(): Generator<Build & { s: SceneInput }> {
   for (const c of cases)
     for (const [ff, mobo, psu] of BOARDS)
       for (const cool of COOLERS.map(by))
-        for (const gpu of GPUS.map(by)) {
-          const b = { case: c, mobo: by(mobo), cpu: by(CPU), cool, ram: by(RAM), gpu, stor: null, psu: by(psu) };
-          const positions = cool.type === 'AIO' ? c.specs.zones.filter((z) => z.rad.includes(cool.specs.r) && !z.need).map((z) => z.id) : [null];
-          for (const radPos of positions) {
-            if (checkCompat({ ...b, radPos } as never).length) continue;
-            const fans = buildFanState(c.specs);
-            for (const z of Object.values(fans)) z.slots.forEach((f) => (f.on = true));
-            yield { c, ff, cool, gpu, radPos, s: { ...b, radPos, fans, selected: null, spin: false } as unknown as SceneInput };
+        for (const gpu of GPUS.map(by))
+          // Cases shown with a riser card by default (NR200P) are checked with the card both ways, since the mount
+          // changes which positions can be used; the rest with their usual mount.
+          for (const gpuMount of c.specs.gm?.some((m) => m.def) ? gpuMounts(c) : [null]) {
+            const b = { case: c, mobo: by(mobo), cpu: by(CPU), cool, ram: by(RAM), gpu, stor: null, psu: by(psu), gpuMount };
+            const positions = cool.type === 'AIO' ? c.specs.zones.filter((z) => z.rad.includes(cool.specs.r) && !z.need && !zoneBlockedByGpu(c, z, gpuMount)).map((z) => z.id) : [null];
+            for (const radPos of positions) {
+              if (checkCompat({ ...b, radPos } as never).length) continue;
+              const fans = buildFanState(c.specs);
+              for (const z of Object.values(fans)) z.slots.forEach((f) => (f.on = true));
+              yield { c, ff, cool, gpu, radPos, gpuMount, s: { ...b, radPos, fans, selected: null, spin: false } as unknown as SceneInput };
+            }
           }
-        }
 }
 
 function boxes(s: SceneInput) {
@@ -73,7 +76,7 @@ function boxes(s: SceneInput) {
   return out;
 }
 
-const name = (b: Build) => `${b.c.slug} + ${b.ff} board + ${b.cool.slug}${b.radPos ? ` in ${b.radPos}` : ''} + ${b.gpu.slug}`;
+const name = (b: Build) => `${b.c.slug} + ${b.ff} board + ${b.cool.slug}${b.radPos ? ` in ${b.radPos}` : ''} + ${b.gpu.slug}${b.gpuMount ? ` (${b.gpuMount})` : ''}`;
 const overlap = (a: THREE.Box3, b: THREE.Box3) => {
   const i = a.clone().intersect(b);
   if (i.isEmpty()) return null;

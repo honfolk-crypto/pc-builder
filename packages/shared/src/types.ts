@@ -99,6 +99,8 @@ export interface Zone {
   tray?: 1;
   /** The side panel this position needs, when it only exists with that panel (the North's side bracket: mesh). */
   need?: 'mesh';
+  /** 1 where the maker says this position can't be used with a vertically mounted graphics card (NR200P left side). */
+  nv?: 1;
 }
 
 /**
@@ -121,6 +123,8 @@ export interface GpuMountSpec {
   kit?: string;
   /** Tallest CPU air cooler that still fits with the card mounted this way (mm), when lower than the case's usual limit. */
   cc?: number;
+  /** 1 to show the card this way unless the user picks another (the NR200P comes with its riser and shows the card on edge). */
+  def?: 1;
   /** Upright cards: the rear face of the card (x) and its lower end (y), case mm. Vertical cards: the top edge (y). */
   x?: number;
   y?: number;

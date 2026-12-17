@@ -1241,6 +1241,7 @@
     },
     {
      "id": "left",
+     "nv": 1,
      "label": "Left panel (face-on)",
      "ax": "fh",
      "x": 44,
@@ -1320,7 +1321,8 @@
     "Mini-ITX and Mini-DTX only (up to 244×226 mm).",
     "CPU cooler: 155 mm with the vented steel panel, 153 mm with glass, 76 mm with a vertical GPU.",
     "GPU up to 330 mm long, 156 mm tall and 60 mm thick.",
-    "Left-panel radiators and fans do not work with a vertical GPU.",
+    "Comes with a PCIe 3.0 x16 riser cable, so the card can stand on edge facing the glass; shown that way unless you pick the slot mount.",
+    "Left-panel radiators and fans do not work with a vertical GPU, and Cooler Master recommends the bottom for a radiator then.",
     "The layout is simplified: the GPU sits in its own compartment."
    ],
    "src": [
@@ -1330,8 +1332,8 @@
    "gm": [
     {
      "kind": "vertical",
-     "riser": 0,
-     "kit": "PCIe 4.0 riser cable for the NR200P's vertical bracket",
+     "riser": 1,
+     "def": 1,
      "cc": 76
     }
    ],

@@ -244,7 +244,11 @@ describe('graphics card mounts', () => {
   });
   it('lowers the cooler limit when a card is mounted vertically in a small case', () => {
     const cool = by('cool-thermalright-phantom-spirit-120-se');
-    expect(checkCompat({ case: nr200p, cool: { ...cool, specs: { ...cool.specs, h: 100 } }, gpu: gpu320 })).toEqual([]);
+    expect(checkCompat({ case: nr200p, cool: { ...cool, specs: { ...cool.specs, h: 100 } }, gpu: gpu320, gpuMount: 'flat' })).toEqual([]);
+    // The NR200P shows the card vertically unless the slot mount is picked, so the lower limit applies by default.
+    expect(checkCompat({ case: nr200p, cool: { ...cool, specs: { ...cool.specs, h: 100 } }, gpu: gpu320 }).map((p) => p.message)).toContainEqual(
+      'Cooler is 100 mm tall, this case allows 76 mm with the card mounted vertically',
+    );
     expect(checkCompat({ case: nr200p, cool: { ...cool, specs: { ...cool.specs, h: 100 } }, gpu: gpu320, gpuMount: 'vertical' }).map((p) => p.message)).toContainEqual(
       'Cooler is 100 mm tall, this case allows 76 mm with the card mounted vertically',
     );
@@ -370,5 +374,26 @@ describe('buildWarnings', () => {
   });
   it('has no warnings for the sensible build', () => {
     expect(buildWarnings({ case: lancool, mobo: atx, cpu: by('cpu-amd-ryzen-7-9800x3d'), cool: aio360, ram: by('ram-crucial-pro-32gb-2-16gb-ddr5-5600-cl46'), gpu: gpu320, psu: psuAtx, stor: gen4 })).toEqual([]);
+  });
+});
+
+describe('NR200P vertical graphics card (riser in the box)', () => {
+  const aio280 = by('cool-arctic-liquid-freezer-iii-280');
+  it('shows the card vertically by default, with the included riser, and still offers the slot mount', () => {
+    expect(gpuMounts(nr200p)).toEqual(['vertical', 'flat']);
+    expect(effectiveGpuMount(nr200p, null)).toBe('vertical');
+    expect(effectiveGpuMount(nr200p, 'flat')).toBe('flat');
+    expect(nr200p.specs.gm[0].riser).toBe(1);
+    expect(buildNotes({ case: nr200p, mobo: itx, gpu: gpu320 }).join(' ')).not.toMatch(/sold separately/);
+  });
+  it('puts a 240 mm radiator at the bottom with a vertical card, and allows the left side only with the slot mount', () => {
+    expect(radiatorOptions(nr200p, aio240, null)).toEqual(['bottom']);
+    expect(effectiveRadPos({ case: nr200p, cool: aio240, gpu: gpu320 })).toBe('bottom');
+    expect(radiatorOptions(nr200p, aio240, 'flat')).toEqual(['left', 'bottom']);
+  });
+  it('says a 280 mm radiator has no place with a vertical card, and fits on the left with the slot mount', () => {
+    const vert = checkCompat({ case: nr200p, mobo: itx, cool: aio280, gpu: gpu320 });
+    expect(vert.map((p) => p.message).join(' ')).toMatch(/no place for a 280 mm radiator with the graphics card mounted vertically/);
+    expect(checkCompat({ case: nr200p, mobo: itx, cool: aio280, gpu: gpu320, gpuMount: 'flat' }).filter((p) => /radiator/.test(p.message))).toEqual([]);
   });
 });

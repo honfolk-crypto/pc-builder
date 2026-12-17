@@ -26,7 +26,7 @@ interface Props {
 export function PartsTable({ state, problems, onChoose, onRemove, onAddDrive, onRemoveDrive, onRadPos, onRadTubes, onGpuMount, onEditFans, onDetails }: Props) {
   const c = caseOf(state);
   const cool = typed<CoolSpecs>(state.parts.cool);
-  const radOptions = radiatorOptions(c, cool);
+  const radOptions = radiatorOptions(c, cool, state.gpuMount);
   const radZone = c && state.radPos ? c.specs.zones.find((z) => z.id === state.radPos) ?? null : null;
   const tubes = radZone ? effectiveTubeEnd(radZone, state.radTubes) : null;
   const fans = fanCount(state.fans);

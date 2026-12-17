@@ -1,5 +1,6 @@
 import {
   applyRadiatorFans,
+  boardSizeClash,
   buildFanState,
   CATEGORIES,
   effectiveRadPos,
@@ -16,6 +17,8 @@ import {
   type FanState,
   type GpuMountKind,
   type LcdChoice,
+  type MoboSpecs,
+  zoneBlockedByGpu,
   type PartDto,
   type TubeEnd,
   type Part,
@@ -63,9 +66,29 @@ export const toResolved = (parts: Parts, radPos: string | null, extra: PartDto[]
 export const typed = <S>(p: PartDto | null | undefined) => (p ?? null) as unknown as Part<S> | null;
 export const caseOf = (s: Pick<BuilderState, 'parts'>) => typed<CaseSpecs>(s.parts.case);
 
-function fixSelection(s: BuilderState): BuilderState {
-  const c = caseOf(s);
-  const ids = c ? c.specs.zones.map((z) => z.id) : [];
+/**
+ * What putting this part in the build does to the board: 'refused' for a board the case can't take (it is not added),
+ * 'dropped' for a case that can't take the board already chosen (the board is taken out), otherwise null.
+ */
+export function boardEffect(parts: Parts, cat: Category, part: PartDto | null): { kind: 'refused' | 'dropped'; reason: string } | null {
+  if (!part) return null;
+  if (cat === 'mobo') {
+    const reason = boardSizeClash(typed<CaseSpecs>(parts.case), typed<MoboSpecs>(part));
+    return reason ? { kind: 'refused', reason } : null;
+  }
+  if (cat === 'case') {
+    const reason = boardSizeClash(typed<CaseSpecs>(part), typed<MoboSpecs>(parts.mobo));
+    return reason ? { kind: 'dropped', reason } : null;
+  }
+  return null;
+}
+
+function fixSelection(s0: BuilderState): BuilderState {
+  const c = caseOf(s0);
+  // Fan positions the card's mount rules out (NR200P left side with a vertical card) are taken away until it changes.
+  const blocked = c ? c.specs.zones.filter((z) => s0.fans[z.id] && zoneBlockedByGpu(c, z, s0.gpuMount)).map((z) => z.id) : [];
+  const s = blocked.length ? { ...s0, fans: Object.fromEntries(Object.entries(s0.fans).filter(([k]) => !blocked.includes(k))) } : s0;
+  const ids = c ? c.specs.zones.filter((z) => s.fans[z.id]).map((z) => z.id) : [];
   const [zid, si] = (s.sel ?? '').split(':');
   const ok = zid && ids.includes(zid) && Number(si) < (s.fans[zid]?.slots.length ?? 0);
   return { ...s, sel: ok ? s.sel : ids.length ? `${ids[0]}:0` : null };
@@ -77,7 +100,7 @@ function fixSelection(s: BuilderState): BuilderState {
  */
 function normalize(s: BuilderState, prev?: BuilderState): BuilderState {
   const c = caseOf(s);
-  const rp = effectiveRadPos(toResolved(s.parts, s.radPos));
+  const rp = effectiveRadPos(toResolved(s.parts, s.radPos, [], s.gpuMount));
   if (!c) return { ...s, radPos: rp, fans: {}, sel: null };
   const moved = !prev || rp !== prev.radPos || prev.parts.cool?.slug !== s.parts.cool?.slug || prev.parts.case?.slug !== s.parts.case?.slug;
   let fans = buildFanState(c.specs, s.fans);
@@ -98,7 +121,11 @@ function withPack(s: BuilderState, fan: FanProduct): BuilderState {
 export function reducer(s: BuilderState, a: Action): BuilderState {
   switch (a.type) {
     case 'setPart': {
-      const parts = { ...s.parts, [a.cat]: a.part };
+      // A case only ever holds a board size it takes: a board that doesn't fit is not added, and a new case that can't
+      // take the chosen board takes it out.
+      const effect = boardEffect(s.parts, a.cat, a.part);
+      if (effect?.kind === 'refused') return s;
+      const parts = { ...s.parts, [a.cat]: a.part, ...(effect?.kind === 'dropped' ? { mobo: null } : {}) };
       let next: BuilderState = { ...s, parts };
       if (a.cat === 'case') {
         const c = typed<CaseSpecs>(a.part);
@@ -117,7 +144,8 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
     case 'setRadTubes':
       return { ...s, radTubes: a.end };
     case 'setGpuMount':
-      return { ...s, gpuMount: a.mount };
+      // A vertical card can rule out radiator positions (NR200P left side), so the radiator may need to move.
+      return normalize({ ...s, gpuMount: a.mount }, s);
     case 'setFans':
       return { ...s, fans: a.fans };
     case 'setLcd':
@@ -146,7 +174,7 @@ export function reducer(s: BuilderState, a: Action): BuilderState {
       const next = { ...initialState, spin: s.spin, parts: a.parts, extra: a.extra ?? [], radPos: a.radPos, radTubes: a.radTubes ?? null, gpuMount: a.gpuMount ?? null, lcd: a.lcd ?? null, fans };
       // A saved layout already has the radiator fans where the user set them, so keep their direction; only make sure
       // the radiator has its fans (an AIO always comes with them, and older or empty layouts may have them off).
-      const rp = effectiveRadPos(toResolved(next.parts, next.radPos));
+      const rp = effectiveRadPos(toResolved(next.parts, next.radPos, [], next.gpuMount));
       if (!a.fans) return normalize({ ...next, radPos: rp });
       return fixSelection({ ...next, radPos: rp, fans: c ? applyRadiatorFans(c.specs, fans, typed<CoolSpecs>(a.parts.cool), rp) : fans });
     }

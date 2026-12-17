@@ -114,7 +114,7 @@ export const PRESET_BUILDS: PresetBuild[] = [
       case: 'case-cooler-master-nr200p',
       mobo: 'mobo-msi-mpg-b650i-edge-wifi',
       cpu: 'cpu-amd-ryzen-7-9700x',
-      cool: 'cool-noctua-nh-l12s',
+      cool: 'cool-noctua-nh-l9a-am5',
       ram: 'ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl30',
       gpu: 'gpu-nvidia-geforce-rtx-5070-founders-edition',
       stor: 'stor-samsung-990-evo-plus-2tb',
