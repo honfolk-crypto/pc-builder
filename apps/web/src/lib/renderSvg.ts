@@ -427,9 +427,11 @@ export function renderScene(s: SceneInput): string {
     }
   }
   if (rz && rr && L?.specs.r) {
+    // Face-on radiators are labelled under them, naming their panel: above them the label landed on the top fans,
+    // whose arrows point the other way.
     const face = rz.ax[0] === 'f';
     const rot = !face && rr.w < rr.h ? `transform="rotate(-90 ${rr.x + rr.w / 2} ${rr.y + rr.h / 2})"` : '';
-    h += `<text x="${rr.x + rr.w / 2}" y="${face ? rr.y - 8 : rr.y + rr.h / 2 + 4}" text-anchor="middle" fill="#cfd5e3" font-size="11" ${rot}>${L.specs.r} mm radiator · ${s.fans[rz.id]?.dir === 'in' ? 'intake' : 'exhaust'}</text>`;
+    h += `<text x="${rr.x + rr.w / 2}" y="${face ? rr.y + rr.h + 15 : rr.y + rr.h / 2 + 4}" text-anchor="middle" fill="#cfd5e3" font-size="11" stroke="#14161c" stroke-width="3" paint-order="stroke" ${rot}>${L.specs.r} mm radiator${face ? ` on the ${esc(rz.label.replace(/\s*\(.*\)$/, '').toLowerCase())}` : ''} · ${s.fans[rz.id]?.dir === 'in' ? 'intake' : 'exhaust'}</text>`;
   }
   if (!dualPsu) h += `<text x="${bx + 6}" y="${H - 100}" fill="#8a93a6" font-size="11">PSU bay · max ${bl} mm</text>`;
   h += `<text x="0" y="${H + 30}" fill="var(--muted)" font-size="12">◀ REAR</text><text x="${D}" y="${H + 30}" text-anchor="end" fill="var(--muted)" font-size="12">FRONT ▶</text><line x1="${D / 2 - 50}" y1="${H + 24}" x2="${D / 2 + 50}" y2="${H + 24}" stroke="var(--muted)" stroke-width="2"/><text x="${D / 2}" y="${H + 38}" text-anchor="middle" fill="var(--muted)" font-size="11">100 mm</text>`;
