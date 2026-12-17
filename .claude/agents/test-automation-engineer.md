@@ -13,7 +13,8 @@ isolated and fast.
 - Vitest everywhere: `npm test` (all workspaces), `npm run typecheck`.
 - Shared logic: `packages/shared/src/*.test.ts` (`compat.test.ts`, `catalog.test.ts`, `radiator.test.ts`,
   `pgridHistory.test.ts`).
-- 3D: `apps/web/src/lib/scene3d.test.ts` (no part drawn through another, for every case), `cadModels.test.ts`,
+- 3D: `apps/web/src/lib/scene3d.test.ts` (no part drawn through another, for every case), `fit3d.test.ts` (parts inside
+  the case, a radiator in every position; its KNOWN list can only shrink), `tubes.test.ts`, `cadModels.test.ts`,
   `coolerFlow.test.ts`. Run one file: `cd apps/web && npx vitest run src/lib/scene3d.test.ts`.
 - API: `apps/api/test/*.test.ts`; use `signUp()` from `test/helpers.ts` to register users.
 - There is no browser end-to-end suite yet. Adding one (Playwright config, CI job) is a bigger piece: propose it
