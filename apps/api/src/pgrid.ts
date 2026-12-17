@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parsePgridHistory, type PgridHistoryRow, type PricePoint } from '@pcbuilder/shared';
+import { isOddPrice, parsePgridHistory, type PgridHistoryRow, type PricePoint } from '@pcbuilder/shared';
 import type { Db } from './db';
 import { importPrices, readPriceCsv, type PriceRow } from './prices';
 
@@ -144,51 +144,63 @@ export async function refreshPgrid(
   const day = auDay(now);
   const products = parsePgridHistory(csv);
   const csvPrices = new Map(readPriceCsv().rows.filter((r) => r.retailer === 'Pgrid').map((r) => [r.part, r]));
+  // The live Pgrid offers, so an out-of-stock part keeps its last real price, not the older one in prices.csv.
+  const liveOffers = new Map(
+    (await db.query<{ part: string; price_cents: number; note: string | null }>(
+      `select p.slug as part, o.price_cents, o.note from offers o
+         join parts p on p.id = o.part_id join retailers r on r.id = o.retailer_id where r.slug = 'pgrid'`,
+    )).map((r) => [r.part, { priceCents: r.price_cents, note: r.note }]),
+  );
   const priceRows: PriceRow[] = [];
   const failed: string[] = [];
   let saved = 0;
   for (const [i, product] of products.entries()) {
     if (i && pauseMs) await new Promise((r) => setTimeout(r, pauseMs)); // go gently on Pgrid's server
     let row: PgridHistoryRow;
-    let answer: PgridProduct;
     try {
-      answer = await client.getProduct(product.pgrid);
+      const answer = await client.getProduct(product.pgrid);
       row = productToRow(product.pgrid, product.parts, answer, day);
+      await db.query(
+        `insert into pgrid_snapshots (pgrid, day, price_cents, stores, coupon, low30_cents, low30_date, low90_cents, low90_date,
+           high90_cents, high90_date, usual_cents, days, checked_at)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13, now())
+         on conflict (pgrid, day) do update set price_cents = excluded.price_cents, stores = excluded.stores, coupon = excluded.coupon,
+           low30_cents = excluded.low30_cents, low30_date = excluded.low30_date, low90_cents = excluded.low90_cents,
+           low90_date = excluded.low90_date, high90_cents = excluded.high90_cents, high90_date = excluded.high90_date,
+           usual_cents = excluded.usual_cents, days = excluded.days, checked_at = now()`,
+        [row.pgrid, day, row.priceCents, row.stores, row.coupon, row.low30?.cents ?? null, row.low30?.date ?? null,
+          row.low90?.cents ?? null, row.low90?.date ?? null, row.high90?.cents ?? null, row.high90?.date ?? null,
+          row.usualCents, row.days],
+      );
+      for (const d of answer.daily ?? []) {
+        const c = toCents(d.price);
+        if (c == null || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) continue;
+        await db.query(
+          'insert into pgrid_daily (pgrid, day, price_cents) values ($1,$2,$3) on conflict (pgrid, day) do update set price_cents = excluded.price_cents',
+          [row.pgrid, d.date, c],
+        );
+      }
     } catch (err) {
+      // One bad answer (or a value the database refuses) skips this product, not the whole run.
       failed.push(`${product.pgrid}: ${err instanceof Error ? err.message : err}`);
       continue;
     }
-    await db.query(
-      `insert into pgrid_snapshots (pgrid, day, price_cents, stores, coupon, low30_cents, low30_date, low90_cents, low90_date,
-         high90_cents, high90_date, usual_cents, days, checked_at)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13, now())
-       on conflict (pgrid, day) do update set price_cents = excluded.price_cents, stores = excluded.stores, coupon = excluded.coupon,
-         low30_cents = excluded.low30_cents, low30_date = excluded.low30_date, low90_cents = excluded.low90_cents,
-         low90_date = excluded.low90_date, high90_cents = excluded.high90_cents, high90_date = excluded.high90_date,
-         usual_cents = excluded.usual_cents, days = excluded.days, checked_at = now()`,
-      [row.pgrid, day, row.priceCents, row.stores, row.coupon, row.low30?.cents ?? null, row.low30?.date ?? null,
-        row.low90?.cents ?? null, row.low90?.date ?? null, row.high90?.cents ?? null, row.high90?.date ?? null,
-        row.usualCents, row.days],
-    );
-    for (const d of answer.daily ?? []) {
-      const c = toCents(d.price);
-      if (c == null || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) continue;
-      await db.query(
-        'insert into pgrid_daily (pgrid, day, price_cents) values ($1,$2,$3) on conflict (pgrid, day) do update set price_cents = excluded.price_cents',
-        [row.pgrid, d.date, c],
-      );
-    }
     saved++;
+    // A listing mistake stays out of the live price; the snapshot keeps it and the chart already hides it.
+    if (row.priceCents != null && isOddPrice(row.priceCents, row.usualCents)) {
+      failed.push(`${product.pgrid}: price ${row.priceCents / 100} is far from the usual ${row.usualCents! / 100}, not used`);
+      continue;
+    }
     for (const part of row.parts) {
-      const before = csvPrices.get(part);
+      const sheet = csvPrices.get(part);
       // No store has it today: keep the last price but mark it out of stock, so it isn't shown as a current price.
       const out = row.priceCents == null;
-      const priceCents = row.priceCents ?? before?.priceCents;
+      const priceCents = row.priceCents ?? liveOffers.get(part)?.priceCents ?? sheet?.priceCents;
       if (priceCents == null) continue;
       priceRows.push({
         line: 0, part, retailer: 'Pgrid', priceCents, shippingCents: null, stock: out ? 'out' : 'in', checked: day,
         url: `https://pgrid.app/au/${row.pgrid}`,
-        note: out ? 'No AU store has it in stock right now' : pgridNote(before?.note ?? null, row.stores, row.coupon),
+        note: out ? 'No AU store has it in stock right now' : pgridNote(sheet?.note ?? liveOffers.get(part)?.note ?? null, row.stores, row.coupon),
       });
     }
   }
