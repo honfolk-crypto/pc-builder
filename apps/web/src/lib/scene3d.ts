@@ -683,6 +683,17 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     span([t0[1], t1[0]], core);
     span(t0, tank);
     span(t1, tank);
+    // A radiator against a side panel is seen face-on through it: show the flat water channels running between the
+    // end tanks, about every 9 mm across the core, with the fins between them, as on a real radiator's face.
+    if (face) {
+      const fz = rz.back || rz.tray ? z0 - 0.6 : z1 + 0.6;
+      const chan = mat({ color: '#3a3f49', metalness: 0.6, roughness: 0.45 });
+      const [c0, c1] = long ? [rr.y + 4, rr.y + rr.h - 4] : [rr.x + 4, rr.x + rr.w - 4];
+      for (let c = c0; c <= c1; c += 9) {
+        if (long) box(t0[1], t1[0], c, c + 1.6, fz - 0.4, fz + 0.4, chan);
+        else box(c, c + 1.6, t0[1], t1[0], fz - 0.4, fz + 0.4, chan);
+      }
+    }
 
     // Tubes leave the end tank the user picked (or the recommended one), from the face towards the inside of the case.
     const end = effectiveTubeEnd(rz, s.radTubes);
