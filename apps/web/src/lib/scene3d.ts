@@ -27,6 +27,7 @@ import {
   trayDepth,
   PSU_UP_Y,
   radiatorRect,
+  radTank,
   radFanOffset,
   radFans,
   pumpBlock,
@@ -726,7 +727,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const railLen = (z: Zone) => (z.ax === 'h' && z.w ? z.w : Math.max(...Object.entries(z.opts).map(([k, n]) => Number(k) * n)));
   /**
    * The radiator's outline (case mm) in its zone, slid `slide` mm along its rail: the core under its fans, an end tank
-   * past each end (about 18 mm on real radiators) where the case has room, and its depth across the case.
+   * past each end (from the maker's full length, or about 18 mm when that isn't known) where the case has room, and its depth across the case.
    */
   const radGeom = (z: Zone, slide: number) => {
     const fz = s.fans[z.id]!;
@@ -747,7 +748,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     }
     const [a0, a1] = long ? [rr.x, rr.x + rr.w] : [rr.y, rr.y + rr.h];
     const [lo, hi] = long ? [R + 1, D - R - 1] : [R + 1, H - R - 1];
-    const tk = 18;
+    const tk = radTank(L!);
     const t0: [number, number] = a0 - lo >= 8 ? [Math.max(lo, a0 - tk), a0] : [a0, a0 + tk];
     const t1: [number, number] = hi - a1 >= 8 ? [a1, Math.min(hi, a1 + tk)] : [a1 - tk, a1];
     // What it takes up, for checking what it runs into: the radiator with its end tanks, and its own fans on the inner

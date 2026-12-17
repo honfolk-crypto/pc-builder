@@ -17,6 +17,7 @@ import {
   FAN_COLORS,
   gpuLimit,
   radiatorRect,
+  radTank,
   radFanOffset,
   radFans,
   effectiveTubeEnd,
@@ -282,6 +283,16 @@ export function renderScene(s: SceneInput): string {
     rz = C.zones.find((q) => q.id === rp) ?? null;
     if (rz) {
       rr = radiatorRect(rz, L.specs.r, s.fans[rp]!.size, s.fans[rp]!.slots.length, s.fans[rp]!.shift, L.specs.t ?? 27);
+      // The fan row covers the fins; the end tanks stick out past it at both ends, to the maker's full length (or a
+      // typical 18 mm each), as far as the case walls allow, as in the 3D view.
+      const tk = radTank(L);
+      if (rr.w > rr.h) {
+        const [x0, x1] = [Math.max(2, rr.x - tk), Math.min(D - 2, rr.x + rr.w + tk)];
+        rr = { ...rr, x: x0, w: x1 - x0 };
+      } else {
+        const [y0, y1] = [Math.max(2, rr.y - tk), Math.min(H - 2, rr.y + rr.h + tk)];
+        rr = { ...rr, y: y0, h: y1 - y0 };
+      }
       const before = h;
       if (rz.back) h = `<g opacity=".4">`;
       h += `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${rr.h}" rx="4" fill="#262b38" stroke="#0009"/>`;
@@ -292,7 +303,6 @@ export function renderScene(s: SceneInput): string {
           : `<line x1="${rr.x + 3}" y1="${rr.y + (rr.h * k) / 6}" x2="${rr.x + rr.w - 3}" y2="${rr.y + (rr.h * k) / 6}" stroke="#5b6478" opacity=".5"/>`;
       }
       // End tanks at both ends of the radiator; the tubes leave from one of them.
-      const tk = 14;
       h += long
         ? `<rect x="${rr.x}" y="${rr.y}" width="${tk}" height="${rr.h}" rx="3" fill="#1b1f29" stroke="#0009"/><rect x="${rr.x + rr.w - tk}" y="${rr.y}" width="${tk}" height="${rr.h}" rx="3" fill="#1b1f29" stroke="#0009"/>`
         : `<rect x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${tk}" rx="3" fill="#1b1f29" stroke="#0009"/><rect x="${rr.x}" y="${rr.y + rr.h - tk}" width="${rr.w}" height="${tk}" rx="3" fill="#1b1f29" stroke="#0009"/>`;

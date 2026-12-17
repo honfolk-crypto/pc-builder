@@ -267,6 +267,11 @@ export interface CpuSpecs {
 export interface CoolSpecs {
   h?: number;
   r?: number;
+  /**
+   * AIO radiator's real length (mm) from the maker, end tanks included: about 35 to 42 mm more than r (a "360" is
+   * 394 to 402 mm). Left out when the maker doesn't publish it; the preview then draws typical 18 mm tanks.
+   */
+  rl?: number;
   /** AIO radiator thickness (mm), from the maker. Most are 27 mm; left out when not checked. */
   t?: number;
   /** Thickness of the AIO's own fans (mm) when not the usual 25 mm. */
