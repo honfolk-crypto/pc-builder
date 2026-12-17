@@ -41,6 +41,8 @@ export function gpuMounts(c?: Part<CaseSpecs> | null): GpuMountKind[] {
   if (!c) return ['flat'];
   const out: GpuMountKind[] = c.specs.noFlat ? [] : ['flat'];
   for (const m of c.specs.gm ?? []) if (!out.includes(m.kind)) out.push(m.kind);
+  const def = c.specs.gm?.find((m) => m.def)?.kind;
+  if (def) out.sort((a, b) => Number(b === def) - Number(a === def));
   return out.length ? out : ['flat'];
 }
 
@@ -49,6 +51,10 @@ export function effectiveGpuMount(c: Part<CaseSpecs> | null | undefined, want?: 
   const all = gpuMounts(c);
   return want && all.includes(want) ? want : all[0]!;
 }
+
+/** True when the maker says this position can't be used with the card mounted this way (NR200P left side, vertical card). */
+export const zoneBlockedByGpu = (c: Part<CaseSpecs> | null | undefined, z: Zone, gpuMount?: GpuMountKind | null): boolean =>
+  !!z.nv && effectiveGpuMount(c, gpuMount) === 'vertical';
 
 /** The case's details for a non-standard mount, if it has one. */
 export const gpuMountSpec = (c: Part<CaseSpecs> | null | undefined, kind: GpuMountKind): GpuMountSpec | undefined =>
@@ -88,10 +94,11 @@ const basisLength = (z: Zone, len: number) =>
   z.rad.includes(len) ? len : Math.min(...z.rad.filter((r) => r > len && radBase(r) === radBase(len)));
 
 /** Zone ids where this case can mount this AIO's radiator (right length and enough fan slots). */
-export function radiatorOptions(c?: Part<CaseSpecs> | null, cooler?: Part<CoolSpecs> | null): string[] {
+export function radiatorOptions(c?: Part<CaseSpecs> | null, cooler?: Part<CoolSpecs> | null, gpuMount?: GpuMountKind | null): string[] {
   if (!c || !cooler || !isAio(cooler) || !cooler.specs.r) return [];
   const len = cooler.specs.r;
-  return c.specs.zones.filter((z) => radiatorFit(z, len)).map((z) => z.id);
+  // Positions the maker rules out with a vertical card (the card takes their space) drop out while it is vertical.
+  return c.specs.zones.filter((z) => radiatorFit(z, len) && !zoneBlockedByGpu(c, z, gpuMount)).map((z) => z.id);
 }
 
 /** Radiator lengths (mm) the case maker lists for any position, shortest first. */
@@ -132,8 +139,8 @@ export function radPriority(z: Zone): number {
  * Where this AIO's radiator is best mounted in this case: the first fitting position in radPriority order (top exhaust
  * first) that has room for the radiator's thickness and, where the maker gives a limit, the memory under it.
  */
-export function recommendedRadPos(b: Pick<ResolvedBuild, 'case' | 'cool' | 'ram'>): string | null {
-  const opts = radiatorOptions(b.case, b.cool);
+export function recommendedRadPos(b: Pick<ResolvedBuild, 'case' | 'cool' | 'ram' | 'gpuMount'>): string | null {
+  const opts = radiatorOptions(b.case, b.cool, b.gpuMount);
   if (!opts.length) return null;
   const zones = opts.map((id) => b.case!.specs.zones.find((z) => z.id === id)!).sort((p, q) => radPriority(p) - radPriority(q));
   const ok = (z: Zone) => {
@@ -146,7 +153,7 @@ export function recommendedRadPos(b: Pick<ResolvedBuild, 'case' | 'cool' | 'ram'
 
 /** The radiator position actually used: the requested one if valid, else the recommended one (recommendedRadPos). */
 export function effectiveRadPos(b: ResolvedBuild): string | null {
-  const opts = radiatorOptions(b.case, b.cool);
+  const opts = radiatorOptions(b.case, b.cool, b.gpuMount);
   if (b.radPos && opts.includes(b.radPos)) return b.radPos;
   return recommendedRadPos(b);
 }
@@ -242,6 +249,21 @@ export function allDrives(b: ResolvedBuild): Part<StorSpecs>[] {
   return [b.stor as Part<StorSpecs> | null | undefined, ...(b.extraStor ?? [])].filter((d): d is Part<StorSpecs> => !!d);
 }
 
+/**
+ * Can this case hold a board of this size? A hard rule: the builder never keeps a board the case can't take (a Mini-ITX
+ * case such as the NR200P only takes Mini-ITX boards), so the picker hides such boards and the 3D view never has to
+ * draw an ATX board inside a small-form-factor case.
+ */
+export function boardFitsCase(c: Pick<CaseSpecs, 'ff'>, m: Pick<MoboSpecs, 'ff'>): boolean {
+  return c.ff.includes(m.ff);
+}
+
+/** The reason a board and case can't go together, or null when they can. */
+export function boardSizeClash(c: Part<CaseSpecs> | null | undefined, m: Part<MoboSpecs> | null | undefined): string | null {
+  if (!c || !m || boardFitsCase(c.specs, m.specs)) return null;
+  return `The ${c.name} only takes ${fmList(c.specs.ff)} boards, not ${FORM_FACTOR_LABEL[m.specs.ff]}`;
+}
+
 /** Everything that stops these parts working together. */
 export function checkCompat(b: ResolvedBuild): Problem[] {
   const out: Problem[] = [];
@@ -249,7 +271,7 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
   const { case: C, mobo: M, cpu: U, cool: L, ram: R, gpu: G, psu: W } = b;
   const rp = effectiveRadPos(b);
 
-  if (C && M && !C.specs.ff.includes(M.specs.ff)) {
+  if (C && M && !boardFitsCase(C.specs, M.specs)) {
     bad(['case', 'mobo'], `${FORM_FACTOR_LABEL[M.specs.ff]} board does not fit this case (it supports ${fmList(C.specs.ff)})`, `Pick a board size this case takes (${fmList(C.specs.ff)}), or a case that takes ${FORM_FACTOR_LABEL[M.specs.ff]} boards`);
   }
   if (C && G) {
@@ -275,7 +297,11 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
       bad(raised ? ['case', 'cool', 'ram'] : ['case', 'cool'], `Cooler is ${h} mm tall${raised}, this case allows ${cc} mm${cc < C.specs.cc ? ` with the card mounted ${m === 'vertical' ? 'vertically' : 'upright'}` : ''}`, `Pick a cooler up to ${cc} mm tall${raised ? ', or lower memory' : ''}${caseRadiators(C).length ? ', or a liquid cooler' : ''}`);
     }
   }
-  if (C && L && isAio(L) && radiatorOptions(C, L).length === 0) {
+  const anyRadMount = !!C && !!L && gpuMounts(C).some((m) => radiatorOptions(C, L, m).length > 0);
+  if (C && L && isAio(L) && anyRadMount && radiatorOptions(C, L, b.gpuMount).length === 0) {
+    bad(['case', 'cool', 'gpu'], `This case has no place for a ${L.specs.r} mm radiator with the graphics card mounted vertically`, 'Mount the card in the motherboard slot, or pick a liquid cooler that fits another position');
+  }
+  if (C && L && isAio(L) && !anyRadMount) {
     bad(['case', 'cool'], `This case has no mount for a ${L.specs.r} mm radiator`, caseRadiators(C).length ? `Pick a liquid cooler with a ${caseRadiators(C).join(', ')} mm radiator, or an air cooler` : 'Pick an air cooler, or a case with radiator mounts');
   }
   const rz = C && rp ? C.specs.zones.find((z) => z.id === rp) : undefined;

@@ -20,6 +20,7 @@ import {
   describeLcdContent,
   describeScreen,
   effectiveGpuMount,
+  zoneBlockedByGpu,
   effectiveTubeEnd,
   hasShroud,
   GPU_REAR_X,
@@ -384,6 +385,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // ----- PSU shroud and power supply -----
   const W_ = s.psu;
   const bl = C.psu.len;
+  const vCard = itx && !!s.gpu && effectiveGpuMount(cp, s.gpuMount) === 'vertical';
   if (shrouded) box(R, shroudEnd(C), H - 96, H - t, trayZ, W - t - 2, shell);
   mark('shroud');
   if (W_) {
@@ -398,7 +400,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const pw = atx ? 150 : 125;
       // In front of the tray, clear of a side fan bracket set into it.
       const l = Math.min(len, W - t - 4 - (trayZ + 2));
-      box(D - 9 - ph, D - 9, C.psu.y ?? PSU_UP_Y, (C.psu.y ?? PSU_UP_Y) + pw, W - t - 4 - l, W - t - 4, psuMat);
+      // A vertical card in a small case runs the full length beside the glass (NR200P: up to 330 mm), so the power
+      // supply sits back against the tray to let it pass; otherwise it stands against the glass side.
+      const z0 = vCard ? trayZ + 2 : W - t - 4 - l;
+      box(D - 9 - ph, D - 9, C.psu.y ?? PSU_UP_Y, (C.psu.y ?? PSU_UP_Y) + pw, z0, z0 + l, psuMat);
     } else if (dual && !shrouded) {
       // On its side in the rear chamber.
       const th = atx ? 86 : 64;
@@ -645,7 +650,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const radT = L?.specs.t ?? 27;
   const radCount = rz && L?.specs.r ? radFans(L.specs.r) : 0;
   /** A position that only exists with another side panel (the North's mesh-panel bracket) is left empty. */
-  const hidden = (z: Zone) => z.need === 'mesh' && sidePanel !== 'mesh';
+  // A position the card's mount rules out (NR200P left side with a vertical card) is left empty too.
+  const hidden = (z: Zone) => (z.need === 'mesh' && sidePanel !== 'mesh') || zoneBlockedByGpu(cp, z, s.gpuMount);
 
   /** Depth across the case (z, mm) of the centre of a fan in this zone. */
   const fanZ = (z: Zone, size: number, withRad: boolean) => {
@@ -903,8 +909,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       if (fe) for (let i = 0; i < 2; i++) box(gx + fanPos(i) - fs / 2, gx + fanPos(i) + fs / 2, gy0 - 0.5, gy0 + 1, z0 + 8, z0 + ht - 8, finTx(fs, 'black'));
       for (let i = 0; i < n; i++) addFan(fs, black, gx + fanPos(i), gy0 + th - 12.5, z0 + ht / 2, new THREE.Vector3(0, 1, 0), fanLook);
     } else if (p.mount === 'vertical') {
-      // Fans face the glass, about 20 mm behind it; the backplate faces the board.
-      const zf = W - t - 20;
+      // Fans face the glass, about 20 mm behind it (8 mm in a small case, where the card fills the width); the
+      // backplate faces the board.
+      const zf = W - t - (itx ? 8 : 20);
       const zb = Math.max(boardZ + 12, zf - th);
       box(p.x, p.x + len, p.y, p.y + p.h, zb, zb + 5, back);
       box(p.x + 6, p.x + len - 6, p.y + 6, p.y + p.h - 6, zb + 5, zf - 22, finTx(len));

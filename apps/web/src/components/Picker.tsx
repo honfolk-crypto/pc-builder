@@ -1,4 +1,4 @@
-import { CATEGORIES, checkCompat, type Category, type GpuMountKind, type PartDto } from '@pcbuilder/shared';
+import { CATEGORIES, boardSizeClash, checkCompat, type CaseSpecs, type MoboSpecs, type Category, type GpuMountKind, type PartDto } from '@pcbuilder/shared';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useDialog } from '../lib/useDialog';
 import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceSource, priceText, specLine, partName, brandInName } from '../format';
@@ -10,7 +10,7 @@ const alsoSoldAs = (p: PartDto): string | undefined => ((p.specs as { notes?: st
 import { CompareTable } from './CompareTable';
 import { PartImage } from './PartImage';
 import { FanTags } from './FanTags';
-import { toResolved, type Parts } from '../store';
+import { toResolved, typed, type Parts } from '../store';
 
 const MAX_COMPARE = 4;
 
@@ -83,7 +83,9 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
       (items ?? []).map((p) => {
         const build = extraDrive ? toResolved(parts, radPos, [...extra, p], gpuMount) : toResolved({ ...parts, [cat]: p }, radPos, extra, gpuMount);
         const problem = checkCompat(build).find((x) => x.categories.includes(cat));
-        return { p, problem: problem?.message ?? null, text: `${p.name} ${p.brand} ${specLine(p)}`.toLowerCase() };
+        // A board the case can't take is never offered, even with "Compatible only" off.
+        const hidden = cat === 'mobo' && !!boardSizeClash(typed<CaseSpecs>(parts.case), typed<MoboSpecs>(p));
+        return { p, problem: problem?.message ?? null, hidden, text: `${p.name} ${p.brand} ${specLine(p)}`.toLowerCase() };
       }),
     [items, parts, extra, extraDrive, radPos, gpuMount, cat],
   );
@@ -93,7 +95,8 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
   const rows = useMemo(() => {
     const needle = dq.trim().toLowerCase();
     const out = checked.filter(
-      ({ p, problem, text }) =>
+      ({ p, problem, hidden, text }) =>
+        !hidden &&
         (!needle || needle.split(/\s+/).every((w) => text.includes(w))) &&
         (!brand || p.brand === brand) &&
         FACETS[cat].every((f) => !picked[f.label] || f.get(p) === picked[f.label]) &&

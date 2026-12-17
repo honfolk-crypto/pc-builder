@@ -4,6 +4,7 @@ import {
   BOARD_SIZE,
   PCIE_X16_MM,
   effectiveGpuMount,
+  zoneBlockedByGpu,
   hasShroud,
   GPU_REAR_X,
   PSU_UP_Y,
@@ -402,7 +403,7 @@ export function renderScene(s: SceneInput): string {
   // Fans (clickable slots)
   for (const z of C.zones) {
     const zs = s.fans[z.id];
-    if (!zs) continue;
+    if (!zs || zoneBlockedByGpu(cp, z, s.gpuMount)) continue;
     const front = h;
     if (z.back) h = '';
     // The radiator takes the spot against the wall, so the fans on it sit on its inner side.

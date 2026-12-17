@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { buildFanState, checkCompat, tubeEnds, type CaseSpecs, type Part } from '@pcbuilder/shared';
+import { buildFanState, checkCompat, gpuMounts, tubeEnds, zoneBlockedByGpu, type CaseSpecs, type Part } from '@pcbuilder/shared';
 import type { SceneInput } from './renderSvg';
 
 // The model paints a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -50,10 +50,12 @@ describe('3D view: AIO tubes', () => {
     for (const c of cases)
       for (const [ff, mobo, psu] of BOARDS)
         for (const cool of AIOS.map(by))
+          for (const gpuMount of c.specs.gm?.some((m) => m.def) ? gpuMounts(c) : [null])
           for (const z of c.specs.zones) {
-            // Positions that only exist with another side panel are left empty in the default view.
-            if (!z.rad.includes(cool.specs.r) || z.need) continue;
-            const b = { case: c, mobo: by(mobo), cpu: by('cpu-amd-ryzen-5-7600'), cool, ram: by('ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30'), gpu: by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb'), stor: null, psu: by(psu), radPos: z.id };
+            // Positions that only exist with another side panel, or that the card's mount rules out (NR200P left side
+            // with a vertical card), are left empty.
+            if (!z.rad.includes(cool.specs.r) || z.need || zoneBlockedByGpu(c, z, gpuMount)) continue;
+            const b = { case: c, mobo: by(mobo), cpu: by('cpu-amd-ryzen-5-7600'), cool, ram: by('ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30'), gpu: by('gpu-sapphire-pulse-radeon-rx-9060-xt-16gb'), stor: null, psu: by(psu), radPos: z.id, gpuMount };
             if (checkCompat(b as never).length) continue;
             for (const end of tubeEnds(z)) {
               if (TIGHT.includes(`${c.slug} ${z.id} ${end}`)) continue;

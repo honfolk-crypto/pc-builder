@@ -33,9 +33,14 @@ export function placeGpu(c: Part<CaseSpecs>, g: Part<GpuSpecs>, cool: Part<CoolS
   const gx = GPU_REAR_X;
   if (mount === 'vertical') {
     // Lowest thing the card must clear: the PSU shroud in a standard case, else the bottom fans.
-    const bottomFans = C.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0).map((z) => z.y);
+    // A radiator at the bottom pushes its fans up by its thickness.
+    const radUp = (id: string) => (cool?.type === 'AIO' && radPos === id ? (cool.specs.t ?? 27) + 1 : 0);
+    const bottomFans = C.zones.filter((z) => z.ax === 'h' && z.inw[1] < 0).map((z) => z.y - radUp(z.id));
     const floor = hasShroud(C) ? C.H - 96 : Math.min(C.H - 12, ...bottomFans);
-    const y = spec?.y ?? Math.max(C.bd.y + 120, floor - 8 - cardH);
+    // Usually the card stays below the CPU area. Where the maker gives a lower cooler limit for this mount (NR200P:
+    // 76 mm), the card sits in front of the board, so it only has to clear what is below it.
+    const top = spec?.cc ? C.bd.y : C.bd.y + 120;
+    const y = spec?.y ?? Math.max(top, floor - 8 - cardH);
     return { mount, x: gx, y, w: g.specs.l, h: cardH, th, cardH, lim };
   }
   if (mount === 'upright') {

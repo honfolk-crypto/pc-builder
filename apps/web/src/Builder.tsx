@@ -26,7 +26,7 @@ import { Preview } from './components/Preview';
 import { getCategory, refreshCatalog } from './lib/catalog';
 import { loadBuildParts } from './lib/loadBuild';
 import { draftFor, keepDraft, readStored } from './lib/draft';
-import { initialState, reducer, toBuildData, toResolved, type Parts } from './store';
+import { boardEffect, initialState, reducer, toBuildData, toResolved, type Parts } from './store';
 
 /** A cog, for the Account settings link. */
 const GEAR_ICON = 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z';
@@ -143,7 +143,7 @@ export function Builder() {
         if (!alive) return;
         if (!p) throw new Error('That part is no longer listed.');
         const had = state.parts[p.category];
-        if (had?.slug !== p.slug) dispatch({ type: 'setPart', cat: p.category, part: p });
+        if (had?.slug !== p.slug && setPart(p.category, p)) return;
         const label = CATEGORIES.find((c) => c.key === p.category)!.label.toLowerCase();
         setMessage({ text: had?.slug === p.slug ? `${p.name} is already in your build.` : had ? `Swapped your ${label} for ${p.name}.` : `Added ${p.name} to your build.` });
       } catch (e) {
@@ -260,18 +260,30 @@ export function Builder() {
     { id: 'power', label: 'Power', badge: watts ? `${watts} W` : undefined },
   ];
 
+  /** Put a part in the build, saying so when the case and board sizes don't go together. */
+  const setPart = (cat: Category, p: PartDto) => {
+    const effect = boardEffect(state.parts, cat, p);
+    dispatch({ type: 'setPart', cat, part: p });
+    if (effect?.kind === 'refused') setMessage({ text: `${effect.reason}. Pick a board that fits, or change the case first.`, bad: true });
+    if (effect?.kind === 'dropped') setMessage({ text: `${effect.reason}, so your ${state.parts.mobo!.name} was taken out. Pick a board that fits.`, bad: true });
+    return effect;
+  };
+
   // A part's details page opens over the build as ?part=<slug>, so it can be linked to and Back closes it.
   const detailSlug = /^[a-z0-9-]{1,120}$/.test(search.get('part') ?? '') ? search.get('part') : null;
   const openDetails = (p: PartDto) => setSearch((s) => { const n = new URLSearchParams(s); n.set('part', p.slug); return n; });
   const closeDetails = () => setSearch((s) => { const n = new URLSearchParams(s); n.delete('part'); return n; }, { replace: true });
   const pickFromDetails = (p: PartDto) => {
     if (dialog?.kind === 'pick' && (dialog.cat === p.category)) pick(p);
-    else dispatch({ type: 'setPart', cat: p.category, part: p });
+    else setPart(p.category, p);
     closeDetails();
   };
 
   const pick = (p: PartDto) => {
-    if (dialog?.kind === 'pick') dispatch(dialog.extraDrive ? { type: 'addDrive', part: p } : { type: 'setPart', cat: dialog.cat, part: p });
+    if (dialog?.kind === 'pick') {
+      if (dialog.extraDrive) dispatch({ type: 'addDrive', part: p });
+      else setPart(dialog.cat, p);
+    }
     setDialog(null);
   };
 
