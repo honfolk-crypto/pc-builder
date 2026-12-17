@@ -32,6 +32,7 @@ import {
   colourWord,
   screenMm,
   slotRect,
+  railSlack,
   type FanSlot,
   type FanZoneState,
   type SlotRect,
@@ -564,7 +565,21 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * comes from and the struts sit on the outlet side, as on a real fan; `rev` (reverse-blade fans) swaps the sides, see
    * orientFan. `bare` leaves out the square frame (fans in a graphics card shroud).
    */
-  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bladeColor?: string; bare?: boolean; cad?: THREE.Group | null; rev?: boolean; depth?: number } = {}) => {
+  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bladeColor?: string; bare?: boolean; cad?: THREE.Group | null; rev?: boolean; depth?: number; tall?: number } = {}) => {
+    /**
+     * Puts the fan in place. `tall` (mm) draws it that tall away from the board (model z), for a cooler's round-frame
+     * fan that stands shorter there than its size.
+     */
+    const place = (g: THREE.Object3D) => {
+      let o2 = g;
+      if (o.tall && o.tall < size) {
+        o2 = new THREE.Group();
+        o2.add(g);
+        o2.scale.z = o.tall / size;
+      }
+      o2.position.copy(P(x, y, z));
+      group.add(o2);
+    };
     if (o.cad) {
       // Geometry and materials belong to the shared model cache, so they are not added to geos/mats for disposal.
       const g = o.cad.clone(true);
@@ -574,8 +589,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         rotors.push(rotor);
       }
       orientFan(g, flow, !!o.rev, rotor);
-      g.position.copy(P(x, y, z));
-      group.add(g);
+      place(g);
       return;
     }
     const f = fanParts(size, !!o.bare, o.depth);
@@ -611,8 +625,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
     }
     orientFan(g, flow, !!o.rev, rotor);
-    g.position.copy(P(x, y, z));
-    group.add(g);
+    place(g);
   };
 
   const arrows: THREE.Object3D[] = [];
@@ -667,6 +680,140 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     return new THREE.Vector3(0, 0, z.back || z.tray ? 1 : -1);
   };
 
+  /** A box in case mm: [x0, x1, y0, y1, z0, z1]. */
+  type Ext = [number, number, number, number, number, number];
+  const shroudTop = H - 96;
+  /**
+   * How far (mm) a floor position's fans and radiator rise to sit on top of the power supply shroud, where the
+   * position's outline dips a few mm into it (the shroud's height is typical, not measured, so the two can disagree).
+   */
+  const lift = (z: Zone) => {
+    if (!shrouded || z.ax !== 'h' || z.inw[1] >= 0 || z.x >= shroudEnd(C)) return 0;
+    const dip = z.y + (z.h ?? 25) - shroudTop;
+    return dip > 0 && dip <= 6 ? dip : 0;
+  };
+  /** Along x (top, bottom, flat side brackets) or along y (front, rear, upright side brackets). */
+  const alongX = (z: Zone) => z.ax === 'h' || z.ax === 'fh';
+  /** Where a fan of this zone sits (case mm), as drawn below, its row slid d mm along the rail. */
+  const fanExt = (z: Zone, size: number, i: number, n: number, shift: number | undefined, d: number): Ext => {
+    const g = { ...slotRect(z, size, i, n, shift) };
+    if (alongX(z)) g.x += d;
+    else g.y += d;
+    g.y -= lift(z);
+    const [cx, cy, cz] = [g.x + g.w / 2, g.y + g.h / 2, fanZ(z, size, false)];
+    // Kept a little wider than the frame: the turned blades' boxes, as the fit tests measure the fan, reach about
+    // 3.5 mm past it each way.
+    const e = size / 2 + 4;
+    if (z.ax === 'v') return [cx - 12.5, cx + 12.5, cy - e, cy + e, cz - e, cz + e];
+    if (z.ax === 'h') return [cx - e, cx + e, cy - 12.5, cy + 12.5, cz - e, cz + e];
+    return [cx - e, cx + e, cy - e, cy + e, cz - 12.5, cz + 12.5];
+  };
+  /** Overlap volume of two boxes, counting only overlaps over 1 mm every way (as the fit tests do). */
+  const hit = (a: Ext, b: Ext) => {
+    const d = [0, 2, 4].map((k) => Math.min(a[k + 1]!, b[k + 1]!) - Math.max(a[k]!, b[k]!));
+    return d.every((v) => v > 1) ? d[0]! * d[1]! * d[2]! : 0;
+  };
+  /** Length (mm) of a position's rail: top and bottom as measured, others as long as the longest fan row it takes. */
+  const railLen = (z: Zone) => (z.ax === 'h' && z.w ? z.w : Math.max(...Object.entries(z.opts).map(([k, n]) => Number(k) * n)));
+  /**
+   * The radiator's outline (case mm) in its zone, slid `slide` mm along its rail: the core under its fans, an end tank
+   * past each end (about 18 mm on real radiators) where the case has room, and its depth across the case.
+   */
+  const radGeom = (z: Zone, slide: number) => {
+    const fz = s.fans[z.id]!;
+    const rr = { ...radiatorRect(z, L!.specs.r!, fz.size, fz.slots.length, fz.shift, radT) };
+    const long = rr.w > rr.h;
+    if (long) rr.x += slide;
+    else rr.y += slide;
+    rr.y -= lift(z);
+    const face = z.ax[0] === 'f';
+    let z0: number;
+    let z1: number;
+    if (z.back) [z0, z1] = [t + 1, t + 1 + radT];
+    else if (z.tray) [z0, z1] = [Math.max(t + 1, trayZ - 2 - 25 - 1 - radT), trayZ - 2 - 25 - 1];
+    else if (face) [z0, z1] = [W - t - 1 - radT, W - t - 1];
+    else {
+      const cz = fanZ(z, fz.size, true);
+      [z0, z1] = [cz - fz.size / 2 - 2, cz + fz.size / 2 + 2];
+    }
+    const [a0, a1] = long ? [rr.x, rr.x + rr.w] : [rr.y, rr.y + rr.h];
+    const [lo, hi] = long ? [R + 1, D - R - 1] : [R + 1, H - R - 1];
+    const tk = 18;
+    const t0: [number, number] = a0 - lo >= 8 ? [Math.max(lo, a0 - tk), a0] : [a0, a0 + tk];
+    const t1: [number, number] = hi - a1 >= 8 ? [a1, Math.min(hi, a1 + tk)] : [a1 - tk, a1];
+    // What it takes up, for checking what it runs into: the radiator with its end tanks, and its own fans on the inner
+    // side (over the core only).
+    const fanD = fanZ(z, fz.size, true);
+    const [c0, c1] = [t0[1], t1[0]];
+    let ext: Ext[];
+    if (z.ax === 'v') {
+      const [f0, f1] = z.inw[0] < 0 ? [rr.x - 26, rr.x] : [rr.x + rr.w, rr.x + rr.w + 26];
+      ext = [[rr.x, rr.x + rr.w, t0[0], t1[1], z0, z1], [f0, f1, c0, c1, z0, z1]];
+    } else if (z.ax === 'h') {
+      const [f0, f1] = z.inw[1] > 0 ? [rr.y + rr.h, rr.y + rr.h + 26] : [rr.y - 26, rr.y];
+      ext = [[t0[0], t1[1], rr.y, rr.y + rr.h, z0, z1], [c0, c1, f0, f1, z0, z1]];
+    } else {
+      const fd: [number, number] = [fanD - 12.5, fanD + 12.5];
+      ext = long
+        ? [[t0[0], t1[1], rr.y, rr.y + rr.h, z0, z1], [c0, c1, rr.y, rr.y + rr.h, ...fd]]
+        : [[rr.x, rr.x + rr.w, t0[0], t1[1], z0, z1], [rr.x, rr.x + rr.w, c0, c1, ...fd]];
+    }
+    return { rr, long, face, z0, z1, t0, t1, ext };
+  };
+  /**
+   * Radiators and fans sit on slotted rails, and a builder slides them along until they clear each other: a front
+   * radiator's end tank and the first top fan meet in the front-top corner, a bottom radiator's tank and the power
+   * supply shroud. First the radiator slides (up to 30 mm either way, staying on its rail), then any fan row of another
+   * position that still runs into it slides along its own rail, if the user hasn't placed that row. Each moves the
+   * least that clears the most; nothing moves when nothing is in the way.
+   */
+  let radSlide = 0;
+  const rowSlide: Record<string, number> = {};
+  if (rz && L?.specs.r && !hidden(rz)) {
+    const toCase = (b: THREE.Box3): Ext => [b.min.x + D / 2, b.max.x + D / 2, H / 2 - b.max.y, H / 2 - b.min.y, b.min.z + W / 2, b.max.z + W / 2];
+    const parts: Ext[] = group.children
+      .filter((o) => ['board', 'ram', 'psu', 'shroud'].includes(o.userData.part as string))
+      .map((o) => toCase(new THREE.Box3().setFromObject(o)));
+    /** Fans of a position, its row slid d mm. Spare fans in the radiator's own row are left to the user. */
+    const rowExts = (z: Zone, d: number) => {
+      const zs = s.fans[z.id];
+      if (!zs || hidden(z) || z === rz) return [];
+      return zs.slots.flatMap((f, i) => (f.on ? [fanExt(z, zs.size, i, zs.slots.length, zs.shift, d)] : []));
+    };
+    const fanBoxes = C.zones.flatMap((z) => rowExts(z, 0));
+    const cost = (ext: Ext[], against: Ext[]) => against.reduce((n, o) => n + ext.reduce((m, e) => m + hit(e, o), 0), 0);
+    /** Least slide in [min, max] (mm) that leaves the lowest cost, trying 1 mm steps outwards from no slide. */
+    const leastSlide = (min: number, max: number, c: (d: number) => number) => {
+      let [best, at] = [c(0), 0];
+      for (let d = 1; d <= 30 && best > 0; d++)
+        for (const sl of [-d, d]) {
+          if (sl < min - 0.01 || sl > max + 0.01) continue;
+          const v = c(sl);
+          if (v < best) [best, at] = [v, sl];
+        }
+      return at;
+    };
+    const r0 = alongX(rz) ? rz.x : rz.y;
+    const caseEnd = alongX(rz) ? D - R - 1 : H - R - 1;
+    const base = radGeom(rz, 0);
+    const [a0, a1] = base.long ? [base.rr.x, base.rr.x + base.rr.w] : [base.rr.y, base.rr.y + base.rr.h];
+    const [e0, e1] = base.long ? [base.ext[0]![0], base.ext[0]![1]] : [base.ext[0]![2], base.ext[0]![3]];
+    // Stay on the rail, and inside the case.
+    const min = Math.max(r0 - a0, R + 1 - e0);
+    const max = Math.min(r0 + railLen(rz) - a1, caseEnd - e1);
+    radSlide = leastSlide(Math.min(0, min), Math.max(0, max), (d) => cost(radGeom(rz, d).ext, [...parts, ...fanBoxes]));
+    const rad = radGeom(rz, radSlide).ext;
+    for (const z of C.zones) {
+      const zs = s.fans[z.id];
+      if (!zs || zs.shift !== undefined || !rowExts(z, 0).some((e) => rad.some((r) => hit(e, r)))) continue;
+      const n = zs.slots.length;
+      // Top and bottom rows start centred on their rail; the others start at its first end.
+      const slack = z.ax === 'h' ? railSlack(z, zs.size, n) : Math.max(0, railLen(z) - zs.size * n);
+      const [lo, hi] = z.ax === 'h' ? [-slack / 2, slack / 2] : [0, slack];
+      rowSlide[z.id] = leastSlide(lo, hi, (d) => cost(rowExts(z, d), [...rad, ...parts]));
+    }
+  }
+
   for (const z of C.zones) {
     const zs = s.fans[z.id];
     if (!zs || hidden(z)) continue;
@@ -675,8 +822,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       if (!f.on) return;
       const withRad = z === rz && i < radCount;
       const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
-      const cx = g.x + g.w / 2 + (withRad ? off.dx : 0);
-      const cy = g.y + g.h / 2 + (withRad ? off.dy : 0);
+      // Slid along the rail to clear the radiator (see radSlide), and up onto the shroud (see lift).
+      const along = withRad ? radSlide : z === rz ? 0 : (rowSlide[z.id] ?? 0);
+      const cx = g.x + g.w / 2 + (withRad ? off.dx : 0) + (alongX(z) ? along : 0);
+      const cy = g.y + g.h / 2 + (withRad ? off.dy : 0) + (alongX(z) ? 0 : along) - lift(z);
       const cz = fanZ(z, zs.size, withRad);
       const inward = inwardOf(z);
       // Air goes inward for intake, outward for exhaust.
@@ -697,26 +846,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   /** Where the radiator's core and end tanks are drawn, and where the tubes leave it. */
   let radTube: { at: THREE.Vector3; dir: THREE.Vector3; across: THREE.Vector3 } | null = null;
   if (rz && L?.specs.r && !hidden(rz)) {
-    const fz = s.fans[rz.id]!;
-    const rr = radiatorRect(rz, L.specs.r, fz.size, fz.slots.length, fz.shift, radT);
-    const face = rz.ax[0] === 'f';
-    let z0: number;
-    let z1: number;
-    if (rz.back) [z0, z1] = [t + 1, t + 1 + radT];
-    else if (rz.tray) [z0, z1] = [Math.max(t + 1, trayZ - 2 - 25 - 1 - radT), trayZ - 2 - 25 - 1];
-    else if (face) [z0, z1] = [W - t - 1 - radT, W - t - 1];
-    else {
-      const cz = fanZ(rz, fz.size, true);
-      [z0, z1] = [cz - fz.size / 2 - 2, cz + fz.size / 2 + 2];
-    }
-    // The fins cover the fan row; the end tanks stick out past it at both ends (about 18 mm each on real radiators),
-    // where the case has room, so the tubes leave clear of the fans.
-    const long = rr.w > rr.h;
-    const [a0, a1] = long ? [rr.x, rr.x + rr.w] : [rr.y, rr.y + rr.h];
-    const [lo, hi] = long ? [R + 1, D - R - 1] : [R + 1, H - R - 1];
-    const tk = 18;
-    const t0: [number, number] = a0 - lo >= 8 ? [Math.max(lo, a0 - tk), a0] : [a0, a0 + tk];
-    const t1: [number, number] = hi - a1 >= 8 ? [a1, Math.min(hi, a1 + tk)] : [a1 - tk, a1];
+    // The fins cover the fan row; the end tanks stick out past it at both ends, so the tubes leave clear of the fans.
+    const { rr, long, face, z0, z1, t0, t1 } = radGeom(rz, radSlide);
     const ftx = fins('black').clone();
     textures.add(ftx);
     ftx.repeat.set(long ? rr.w / 6 : 1, long ? 1 : rr.h / 6);
@@ -839,6 +970,19 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       lk.fans.forEach((fan, i) => {
         const x = spots[i];
         if (x === undefined) return;
+        const overRam = clear(x - 12.5, x + 12.5, boardZ) > boardZ;
+        if (overRam && L.specs.rc && s.ram?.specs.ht) {
+          // The maker gives the memory height the fan clears (rc) as well as the cooler's height: in its standard spot
+          // the fan stands from rc to the top of the cooler (a round-frame fan is shorter there than its 140 mm
+          // corners). Over taller memory it slides up just the difference, which is the height the checks use
+          // (airCoolerHeight), so the drawing and the compatibility check agree.
+          const up = Math.max(0, Math.ceil(s.ram.specs.ht - L.specs.rc));
+          // Its frame is drawn 4 mm clear of the memory so the turning blades never look like they touch it.
+          const f0 = boardZ + L.specs.rc + up + 4;
+          const f1 = boardZ + h + up;
+          addFan(fan, slot, x, sy, (f0 + f1) / 2, new THREE.Vector3(-1, 0, 0), { ...fo, tall: Math.min(fan, f1 - f0) });
+          return;
+        }
         // Fans sit level with the top of the fins, sliding up over tall memory as on the real coolers.
         // Kept inside the side panel where it can be, but never pushed down into the memory.
         const zc = Math.max(Math.min(top - 4 - fan / 2, W - t - 4 - fan / 2), clear(x - 12.5, x + 12.5, boardZ + 14) + 4 + fan / 2);
