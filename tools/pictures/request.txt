@@ -1,1 +1,1 @@
-cutout.py run
+cpu-boxes.mjs fetch
