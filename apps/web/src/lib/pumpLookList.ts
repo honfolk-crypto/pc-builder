@@ -4,6 +4,8 @@
  * pumpStyles.ts; this list is kept apart so the parts picker and the screen controls can use it without three.js.
  */
 
+import { colourBase, itemColour } from '@pcbuilder/shared';
+
 export type PumpLookId =
   | 'holo'
   | 'panorama'
@@ -72,7 +74,10 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   'hs2-oled': { cols: BW, sleeve: 1 },
 };
 
-/** Catalogue slug -> pump look. Fan-bundle versions (TL, CL, SL-INF) share the pump. */
+/**
+ * Catalogue slug -> pump look. Fan-bundle versions (TL, CL, SL-INF) share the pump. Each colour is its own catalogue
+ * item; they are listed here by their first colour's slug (see colourItems.ts) and share the look.
+ */
 export const PUMP_LOOKS: Record<string, PumpLookId> = {
   'cool-tryx-holo-argb-360': 'holo',
   'cool-tryx-panorama-argb-240': 'panorama',
@@ -107,23 +112,24 @@ export const PUMP_LOOKS: Record<string, PumpLookId> = {
 };
 
 /** Whether the 3D view draws this cooler's pump head in its own look. */
-export const hasPumpLook = (slug: string | null | undefined): boolean => !!slug && slug in PUMP_LOOKS;
+export const hasPumpLook = (slug: string | null | undefined): boolean => !!slug && colourBase(slug) in PUMP_LOOKS;
 
-export const pumpLookFor = (slug: string | null | undefined): PumpLookId | null => (slug ? (PUMP_LOOKS[slug] ?? null) : null);
+export const pumpLookFor = (slug: string | null | undefined): PumpLookId | null => (slug ? (PUMP_LOOKS[colourBase(slug)] ?? null) : null);
 
-/** Colours the cooler is sold in (empty when it has no look of its own). */
-export const pumpColours = (slug: string | null | undefined): PumpColour[] => {
+/** The colour to draw this cooler in (name, body, accent): the colour of its catalogue item. Undefined without a look. */
+export function pumpColour(slug: string | null | undefined): PumpColour | undefined {
   const l = pumpLookFor(slug);
-  return l ? PUMP_LOOK_INFO[l].cols : [];
+  if (!l) return undefined;
+  const cols = PUMP_LOOK_INFO[l].cols;
+  const name = itemColour(slug);
+  return cols.find((c) => c[0] === name) ?? cols[0];
+}
+
+/** Whether the body is drawn black or white. */
+export const pumpFinish = (slug: string | null | undefined): 'black' | 'white' => pumpColour(slug)?.[1] ?? 'black';
+
+/** The cooler's colour as a one-item list (empty when it has no look of its own), for the screen controls. */
+export const pumpColours = (slug: string | null | undefined): PumpColour[] => {
+  const c = pumpColour(slug);
+  return c ? [c] : [];
 };
-
-/** The colour to draw, from the saved choice (index), kept in range. */
-export function pumpFinish(slug: string | null | undefined, finish: number | undefined): 'black' | 'white' {
-  return pumpColour(slug, finish)?.[1] ?? 'black';
-}
-
-/** The colour to draw (name, body, accent), from the saved choice, kept in range. */
-export function pumpColour(slug: string | null | undefined, finish: number | undefined): PumpColour | undefined {
-  const cols = pumpColours(slug);
-  return cols[Math.min(cols.length - 1, Math.max(0, finish ?? 0))];
-}

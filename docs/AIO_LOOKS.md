@@ -45,8 +45,10 @@ still there to pick. The flat plan shows the same picture.
 ## Colours
 
 Each look lists the colours its maker sells (black and white; Thermaltake calls white "Snow"; the Frozen Warframe
-and Warframe Pro also come in Red/Black, drawn as black with red grip panels). The colour choice sits
-with the pump screen controls under the preview and is saved with the build (`lcd.finish`). White versions that ship
+and Warframe Pro also come in Red/Black, drawn as black with red grip panels). Each colour is its own catalogue item
+(for example HOLO ARGB 360 Black and HOLO ARGB 360 White), listed in `COLOUR_ITEMS`
+(`packages/shared/src/colourItems.ts`), and the 3D view draws the item's colour. Builds saved with the old colour
+choice (`lcd.finish`) open on the matching colour item. White versions that ship
 with white tube sleeves (TRYX HOLO, PANORAMA SE, STAGE, Lian Li, Frozen Warframe Pro) get white tubes too.
 
 ## Fit
