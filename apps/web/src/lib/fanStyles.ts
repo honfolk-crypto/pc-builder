@@ -645,9 +645,20 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
   }
 
   if (sp.frame === 'uni-square') {
-    // FOBR: a thin light ring round each fan opening, and a long light bar along each long side of the frame (its
-    // ends rounded off at the frame's ends, a small gap in the middle for the TRYX logo).
-    ringAt(hole + 0.5, 0.6, stripM(), z0 + 0.9, group);
+    // FOBR: one thin light loop round all the fans on the front, like a running track: straight along the top and
+    // bottom of the frame and turning round the outer side of the end fans (as on TRYX's FOBR photos). And a long
+    // light bar along each long side of the frame (its ends rounded off at the frame's ends, a small gap in the middle
+    // for the TRYX logo).
+    const rl = hole + 0.5;
+    const zl = z0 + 0.1;
+    const xa = leftEnd ? 0 : -h;
+    const xb = rightEnd ? 0 : h;
+    if (leftEnd && rightEnd) add(ribbon(arc(0, 0, rl, 0, (Math.PI * 2 * 47) / 48, 47), 0.8, zl, phase, k, true), stripM());
+    else {
+      for (const sgn of [1, -1] as const) add(ribbon([[xa, sgn * rl], [xb, sgn * rl]], 0.8, zl, phase + (xa + h) * k, k), stripM());
+      if (leftEnd) add(ribbon(arc(0, 0, rl, Math.PI / 2, Math.PI * 1.5, 24), 0.8, zl, phase, k), stripM());
+      if (rightEnd) add(ribbon(arc(0, 0, rl, Math.PI / 2, -Math.PI / 2, 24), 0.8, zl, phase + h * k, k), stripM());
+    }
     const x0 = leftEnd ? -h + 14 : -h;
     const x1 = rightEnd ? h - 14 : h;
     const mid = seg.n % 2 === 1 && seg.i === (seg.n - 1) / 2;
