@@ -9,7 +9,7 @@ import { extraStorSchema, resolveBuild, selectionSchema } from './compat';
 
 const slot = z.object({
   on: z.boolean(),
-  color: z.enum(['Black', 'White', 'Red']),
+  color: z.enum(['Black', 'White', 'Red', 'Grey']),
   rgb: z.enum(['none', 'static', 'rainbow']),
   glow: z.string().regex(/^#[0-9a-fA-F]{6}$/),
 });

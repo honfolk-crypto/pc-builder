@@ -451,7 +451,7 @@ export interface FanSpecs {
    * Frame colours the maker sells this fan in, as the fan editor offers them (Lian Li's "B" and "W" codes, TRYX's
    * black and white pages...). Left out when not checked: the fan editor then offers no colour choice.
    */
-  col?: ('Black' | 'White' | 'Red')[];
+  col?: ('Black' | 'White' | 'Red' | 'Grey')[];
 }
 
 /** Operating systems don't affect compatibility; these fields are for display and filtering. */
@@ -541,7 +541,7 @@ export interface PartDto extends Part {
 }
 
 /** The fan layout stored with a saved build. */
-export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
+export interface SavedFanSlot { on: boolean; color: 'Black' | 'White' | 'Red' | 'Grey'; rgb: 'none' | 'static' | 'rainbow'; glow: string }
 export interface SavedFanZone { size: number; dir: 'in' | 'out'; slots: SavedFanSlot[]; shift?: number; model?: string }
 
 /** The document stored for a saved build. */

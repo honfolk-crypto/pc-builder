@@ -23132,7 +23132,10 @@
    "t": 30,
    "rpm": 3000,
    "cfm": 100.9,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Grey"
+   ]
   },
   "image": "/parts/maker/fan-phanteks-t30-120.webp"
  },
@@ -23151,7 +23154,10 @@
    "t": 30,
    "rpm": 3000,
    "cfm": 100.9,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Grey"
+   ]
   },
   "image": "/parts/maker/fan-phanteks-t30-120-3-pack.webp"
  },
@@ -23170,7 +23176,11 @@
    "rpm": 2100,
    "cfm": 72.8,
    "led": "ARGB",
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   }
  },
  {
@@ -23187,7 +23197,11 @@
    "n": 1,
    "rpm": 1900,
    "cfm": 78.4,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-be-quiet-silent-wings-4-140mm-pwm-high-speed.webp"
  },
@@ -23230,7 +23244,11 @@
    "rpm": 2000,
    "cfm": 48.8,
    "led": "ARGB",
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-arctic-p12-pwm-pst-a-rgb-0db.webp"
  },
@@ -23248,7 +23266,11 @@
    "n": 1,
    "rpm": 1600,
    "cfm": 49.9,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-be-quiet-pure-wings-3-120mm-pwm.webp"
  },
@@ -23285,7 +23307,11 @@
    "rpm": 1900,
    "cfm": 68.9,
    "led": "ARGB",
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-arctic-p14-pwm-pst-a-rgb.webp"
  },
@@ -23322,7 +23348,11 @@
    "t": 27,
    "rpm": 1700,
    "cfm": 72.8,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-arctic-p14-pwm-pst.webp"
  },
@@ -23341,7 +23371,11 @@
    "rpm": 2500,
    "cfm": 52.3,
    "led": "ARGB",
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-be-quiet-light-wings-120mm-pwm-high-speed-3-pack.webp"
  },
@@ -23395,7 +23429,11 @@
    "n": 1,
    "rpm": 3000,
    "cfm": 83.9,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-be-quiet-silent-wings-pro-4-120mm-pwm.webp"
  },
@@ -23452,7 +23490,11 @@
    "t": 25,
    "rpm": 3300,
    "cfm": 81.04,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-arctic-p12-max.webp"
  },
@@ -23471,7 +23513,10 @@
    "t": 25,
    "rpm": 3300,
    "cfm": 81.04,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
   },
   "image": "/parts/icecat/fan-arctic-p12-max-5-pack.webp"
  },
@@ -23489,7 +23534,11 @@
    "n": 1,
    "rpm": 1800,
    "cfm": 72.2,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-be-quiet-pure-wings-3-140mm-pwm-high-speed.webp"
  },
@@ -23571,7 +23620,10 @@
    "t": 25,
    "rpm": 3000,
    "cfm": 77,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
   },
   "image": "/parts/icecat/fan-arctic-p12-pro.webp"
  },
@@ -23591,7 +23643,10 @@
    "rpm": 2000,
    "cfm": 49,
    "led": "ARGB",
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black"
+   ]
   },
   "image": "/parts/maker/fan-arctic-p12-pro-a-rgb-ln.webp"
  },
@@ -23610,7 +23665,11 @@
    "t": 25,
    "rpm": 1200,
    "cfm": 57.4,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/icecat/fan-be-quiet-pure-wings-3-140mm-pwm.webp"
  },
@@ -23769,7 +23828,11 @@
    "rpm": 1550,
    "cfm": 66.17,
    "led": "ARGB",
-   "conn": "4-pin PWM + 3-pin 5V ARGB"
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
+    "Black",
+    "White"
+   ]
   }
  },
  {
@@ -23883,7 +23946,11 @@
    "t": 28,
    "rpm": 2600,
    "cfm": 92,
-   "conn": "Adaptor cable to motherboard (no controller)"
+   "conn": "Adaptor cable to motherboard (no controller)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-p28-120.webp"
  },
@@ -23902,7 +23969,11 @@
    "t": 28,
    "rpm": 2600,
    "cfm": 92,
-   "conn": "Fan speed controller (included)"
+   "conn": "Fan speed controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-p28-120-3-pack.webp"
  },
@@ -23979,7 +24050,11 @@
    "rpm": 2600,
    "cfm": 90.1,
    "led": "ARGB",
-   "conn": "Wireless controller (included)"
+   "conn": "Wireless controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-wireless-3-pack.webp"
  },
@@ -23999,7 +24074,11 @@
    "rpm": 1900,
    "cfm": 62,
    "led": "ARGB",
-   "conn": "Wireless controller (included)"
+   "conn": "Wireless controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack.webp"
  },
@@ -24019,7 +24098,11 @@
    "rpm": 2000,
    "cfm": 65.4,
    "led": "ARGB",
-   "conn": "Wireless controller (included)"
+   "conn": "Wireless controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-wireless-120-3-pack.webp"
  },
@@ -24039,7 +24122,11 @@
    "rpm": 1900,
    "cfm": 58.08,
    "led": "ARGB",
-   "conn": "Wireless controller (included)"
+   "conn": "Wireless controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack.webp"
  },
@@ -24153,7 +24240,11 @@
    "t": 25,
    "rpm": 1850,
    "cfm": 82,
-   "conn": "4-pin PWM"
+   "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ]
   }
  },
  {

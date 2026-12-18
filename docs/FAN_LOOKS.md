@@ -24,8 +24,8 @@ are close estimates, not measurements.
 
 ## Colours
 
-Each fan lists the frame colours the maker sells it in (`col` in `parts.json`; all of these come in black and white,
-except Light Wings, which is black only). The fan editor shows a Colour choice for them, and the 3D view draws the
+Each fan lists the frame colours the maker sells it in (`col` in `parts.json`; all of these come in black and white).
+Formula V Line sells every Air Fusion model, the 360 included, in black and white only (no rose gold as of Dec 2026). The fan editor shows a Colour choice for them, and the 3D view draws the
 frame and blades in it. Fans without `col` take their colour from their name, as before.
 
 ## Lighting
