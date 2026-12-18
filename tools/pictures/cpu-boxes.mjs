@@ -149,9 +149,20 @@ async function fetchRaw() {
     writeFileSync(dir + name + '.jpg', await sharp(bytes).flatten({ background: '#ffffff' }).resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 90 }).toBuffer());
   for (const item of list) {
     try {
-      const res = await get(item.url, 60_000);
-      if (!res.ok) throw new Error(`answered ${res.status}`);
-      const bytes = new Uint8Array(await res.arrayBuffer());
+      // Try the maker's own address first, then the Internet Archive's copy of it (amd.com often doesn't answer).
+      let bytes = null;
+      const errors = [];
+      for (const url of [item.url, `https://web.archive.org/web/2025id_/${item.url}`]) {
+        try {
+          const res = await get(url, 45_000);
+          if (!res.ok || !/^(image\/|application\/(zip|octet-stream))/.test(res.headers.get('content-type') ?? '')) throw new Error(`answered ${res.status} ${res.headers.get('content-type')}`);
+          bytes = new Uint8Array(await res.arrayBuffer());
+          break;
+        } catch (e) {
+          errors.push(String(e.message ?? e));
+        }
+      }
+      if (!bytes) throw new Error(errors.join('; '));
       if (/\.zip(\?|$)/i.test(item.url)) {
         const tmp = `/tmp/${item.key}.zip`;
         writeFileSync(tmp, bytes);
