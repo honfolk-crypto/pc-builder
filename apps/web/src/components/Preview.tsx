@@ -6,6 +6,7 @@ import { Money } from './Money';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
 import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
+import { pumpColours } from '../lib/pumpLookList';
 import { coolerFlow } from '../lib/coolerFlow';
 
 // three.js is large, so the 3D view loads only when it is first shown.
@@ -155,7 +156,7 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
           <span>{flow.text}</span>
         </p>
       )}
-      {scene.cool?.type === 'AIO' && scene.cool.specs.lcd && <PumpScreenControls name={`${scene.cool.brand} ${scene.cool.name}`} screen={scene.cool.specs.lcd} lcd={state.lcd} onLcd={onLcd} />}
+      {scene.cool?.type === 'AIO' && scene.cool.specs.lcd && <PumpScreenControls name={`${scene.cool.brand} ${scene.cool.name}`} screen={scene.cool.specs.lcd} est={!!scene.cool.specs.pump?.est} colours={pumpColours(scene.cool.slug)} lcd={state.lcd} onLcd={onLcd} />}
       {(count > 0 || c) && (
       <div className="between">
         <div>

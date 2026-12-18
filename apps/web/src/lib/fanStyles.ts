@@ -103,7 +103,7 @@ function whiteDisc(): THREE.DataTexture {
 }
 const spunTex: Partial<Record<'light' | 'dark', THREE.DataTexture>> = {};
 /** Spun or brushed metal: fine concentric rings, for aluminium hub caps. */
-function spun(kind: 'light' | 'dark'): THREE.DataTexture {
+export function spun(kind: 'light' | 'dark'): THREE.DataTexture {
   const have = spunTex[kind];
   if (have) return have;
   const N = 128;

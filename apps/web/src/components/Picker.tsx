@@ -5,6 +5,7 @@ import { FACETS, SORTS, compareBySpec, facetOrder, priceOf, priceSource, priceTe
 import { getCategory } from '../lib/catalog';
 import { IN_3D, hasCadModel } from '../lib/cadList';
 import { hasFanLook } from '../lib/fanLookList';
+import { hasPumpLook } from '../lib/pumpLookList';
 
 /** Other versions (colour, lighting, factory overclock) that this one listing stands for. */
 const alsoSoldAs = (p: PartDto): string | undefined => ((p.specs as { notes?: string[] }).notes ?? []).find((n) => n.startsWith('Also sold as '));
@@ -102,7 +103,7 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
         (!brand || p.brand === brand) &&
         FACETS[cat].every((f) => !picked[f.label] || f.get(p) === picked[f.label]) &&
         (!okOnly || !problem) &&
-        (!model || (hasCadModel(p.slug) || hasFanLook(p.slug)) === (model === 'yes')),
+        (!model || (hasCadModel(p.slug) || hasFanLook(p.slug) || hasPumpLook(p.slug)) === (model === 'yes')),
     );
     const price = (p: PartDto, none: number) => priceOf(p)?.cents ?? none;
     out.sort((a, b) =>
@@ -193,6 +194,9 @@ export function Picker({ cat, parts, extra, extraDrive, radPos, gpuMount = null,
                       )}
                       {in3d && !hasCadModel(p.slug) && hasFanLook(p.slug) && (
                         <span className="tag model" title="The 3D view draws this fan's own frame, blades, hub and lighting, from the maker's photos">3D look</span>
+                      )}
+                      {in3d && hasPumpLook(p.slug) && (
+                        <span className="tag model" title="The 3D view draws this cooler's own pump head, screen and lighting, from the maker's specs and photos">3D look</span>
                       )}
                       <div className="hint">{specLine(p)}</div>
                       {alsoSoldAs(p) && <div className="hint">{alsoSoldAs(p)}</div>}

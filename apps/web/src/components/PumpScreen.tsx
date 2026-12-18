@@ -1,9 +1,14 @@
 import { DEFAULT_LCD, LCD_COLOURS, screenMm, type LcdChoice, type PumpScreen as Screen } from '@pcbuilder/shared';
 import { useRef, useState, type ChangeEvent } from 'react';
+import type { PumpColour } from '../lib/pumpLookList';
 
 interface Props {
   name: string;
   screen: Screen;
+  /** Colours the cooler is sold in, when the 3D view draws its own pump head (pumpLookList.ts). */
+  colours?: PumpColour[];
+  /** The pump head's size is an estimate from the maker's photos. */
+  est?: boolean;
   lcd: LcdChoice | null;
   onLcd: (lcd: LcdChoice) => void;
 }
@@ -38,12 +43,19 @@ async function shrink(file: File, [a, b]: [number, number]): Promise<string> {
 }
 
 /** Choose what the AIO pump screen shows in the 3D view, the flat plan and the AI photo. */
-export function PumpScreenControls({ name, screen, lcd, onLcd }: Props) {
-  const c = lcd ?? DEFAULT_LCD;
+export function PumpScreenControls({ name, screen, colours = [], est, lcd, onLcd }: Props) {
+  // Coolers drawn in their own look start on their maker's default screen.
+  const own = colours.length > 0;
+  const c = lcd ?? (own ? { ...DEFAULT_LCD, show: 'stock' as const } : DEFAULT_LCD);
+  const shows = own ? [{ id: 'stock' as const, label: "Maker's screen" }, ...SHOW] : SHOW;
   const [err, setErr] = useState('');
   const file = useRef<HTMLInputElement>(null);
   const [w, h] = screenMm(screen);
-  const size = screen.sh === 'round' ? `${screen.in}" round, ${Math.round(w)} mm across` : `${screen.in}" ${screen.sh === 'square' ? 'square' : 'wide'}, ${Math.round(w)} × ${Math.round(h)} mm`;
+  const shape = screen.curve ? 'curved' : screen.sh === 'square' ? 'square' : 'wide';
+  const size =
+    (screen.n === 2 ? 'two ' : '') +
+    (screen.sh === 'round' ? `${screen.in}" round, ${Math.round(w)} mm across` : `${screen.in}" ${shape}, ${Math.round(w)} × ${Math.round(h)} mm`);
+  const finish = Math.min(colours.length - 1, Math.max(0, c.finish ?? 0));
 
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -62,9 +74,20 @@ export function PumpScreenControls({ name, screen, lcd, onLcd }: Props) {
     <div className="lcd-ctl" aria-label="Pump screen">
       <div className="hint small">
         <b>Pump screen</b> · {name}: {size}, {screen.px[0]} × {screen.px[1]} pixels
+        {est && <> · pump size estimated from the maker's photos</>}
       </div>
+      {colours.length > 1 && (
+        <div className="row" style={{ marginTop: 4, flexWrap: 'wrap', alignItems: 'center' }} aria-label="Cooler colour">
+          <span className="hint small">Colour</span>
+          {colours.map(([n, f, accent], i) => (
+            <button key={n} className={finish === i ? 'on' : ''} title={`Show the ${n.toLowerCase()} version`} onClick={() => onLcd({ ...c, finish: i })}>
+              <span className="swatch" style={{ background: accent ? `linear-gradient(135deg, #1b1e25 50%, ${accent} 50%)` : f === 'white' ? '#eceef1' : '#1b1e25' }} aria-hidden="true" /> {n}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="row" style={{ marginTop: 4, flexWrap: 'wrap' }}>
-        {SHOW.map((o) => (
+        {shows.map((o) => (
           <button key={o.id} className={c.show === o.id ? 'on' : ''} onClick={() => onLcd({ ...c, show: o.id, ...(o.id === 'text' && !c.text ? { text: 'MY PC' } : {}) })}>
             {o.label}
           </button>
@@ -89,6 +112,7 @@ export function PumpScreenControls({ name, screen, lcd, onLcd }: Props) {
           {!c.image && <span className="hint small"> The screen stays dark until you add one.</span>}
         </div>
       )}
+      {c.show === 'stock' && <p className="hint small" style={{ margin: '4px 0 0' }}>The default page this cooler shows out of the box, drawn by us in its style. Readings are samples.</p>}
       {c.show === 'temp' && <p className="hint small" style={{ margin: '4px 0 0' }}>Shows a sample reading (42°C). The real screen shows live temperatures from the maker's app.</p>}
       {err && <p className="chk bad" style={{ marginTop: 6 }}>{err}</p>}
     </div>

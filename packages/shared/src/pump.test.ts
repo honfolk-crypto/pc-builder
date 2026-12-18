@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { describeLcdContent, describeScreen, pumpBlock, screenMm } from './pump';
-import type { CoolSpecs, Part } from './types';
+import { describeLcdContent, describeScreen, pumpBlock, screenFaceMm, screenMm } from './pump';
+import type { CoolSpecs, Part, PumpScreen } from './types';
 
 const aio = (specs: CoolSpecs): Part<CoolSpecs> => ({ slug: 'x', category: 'cool', name: 'X', brand: 'Y', type: 'AIO', samplePriceCents: null, specs });
 
@@ -24,6 +24,14 @@ describe('pump screens', () => {
     expect(describeLcdContent({ show: 'temp', color: '#a855f7' })).toContain('purple ring gauge');
     expect(describeLcdContent({ show: 'text', color: '#38bdf8', text: 'KITTIN' })).toBe('showing the word "KITTIN" in cyan on black');
     expect(describeLcdContent({ show: 'image', color: '#38bdf8' })).toContain('off');
+  });
+  it('shows half a curved panel on the face towards the glass, and describes curved and twin screens', () => {
+    const curved: PumpScreen = { sh: 'rect', in: 6.67, px: [2240, 1080], curve: 1 };
+    const [w, h] = screenMm(curved);
+    expect(screenFaceMm(curved)).toEqual([w / 2, h]);
+    expect(screenFaceMm({ sh: 'square', in: 3.4, px: [480, 480] })[0]).toBeCloseTo(61.1, 1);
+    expect(describeScreen(curved)).toBe('a 6.67 inch (153 × 74 mm) curved AMOLED screen wrapping round the corner of the block');
+    expect(describeScreen({ sh: 'square', in: 4, px: [720, 720], n: 2 })).toBe('two 4 inch (72 mm) square LCD screens');
   });
   it('fills in the pump block', () => {
     expect(pumpBlock(aio({ r: 360 }))).toEqual({ sh: 'round', w: 64, d: 64, h: 44 });
