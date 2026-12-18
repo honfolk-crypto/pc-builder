@@ -4,13 +4,18 @@
  * (cadList.ts) use that instead. Kept apart from fanStyles.ts so the parts picker can tag them without three.js.
  */
 
-export type FanLookId = 'sl-v2' | 'sl-inf' | 'tl' | 'tl-lcd' | 'rota-sl' | 'rota-pro' | 'air-fusion' | 'light-wings';
+export type FanLookId = 'sl-v2' | 'sl-inf' | 'tl' | 'tl-lcd' | 'rota-sl' | 'rota-pro' | 'air-fusion' | 'light-wings' | 'fobr' | 'air-fusion-3';
 
 interface LookInfo {
   /** Mount sizes the maker sells this line in, so a 120 mm pick also shows in the line's look at 140 mm. */
   sizes: number[];
   /** Frame thickness in mm by size, from the maker's spec (25 when left out). */
   depth?: Record<number, number>;
+  /**
+   * One-piece frames holding this many fans in a row (TRYX FOBR 360, Air Fusion 3). Each fan position draws its part
+   * of the frame, so they only show as one piece where a position takes exactly that many fans in a row.
+   */
+  uni?: number;
 }
 
 export const LOOK_INFO: Record<FanLookId, LookInfo> = {
@@ -22,6 +27,8 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'rota-pro': { sizes: [120] },
   'air-fusion': { sizes: [120], depth: { 120: 28 } },
   'light-wings': { sizes: [120] },
+  fobr: { sizes: [120], uni: 3 },
+  'air-fusion-3': { sizes: [120], depth: { 120: 28 }, uni: 3 },
 };
 
 /** Catalogue slug -> look. Pack and reverse-blade versions of a fan look the same from the front. */
@@ -43,6 +50,9 @@ export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-formula-v-line-air-fusion-1': 'air-fusion',
   'fan-formula-v-line-air-fusion-1-reverse': 'air-fusion',
   'fan-be-quiet-light-wings-120mm-pwm-high-speed-3-pack': 'light-wings',
+  'fan-tryx-fobr-argb-360': 'fobr',
+  'fan-formula-v-line-air-fusion-3': 'air-fusion-3',
+  'fan-formula-v-line-air-fusion-3-reverse': 'air-fusion-3',
 };
 
 /** Whether the 3D view draws this fan in its own look. */

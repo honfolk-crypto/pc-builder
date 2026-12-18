@@ -131,6 +131,7 @@ function problems(p: Part<any>): string[] {
       need(s.cfm === undefined || num(s.cfm, 1, 300), 'cfm');
       need(s.led === undefined || ['ARGB', 'RGB'].includes(s.led), 'led');
       need(s.rev === undefined || s.rev === 1, 'rev (reverse blade)');
+      need(s.col === undefined || (Array.isArray(s.col) && s.col.length > 0 && s.col.every((c: string) => ['Black', 'White', 'Red'].includes(c))), 'col (frame colours)');
       need(!!s.rev === /reverse/i.test(p.name), 'rev matches "Reverse" in the name');
       break;
     case 'os':

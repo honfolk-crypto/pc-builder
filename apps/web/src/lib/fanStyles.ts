@@ -245,7 +245,7 @@ function squirclePath(h: number, r: number): [number, number][] {
 // ---------- the looks ----------
 
 interface Spec {
-  frame: 'octagon' | 'pads' | 'squircle' | 'open';
+  frame: 'octagon' | 'pads' | 'squircle' | 'open' | 'uni-square' | 'uni-squircle';
   /** Corner chamfer as a share of the size (octagon frames). */
   chamfer?: number;
   blades: number;
@@ -285,6 +285,12 @@ const SPECS: Record<FanLookId, Spec> = {
   'rota-pro': { frame: 'pads', blades: 9, bladeCol: ['#2a2d33', '#8b9098'], hub: 'sticker', cap: 0.12, struts: 4 },
   // Formula V Line Air Fusion 1: rounded block, no screws, front outline light, stacked side lines, lit hub ring.
   'air-fusion': { frame: 'squircle', blades: 9, hub: 'spun-dark', cap: 0.135, hubRing: true, outline: true, mirror: 3, struts: 3 },
+  // TRYX FOBR ARGB 360: one plain frame for three fans, a thin light ring round each opening, a long light bar on each
+  // long side, scimitar blades in the frame colour, small hub cap with a lit ring.
+  fobr: { frame: 'uni-square', blades: 9, hub: 'plain', cap: 0.11, hubRing: true, struts: 4 },
+  // Formula V Line Air Fusion 3: the Air Fusion block for three fans, rounded-square openings, one lit outline round
+  // all three, stacked side lines on the long sides and the ends.
+  'air-fusion-3': { frame: 'uni-squircle', blades: 9, hub: 'spun-dark', cap: 0.135, hubRing: true, struts: 3 },
   // be quiet! Light Wings: a bright front ring and a softer back ring round the duct.
   'light-wings': { frame: 'open', blades: 9, hub: 'plain', cap: 0.15, rings: true, struts: 4 },
 };
@@ -293,16 +299,55 @@ const SPECS: Record<FanLookId, Spec> = {
  * Build one fan in a look. `slot` gives the frame colour and the lighting; `phase` (in hue turns) offsets a strip's
  * rainbow so a row of fans reads as one long gradient.
  */
-export function styledFan(look: FanLookId, size: number, depth: number, slot: FanSlot, phase: number, reg: Registry): StyledFan {
+/**
+ * A frame outline for one fan's share of a one-piece frame: x from x0 to x1, y from -hy to hy, corners rounded (radius
+ * r) only at the ends of the whole frame.
+ */
+function segShape(x0: number, x1: number, hy: number, r: number, left: boolean, right: boolean): THREE.Shape {
+  const s = new THREE.Shape();
+  s.moveTo(left ? x0 + r : x0, -hy);
+  if (right) {
+    s.lineTo(x1 - r, -hy);
+    s.absarc(x1 - r, -hy + r, r, -Math.PI / 2, 0, false);
+    s.lineTo(x1, hy - r);
+    s.absarc(x1 - r, hy - r, r, 0, Math.PI / 2, false);
+  } else {
+    s.lineTo(x1, -hy);
+    s.lineTo(x1, hy);
+  }
+  if (left) {
+    s.lineTo(x0 + r, hy);
+    s.absarc(x0 + r, hy - r, r, Math.PI / 2, Math.PI, false);
+    s.lineTo(x0, -hy + r);
+    s.absarc(x0 + r, -hy + r, r, Math.PI, Math.PI * 1.5, false);
+  } else {
+    s.lineTo(x0, hy);
+  }
+  s.closePath();
+  return s;
+}
+
+/** Points along a quarter circle, for open light paths round a frame's rounded ends. */
+function arc(cx: number, cy: number, r: number, a0: number, a1: number, n = 8): [number, number][] {
+  return Array.from({ length: n + 1 }, (_, i) => [cx + r * Math.cos(a0 + ((a1 - a0) * i) / n), cy + r * Math.sin(a0 + ((a1 - a0) * i) / n)] as [number, number]);
+}
+
+/**
+ * Build one fan in a look. `slot` gives the frame colour and the lighting; `phase` (in hue turns) offsets a strip's
+ * rainbow so a row of fans reads as one long gradient. `seg` is this fan's place in a one-piece frame (i of n, along
+ * local +x), for the looks that are one.
+ */
+export function styledFan(look: FanLookId, size: number, depth: number, slot: FanSlot, phase: number, reg: Registry, seg: { i: number; n: number } = { i: 0, n: 1 }): StyledFan {
   const sp = SPECS[look];
   const h = size / 2;
   const d = depth;
   const z0 = -d / 2;
   const z1 = d / 2;
   // Blade opening radius; the Air Fusion's rounded block leaves a thicker rim round it.
-  const R = sp.frame === 'squircle' ? h - 5 : h - 2.5;
+  const R = sp.frame === 'squircle' || sp.frame === 'uni-squircle' ? h - 5 : h - 2.5;
+  // These fans are sold in black or white only.
   const white = slot.color === 'White';
-  const frameCol = FAN_COLORS[slot.color];
+  const frameCol = FAN_COLORS[white ? 'White' : 'Black'];
   const lit = slot.rgb !== 'none';
   const rainbow = slot.rgb === 'rainbow';
   const hueMaps: THREE.Texture[] = [];
@@ -333,6 +378,10 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
 
   // ----- frame -----
   const hole = R + 1.2;
+  /** This fan's share of a one-piece frame starts or ends the whole frame. */
+  const leftEnd = seg.i === 0;
+  const rightEnd = seg.i === seg.n - 1;
+  const k = 1 / (size * 3); // rainbow: a hue turn every three fans along a row
   if (sp.frame === 'octagon') {
     const c = size * sp.chamfer!;
     // Body: a square block, closed sides; the chamfered front lip stands 1.5 mm proud so the corner triangles sit lower.
@@ -385,6 +434,23 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
           add(slab(t, zz - 0.4, zz + 0.4, 4), padM);
         }
     }
+  }
+  if (sp.frame === 'uni-square') {
+    // One plain frame, its outer corners a little rounded, a round opening for each fan.
+    add(slab(withHole(segShape(-h, h, h, size * 0.05, leftEnd, rightEnd), hole), z0 + 0.2, z1 - 0.2, 48), frameM);
+  } else if (sp.frame === 'uni-squircle') {
+    // The rounded Air Fusion block: a smooth front cover with rounded-square openings over a block with round ones.
+    // Where two fans' shares meet, the bevels run inside each other and the faces meet flush, so it reads as one piece.
+    const bv = 2.5;
+    const openPath = () => {
+      const o = roundedSquare(h - 6, size * 0.14);
+      return new THREE.Path(o.getPoints(12));
+    };
+    const cover = segShape(leftEnd ? -h + bv : -h, rightEnd ? h - bv : h, h - bv, size * 0.15, leftEnd, rightEnd);
+    cover.holes.push(openPath());
+    add(slab(cover, z0 + 0.2, z0 + 6.2, 32, bv), frameM);
+    const body = segShape(leftEnd ? -h + 0.6 : -h, rightEnd ? h - 0.6 : h, h - 0.6, size * 0.15, leftEnd, rightEnd);
+    add(slab(withHole(body, hole), z0 + 5, z1 - 0.2, 32), frameM);
   }
   // Round duct round the blades.
   const duct = new THREE.CylinderGeometry(hole, hole, d - 0.4, 64, 1, true);
@@ -530,7 +596,6 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
   }
 
   // ----- frame lights -----
-  const k = 1 / (size * 3); // a hue turn every three fans along a row
   if (sp.edges) {
     const c = size * sp.chamfer!;
     const turn = sp.edges === 'x' ? Math.PI / 2 : 0;
@@ -577,6 +642,51 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
   if (sp.rings) {
     // Bright ring round the duct at the front, a subtler one at the back.
     for (const [z, dim] of [[z0 + 1.6, 1], [z1 - 1.6, 0.45]] as const) ringAt(hole + 0.3, 1.4, stripM(dim), z, group);
+  }
+
+  if (sp.frame === 'uni-square') {
+    // FOBR: a thin light ring round each fan opening, and a long light bar along each long side of the frame (its
+    // ends rounded off at the frame's ends, a small gap in the middle for the TRYX logo).
+    ringAt(hole + 0.5, 0.6, stripM(), z0 + 0.9, group);
+    const x0 = leftEnd ? -h + 14 : -h;
+    const x1 = rightEnd ? h - 14 : h;
+    const mid = seg.n % 2 === 1 && seg.i === (seg.n - 1) / 2;
+    for (const sgn of [1, -1] as const) {
+      const runs: [number, number][] = mid ? [[x0, -5], [5, x1]] : [[x0, x1]];
+      for (const [a, b] of runs) add(sideLine(sgn, h + 0.15, a, b, 0, d * 0.22, phase + (a + h) * k, k), stripM());
+    }
+  }
+  if (sp.frame === 'uni-squircle') {
+    // Air Fusion 3: one outline round all the fans on the front, and three stacked lines in a dark slot along the long
+    // sides and across both ends.
+    const H = h - 5;
+    const r = size * 0.15 - 3;
+    const X0 = leftEnd ? -h + 5 : -h;
+    const X1 = rightEnd ? h - 5 : h;
+    const zf = z0 + 0.1;
+    for (const sgn of [1, -1] as const) {
+      const a = leftEnd ? X0 + r : -h;
+      const b = rightEnd ? X1 - r : h;
+      add(ribbon([[a, sgn * H], [b, sgn * H]], 1.3, zf, phase + (a + h) * k, k), stripM());
+    }
+    if (leftEnd) add(ribbon([...arc(X0 + r, H - r, r, Math.PI / 2, Math.PI), ...arc(X0 + r, -H + r, r, Math.PI, Math.PI * 1.5)], 1.3, zf, phase, k), stripM());
+    if (rightEnd) add(ribbon([...arc(X1 - r, H - r, r, Math.PI / 2, 0), ...arc(X1 - r, -H + r, r, 0, -Math.PI / 2)], 1.3, zf, phase, k), stripM());
+    const slotM = std({ color: white ? '#c9cdd3' : '#08090b', roughness: 0.6 });
+    const lines = (sgn: 1 | -1, a: number, b: number, turn: number) => {
+      const sl = sideLine(sgn, h + 0.1, a, b, 0, d * 0.5, 0, 0);
+      sl.rotateZ(turn);
+      add(sl, slotM);
+      for (let i = 0; i < 3; i++) {
+        const ln = sideLine(sgn, h + 0.2, a + (turn ? 2 : 0), b - (turn ? 2 : 0), (i - 1) * d * 0.15, 1, phase + (a + h) * k, k);
+        ln.rotateZ(turn);
+        add(ln, stripM());
+      }
+    };
+    for (const sgn of [1, -1] as const) lines(sgn, leftEnd ? -h + 20 : -h, rightEnd ? h - 20 : h, 0);
+    // The ends: -x face on the first fan, +x on the last (sideLine draws on ±y; a quarter turn puts it on ∓x).
+    const L = size * 0.62;
+    if (leftEnd) lines(1, -L / 2, L / 2, Math.PI / 2);
+    if (rightEnd) lines(-1, -L / 2, L / 2, Math.PI / 2);
   }
 
   return { group, rotor, hueMaps };
