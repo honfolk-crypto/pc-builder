@@ -24167,6 +24167,101 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-tryx-rota-sl-argb-120",
+  "name": "ROTA SL ARGB 120",
+  "brand": "TRYX",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/fans/rota/rota-sl-argb/black-120",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "led": "ARGB",
+   "notes": [
+    "Also sold as ROTA SL ARGB 120 White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-tryx-rota-sl-argb-120-reverse",
+  "name": "ROTA SL ARGB 120 Reverse",
+  "brand": "TRYX",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/fans/rota/rota-sl-argb-reverse/white120",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "led": "ARGB",
+   "rev": 1,
+   "notes": [
+    "Also sold as ROTA SL ARGB 120 Reverse Black (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-tryx-rota-pro-120",
+  "name": "ROTA Pro 120",
+  "brand": "TRYX",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/fans/rota/rota-pro/white-120",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "conn": "4-pin PWM",
+   "notes": [
+    "Also sold as ROTA Pro 120 Black (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-formula-v-line-air-fusion-1",
+  "name": "Air Fusion 1",
+  "brand": "Formula V Line",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.formulav-line.com/production/air-fusion-1/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 42.65,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "notes": [
+    "Also sold as Air Fusion 1 WH (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-formula-v-line-air-fusion-1-reverse",
+  "name": "Air Fusion 1 Reverse",
+  "brand": "Formula V Line",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.formulav-line.com/production/air-fusion-1/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 39.11,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "rev": 1,
+   "notes": [
+    "Also sold as Air Fusion 1 WH Reverse (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",

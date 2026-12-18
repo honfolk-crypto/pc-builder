@@ -24,7 +24,7 @@ export interface FanGeometry {
 }
 
 /** Points on a rounded square of half-width h and corner radius r, for a Shape. */
-function roundedSquare(h: number, r: number): THREE.Shape {
+export function roundedSquare(h: number, r: number): THREE.Shape {
   const s = new THREE.Shape();
   s.moveTo(-h + r, -h);
   s.lineTo(h - r, -h);
@@ -38,7 +38,7 @@ function roundedSquare(h: number, r: number): THREE.Shape {
   return s;
 }
 
-function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
+export function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   // Small local merge so this module needs nothing from three/examples.
   const geos = parts.map((g) => (g.index ? g.toNonIndexed() : g));
   let n = 0;
@@ -66,7 +66,7 @@ function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
  * pitched steeply near the hub and flatter at the tip, and its centre line sweeps forward in the direction of spin,
  * as on current case fans. Seen face-on while spinning it reads as a blur of overlapping curved blades, not petals.
  */
-function bladeGeometry(rh: number, rt: number, depth: number, n: number): THREE.BufferGeometry {
+export function bladeGeometry(rh: number, rt: number, depth: number, n: number): THREE.BufferGeometry {
   const U = 14;
   const V = 8;
   const th = 0.9; // half thickness, mm

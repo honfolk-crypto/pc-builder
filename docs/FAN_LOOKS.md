@@ -1,0 +1,41 @@
+# Fan looks (popular RGB and premium fans)
+
+The 3D view draws these fans in their own look instead of the plain fan: the frame outline, blade count and colour,
+the hub cap, and where the lights are. They are built in code (`apps/web/src/lib/fanStyles.ts`), not from CAD files.
+Which catalogue fans use which look is in `apps/web/src/lib/fanLookList.ts`. Fans with a maker CAD model
+(`docs/CAD_MODELS.md`) use that model instead.
+
+Sources: the maker's own product pages and product renders, and TechPowerUp reviews where the maker gives no figure.
+No shop photos. Sizes are from the maker's spec. Proportions read off product renders (hub cap size, corner chamfers)
+are close estimates, not measurements.
+
+| Look | Fans | What it shows | Best guesses |
+| --- | --- | --- | --- |
+| `sl-v2` | Lian Li UNI FAN SL V2 120 (and 3 pack) | Square frame with chamfered corners, lit top and bottom edges (the row's rails) with 45° ends that wrap onto the side, silver side trim, brushed aluminium hub disc, dark unlit blades | Blade count (9) is not published |
+| `sl-inf` | Lian Li UNI FAN SL-INF 120, 140, 3 pack, Reverse Blade | 7 milky blades lit as one glowing disc (a colour wheel in rainbow), infinity-mirror tunnel in the hub, lit "< >" side edges with layered mirror lines on the side faces | |
+| `tl` | Lian Li UNI FAN TL 120, 140, 3 pack | Big chamfered corners with rubber screw covers, lit joining edges with 45° ends, layered infinity-mirror lines on the side faces, grey hub cap with a frosted centre, 9 dark blades | |
+| `tl-lcd` | Lian Li UNI FAN TL LCD 120, 3 pack | As TL, with a big hub holding a round 1.6" screen that stays still while the blades turn | That the screen doesn't spin is worked out, not stated by Lian Li |
+| `rota-sl` | TRYX ROTA SL ARGB 120, Reverse | Square frame with big grey triangular corner pads, 9 milky blades lit from the hub, spun aluminium cap in a frosted LED ring | |
+| `rota-pro` | TRYX ROTA Pro 120 | Same frame and pads, 9 grey (white fan) or black blades, reflective hub sticker, no lights | |
+| `air-fusion` | Formula V Line Air Fusion 1, Reverse | Soft rounded block with no visible screws, thin lit outline on the front, three stacked light lines in a slot on each side face, dark spun-metal hub with a lit ring, 9 blades | Blade count (about 9) read off renders |
+| `light-wings` | be quiet! Light Wings 120 PWM high-speed (3 pack) | Bright light ring round the duct at the front, a softer one at the back, 9 blades | |
+
+## Lighting
+
+- **Off**: the light strips show as their frosted diffusers.
+- **One colour**: every strip, ring and lit blade disc in the picked colour.
+- **Rainbow**: a hue gradient, as addressable LEDs show it, not one flat colour. Strips carry a hue ramp along their
+  length, offset fan by fan so a row reads as one long gradient; lit blade discs show a colour wheel round the hub.
+  The viewer drifts both slowly (and not at all with reduced motion).
+
+## Known limits
+
+- Thickness: TL, TL LCD, SL V2 120 and Air Fusion are 28 mm thick, but every case fan is still drawn 25 mm thick,
+  because fan positions, radiator stacks and the fit tests all assume 25 mm. Drawing them at 28 mm needs the fan
+  thickness carried into placement and the fit checks.
+- Width: the extra 2 to 4 mm of slide-in connectors on SL-INF and TL frames is left out, so fans sit in the usual
+  120 / 140 mm slots.
+- Unibody fans (TRYX FOBR 360, Formula V Air Fusion 3) are one frame holding three fans; they are not in the
+  catalogue yet because the 3D view places case fans one by one.
+- Not yet drawn: Corsair iCUE LINK RX120 RGB (not in the catalogue), Phanteks D30 (strip layout not confirmed),
+  ARCTIC P12 / P14 A-RGB (blade count not published), Lian Li TL Wireless, SL Wireless and P28 (not researched).

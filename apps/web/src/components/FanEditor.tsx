@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { fanBill, fillPack, radBase, railSlack, setZoneSize, zoneFanSlug, type CaseSpecs, type CoolSpecs, type FanPreset, type FanRgb, type FanSlot, type FanSpecs, type FanState, type PartDto, type Part } from '@pcbuilder/shared';
 import { caseOf, typed, type BuilderState } from '../store';
 import { CAD_MODELS, cadFanForSize, hasCadModel } from '../lib/cadList';
+import { fanLookFor, hasFanLook } from '../lib/fanLookList';
 import { asFan, useFanCatalog } from '../lib/fanCatalog';
 import { FanTags } from './FanTags';
 
@@ -77,8 +78,11 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
   const cadHere = zs.model === 'none' ? null : (zs.model ?? cadFanForSize(caseFan?.slug, zs.size));
   const cadShown = cadHere && CAD_MODELS[cadHere]?.size === zs.size ? cadHere : null;
   const ofSize = [...fanCat.values()].filter((p) => fanSpecs(p).size === zs.size).sort((a, b) => fullName(a).localeCompare(fullName(b)));
-  const withModel = ofSize.filter((p) => hasCadModel(p.slug));
-  const others = ofSize.filter((p) => !hasCadModel(p.slug));
+  // The fan's own look, drawn from the maker's photos, when it has no maker model.
+  const lookShown = !cadShown && zs.model !== 'none' ? fanLookFor(zs.model ?? caseFan?.slug, zs.size) : null;
+  const ownModel = (p: PartDto) => hasCadModel(p.slug) || hasFanLook(p.slug);
+  const withModel = ofSize.filter(ownModel);
+  const others = ofSize.filter((p) => !ownModel(p));
   const optionText = (p: PartDto) => {
     const s = fanSpecs(p);
     return [fullName(p), s.rev ? 'reverse blade' : null, s.n > 1 ? `${s.n} pack` : null].filter(Boolean).join(' · ');
@@ -201,12 +205,12 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
           <select id="fan-model" value={zs.model ?? ''} onChange={(e) => pickModel(e.target.value)}>
             <option value="">{caseFanFits ? `Same as Case Fans: ${fullName(caseFan!)}` : 'Same as Case Fans (none in this size)'}</option>
             <option value="none">Plain fan (no model picked, sample price)</option>
-            {withModel.length > 0 && <optgroup label="With a detailed 3D model">{withModel.map((p) => <option key={p.slug} value={p.slug}>{optionText(p)}</option>)}</optgroup>}
+            {withModel.length > 0 && <optgroup label="With its own 3D model">{withModel.map((p) => <option key={p.slug} value={p.slug}>{optionText(p)}</option>)}</optgroup>}
             {others.length > 0 && <optgroup label="Other fans">{others.map((p) => <option key={p.slug} value={p.slug}>{optionText(p)}</option>)}</optgroup>}
           </select>
           {partHere && (
             <div className="fe-model">
-              <div><FanTags part={partHere} />{cadShown ? <span className="tag model">3D model</span> : <span className="tag nomodel">Drawn fan</span>}</div>
+              <div><FanTags part={partHere} />{cadShown ? <span className="tag model">3D model</span> : lookShown ? <span className="tag model" title="Frame, blades, hub and lighting drawn from the maker's photos">3D look</span> : <span className="tag nomodel">Drawn fan</span>}</div>
               {lineHere && (
                 <div className="hint">
                   {lineHere.fans} in the build
