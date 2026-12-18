@@ -29019,7 +29019,7 @@
     "col": [
      [
       "Beige",
-      "#d9cfb7"
+      "#dbd3cf"
      ]
     ],
     "fr": "mesh",
@@ -29027,7 +29027,59 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "Thermaltake product page and reviews (PC Gamer, KitGuru)"
+    "sb": 92,
+    "face": [
+     {
+      "k": "plate",
+      "u": 18,
+      "y": 16,
+      "w": 195,
+      "h": 133
+     },
+     {
+      "k": "odd",
+      "u": 33,
+      "y": 47,
+      "w": 168,
+      "h": 36
+     },
+     {
+      "k": "slats",
+      "u": 40,
+      "y": 86,
+      "w": 154,
+      "h": 34
+     },
+     {
+      "k": "fdd",
+      "u": 21,
+      "y": 164,
+      "w": 117,
+      "h": 49
+     },
+     {
+      "k": "slats",
+      "u": 142,
+      "y": 164,
+      "w": 70,
+      "h": 49
+     },
+     {
+      "k": "slats",
+      "u": 19,
+      "y": 218,
+      "w": 193,
+      "h": 248
+     },
+     {
+      "k": "io",
+      "u": 190,
+      "y": 326,
+      "w": 23,
+      "h": 126
+     }
+    ],
+    "ref": "Thermaltake product photos (straight-on front measured at about 1 mm per pixel) and the fan and radiator diagrams on the product page"
    }
   }
  },
@@ -29175,7 +29227,7 @@
     "col": [
      [
       "Beige",
-      "#d9cfb7"
+      "#dbd3cf"
      ]
     ],
     "fr": "mesh",
@@ -29183,7 +29235,59 @@
      "glass"
     ],
     "tp": "mesh",
-    "ref": "Thermaltake product page and manual"
+    "sb": 84,
+    "face": [
+     {
+      "k": "plate",
+      "u": 18,
+      "y": 13,
+      "w": 182,
+      "h": 113
+     },
+     {
+      "k": "odd",
+      "u": 34,
+      "y": 34,
+      "w": 159,
+      "h": 37
+     },
+     {
+      "k": "slats",
+      "u": 38,
+      "y": 76,
+      "w": 150,
+      "h": 36
+     },
+     {
+      "k": "fdd",
+      "u": 18,
+      "y": 142,
+      "w": 126,
+      "h": 51
+     },
+     {
+      "k": "slats",
+      "u": 147,
+      "y": 142,
+      "w": 51,
+      "h": 51
+     },
+     {
+      "k": "slats",
+      "u": 18,
+      "y": 196,
+      "w": 180,
+      "h": 205
+     },
+     {
+      "k": "io",
+      "u": 174,
+      "y": 275,
+      "w": 24,
+      "h": 118
+     }
+    ],
+    "ref": "Thermaltake product photos (straight-on front measured at about 1 mm per pixel) and the fan and radiator diagrams on the product page"
    }
   }
  },
@@ -29320,7 +29424,7 @@
     "col": [
      [
       "Beige",
-      "#d9cfb7"
+      "#dcdacd"
      ]
     ],
     "fr": "solid",
@@ -29328,8 +29432,46 @@
      "solid"
     ],
     "tp": "mesh",
-    "gap": 1,
-    "ref": "SilverStone product page and APH Networks review photos"
+    "rib": 1,
+    "face": [
+     {
+      "k": "bay",
+      "u": 41,
+      "y": 32,
+      "w": 151,
+      "h": 40
+     },
+     {
+      "k": "bay",
+      "u": 41,
+      "y": 76,
+      "w": 151,
+      "h": 40
+     },
+     {
+      "k": "bay",
+      "u": 41,
+      "y": 119,
+      "w": 151,
+      "h": 40
+     },
+     {
+      "k": "ctl",
+      "u": 41,
+      "y": 163,
+      "w": 151,
+      "h": 44
+     },
+     {
+      "k": "slats",
+      "u": 31,
+      "y": 228,
+      "w": 173,
+      "h": 243,
+      "d": "v"
+     }
+    ],
+    "ref": "SilverStone product photos (straight-on front measured at about 0.9 mm per pixel) and the APH Networks review"
    }
   }
  }

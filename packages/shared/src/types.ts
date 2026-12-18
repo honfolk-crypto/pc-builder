@@ -168,8 +168,35 @@ export interface CaseLook {
   led?: 'edges' | 'base';
   /** Height (mm) of a closed band across the bottom of the front and side (SUP 01). */
   base?: number;
+  /**
+   * Front details measured from the maker's straight-on front photo, drawn over a closed front (retro cases): drive
+   * bays, a floppy drive, slatted vents, the I/O strip. Left out for ordinary fronts.
+   */
+  face?: FrontPart[];
+  /** Height (mm) of a closed band along the bottom of the main side, under the glass, with a slatted vent at its rear end (Thermaltake Retro). */
+  sb?: number;
+  /** 1 if the front's edges are ribbed and the ribs wrap round onto the side panels (SilverStone FLP02). */
+  rib?: 1;
   /** Where this was checked. */
   ref: string;
+}
+
+/**
+ * One detail on a case front, in mm: u across from the glass-side edge (the left as you face the front), y down from
+ * the top, w wide, h tall.
+ * 'plate': a raised plain panel. 'odd': an optical-drive style bay with an eject button. 'fdd': a 3.5" floppy drive.
+ * 'bay': a 5.25" bay cover with a floppy slot and lever. 'slats': a vent of slats over a dark backing, running across
+ * ('h', the default) or up and down ('v'). 'io': the strip of buttons and ports. 'ctl': a grey control panel with a red
+ * power switch, round buttons and a two-digit display.
+ */
+export interface FrontPart {
+  k: 'plate' | 'odd' | 'fdd' | 'bay' | 'slats' | 'io' | 'ctl';
+  u: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Slat direction for 'slats'. */
+  d?: 'h' | 'v';
 }
 
 export interface CaseSpecs {
