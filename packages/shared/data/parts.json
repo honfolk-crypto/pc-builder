@@ -1164,6 +1164,7 @@
       "#9b1b20"
      ]
     ],
+    "pic": 1,
     "fr": "glass",
     "sd": [
      "glass"
@@ -3385,15 +3386,28 @@
      [
       "Snow White",
       "#f3f3f1"
+     ],
+     [
+      "Taro Milk",
+      "#a99fdc"
+     ],
+     [
+      "Strawberry Milk",
+      "#f0b9c8"
+     ],
+     [
+      "Blueberry Milk",
+      "#a9c3ea"
      ]
     ],
+    "pic": 2,
     "fr": "glass",
     "sd": [
      "glass"
     ],
     "tp": "mesh",
     "cn": "angle",
-    "ref": "TechPowerUp review: glass front with a 45° corner like the Y60"
+    "ref": "TechPowerUp review: glass front with a 45° corner like the Y60; also sold in Taro Milk, Strawberry Milk and Blueberry Milk (retailer listings)"
    }
   },
   "image": "/parts/maker/case-hyte-y70.webp"
@@ -6614,6 +6628,7 @@
       "#e7e9ee"
      ]
     ],
+    "pic": 1,
     "fr": "mesh",
     "sd": [
      "glass"
@@ -8388,6 +8403,7 @@
       "#e7e9ee"
      ]
     ],
+    "pic": 1,
     "fr": "glass",
     "sd": [
      "glass"
@@ -8734,6 +8750,7 @@
       "#e7e9ee"
      ]
     ],
+    "pic": 1,
     "fr": "mesh",
     "sd": [
      "glass"
@@ -25805,6 +25822,7 @@
       "#9b1b20"
      ]
     ],
+    "pic": 1,
     "fr": "glass",
     "sd": [
      "glass"
@@ -26455,6 +26473,7 @@
       "#e7e9ee"
      ]
     ],
+    "pic": 1,
     "fr": "glass",
     "sd": [
      "glass"
@@ -28220,6 +28239,7 @@
       "#e7e9ee"
      ]
     ],
+    "pic": 1,
     "fr": "glass",
     "sd": [
      "glass"
