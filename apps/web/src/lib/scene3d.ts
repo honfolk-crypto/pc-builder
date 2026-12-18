@@ -53,7 +53,7 @@ import { fanGeometry, type FanGeometry } from './fanModel';
 import { routeTubes, smoothPath, tubePair } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
-import { fanLookFor, lookDepth, type FanLookId } from './fanLookList';
+import { LOOK_INFO, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { styledFan } from './fanStyles';
 
 /** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
@@ -708,7 +708,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     textures.add(fanScreen);
     return fanScreen;
   };
-  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bladeColor?: string; bare?: boolean; cad?: THREE.Group | null; rev?: boolean; depth?: number; tall?: number; look?: FanLookId | null; row?: THREE.Vector3; phase?: number } = {}) => {
+  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bladeColor?: string; bare?: boolean; cad?: THREE.Group | null; rev?: boolean; depth?: number; tall?: number; look?: FanLookId | null; row?: THREE.Vector3; phase?: number; seg?: { i: number; n: number } } = {}) => {
     /**
      * Puts the fan in place. `tall` (mm) draws it that tall away from the board (model z), for a cooler's round-frame
      * fan that stands shorter there than its size.
@@ -740,11 +740,13 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // the joining edges line up from fan to fan.
       // Drawn 25 mm thick like every case fan for now: fan positions, radiator stacks and the fit tests all assume
       // 25 mm, so a 28 mm TL or Air Fusion drawn at its real thickness would poke 3 mm into a radiator.
+      // A reverse fan is mirrored across its local x, so a one-piece frame's segments count from the other end.
+      const seg = o.seg && o.rev ? { i: o.seg.n - 1 - o.seg.i, n: o.seg.n } : o.seg;
       const sf = styledFan(o.look, size, Math.min(25, lookDepth(o.look, size)), slot, o.phase ?? 0, {
         geo: (g) => (geos.add(g), g),
         mat: (m) => (mats.add(m), m),
         screen: fanScreenTex,
-      });
+      }, seg);
       for (const t of sf.hueMaps) hueMaps.add(t);
       sf.rotor.userData.dir = 1;
       rotors.push(sf.rotor);
@@ -1005,10 +1007,27 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
       const cad = cadFor(zs);
       // A fan with no maker model may still have its own drawn look (Lian Li, TRYX, Formula V...).
-      const look = cad || zs.model === 'none' ? null : fanLookFor(zs.model ?? s.fan?.slug, zs.size);
+      let look = cad || zs.model === 'none' ? null : fanLookFor(zs.model ?? s.fan?.slug, zs.size);
+      // A one-piece frame (FOBR 360, Air Fusion 3) only where the position takes exactly its fans, all on and all on
+      // the radiator or all off it; elsewhere it can't be fitted, so a plain fan is drawn.
+      const uni = look ? LOOK_INFO[look].uni : undefined;
+      let seg: { i: number; n: number } | undefined;
+      if (uni) {
+        const n = zs.slots.length;
+        const radAll = z !== rz || radCount === 0 || radCount >= n;
+        if (n !== uni || !zs.slots.every((q) => q.on) || !radAll) look = null;
+        else {
+          // Its place along the row (model x, or case y going down), whichever end the zone counts from.
+          const at = (k: number) => {
+            const r = slotRect(z, zs.size, k, n, zs.shift);
+            return alongX(z) ? r.x : r.y;
+          };
+          seg = { i: zs.slots.filter((_, k) => at(k) < at(i)).length, n };
+        }
+      }
       // Rows run along x in case mm (model x) or down y (model -y).
       const row = alongX(z) ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, -1, 0);
-      addFan(zs.size, f, cx, cy, cz, flow, { cad, rev: !!s.reverse?.[z.id], look, row, phase: i / 3 });
+      addFan(zs.size, f, cx, cy, cz, flow, { cad, rev: !!s.reverse?.[z.id], look, row, phase: (seg?.i ?? i) / 3, seg });
       group.children[group.children.length - 1]!.userData.zone = z.id;
       if (opt.airflow) {
         const c = P(cx, cy, cz);

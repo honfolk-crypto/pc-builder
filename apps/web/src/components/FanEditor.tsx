@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { fanBill, fillPack, radBase, railSlack, setZoneSize, zoneFanSlug, type CaseSpecs, type CoolSpecs, type FanPreset, type FanRgb, type FanSlot, type FanSpecs, type FanState, type PartDto, type Part } from '@pcbuilder/shared';
 import { caseOf, typed, type BuilderState } from '../store';
 import { CAD_MODELS, cadFanForSize, hasCadModel } from '../lib/cadList';
-import { fanLookFor, hasFanLook } from '../lib/fanLookList';
+import { LOOK_INFO, fanLookFor, hasFanLook } from '../lib/fanLookList';
 import { asFan, useFanCatalog } from '../lib/fanCatalog';
 import { FanTags } from './FanTags';
 
@@ -220,6 +220,14 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
               )}
               <button onClick={useEverywhere} title="Also uses the same fan line in the other size where a position differs">Use this fan everywhere</button>
               {missing.length > 0 && <div className="hint">No {partHere.name} in {missing.join(', ')} mm, so those positions keep their own fan.</div>}
+              {lookShown && LOOK_INFO[lookShown].uni && (
+                <div className="hint">
+                  One frame holding {LOOK_INFO[lookShown].uni} × {zs.size} mm fans.{' '}
+                  {zs.slots.length === LOOK_INFO[lookShown].uni && zs.slots.every((q) => q.on)
+                    ? 'The 3D view draws it as one piece across this row.'
+                    : `It only fits a row of exactly ${LOOK_INFO[lookShown].uni}, so the 3D view shows plain fans here.`}
+                </div>
+              )}
               {rev && <div className="hint">Reverse-blade fan: it is turned round so the blades show from inside the case. Air still {zs.dir === 'in' ? 'blows in' : 'blows out'}.</div>}
             </div>
           )}

@@ -19,6 +19,8 @@ are close estimates, not measurements.
 | `rota-pro` | TRYX ROTA Pro 120 | Same frame and pads, 9 grey (white fan) or black blades, reflective hub sticker, no lights | |
 | `air-fusion` | Formula V Line Air Fusion 1, Reverse | Soft rounded block with no visible screws, thin lit outline on the front, three stacked light lines in a slot on each side face, dark spun-metal hub with a lit ring, 9 blades | Blade count (about 9) read off renders |
 | `light-wings` | be quiet! Light Wings 120 PWM high-speed (3 pack) | Bright light ring round the duct at the front, a softer one at the back, 9 blades | |
+| `fobr` | TRYX FOBR ARGB 360 | One plain frame holding three fans, a thin light ring round each opening, a long light bar on each long side, scimitar blades in the frame colour, small hub cap with a lit ring | The TRYX "X" logo in the middle of the side bars is left as a gap |
+| `air-fusion-3` | Formula V Line Air Fusion 3, Reverse | The Air Fusion block for three fans: rounded-square openings, one lit outline round all three, stacked side lines on the long sides and both ends, spun-metal hubs with lit rings | Blade count (about 9) read off renders |
 
 ## Lighting
 
@@ -35,7 +37,10 @@ are close estimates, not measurements.
   thickness carried into placement and the fit checks.
 - Width: the extra 2 to 4 mm of slide-in connectors on SL-INF and TL frames is left out, so fans sit in the usual
   120 / 140 mm slots.
-- Unibody fans (TRYX FOBR 360, Formula V Air Fusion 3) are one frame holding three fans; they are not in the
-  catalogue yet because the 3D view places case fans one by one.
+- One-piece frames (FOBR 360, Air Fusion 3): the 3D view places case fans one by one, so each of the three fan
+  positions draws its share of the frame and the shares meet as one piece. They only show as one piece where a
+  position takes exactly three 120 mm fans, all switched on, and either all on a radiator or none; anywhere else the
+  3D view draws plain fans, and the fan editor says why. The compatibility check doesn't yet stop a one-piece frame
+  being picked for a position it can't fit.
 - Not yet drawn: Corsair iCUE LINK RX120 RGB (not in the catalogue), Phanteks D30 (strip layout not confirmed),
   ARCTIC P12 / P14 A-RGB (blade count not published), Lian Li TL Wireless, SL Wireless and P28 (not researched).

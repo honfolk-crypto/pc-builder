@@ -24262,6 +24262,70 @@
   }
  },
  {
+  "category": "fan",
+  "slug": "fan-tryx-fobr-argb-360",
+  "name": "FOBR ARGB 360",
+  "brand": "TRYX",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/fans/fobr/fobr/white-360",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "notes": [
+    "One 360 × 120 × 25 mm frame holding three 120 mm fans.",
+    "Also sold as FOBR ARGB 360 Black (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-formula-v-line-air-fusion-3",
+  "name": "Air Fusion 3",
+  "brand": "Formula V Line",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.formulav-line.com/production/air-fusion-3/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 39.64,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "notes": [
+    "One 360 × 120 × 28 mm frame holding three 120 mm fans.",
+    "Also sold as Air Fusion 3 WH (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-formula-v-line-air-fusion-3-reverse",
+  "name": "Air Fusion 3 Reverse",
+  "brand": "Formula V Line",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.formulav-line.com/production/air-fusion-3/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 38.48,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "rev": 1,
+   "notes": [
+    "One 360 × 120 × 28 mm frame holding three 120 mm fans.",
+    "Also sold as Air Fusion 3 WH Reverse (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
   "category": "os",
   "slug": "os-microsoft-windows-11-home",
   "name": "Windows 11 Home",

@@ -28,11 +28,16 @@ describe('fan looks', () => {
     for (const size of LOOK_INFO[look].sizes) {
       it(`${look} ${size} mm stays inside its frame and lights in a gradient`, () => {
         const d = lookDepth(look, size);
+        const n = LOOK_INFO[look].uni ?? 1;
+        for (let i = 0; i < n; i++)
         for (const color of ['Black', 'White'] as const) {
           for (const rgb of ['none', 'static', 'rainbow'] as const) {
-            const f = styledFan(look, size, d, slot(rgb, color), 0, reg);
+            const f = styledFan(look, size, d, slot(rgb, color), 0, reg, { i, n });
             const box = new THREE.Box3().setFromObject(f.group, true);
-            expect(box.max.x - box.min.x, 'width').toBeLessThanOrEqual(size + 1);
+            // A share of a one-piece frame may reach up to the cover's 2.5 mm rounded edge into the next share, where
+            // it is hidden inside it; the frame's own ends stay inside the fan's outline.
+            expect(box.min.x, 'left edge').toBeGreaterThanOrEqual(-size / 2 - (i > 0 ? 2.6 : 0.5));
+            expect(box.max.x, 'right edge').toBeLessThanOrEqual(size / 2 + (i < n - 1 ? 2.6 : 0.5));
             expect(box.max.y - box.min.y, 'height').toBeLessThanOrEqual(size + 1);
             expect(box.max.z - box.min.z, 'thickness').toBeLessThanOrEqual(d + 2);
             expect(f.rotor.children.length, "blades and hub").toBeGreaterThanOrEqual(2);
@@ -44,4 +49,19 @@ describe('fan looks', () => {
       });
     }
   }
+
+  it('draws one-piece frames as one piece: the shares of a FOBR 360 or Air Fusion 3 make one 360 mm frame', () => {
+    for (const look of ['fobr', 'air-fusion-3'] as const) {
+      const row = new THREE.Group();
+      for (let i = 0; i < 3; i++) {
+        const f = styledFan(look, 120, lookDepth(look, 120), slot('rainbow'), i / 3, reg, { i, n: 3 });
+        f.group.position.x = (i - 1) * 120;
+        row.add(f.group);
+      }
+      const size = new THREE.Box3().setFromObject(row, true).getSize(new THREE.Vector3());
+      expect(size.x, look).toBeGreaterThan(358);
+      expect(size.x, look).toBeLessThanOrEqual(361);
+      expect(size.y, look).toBeLessThanOrEqual(121);
+    }
+  });
 });
