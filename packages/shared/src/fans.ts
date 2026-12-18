@@ -1,7 +1,7 @@
 import { radBase, radFans } from './compat';
 import type { CaseSpecs, CoolSpecs, Part, TubeEnd, Zone } from './types';
 
-export type FanColor = 'Black' | 'White' | 'Red';
+export type FanColor = 'Black' | 'White' | 'Red' | 'Grey';
 export type FanRgb = 'none' | 'static' | 'rainbow';
 
 export interface FanSlot {
@@ -30,7 +30,7 @@ export interface FanZoneState {
 export type FanState = Record<string, FanZoneState>;
 export type FanPreset = 'starter' | 'silent' | 'airflow' | 'show';
 
-export const FAN_COLORS: Record<FanColor, string> = { Black: '#1c1f26', White: '#e8eaee', Red: '#b3202c' };
+export const FAN_COLORS: Record<FanColor, string> = { Black: '#1c1f26', White: '#e8eaee', Red: '#b3202c', Grey: '#383c43' };
 /** Sample price per fan in cents. Replace with real fan products later. */
 export const fanPriceCents = (f: FanSlot) => 1200 + (f.rgb !== 'none' ? 800 : 0) + (f.rgb === 'rainbow' ? 400 : 0);
 
