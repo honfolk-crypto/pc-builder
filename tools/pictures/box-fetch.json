@@ -1,0 +1,98 @@
+[
+ {
+  "key": "amd-r5-9000",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/167/470/2733716-ryzen-5-9000-series_1200x1200__52053.1744293924.png?c=1"
+ },
+ {
+  "key": "amd-r7-9000",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/166/472/2733716-ryzen-7-9000-series_1200x1200__59088.1721678922.png?c=1"
+ },
+ {
+  "key": "amd-r9-9000",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/164/476/2733716-ryzen-9-9000-series_1200x1200__76195.1744294381.png?c=1"
+ },
+ {
+  "key": "amd-r7-9000x3d",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/169/480/Ryzen_7_9800X3D__66590.1744293889.png?c=1"
+ },
+ {
+  "key": "amd-r9-9000x3d",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/173/484/Ryzen_9_9000X3D__60803.1744293134.png?c=1"
+ },
+ {
+  "key": "amd-r7-7000x3d",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/147/441/amd-ryzen7-7800-x3d-1200x1200__74793.1680787704.png?c=1"
+ },
+ {
+  "key": "amd-r9-7000x3d",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/144/434/amd-ryzen9-7900-x3d-1200x1200__91681.1677595825.png?c=1"
+ },
+ {
+  "key": "amd-r7-8000g",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/156/460/2454599-amd-ryzen-7-8700g-PIB-shop__58777.1705523559.jpg?c=1"
+ },
+ {
+  "key": "amd-r5-8000g",
+  "url": "https://cdn11.bigcommerce.com/s-7g81zn9sor/images/stencil/1280x1280/products/157/462/2454599-amd-ryzen-5-8600g-PIB-shop__88778.1705523581.jpg?c=1"
+ },
+ {
+  "key": "amd-r5-5000",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-5-5600x.jpg"
+ },
+ {
+  "key": "amd-r7-5000",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-5800x.jpg"
+ },
+ {
+  "key": "amd-r9-5000",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-9-5900x.jpg"
+ },
+ {
+  "key": "amd-r7-5000x3d",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-5800x3d.jpg"
+ },
+ {
+  "key": "amd-r5-7000",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-5-7600x.jpg"
+ },
+ {
+  "key": "amd-r7-7000",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-7700x.jpg"
+ },
+ {
+  "key": "amd-r7-7700",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-7700.jpg"
+ },
+ {
+  "key": "amd-r9-7000",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-9-7900x.jpg"
+ },
+ {
+  "key": "amd-r5-7000x3d",
+  "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2841053-amd-ryzen-5-7600-x3d.jpg"
+ },
+ {
+  "key": "intel-14th-lineup",
+  "url": "https://download.intel.com/newsroom/2023/client-computing/Intel-Core-14th-Gen-Desktop-Lineup.jpg"
+ },
+ {
+  "key": "intel-12th",
+  "url": "https://download.intel.com/newsroom/2021/manufacturing/12th-Gen-Core-Photos.zip"
+ },
+ {
+  "key": "intel-core-ultra-5-badge",
+  "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2023-09/core-ultra-5-badge-highrez.png"
+ },
+ {
+  "key": "intel-core-ultra-7-badge",
+  "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2023-09/core-ultra-7-badge-highrez.png"
+ },
+ {
+  "key": "intel-core-ultra-9-badge",
+  "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2023-09/core-ultra-9-badge-highrez.png"
+ },
+ {
+  "key": "intel-i3-badge",
+  "url": "https://www.intel.com/content/dam/www/central-libraries/xl/es/images/2022-06/km-1920x1080-i3.png"
+ }
+]

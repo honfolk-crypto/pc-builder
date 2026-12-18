@@ -137,8 +137,54 @@ async function urls() {
   console.log(`Gave ${given} part(s) a picture.`);
 }
 
+/**
+ * fetch: box-fetch.json is [{ "key": "<name>", "url": "<image or zip url>" }]; saves each picture (every picture in a
+ * zip) as a JPEG up to 1200 px in tools/pictures/raw/, to look at and cut out before giving them to parts.
+ */
+async function fetchRaw() {
+  const list = JSON.parse(readFileSync(here + 'box-fetch.json', 'utf8'));
+  const dir = here + 'raw/';
+  mkdirSync(dir, { recursive: true });
+  const save = async (bytes, name) =>
+    writeFileSync(dir + name + '.jpg', await sharp(bytes).flatten({ background: '#ffffff' }).resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 90 }).toBuffer());
+  for (const item of list) {
+    try {
+      // Try the maker's own address first, then the Internet Archive's copy of it (amd.com often doesn't answer).
+      let bytes = null;
+      const errors = [];
+      for (const url of [item.url, `https://web.archive.org/web/2025id_/${item.url}`]) {
+        // The Internet Archive turns away quick runs of requests, so go slowly there.
+        if (url.startsWith('https://web.archive.org/')) await new Promise((r) => setTimeout(r, 8_000));
+        try {
+          const res = await get(url, url.startsWith('https://web.archive.org/') ? 90_000 : 15_000);
+          if (!res.ok || !/^(image\/|application\/(zip|octet-stream))/.test(res.headers.get('content-type') ?? '')) throw new Error(`answered ${res.status} ${res.headers.get('content-type')}`);
+          bytes = new Uint8Array(await res.arrayBuffer());
+          break;
+        } catch (e) {
+          errors.push(String(e.message ?? e));
+        }
+      }
+      if (!bytes) throw new Error(errors.join('; '));
+      if (/\.zip(\?|$)/i.test(item.url)) {
+        const tmp = `/tmp/${item.key}.zip`;
+        writeFileSync(tmp, bytes);
+        execFileSync('unzip', ['-o', '-q', tmp, '-d', `/tmp/${item.key}`]);
+        const files = execFileSync('find', [`/tmp/${item.key}`, '-type', 'f', '-iregex', '.*\\.\\(jpg\\|jpeg\\|png\\)']).toString().trim().split('\n').filter(Boolean);
+        for (const [i, f] of files.entries()) await save(readFileSync(f), `${item.key}-${i}`);
+        console.log(`  ✓ ${item.key}: ${files.length} picture(s) from the zip: ${files.map((f) => f.replace(`/tmp/${item.key}/`, '')).join(', ')}`);
+      } else {
+        await save(bytes, item.key);
+        console.log(`  ✓ ${item.key}`);
+      }
+    } catch (e) {
+      console.log(`  ✗ ${item.key}: ${e.message ?? e}`);
+    }
+  }
+}
+
 const mode = process.argv[2];
 if (mode === 'preview') await preview();
 else if (mode === 'apply') await apply();
 else if (mode === 'urls') await urls();
+else if (mode === 'fetch') await fetchRaw();
 else console.log('Use: node tools/pictures/cpu-boxes.mjs preview|apply');

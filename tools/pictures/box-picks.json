@@ -1,20 +1,8 @@
 [
  {
-  "key": "intel-core-ultra-200s-official",
-  "slugs": "^cpu-intel-core-ultra-",
-  "url": "https://download.intel.com/newsroom/2024/client-computing/Intel-ARL-Chip.zip",
-  "inZip": "Intel-ARL-Chip-2.jpg"
- },
- {
   "key": "intel-core-12th-gen-i9-box",
   "slugs": "^cpu-intel-core-i9-12\\d{3}",
   "url": "https://download.intel.com/newsroom/2021/manufacturing/12th-Gen-Core-Photos.zip",
   "inZip": "12th-Gen-Core-Photos/Intel-12th-Gen-Core-4.jpg"
- },
- {
-  "key": "intel-core-lga1700-official",
-  "slugs": "^cpu-intel-core-i[357]-12\\d{3}|^cpu-intel-core-i\\d-1[34]\\d{3}",
-  "url": "https://download.intel.com/newsroom/2021/manufacturing/12th-Gen-Core-Photos.zip",
-  "inZip": "12th-Gen-Core-Photos/Intel-12th-Gen-Core-1.jpg"
  }
 ]

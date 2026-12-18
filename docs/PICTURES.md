@@ -64,18 +64,29 @@ Both scripts shrink pictures to at most 600 px and save them as WebP when the op
 
 ## Free-licence photos from Wikimedia Commons (CPUs)
 
-Neither source above had CPU photos, so each CPU family uses one free-licence photo from Wikimedia Commons (CC0,
+Neither source above had CPU photos, so CPU families without a retail box picture (below) use one free-licence photo from Wikimedia Commons (CC0,
 CC BY or CC BY-SA), credited on the part page with its author and licence. `tools/pictures/commons-searches.json` lists
 what to look for and `commons-picks.json` which file goes with which parts. Change the first word of
 `tools/pictures/commons-request.txt` to `search` or `apply` on a `claude/*` branch and the "Commons pictures" workflow
 runs it (`node tools/pictures/commons.mjs search|apply`). Credits are saved in `apps/web/public/parts/commons/credits.json`.
 
-## CPU box and chip pictures from Intel
+## CPU retail box pictures
 
-Intel CPUs use Intel's own launch pictures from its newsroom (a 12th gen i9 box, a 12th to 14th gen chip render and a
-Core Ultra 200S render), picked with `tools/pictures/cpu-boxes.mjs` (write `cpu-boxes.mjs preview` or
-`cpu-boxes.mjs apply` into `tools/pictures/request.txt` on a `claude/*` branch; picks are in `box-picks.json`).
-AMD's site doesn't answer automated requests, so AMD CPUs still use the Commons photos above.
+To match what shops show, CPUs use the maker's retail box picture, one per family and tier (the box is the same for
+every CPU in it):
+
+- **AMD:** Ryzen 9000, 9000 X3D, 7000 X3D and 8000G boxes from AMD's own online store (shop-us-en.amd.com); Ryzen
+  5000, 5000 X3D, 7000 and Ryzen 5 7000 X3D boxes from the product pictures on amd.com's processor pages.
+- **Intel:** box fronts from Intel's newsroom launch pictures (14th gen line-up for 13th and 14th gen i5, i7, i9;
+  12th gen line-up for 12th gen i5, i7; the 12th gen i9 box), and Intel's own product badges from its spec pages for
+  Core Ultra 5, 7, 9 and Core i3 (the box front is the same design).
+
+`tools/pictures/box-fetch.json` lists every source. Write `cpu-boxes.mjs fetch` into `tools/pictures/request.txt` on a
+`claude/*` branch and the "Picture tools" workflow saves them to `tools/pictures/raw/` to cut out and crop. amd.com
+doesn't answer GitHub's servers, so its pictures were downloaded from a Claude session with www.amd.com allowed.
+
+A few CPUs have no official box picture and keep a Wikimedia Commons chip photo (below): Ryzen 3 8300G, Ryzen 5 8400F,
+Ryzen 7 8700F and Ryzen 5 5500X3D.
 
 ## Part pages
 
