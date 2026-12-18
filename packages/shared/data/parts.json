@@ -12541,7 +12541,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-5-box.webp"
  },
  {
   "category": "cpu",
@@ -12562,7 +12562,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-7-box.webp"
  },
  {
   "category": "cpu",
@@ -12583,7 +12583,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-9-box.webp"
  },
  {
   "category": "cpu",
@@ -13336,7 +13336,7 @@
    "l3": 12,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-i3-box.webp"
  },
  {
   "category": "cpu",
@@ -13357,7 +13357,7 @@
    "l3": 12,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-i3-box.webp"
  },
  {
   "category": "cpu",
@@ -13693,7 +13693,7 @@
    "l3": 20,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-5-box.webp"
  },
  {
   "category": "cpu",
@@ -13714,7 +13714,7 @@
    "l3": 20,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-5-box.webp"
  },
  {
   "category": "cpu",
@@ -13735,7 +13735,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-5-box.webp"
  },
  {
   "category": "cpu",
@@ -13756,7 +13756,7 @@
    "l3": 24,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-5-box.webp"
  },
  {
   "category": "cpu",
@@ -13777,7 +13777,7 @@
    "l3": 24,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-5-box.webp"
  },
  {
   "category": "cpu",
@@ -13798,7 +13798,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-5-box.webp"
  },
  {
   "category": "cpu",
@@ -13819,7 +13819,7 @@
    "l3": 30,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-7-box.webp"
  },
  {
   "category": "cpu",
@@ -13840,7 +13840,7 @@
    "l3": 30,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-7-box.webp"
  },
  {
   "category": "cpu",
@@ -13861,7 +13861,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-7-box.webp"
  },
  {
   "category": "cpu",
@@ -13882,7 +13882,7 @@
    "l3": 36,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-9-box.webp"
  },
  {
   "category": "cpu",
@@ -13987,7 +13987,7 @@
    "l3": 30,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-ultra-200s-official.webp"
+  "image": "/parts/maker/intel-core-ultra-7-box.webp"
  },
  {
   "category": "cpu",
@@ -14029,7 +14029,7 @@
    "l3": 12,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-i3-box.webp"
  },
  {
   "category": "cpu",
@@ -14365,7 +14365,7 @@
    "l3": 12,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-i3-box.webp"
  },
  {
   "category": "cpu",
@@ -14428,7 +14428,7 @@
    "l3": 12,
    "igpu": 1
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-i3-box.webp"
  },
  {
   "category": "cpu",
@@ -14449,7 +14449,7 @@
    "l3": 12,
    "igpu": 0
   },
-  "image": "/parts/maker/intel-core-lga1700-official.webp"
+  "image": "/parts/maker/intel-core-i3-box.webp"
  },
  {
   "category": "cpu",
