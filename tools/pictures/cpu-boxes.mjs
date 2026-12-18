@@ -153,8 +153,10 @@ async function fetchRaw() {
       let bytes = null;
       const errors = [];
       for (const url of [item.url, `https://web.archive.org/web/2025id_/${item.url}`]) {
+        // The Internet Archive turns away quick runs of requests, so go slowly there.
+        if (url.startsWith('https://web.archive.org/')) await new Promise((r) => setTimeout(r, 8_000));
         try {
-          const res = await get(url, 45_000);
+          const res = await get(url, url.startsWith('https://web.archive.org/') ? 90_000 : 15_000);
           if (!res.ok || !/^(image\/|application\/(zip|octet-stream))/.test(res.headers.get('content-type') ?? '')) throw new Error(`answered ${res.status} ${res.headers.get('content-type')}`);
           bytes = new Uint8Array(await res.arrayBuffer());
           break;

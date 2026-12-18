@@ -78,5 +78,21 @@
  {
   "key": "amd-ryzen-8000",
   "url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2608523-amd-ryzen-8000-series-processor.jpg"
+ },
+ {
+  "key": "intel-core-ultra-7-badge",
+  "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2023-09/core-ultra-7-badge-highrez.png"
+ },
+ {
+  "key": "intel-core-ultra-5-badge",
+  "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2023-09/core-ultra-5-badge-highrez.png"
+ },
+ {
+  "key": "intel-core-ultra-9-badge",
+  "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2023-09/core-ultra-9-badge-highrez.png"
+ },
+ {
+  "key": "intel-i3-badge",
+  "url": "https://www.intel.com/content/dam/www/central-libraries/xl/es/images/2022-06/km-1920x1080-i3.png"
  }
 ]
