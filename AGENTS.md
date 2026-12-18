@@ -30,6 +30,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | 3D view | `apps/web/src/lib/scene3d.ts` (scene), `components/Viewer3D.tsx`, `lib/fanModel.ts`, `lib/gpuPlace.ts` |
 | 3D overlap and fit tests | `apps/web/src/lib/scene3d.test.ts` (no part through another), `fit3d.test.ts` (parts inside the case, radiator in every position; known problems listed in it) |
 | AIO tube routing (tubes find their way round parts) | `apps/web/src/lib/tubeRoute.ts`, used by `addTubes` in `scene3d.ts`; test `tubes.test.ts` |
+| Popular fans drawn in their own look (Lian Li, TRYX, Formula V, be quiet!: frame, blades, hub, RGB) | `apps/web/src/lib/fanStyles.ts` (models), `fanLookList.ts` (which fans), test `fanStyles.test.ts`; sources and limits in `docs/FAN_LOOKS.md` |
 | Maker CAD models (real fan models etc.) | `apps/web/public/models/`, `apps/web/src/lib/cadList.ts` (which parts have one), `cadModels.ts` (loader); converter in `tools/cad/`; sources and licences in `docs/CAD_MODELS.md` |
 | AIO pump screens | `apps/web/src/lib/pumpScreen.ts`, `packages/shared/src/pump.ts` |
 | Case from photos | `apps/api/src/caseVision.ts`, `apps/api/src/routes/cases.ts`, `apps/web/src/components/AddCaseDialog.tsx`, `packages/shared/src/caseTemplate.ts`; docs in `docs/CASE_UPLOADS.md` |

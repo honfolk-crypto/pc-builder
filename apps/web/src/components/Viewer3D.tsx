@@ -200,6 +200,15 @@ export default function Viewer3D({ scene, below }: Props) {
           for (const m of c.model.rainbow) m.emissive.setHSL(hue, 1, 0.5);
           moving = true;
         }
+        // Styled fans' rainbow gradients drift along their strips and turn round their blade discs.
+        if (c.model.hueMaps?.length && !reduceMotion.matches && (moving || now - drawn > 66)) {
+          const t = now / 4000;
+          for (const m of c.model.hueMaps) {
+            if (m.userData.hue === 'turn') m.rotation = -t * Math.PI * 2;
+            else m.offset.x = -t;
+          }
+          moving = true;
+        }
       }
       // update() is true while the camera still moves (damping after a drag, or the turntable).
       if (controls.update()) moving = true;

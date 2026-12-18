@@ -53,6 +53,11 @@ import { fanGeometry, type FanGeometry } from './fanModel';
 import { routeTubes, smoothPath, tubePair } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
+import { fanLookFor, lookDepth, type FanLookId } from './fanLookList';
+import { styledFan } from './fanStyles';
+
+/** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
+const FAN_LCD = { sh: 'round', in: 1.6, px: [400, 400] } as const satisfies { sh: 'round'; in: number; px: [number, number] };
 
 export interface Scene3dOptions {
   /** Which of the case's colours to show (index into its look's col). */
@@ -70,6 +75,10 @@ export interface PcModel {
   rotors: THREE.Object3D[];
   /** Materials that cycle through the rainbow. */
   rainbow: THREE.MeshStandardMaterial[];
+  /**
+   * Rainbow gradient textures on styled fans (fanStyles.ts): userData.hue 'scroll' drifts along u, 'turn' rotates.
+   */
+  hueMaps?: THREE.Texture[];
   /**
    * Airflow arrows, which the viewer drifts gently along the way the air goes (userData.base: start point, userData.dir:
    * unit direction), fading in and out with arrowMat.
@@ -172,6 +181,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const geos = new Set<THREE.BufferGeometry>();
   const mats = new Set<THREE.Material>();
   const textures = new Set<THREE.Texture>();
+  const hueMaps = new Set<THREE.Texture>();
 
   const mat = (p: THREE.MeshStandardMaterialParameters) => {
     const m = new THREE.MeshStandardMaterial(p);
@@ -687,7 +697,18 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * comes from and the struts sit on the outlet side, as on a real fan; `rev` (reverse-blade fans) swaps the sides, see
    * orientFan. `bare` leaves out the square frame (fans in a graphics card shroud).
    */
-  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bladeColor?: string; bare?: boolean; cad?: THREE.Group | null; rev?: boolean; depth?: number; tall?: number } = {}) => {
+  /** One canvas for every TL LCD fan's screen in this build (they show the same default screen). */
+  let fanScreen: THREE.Texture | null | undefined;
+  const fanScreenTex = () => {
+    if (fanScreen !== undefined) return fanScreen;
+    const cv = document.createElement('canvas');
+    paintScreen(cv, FAN_LCD, null);
+    fanScreen = new THREE.CanvasTexture(cv);
+    fanScreen.colorSpace = THREE.SRGBColorSpace;
+    textures.add(fanScreen);
+    return fanScreen;
+  };
+  const addFan = (size: number, slot: FanSlot, x: number, y: number, z: number, flow: THREE.Vector3, o: { frameColor?: string; bladeColor?: string; bare?: boolean; cad?: THREE.Group | null; rev?: boolean; depth?: number; tall?: number; look?: FanLookId | null; row?: THREE.Vector3; phase?: number } = {}) => {
     /**
      * Puts the fan in place. `tall` (mm) draws it that tall away from the board (model z), for a cooler's round-frame
      * fan that stands shorter there than its size.
@@ -712,6 +733,35 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       }
       orientFan(g, flow, !!o.rev, rotor);
       place(g);
+      return;
+    }
+    if (o.look) {
+      // A popular fan drawn in its own look (fanStyles.ts). Its local x is turned to run along the row, so lights on
+      // the joining edges line up from fan to fan.
+      // Drawn 25 mm thick like every case fan for now: fan positions, radiator stacks and the fit tests all assume
+      // 25 mm, so a 28 mm TL or Air Fusion drawn at its real thickness would poke 3 mm into a radiator.
+      const sf = styledFan(o.look, size, Math.min(25, lookDepth(o.look, size)), slot, o.phase ?? 0, {
+        geo: (g) => (geos.add(g), g),
+        mat: (m) => (mats.add(m), m),
+        screen: fanScreenTex,
+      });
+      for (const t of sf.hueMaps) hueMaps.add(t);
+      sf.rotor.userData.dir = 1;
+      rotors.push(sf.rotor);
+      const zA = flow.clone().normalize();
+      if (o.rev) zA.negate();
+      const xA = (o.row ?? new THREE.Vector3(1, 0, 0)).clone();
+      xA.addScaledVector(zA, -xA.dot(zA));
+      if (xA.lengthSq() < 1e-6) xA.set(0, 1, 0).addScaledVector(zA, -zA.y);
+      xA.normalize();
+      const yA = new THREE.Vector3().crossVectors(zA, xA);
+      sf.group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA, yA, zA));
+      if (o.rev) {
+        sf.group.scale.x = -1;
+        sf.rotor.userData.dir = -1;
+      }
+      sf.group.traverse((m) => ((m as THREE.Mesh).isMesh && ((m as THREE.Mesh).castShadow = true)));
+      place(sf.group);
       return;
     }
     const f = fanParts(size, !!o.bare, o.depth);
@@ -953,7 +1003,12 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const inward = inwardOf(z);
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
-      addFan(zs.size, f, cx, cy, cz, flow, { cad: cadFor(zs), rev: !!s.reverse?.[z.id] });
+      const cad = cadFor(zs);
+      // A fan with no maker model may still have its own drawn look (Lian Li, TRYX, Formula V...).
+      const look = cad || zs.model === 'none' ? null : fanLookFor(zs.model ?? s.fan?.slug, zs.size);
+      // Rows run along x in case mm (model x) or down y (model -y).
+      const row = alongX(z) ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, -1, 0);
+      addFan(zs.size, f, cx, cy, cz, flow, { cad, rev: !!s.reverse?.[z.id], look, row, phase: i / 3 });
       group.children[group.children.length - 1]!.userData.zone = z.id;
       if (opt.airflow) {
         const c = P(cx, cy, cz);
@@ -1326,6 +1381,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     group,
     rotors,
     rainbow,
+    hueMaps: [...hueMaps],
     arrows,
     arrowMat: arrowM,
     lid,
