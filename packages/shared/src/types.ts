@@ -351,14 +351,27 @@ export interface PumpScreen {
   sh: 'round' | 'square' | 'rect';
   in: number;
   px: [number, number];
+  /**
+   * 1 for a curved panel that wraps round a rounded corner of the block, from the face towards the glass onto a side
+   * (TRYX Panorama, Thermalright Wonder Vision, Lian Li HydroShift II OLED Curved, Thermaltake MAGCurve). in and px are
+   * for the whole panel; about half of it faces the glass.
+   */
+  curve?: 1;
+  /** 2 for two panels side by side (TRYX Stage). in and px are for each panel. */
+  n?: 2;
 }
 
-/** An AIO pump block: round or square, w mm across (and d mm the other way on a square block), h mm tall off the CPU. */
+/**
+ * An AIO pump block: round or square, w mm across (and d mm the other way on a square block), h mm tall off the CPU.
+ * On screen AIOs whose head is bigger than the pump (a screen on a bracket or stand) it is the whole head. est: 1 when
+ * the maker doesn't publish the size and it was read off the maker's photos.
+ */
 export interface PumpBlock {
   sh: 'round' | 'square';
   w: number;
   d?: number;
   h?: number;
+  est?: 1;
 }
 
 /** What the pump screen shows in the preview. Saved with the build. */
@@ -370,6 +383,8 @@ export interface LcdChoice {
   image?: string;
   /** Up to 14 characters when show is 'text'. */
   text?: string;
+  /** Which of the cooler's colours the 3D view shows (index, 0 = the first, usually black). */
+  finish?: number;
 }
 export interface RamSpecs {
   gb: number;

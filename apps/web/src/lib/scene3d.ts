@@ -37,6 +37,7 @@ import {
   slotRect,
   railSlack,
   type FanSlot,
+  type PumpScreen,
   type FanZoneState,
   type SlotRect,
   type AirLook,
@@ -55,6 +56,8 @@ import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
 import { fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { styledFan } from './fanStyles';
+import { PUMP_LOOK_INFO, pumpFinish, pumpLookFor } from './pumpLookList';
+import { screenCanvas, styledPump } from './pumpStyles';
 
 /** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
 const FAN_LCD = { sh: 'round', in: 1.6, px: [400, 400] } as const satisfies { sh: 'round'; in: number; px: [number, number] };
@@ -1281,35 +1284,16 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const pb = pumpBlock(L);
     const z0 = boardZ + 6;
     const z1 = z0 + pb.h;
-    const body = mat({ color: '#1a1d24', metalness: 0.5, roughness: 0.4 });
-    if (pb.sh === 'round') {
-      const pg = new THREE.CylinderGeometry(pb.w / 2, pb.w / 2, pb.h, 64);
-      geos.add(pg);
-      const pump = new THREE.Mesh(pg, body);
-      pump.rotation.x = Math.PI / 2;
-      pump.position.copy(P(sx, sy, (z0 + z1) / 2));
-      pump.castShadow = true;
-      group.add(pump);
-    } else {
-      box(sx - pb.w / 2, sx + pb.w / 2, sy - pb.d / 2, sy + pb.d / 2, z0, z1, body);
-    }
     const lcd = L.specs.lcd;
-    if (lcd) {
-      const [lw, lh] = screenMm(lcd);
-      // A thin glass bezel round the screen, then the screen itself just above it.
-      const bez = mat({ color: '#07080b', metalness: 0.2, roughness: 0.15 });
-      const bg = pb.sh === 'round' || lcd.sh === 'round' ? new THREE.CircleGeometry(Math.min(pb.w / 2, Math.max(lw, lh) / 2 + 3), 64) : new THREE.PlaneGeometry(Math.min(pb.w, lw + 6), Math.min(pb.d, lh + 6));
-      geos.add(bg);
-      const bm = new THREE.Mesh(bg, bez);
-      bm.position.copy(P(sx, sy, z1 + 0.3));
-      group.add(bm);
+    /** What the screen shows, as a texture painted at `at`'s pixel size, repainted when the user's picture loads. */
+    const screenTexture = (at: PumpScreen) => {
       const cv = document.createElement('canvas');
       const tex = new THREE.CanvasTexture(cv);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 4;
       textures.add(tex);
       const paint = (img?: HTMLImageElement) => {
-        paintScreen(cv, lcd, s.lcd, img);
+        paintScreen(cv, at, s.lcd, img);
         tex.needsUpdate = true;
       };
       paint();
@@ -1322,24 +1306,67 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
         };
         img.src = s.lcd.image;
       }
-      // Screens give off their own light, so they are not shaded or tone-mapped.
-      const sm = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
-      mats.add(sm);
-      const sg = lcd.sh === 'round' ? new THREE.CircleGeometry(lw / 2, 64) : new THREE.PlaneGeometry(lw, lh);
-      geos.add(sg);
-      const screen = new THREE.Mesh(sg, sm);
-      screen.position.copy(P(sx, sy, z1 + 0.6));
-      group.add(screen);
+      return tex;
+    };
+    // Popular screen AIOs have their own pump head (pumpStyles.ts): block, screen shape and bezel, lights, colour.
+    const look = lcd ? pumpLookFor(L.slug) : null;
+    let tubeAt = P(sx, sy, z0 + pb.h * 0.6);
+    let tubeReach = pb.w / 2 + 2;
+    let sleeve = '#121318';
+    if (look && lcd) {
+      const finish = pumpFinish(L.slug, s.lcd?.finish);
+      const sp = styledPump(
+        { look, finish, pump: pb, lcd, screen: screenTexture(screenCanvas(look, lcd)) },
+        { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t) },
+      );
+      sp.group.position.copy(P(sx, sy, z0));
+      group.add(sp.group);
+      for (const t of sp.hueMaps) hueMaps.add(t);
+      tubeAt = sp.group.position.clone().add(sp.tube.at);
+      tubeReach = sp.tube.reach;
+      // Sleeves match the cooler on the white versions that ship with white sleeves.
+      if (finish === 'white' && PUMP_LOOK_INFO[look].sleeve) sleeve = '#e4e6ea';
     } else {
-      const cap = new THREE.CylinderGeometry(Math.min(26, pb.w * 0.4), Math.min(26, pb.w * 0.4), 2, 48);
-      geos.add(cap);
-      const capM = new THREE.Mesh(cap, glow('#ff2d95', 'rainbow'));
-      capM.rotation.x = Math.PI / 2;
-      capM.position.copy(P(sx, sy, z1 + 1));
-      group.add(capM);
+      const body = mat({ color: '#1a1d24', metalness: 0.5, roughness: 0.4 });
+      if (pb.sh === 'round') {
+        const pg = new THREE.CylinderGeometry(pb.w / 2, pb.w / 2, pb.h, 64);
+        geos.add(pg);
+        const pump = new THREE.Mesh(pg, body);
+        pump.rotation.x = Math.PI / 2;
+        pump.position.copy(P(sx, sy, (z0 + z1) / 2));
+        pump.castShadow = true;
+        group.add(pump);
+      } else {
+        box(sx - pb.w / 2, sx + pb.w / 2, sy - pb.d / 2, sy + pb.d / 2, z0, z1, body);
+      }
+      if (lcd) {
+        const [lw, lh] = screenMm(lcd);
+        // A thin glass bezel round the screen, then the screen itself just above it.
+        const bez = mat({ color: '#07080b', metalness: 0.2, roughness: 0.15 });
+        const bg = pb.sh === 'round' || lcd.sh === 'round' ? new THREE.CircleGeometry(Math.min(pb.w / 2, Math.max(lw, lh) / 2 + 3), 64) : new THREE.PlaneGeometry(Math.min(pb.w, lw + 6), Math.min(pb.d, lh + 6));
+        geos.add(bg);
+        const bm = new THREE.Mesh(bg, bez);
+        bm.position.copy(P(sx, sy, z1 + 0.3));
+        group.add(bm);
+        // Screens give off their own light, so they are not shaded or tone-mapped.
+        const sm = new THREE.MeshBasicMaterial({ map: screenTexture(lcd), toneMapped: false });
+        mats.add(sm);
+        const sg = lcd.sh === 'round' ? new THREE.CircleGeometry(lw / 2, 64) : new THREE.PlaneGeometry(lw, lh);
+        geos.add(sg);
+        const screen = new THREE.Mesh(sg, sm);
+        screen.position.copy(P(sx, sy, z1 + 0.6));
+        group.add(screen);
+      } else {
+        const cap = new THREE.CylinderGeometry(Math.min(26, pb.w * 0.4), Math.min(26, pb.w * 0.4), 2, 48);
+        geos.add(cap);
+        const capM = new THREE.Mesh(cap, glow('#ff2d95', 'rainbow'));
+        capM.rotation.x = Math.PI / 2;
+        capM.position.copy(P(sx, sy, z1 + 1));
+        group.add(capM);
+      }
     }
     mark('pump');
-    if (radTube) addTubes(radTube.at, radTube.dir, P(sx, sy, z0 + pb.h * 0.6), pb.w / 2 + 2, radTube.across);
+    if (radTube) addTubes(radTube.at, radTube.dir, tubeAt, tubeReach, radTube.across, sleeve);
   }
   mark('tubes');
 
@@ -1348,8 +1375,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
    * through the open space of the case around the other parts (see tubeRoute.ts), and come into whichever side of the
    * pump has a clear way in, as a builder would lay them. Should no clear way exist, they take a simple bend.
    */
-  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, reach: number, across: THREE.Vector3) {
-    const tubeM = mat({ color: '#121318', roughness: 0.75 });
+  function addTubes(a0: THREE.Vector3, d: THREE.Vector3, pumpAt: THREE.Vector3, reach: number, across: THREE.Vector3, sleeve = '#121318') {
+    const tubeM = mat({ color: sleeve, roughness: 0.75 });
     const avoid = new Set(['gpu', 'ram', 'fans', 'radiator', 'psu', 'shroud', 'board', 'pump', 'drive', 'cooler']);
     const obstacles: THREE.Box3[] = [];
     for (const o of group.children) if (avoid.has(o.userData.part as string) && !o.userData.guide) obstacles.push(new THREE.Box3().setFromObject(o));
@@ -1414,7 +1441,8 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
   if (s.cool) {
     const lcd = s.cool.specs.lcd;
     const screen = lcd ? `, its pump facing the glass has ${describeScreen(lcd)} ${describeLcdContent(s.lcd)}` : '';
-    parts.push(s.cool.type === 'AIO' ? `${s.cool.brand} ${s.cool.name} liquid cooler with a ${s.cool.specs.r} mm radiator${screen}` : `${s.cool.name} tower air cooler`);
+    const col = pumpLookFor(s.cool.slug) && pumpFinish(s.cool.slug, s.lcd?.finish) === 'white' ? 'white ' : '';
+    parts.push(s.cool.type === 'AIO' ? `${col}${s.cool.brand} ${s.cool.name} liquid cooler with a ${s.cool.specs.r} mm radiator${screen}` : `${s.cool.name} tower air cooler`);
   }
   if (s.ram) parts.push(`${s.ram.specs.k} sticks of ${s.ram.specs.rgb ? 'RGB ' : ''}memory`);
   if (s.gpu) {

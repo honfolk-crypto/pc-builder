@@ -1,9 +1,14 @@
 import { DEFAULT_LCD, LCD_COLOURS, screenMm, type LcdChoice, type PumpScreen as Screen } from '@pcbuilder/shared';
 import { useRef, useState, type ChangeEvent } from 'react';
+import type { PumpColour } from '../lib/pumpLookList';
 
 interface Props {
   name: string;
   screen: Screen;
+  /** Colours the cooler is sold in, when the 3D view draws its own pump head (pumpLookList.ts). */
+  colours?: PumpColour[];
+  /** The pump head's size is an estimate from the maker's photos. */
+  est?: boolean;
   lcd: LcdChoice | null;
   onLcd: (lcd: LcdChoice) => void;
 }
@@ -38,12 +43,16 @@ async function shrink(file: File, [a, b]: [number, number]): Promise<string> {
 }
 
 /** Choose what the AIO pump screen shows in the 3D view, the flat plan and the AI photo. */
-export function PumpScreenControls({ name, screen, lcd, onLcd }: Props) {
+export function PumpScreenControls({ name, screen, colours = [], est, lcd, onLcd }: Props) {
   const c = lcd ?? DEFAULT_LCD;
   const [err, setErr] = useState('');
   const file = useRef<HTMLInputElement>(null);
   const [w, h] = screenMm(screen);
-  const size = screen.sh === 'round' ? `${screen.in}" round, ${Math.round(w)} mm across` : `${screen.in}" ${screen.sh === 'square' ? 'square' : 'wide'}, ${Math.round(w)} × ${Math.round(h)} mm`;
+  const shape = screen.curve ? 'curved' : screen.sh === 'square' ? 'square' : 'wide';
+  const size =
+    (screen.n === 2 ? 'two ' : '') +
+    (screen.sh === 'round' ? `${screen.in}" round, ${Math.round(w)} mm across` : `${screen.in}" ${shape}, ${Math.round(w)} × ${Math.round(h)} mm`);
+  const finish = Math.min(colours.length - 1, Math.max(0, c.finish ?? 0));
 
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -62,7 +71,18 @@ export function PumpScreenControls({ name, screen, lcd, onLcd }: Props) {
     <div className="lcd-ctl" aria-label="Pump screen">
       <div className="hint small">
         <b>Pump screen</b> · {name}: {size}, {screen.px[0]} × {screen.px[1]} pixels
+        {est && <> · pump size estimated from the maker's photos</>}
       </div>
+      {colours.length > 1 && (
+        <div className="row" style={{ marginTop: 4, flexWrap: 'wrap', alignItems: 'center' }} aria-label="Cooler colour">
+          <span className="hint small">Colour</span>
+          {colours.map(([n, f], i) => (
+            <button key={n} className={finish === i ? 'on' : ''} title={`Show the ${n.toLowerCase()} version`} onClick={() => onLcd({ ...c, finish: i })}>
+              <span className="swatch" style={{ background: f === 'white' ? '#eceef1' : '#1b1e25' }} aria-hidden="true" /> {n}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="row" style={{ marginTop: 4, flexWrap: 'wrap' }}>
         {SHOW.map((o) => (
           <button key={o.id} className={c.show === o.id ? 'on' : ''} onClick={() => onLcd({ ...c, show: o.id, ...(o.id === 'text' && !c.text ? { text: 'MY PC' } : {}) })}>

@@ -15859,7 +15859,10 @@
     "sh": "square",
     "w": 69,
     "h": 60
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   }
  },
  {
@@ -15998,7 +16001,10 @@
     "sh": "round",
     "w": 88,
     "h": 69
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-c-360tl.webp"
  },
@@ -16034,7 +16040,10 @@
     "sh": "round",
     "w": 88,
     "h": 69
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-c-360cl.webp"
  },
@@ -16668,7 +16677,10 @@
     "w": 72,
     "d": 73,
     "h": 62
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-360.webp"
  },
@@ -16704,7 +16716,10 @@
     "w": 72,
     "d": 73,
     "h": 62
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-360-sl-inf.webp"
  },
@@ -16740,7 +16755,10 @@
     "w": 72,
     "d": 73,
     "h": 62
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-280.webp"
  },
@@ -16944,7 +16962,10 @@
     "sh": "square",
     "w": 69,
     "h": 60
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   }
  },
  {
@@ -17003,7 +17024,10 @@
     "w": 91,
     "d": 99,
     "h": 62
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-s-360tl.webp"
  },
@@ -17040,7 +17064,10 @@
     "w": 91,
     "d": 99,
     "h": 62
-   }
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-s-360cl.webp"
  },
@@ -17207,6 +17234,686 @@
    "t": 27
   },
   "image": "/parts/icecat/cool-msi-mag-coreliquid-a13-360.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-holo-argb-360",
+  "name": "HOLO ARGB 360",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/holo/holo/black-360",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 3.5,
+    "px": [
+     640,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 125,
+    "d": 94,
+    "h": 92
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs).",
+    "Holographic display: a 3.5\" screen in the top bar reflected off a 45° glass, so the picture floats inside the box."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-argb-240",
+  "name": "PANORAMA ARGB 240",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-argb/white-360",
+  "specs": {
+   "r": 240,
+   "rl": 279.5,
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 118,
+    "d": 92,
+    "h": 92
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-argb-280",
+  "name": "PANORAMA ARGB 280",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-argb/white-360",
+  "specs": {
+   "r": 280,
+   "rl": 320,
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 115.5,
+    "d": 92,
+    "h": 92
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-argb-360",
+  "name": "PANORAMA ARGB 360",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-argb/white-360",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 118,
+    "d": 92,
+    "h": 92
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-se-360",
+  "name": "PANORAMA SE 360",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-se/white-360",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 125,
+    "d": 94,
+    "h": 92
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-se-v2-360",
+  "name": "PANORAMA SE V2 360",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-se-v2/white-360",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 125,
+    "d": 94,
+    "h": 92
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs).",
+    "The maker doesn't list the SE V2 screen's pixels; shown with the SE's 2240 × 1080."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-stage-argb-360",
+  "name": "STAGE ARGB 360",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/stage/stage/white-360",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 4,
+    "px": [
+     720,
+     720
+    ],
+    "n": 2
+   },
+   "pump": {
+    "sh": "square",
+    "w": 118,
+    "d": 90,
+    "h": 90,
+    "est": 1
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos.",
+    "Radiator length from Tom's Hardware's review."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-magfloe-360-ultra-argb-sync",
+  "name": "MAGFloe 360 Ultra ARGB Sync",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltakeusa.com/products/magfloe-360-ultra-argb-sync-aio-liquid-cooler-cl-w432-pl12sw-a",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 80,
+    "h": 70,
+    "est": 1
+   },
+   "notes": [
+    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-magfloe-420-ultra-argb-sync",
+  "name": "MAGFloe 420 Ultra ARGB Sync",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://uk.thermaltake.com/magfloe-360-ultra-argb-sync-aio-liquid-cooler.html",
+  "specs": {
+   "r": 420,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 80,
+    "h": 70,
+    "est": 1
+   },
+   "notes": [
+    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-magcurve-360-ultra-argb-sync",
+  "name": "MAGCurve 360 Ultra ARGB Sync",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltakeusa.com/products/magcurve-360-ultra-argb-sync-aio-liquid-cooler-cl-w453-pl12sw-a",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 100,
+    "d": 95,
+    "h": 90,
+    "est": 1
+   },
+   "notes": [
+    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-th360-v3-ultra-argb-sync",
+  "name": "TH360 V3 Ultra ARGB Sync",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltakeusa.com/products/th360-v3-ultra-argb-sync-aio-liquid-cooler-cl-w474-pl12sw-a",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     720,
+     720
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 70,
+    "est": 1
+   },
+   "notes": [
+    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-lb360-ultra-argb-sync",
+  "name": "LB360 Ultra ARGB Sync",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltakeusa.com/products/lb360-ultra-argb-sync-aio-liquid-cooler-cl-w507-pl12sw-a",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 62,
+    "est": 1
+   },
+   "notes": [
+    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-warframe-pro-360",
+  "name": "Frozen Warframe Pro 360",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-warframe-pro-360-white-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 2.8,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69,
+    "d": 69,
+    "h": 60
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs).",
+    "The maker doesn't publish the screen size: 2.8\" 480 × 480 is read off the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-grand-vision-240",
+  "name": "Grand Vision 240",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/grand-vision-360-black-argb/",
+  "specs": {
+   "r": 240,
+   "t": 27,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 3.4,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 77.5,
+    "d": 70.5,
+    "h": 72.5
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs).",
+    "Screen size from Tom's Hardware's review of the 360."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-grand-vision-360",
+  "name": "Grand Vision 360",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/grand-vision-360-black-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "t": 27,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 3.4,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 77.5,
+    "d": 70.5,
+    "h": 72.5
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs).",
+    "Screen size from Tom's Hardware's review."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-hyper-vision-360",
+  "name": "Hyper Vision 360",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/hyper-vision-360-black-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78.65,
+    "d": 80.7,
+    "h": 68
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs).",
+    "Screen size from Tom's Hardware's review."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-trofeo-vision-360",
+  "name": "Trofeo Vision 360",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/trofeo-vision-360-argb-black/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.86,
+    "px": [
+     1280,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 187.2,
+    "d": 81.7,
+    "h": 81
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-wonder-vision-360",
+  "name": "Wonder Vision 360",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/wonder-vision-360-ub-argb-black/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2400,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 120.1,
+    "d": 80,
+    "h": 107
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-core-matrix-240-vision",
+  "name": "Core Matrix 240 Vision",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/core-matrix-360-vision-argb-black/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2,
+    "px": [
+     320,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 67,
+    "d": 67,
+    "h": 64.4
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-core-matrix-360-vision",
+  "name": "Core Matrix 360 Vision",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/core-matrix-360-vision-argb-black/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2,
+    "px": [
+     320,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 67,
+    "d": 67,
+    "h": 64.4
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-ii-oled-curved-360tl",
+  "name": "HydroShift II OLED Curved 360TL",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/hs2-oled-curved/",
+  "specs": {
+   "r": 360,
+   "rl": 400,
+   "t": 24,
+   "ft": 28,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2288,
+     1048
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 126.5,
+    "d": 87.1,
+    "h": 108
+   },
+   "notes": [
+    "Also sold as White (same size and specs; colour differs)."
+   ]
+  }
  },
  {
   "category": "ram",

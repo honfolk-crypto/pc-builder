@@ -9,7 +9,8 @@ export const SAMPLE_TEMP = 42;
 /** Pixel size of the canvas for a screen, keeping its shape (round and square screens are square). */
 export function canvasSize(l: PumpScreen): [number, number] {
   const [a, b] = l.px;
-  const k = 320 / Math.max(a, b);
+  // Big panels (curved and wide screens over 5") get more pixels so the text stays sharp across them.
+  const k = (l.in > 5 ? 720 : 320) / Math.max(a, b);
   return [Math.round(a * k), Math.round(b * k)];
 }
 
@@ -34,9 +35,13 @@ export function paintScreen(cv: HTMLCanvasElement, l: PumpScreen, choice: LcdCho
     return;
   }
   if (c.show === 'temp') {
-    const wide = l.sh === 'rect';
+    const wide = l.sh === 'rect' && w > h;
+    // A portrait panel (the MAGCurve's, painted upright: its lower part faces the glass and the top wraps over the
+    // block) stacks the two readings instead, the gauge on the front.
+    const tall = l.sh === 'rect' && h > w;
     const r = m * (wide ? 0.36 : 0.4);
     const gx = wide ? w * 0.3 : cx;
+    const gy = tall ? h * 0.7 : cy;
     // Track and filled arc, open at the bottom like NZXT and Lian Li gauges.
     const a0 = Math.PI * 0.75;
     const a1 = Math.PI * 2.25;
@@ -44,23 +49,23 @@ export function paintScreen(cv: HTMLCanvasElement, l: PumpScreen, choice: LcdCho
     g.lineWidth = m * 0.07;
     g.strokeStyle = '#1e232d';
     g.beginPath();
-    g.arc(gx, cy, r, a0, a1);
+    g.arc(gx, gy, r, a0, a1);
     g.stroke();
     g.strokeStyle = c.color;
     g.shadowColor = c.color;
     g.shadowBlur = m * 0.05;
     g.beginPath();
-    g.arc(gx, cy, r, a0, a0 + (a1 - a0) * (SAMPLE_TEMP / 100));
+    g.arc(gx, gy, r, a0, a0 + (a1 - a0) * (SAMPLE_TEMP / 100));
     g.stroke();
     g.shadowBlur = 0;
     g.fillStyle = '#f8fafc';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.font = `600 ${Math.round(m * 0.26)}px system-ui, sans-serif`;
-    g.fillText(`${SAMPLE_TEMP}°`, gx, cy + m * 0.02);
+    g.fillText(`${SAMPLE_TEMP}°`, gx, gy + m * 0.02);
     g.fillStyle = c.color;
     g.font = `600 ${Math.round(m * 0.08)}px system-ui, sans-serif`;
-    g.fillText('CPU', gx, cy - r * 0.55);
+    g.fillText('CPU', gx, gy - r * 0.55);
     if (wide) {
       // Wide screens show a second reading beside the gauge, as the Frozen Warframe's default page does.
       g.textAlign = 'left';
@@ -70,6 +75,15 @@ export function paintScreen(cv: HTMLCanvasElement, l: PumpScreen, choice: LcdCho
       g.fillStyle = '#f8fafc';
       g.font = `600 ${Math.round(m * 0.2)}px system-ui, sans-serif`;
       g.fillText('48°', w * 0.6, cy + m * 0.06);
+    }
+    if (tall) {
+      g.textAlign = 'center';
+      g.fillStyle = '#94a3b8';
+      g.font = `600 ${Math.round(m * 0.09)}px system-ui, sans-serif`;
+      g.fillText('GPU', cx, h * 0.16);
+      g.fillStyle = '#f8fafc';
+      g.font = `600 ${Math.round(m * 0.2)}px system-ui, sans-serif`;
+      g.fillText('48°', cx, h * 0.27);
     }
     return;
   }

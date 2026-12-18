@@ -21,6 +21,7 @@ const lcdSchema = z.object({
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   image: z.string().max(120_000).regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/).optional(),
   text: z.string().max(14).optional(),
+  finish: z.number().int().min(0).max(5).optional(),
 });
 
 export const buildDataSchema = z.object({

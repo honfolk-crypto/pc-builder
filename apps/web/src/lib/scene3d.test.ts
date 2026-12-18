@@ -33,8 +33,20 @@ const BOARDS: Partial<Record<FormFactor, string>> = {
 };
 const CPU = 'cpu-amd-ryzen-5-7600';
 const RAM = 'ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30';
-/** Tall and short tower coolers, and an AIO pump. */
-const COOLERS = ['cool-noctua-nh-d15-g2', 'cool-thermalright-peerless-assassin-120-se', 'cool-deepcool-ak400', 'cool-noctua-nh-l9a-am5', 'cool-arctic-liquid-freezer-iii-360'];
+/**
+ * Tall and short tower coolers, a plain AIO pump, and the widest screen AIO heads (the TRYX HOLO's display box, a
+ * curved Wonder Vision, the Trofeo Vision's 187 mm screen on a stand).
+ */
+const COOLERS = [
+  'cool-noctua-nh-d15-g2',
+  'cool-thermalright-peerless-assassin-120-se',
+  'cool-deepcool-ak400',
+  'cool-noctua-nh-l9a-am5',
+  'cool-arctic-liquid-freezer-iii-360',
+  'cool-tryx-holo-argb-360',
+  'cool-thermalright-wonder-vision-360',
+  'cool-thermalright-trofeo-vision-360',
+];
 /** A long, thick card; a mid-size card; a short, small-form-factor card. */
 const GPUS = ['gpu-asus-rog-astral-geforce-rtx-5090', 'gpu-sapphire-pulse-radeon-rx-9060-xt-16gb', 'gpu-gigabyte-geforce-rtx-5070-ti-windforce-oc-sff-16g'];
 const PSUS = ['psu-corsair-rm850e', 'psu-corsair-sf850-platinum'];
@@ -45,6 +57,7 @@ const PAIRS: [string, string][] = [
   ['cooler', 'ram'],
   ['cooler', 'psu'],
   ['pump', 'gpu'],
+  ['pump', 'ram'],
   ['ram', 'gpu'],
   ['gpu', 'shroud'],
   ['gpu', 'psu'],
@@ -68,7 +81,12 @@ function partBoxes(s: SceneInput) {
     // review notes a thick card leaves little room for bottom fans), so the test only holds the other fans to it.
     const z = c.userData.zone as string | undefined;
     const k = (c.userData.part as string) + (z === 'rear' || z === 'bottom' ? ':' + z : '');
-    out.set(k, [...(out.get(k) ?? []), new THREE.Box3().setFromObject(c)]);
+    // A screen AIO's pump head is one group whose screen can reach out over the memory well above it (the Trofeo
+    // Vision's stand), so its pieces are checked one by one rather than as one box round the lot.
+    const pieces: THREE.Object3D[] = [];
+    if (k === 'pump' && c.type === 'Group') c.traverse((o) => (o as THREE.Mesh).isMesh && pieces.push(o));
+    else pieces.push(c);
+    out.set(k, [...(out.get(k) ?? []), ...pieces.map((o) => new THREE.Box3().setFromObject(o))]);
     if (k !== c.userData.part) out.set('anyfan', [...(out.get('anyfan') ?? []), new THREE.Box3().setFromObject(c)]);
   }
   m.dispose();

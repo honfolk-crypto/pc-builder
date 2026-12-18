@@ -23,7 +23,7 @@ import {
   effectiveTubeEnd,
   slotRect,
   pumpBlock,
-  screenMm,
+  screenFaceMm,
   type CaseSpecs,
   type CoolSpecs,
   type FanSlot,
@@ -403,7 +403,8 @@ export function renderScene(s: SceneInput): string {
       ? `<circle cx="${sx}" cy="${sy}" r="${pb.w / 2}" fill="#20242f" stroke="#9aa" stroke-width="2"/>`
       : `<rect x="${sx - pb.w / 2}" y="${sy - pb.d / 2}" width="${pb.w}" height="${pb.d}" rx="8" fill="#20242f" stroke="#9aa" stroke-width="2"/>`;
     if (L.specs.lcd) {
-      const [lw, lh] = screenMm(L.specs.lcd);
+      // A curved panel shows the half that faces the glass.
+      const [lw, lh] = screenFaceMm(L.specs.lcd);
       h += screenSvg(sx, sy, lw, lh, L.specs.lcd, s.lcd);
     } else {
       h += `<circle class="rgbr" cx="${sx}" cy="${sy}" r="${Math.min(14, pb.w * 0.22)}" fill="#ff2d95" opacity=".85"/>`;

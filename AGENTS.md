@@ -33,6 +33,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | Popular fans drawn in their own look (Lian Li, TRYX, Formula V, be quiet!: frame, blades, hub, RGB) | `apps/web/src/lib/fanStyles.ts` (models), `fanLookList.ts` (which fans), test `fanStyles.test.ts`; sources and limits in `docs/FAN_LOOKS.md` |
 | Maker CAD models (real fan models etc.) | `apps/web/public/models/`, `apps/web/src/lib/cadList.ts` (which parts have one), `cadModels.ts` (loader); converter in `tools/cad/`; sources and licences in `docs/CAD_MODELS.md` |
 | AIO pump screens | `apps/web/src/lib/pumpScreen.ts`, `packages/shared/src/pump.ts` |
+| Popular screen AIOs drawn in their own pump-head look (TRYX HOLO / Panorama / Stage, Thermaltake, Thermalright, Lian Li: block, curved or flat screen, lights, colour) | `apps/web/src/lib/pumpStyles.ts` (models), `pumpLookList.ts` (which coolers, colours), test `pumpStyles.test.ts`; sources and limits in `docs/AIO_LOOKS.md` |
 | Case from photos | `apps/api/src/caseVision.ts`, `apps/api/src/routes/cases.ts`, `apps/web/src/components/AddCaseDialog.tsx`, `packages/shared/src/caseTemplate.ts`; docs in `docs/CASE_UPLOADS.md` |
 | AI photo | `apps/api/src/routes/render.ts`; docs in `docs/AI_RENDER.md` |
 | Build gallery and shared build pages | `apps/api/src/routes/gallery.ts` (share, likes, cover picture), `buildPrice.ts`, `migrations/0008_build_gallery.sql`; `apps/web/src/Gallery.tsx`, `BuildPage.tsx`, `components/ShareDialog.tsx`; tests in `apps/api/test/gallery.test.ts` |
