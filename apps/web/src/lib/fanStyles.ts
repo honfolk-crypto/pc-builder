@@ -345,8 +345,9 @@ export function styledFan(look: FanLookId, size: number, depth: number, slot: Fa
   const z1 = d / 2;
   // Blade opening radius; the Air Fusion's rounded block leaves a thicker rim round it.
   const R = sp.frame === 'squircle' || sp.frame === 'uni-squircle' ? h - 5 : h - 2.5;
+  // These fans are sold in black or white only.
   const white = slot.color === 'White';
-  const frameCol = FAN_COLORS[slot.color];
+  const frameCol = FAN_COLORS[white ? 'White' : 'Black'];
   const lit = slot.rgb !== 'none';
   const rainbow = slot.rgb === 'rainbow';
   const hueMaps: THREE.Texture[] = [];

@@ -22,6 +22,12 @@ are close estimates, not measurements.
 | `fobr` | TRYX FOBR ARGB 360 | One plain frame holding three fans, a thin light ring round each opening, a long light bar on each long side, scimitar blades in the frame colour, small hub cap with a lit ring | The TRYX "X" logo in the middle of the side bars is left as a gap |
 | `air-fusion-3` | Formula V Line Air Fusion 3, Reverse | The Air Fusion block for three fans: rounded-square openings, one lit outline round all three, stacked side lines on the long sides and both ends, spun-metal hubs with lit rings | Blade count (about 9) read off renders |
 
+## Colours
+
+Each fan lists the frame colours the maker sells it in (`col` in `parts.json`; all of these come in black and white,
+except Light Wings, which is black only). The fan editor shows a Colour choice for them, and the 3D view draws the
+frame and blades in it. Fans without `col` take their colour from their name, as before.
+
 ## Lighting
 
 - **Off**: the light strips show as their frosted diffusers.

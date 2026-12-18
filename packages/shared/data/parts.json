@@ -23207,7 +23207,11 @@
    "rpm": 2600,
    "cfm": 90.1,
    "led": "ARGB",
-   "conn": "Lian Li UNI FAN controller (included)"
+   "conn": "Lian Li UNI FAN controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-3-pack.webp"
  },
@@ -23505,7 +23509,11 @@
    "rpm": 2100,
    "cfm": 61.3,
    "led": "ARGB",
-   "conn": "Lian Li UNI FAN controller (included)"
+   "conn": "Lian Li UNI FAN controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120-3-pack.webp"
  },
@@ -23663,7 +23671,11 @@
    "rpm": 2100,
    "cfm": 63.6,
    "led": "ARGB",
-   "conn": "Lian Li UNI FAN controller (sold separately)"
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120-reverse-blade.webp"
  },
@@ -23776,7 +23788,11 @@
    "rpm": 2000,
    "cfm": 64.5,
    "led": "ARGB",
-   "conn": "4-pin PWM + ARGB motherboard adaptor"
+   "conn": "4-pin PWM + ARGB motherboard adaptor",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-v2-120.webp"
  },
@@ -23796,7 +23812,11 @@
    "rpm": 2000,
    "cfm": 64.5,
    "led": "ARGB",
-   "conn": "UNI FAN controller (included)"
+   "conn": "UNI FAN controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-v2-120-3-pack.webp"
  },
@@ -23816,7 +23836,11 @@
    "rpm": 1900,
    "cfm": 62,
    "led": "ARGB",
-   "conn": "UNI FAN controller (included)"
+   "conn": "UNI FAN controller (included)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120-3-pack.webp"
  },
@@ -23836,7 +23860,11 @@
    "rpm": 1900,
    "cfm": 62,
    "led": "ARGB",
-   "conn": "Lian Li UNI FAN controller (sold separately)"
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120.webp"
  },
@@ -24031,7 +24059,11 @@
    "rpm": 2600,
    "cfm": 90.1,
    "led": "ARGB",
-   "conn": "Lian Li UNI FAN controller (sold separately)"
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-120.webp"
  },
@@ -24051,7 +24083,11 @@
    "rpm": 1800,
    "cfm": 103.9,
    "led": "ARGB",
-   "conn": "Lian Li UNI FAN controller (sold separately)"
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-140.webp"
  },
@@ -24071,7 +24107,11 @@
    "rpm": 2100,
    "cfm": 61.3,
    "led": "ARGB",
-   "conn": "Lian Li UNI FAN controller (sold separately)"
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120.webp"
  },
@@ -24091,7 +24131,11 @@
    "rpm": 1600,
    "cfm": 72.7,
    "led": "ARGB",
-   "conn": "Lian Li UNI FAN controller (sold separately)"
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "Black",
+    "White"
+   ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-140.webp"
  },
@@ -24178,6 +24222,10 @@
    "size": 120,
    "n": 1,
    "led": "ARGB",
+   "col": [
+    "Black",
+    "White"
+   ],
    "notes": [
     "Also sold as ROTA SL ARGB 120 White (same size and specs; colour differs)."
    ]
@@ -24196,6 +24244,10 @@
    "n": 1,
    "led": "ARGB",
    "rev": 1,
+   "col": [
+    "Black",
+    "White"
+   ],
    "notes": [
     "Also sold as ROTA SL ARGB 120 Reverse Black (same size and specs; colour differs)."
    ]
@@ -24213,6 +24265,10 @@
    "size": 120,
    "n": 1,
    "conn": "4-pin PWM",
+   "col": [
+    "Black",
+    "White"
+   ],
    "notes": [
     "Also sold as ROTA Pro 120 Black (same size and specs; colour differs)."
    ]
@@ -24234,6 +24290,10 @@
    "cfm": 42.65,
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "Black",
+    "White"
+   ],
    "notes": [
     "Also sold as Air Fusion 1 WH (same size and specs; colour differs)."
    ]
@@ -24256,6 +24316,10 @@
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
    "rev": 1,
+   "col": [
+    "Black",
+    "White"
+   ],
    "notes": [
     "Also sold as Air Fusion 1 WH Reverse (same size and specs; colour differs)."
    ]
@@ -24274,6 +24338,10 @@
    "n": 3,
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "Black",
+    "White"
+   ],
    "notes": [
     "One 360 × 120 × 25 mm frame holding three 120 mm fans.",
     "Also sold as FOBR ARGB 360 Black (same size and specs; colour differs)."
@@ -24296,6 +24364,10 @@
    "cfm": 39.64,
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
+    "Black",
+    "White"
+   ],
    "notes": [
     "One 360 × 120 × 28 mm frame holding three 120 mm fans.",
     "Also sold as Air Fusion 3 WH (same size and specs; colour differs)."
@@ -24319,6 +24391,10 @@
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
    "rev": 1,
+   "col": [
+    "Black",
+    "White"
+   ],
    "notes": [
     "One 360 × 120 × 28 mm frame holding three 120 mm fans.",
     "Also sold as Air Fusion 3 WH Reverse (same size and specs; colour differs)."

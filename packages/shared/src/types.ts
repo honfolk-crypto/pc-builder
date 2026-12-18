@@ -447,6 +447,11 @@ export interface FanSpecs {
    * fan, so the good-looking blade side can face into the case on a bottom or side intake.
    */
   rev?: 1;
+  /**
+   * Frame colours the maker sells this fan in, as the fan editor offers them (Lian Li's "B" and "W" codes, TRYX's
+   * black and white pages...). Left out when not checked: the fan editor then offers no colour choice.
+   */
+  col?: ('Black' | 'White' | 'Red')[];
 }
 
 /** Operating systems don't affect compatibility; these fields are for display and filtering. */
