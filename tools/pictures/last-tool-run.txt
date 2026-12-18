@@ -2,20 +2,24 @@
   ✗ amd-ryzen-5-5600x: The operation was aborted due to timeout; answered 429 text/html
   ✗ amd-ryzen-7-5800x: The operation was aborted due to timeout; answered 429 text/html
   ✗ amd-ryzen-9-5900x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-5-5600: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-5-5500: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-7-5700x: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-9-5950x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-5-5600g: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-7-5700g: The operation was aborted due to timeout; answered 429 text/html
+  ✗ amd-ryzen-5-5600: The operation was aborted due to timeout; answered 429 text/html
+  ✗ amd-ryzen-5-5500: The operation was aborted due to timeout; answered 429 text/html
+  ✗ amd-ryzen-7-5700x: The operation was aborted due to timeout; answered 429 text/html
+  ✗ amd-ryzen-9-5950x: The operation was aborted due to timeout; fetch failed
+  ✗ amd-ryzen-5-5600g: The operation was aborted due to timeout; fetch failed
+  ✗ amd-ryzen-7-5700g: The operation was aborted due to timeout; fetch failed
   ✗ amd-ryzen-7-5800x3d: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-7-5700x3d: The operation was aborted due to timeout; fetch failed
+  ✗ amd-ryzen-7-5700x3d: The operation was aborted due to timeout; answered 429 text/html
   ✗ amd-ryzen-5-7600x: The operation was aborted due to timeout; answered 429 text/html
   ✗ amd-ryzen-7-7700x: The operation was aborted due to timeout; answered 429 text/html
   ✗ amd-ryzen-9-7900x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-5-7600: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-7-7700: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-9-7900: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-5-7600x3d: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-8000-product: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-8000: The operation was aborted due to timeout; fetch failed
+  ✗ amd-ryzen-5-7600: The operation was aborted due to timeout; answered 429 text/html
+  ✗ amd-ryzen-7-7700: The operation was aborted due to timeout; answered 429 text/html
+  ✗ amd-ryzen-9-7900: The operation was aborted due to timeout; fetch failed
+  ✗ amd-ryzen-5-7600x3d: The operation was aborted due to timeout; fetch failed
+  ✗ amd-ryzen-8000-product: The operation was aborted due to timeout; fetch failed
+  ✗ amd-ryzen-8000: The operation was aborted due to timeout; answered 429 text/html
+  ✓ intel-core-ultra-7-badge
+  ✓ intel-core-ultra-5-badge
+  ✓ intel-core-ultra-9-badge
+  ✓ intel-i3-badge
