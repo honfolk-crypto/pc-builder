@@ -85,7 +85,12 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
   const others = ofSize.filter((p) => !ownModel(p));
   const optionText = (p: PartDto) => {
     const s = fanSpecs(p);
-    return [fullName(p), s.rev ? 'reverse blade' : null, s.n > 1 ? `${s.n} pack` : null].filter(Boolean).join(' · ');
+    return [fullName(p), s.rev ? 'reverse blade' : null, s.uni ? `one ${s.uni * s.size} mm frame` : s.n > 1 ? `${s.n} pack` : null, uniMisfit(p) ? `needs a row of ${s.uni}` : null].filter(Boolean).join(' · ');
+  };
+  // A one-piece frame only fits a position that takes exactly its fans in a row, so it can't be picked anywhere else.
+  const uniMisfit = (p: PartDto) => {
+    const u = fanSpecs(p).uni;
+    return !!u && u !== zs.slots.length;
   };
 
   // Frame colours the fan here is sold in (from the catalogue), for the colour choice.
@@ -226,8 +231,8 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
           <select id="fan-model" value={zs.model ?? ''} onChange={(e) => pickModel(e.target.value)}>
             <option value="">{caseFanFits ? `Same as Case Fans: ${fullName(caseFan!)}` : 'Same as Case Fans (none in this size)'}</option>
             <option value="none">Plain fan (no model picked, sample price)</option>
-            {withModel.length > 0 && <optgroup label="With its own 3D model">{withModel.map((p) => <option key={p.slug} value={p.slug}>{optionText(p)}</option>)}</optgroup>}
-            {others.length > 0 && <optgroup label="Other fans">{others.map((p) => <option key={p.slug} value={p.slug}>{optionText(p)}</option>)}</optgroup>}
+            {withModel.length > 0 && <optgroup label="With its own 3D model">{withModel.map((p) => <option key={p.slug} value={p.slug} disabled={uniMisfit(p) && p.slug !== zs.model}>{optionText(p)}</option>)}</optgroup>}
+            {others.length > 0 && <optgroup label="Other fans">{others.map((p) => <option key={p.slug} value={p.slug} disabled={uniMisfit(p) && p.slug !== zs.model}>{optionText(p)}</option>)}</optgroup>}
           </select>
           {partHere && (
             <div className="fe-model">

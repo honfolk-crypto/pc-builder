@@ -62,6 +62,8 @@ export interface SceneInput {
    * upstream and the open blade side faces downstream.
    */
   reverse?: Record<string, boolean>;
+  /** Frame thickness (mm) of the fan model at each position (by zone id), when it isn't the usual 25 mm. */
+  thick?: Record<string, number>;
   /** What the AIO pump screen shows, for coolers that have one. */
   lcd?: LcdChoice | null;
   selected: string | null;

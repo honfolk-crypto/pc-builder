@@ -450,6 +450,11 @@ export interface FanSpecs {
   n: number;
   /** Frame thickness in mm, when not the usual 25 mm. */
   t?: number;
+  /**
+   * One-piece frames (TRYX FOBR 360, Formula V Air Fusion 3): the number of fans the single frame holds. It only fits a
+   * position that takes exactly that many fans of its size in a row.
+   */
+  uni?: number;
   /** Top speed in rpm. */
   rpm?: number;
   /** Top airflow in CFM. */

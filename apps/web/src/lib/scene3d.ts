@@ -54,7 +54,7 @@ import { fanGeometry, type FanGeometry } from './fanModel';
 import { routeTubes, smoothPath, tubePair } from './tubeRoute';
 import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
-import { LOOK_INFO, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
+import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
@@ -742,11 +742,10 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (o.look) {
       // A popular fan drawn in its own look (fanStyles.ts). Its local x is turned to run along the row, so lights on
       // the joining edges line up from fan to fan.
-      // Drawn 25 mm thick like every case fan for now: fan positions, radiator stacks and the fit tests all assume
-      // 25 mm, so a 28 mm TL or Air Fusion drawn at its real thickness would poke 3 mm into a radiator.
+      // Drawn at its real thickness (28 mm TL, Air Fusion, SL V2 120): see slotFan for where it sits.
       // A reverse fan is mirrored across its local x, so a one-piece frame's segments count from the other end.
       const seg = o.seg && o.rev ? { i: o.seg.n - 1 - o.seg.i, n: o.seg.n } : o.seg;
-      const sf = styledFan(o.look, size, Math.min(25, lookDepth(o.look, size)), slot, o.phase ?? 0, {
+      const sf = styledFan(o.look, size, o.depth ?? lookDepth(o.look, size), slot, o.phase ?? 0, {
         geo: (g) => (geos.add(g), g),
         mat: (m) => (mats.add(m), m),
         screen: fanScreenTex,
@@ -839,16 +838,56 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // A position the card's mount rules out (NR200P left side with a vertical card) is left empty too.
   const hidden = (z: Zone) => (z.need === 'mesh' && sidePanel !== 'mesh') || zoneBlockedByGpu(cp, z, s.gpuMount);
 
-  /** Depth across the case (z, mm) of the centre of a fan in this zone. */
-  const fanZ = (z: Zone, size: number, withRad: boolean) => {
+  /**
+   * What fan slot i of a position draws: the maker's model, a look of its own (and its share of a one-piece frame), and
+   * its frame thickness (mm). The radiator's fans are the ones the AIO comes with, in their own look where we have it,
+   * unless a fan model is picked for that position; otherwise the position's fan model, or the fans picked under Case
+   * Fans. Thickness comes from the catalogue (the AIO's `ft`, the fan's `t`), else the look, else 25 mm.
+   */
+  const slotFan = (z: Zone, i: number): { cad: THREE.Group | null; look: FanLookId | null; seg?: { i: number; n: number }; d: number } => {
+    const zs = s.fans[z.id]!;
+    const withRad = z === rz && i < radCount;
+    const aio = withRad && !zs.model ? aioFanLookFor(L?.slug, zs.size) : null;
+    const cad = aio ? null : cadFor(zs);
+    let look = aio ?? (cad || zs.model === 'none' ? null : fanLookFor(zs.model ?? s.fan?.slug, zs.size));
+    // A one-piece frame (FOBR 360, Air Fusion 3, Thermaltake and Thermalright unibody AIO fans) only where the position
+    // takes exactly its fans, all on and all on the radiator or all off it; elsewhere it can't be fitted, so a plain fan
+    // is drawn. An AIO's own unibody covers its radiator's fans, the first ones of the row.
+    const uni = look ? LOOK_INFO[look].uni : undefined;
+    let seg: { i: number; n: number } | undefined;
+    if (uni) {
+      const n = aio ? radCount : zs.slots.length;
+      const radAll = aio || z !== rz || radCount === 0 || radCount >= n;
+      if (n !== uni || !zs.slots.slice(0, n).every((q) => q.on) || !radAll) look = null;
+      else {
+        // Its place along the row (model x, or case y going down), whichever end the zone counts from.
+        const at = (k: number) => {
+          const r = slotRect(z, zs.size, k, zs.slots.length, zs.shift);
+          return alongX(z) ? r.x : r.y;
+        };
+        seg = { i: zs.slots.slice(0, n).filter((_, k) => at(k) < at(i)).length, n };
+      }
+    }
+    const d = aio ? (L?.specs.ft ?? lookDepth(aio, zs.size)) : cad ? 25 : (s.thick?.[z.id] ?? (look ? lookDepth(look, zs.size) : 25));
+    return { cad, look, seg, d };
+  };
+  /**
+   * How far (mm) a fan thicker than its edge-on position's outline moves into the case, so its outer face stays where a
+   * 25 mm fan's would be: against the wall, or 1 mm clear of the radiator.
+   */
+  const thickShift = (z: Zone, d: number) => (z.ax === 'v' ? Math.max(0, (d - (z.w ?? 25)) / 2) : z.ax === 'h' ? Math.max(0, (d - (z.h ?? 25)) / 2) : 0);
+
+  /** Depth across the case (z, mm) of the centre of a fan in this zone, d mm thick. */
+  const fanZ = (z: Zone, size: number, withRad: boolean, d = 25) => {
     const r = withRad ? radT + 1 : 0;
     // Behind the tray: against the far side panel, or in front of a radiator mounted there.
-    if (z.back) return t + 1 + r + 12.5;
+    if (z.back) return t + 1 + r + d / 2;
     // Bracket beside the board, set just behind the tray plane (so a long graphics card clears it): fans face the
     // glass with any radiator behind them.
-    if (z.tray) return trayZ - 2 - 12.5;
+    // A fan thicker than the room behind the tray plane comes forward so it stays inside the case.
+    if (z.tray) return Math.max(trayZ - 2 - d / 2, t + 1 + d / 2);
     // Brackets just inside a side panel.
-    if (z.ax === 'fh' || z.ax === 'fv') return W - t - 1 - r - 12.5;
+    if (z.ax === 'fh' || z.ax === 'fv') return W - t - 1 - r - d / 2;
     // Edge mounts (front, top, rear, bottom) sit across the main chamber.
     return Math.min(W - t - size / 2 - 2, Math.max(trayZ + size / 2 + 2, midZ));
   };
@@ -879,13 +918,16 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (alongX(z)) g.x += d;
     else g.y += d;
     g.y -= lift(z);
-    const [cx, cy, cz] = [g.x + g.w / 2, g.y + g.h / 2, fanZ(z, size, false)];
+    const ft = slotFan(z, i).d;
+    const ts = thickShift(z, ft);
+    const [cx, cy, cz] = [g.x + g.w / 2 + Math.sign(z.inw[0]) * (z.ax === 'v' ? ts : 0), g.y + g.h / 2 + Math.sign(z.inw[1]) * (z.ax === 'h' ? ts : 0), fanZ(z, size, false, ft)];
     // Kept a little wider than the frame: the turned blades' boxes, as the fit tests measure the fan, reach about
     // 3.5 mm past it each way.
     const e = size / 2 + 4;
-    if (z.ax === 'v') return [cx - 12.5, cx + 12.5, cy - e, cy + e, cz - e, cz + e];
-    if (z.ax === 'h') return [cx - e, cx + e, cy - 12.5, cy + 12.5, cz - e, cz + e];
-    return [cx - e, cx + e, cy - e, cy + e, cz - 12.5, cz + 12.5];
+    const f = ft / 2;
+    if (z.ax === 'v') return [cx - f, cx + f, cy - e, cy + e, cz - e, cz + e];
+    if (z.ax === 'h') return [cx - e, cx + e, cy - f, cy + f, cz - e, cz + e];
+    return [cx - e, cx + e, cy - e, cy + e, cz - f, cz + f];
   };
   /** Overlap volume of two boxes, counting only overlaps over 1 mm every way (as the fit tests do). */
   const hit = (a: Ext, b: Ext) => {
@@ -901,6 +943,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const radGeom = (z: Zone, slide: number) => {
     const fz = s.fans[z.id]!;
     const rr = { ...radiatorRect(z, L!.specs.r!, fz.size, fz.slots.length, fz.shift, radT) };
+    // The thickest fan of the position: a radiator on a tray bracket sits behind all of them.
+    const rfd = Math.max(...fz.slots.map((_, i) => slotFan(z, i).d));
     const long = rr.w > rr.h;
     if (long) rr.x += slide;
     else rr.y += slide;
@@ -909,7 +953,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     let z0: number;
     let z1: number;
     if (z.back) [z0, z1] = [t + 1, t + 1 + radT];
-    else if (z.tray) [z0, z1] = [Math.max(t + 1, trayZ - 2 - 25 - 1 - radT), trayZ - 2 - 25 - 1];
+    else if (z.tray) [z0, z1] = [Math.max(t + 1, trayZ - 2 - rfd - 1 - radT), trayZ - 2 - rfd - 1];
     else if (face) [z0, z1] = [W - t - 1 - radT, W - t - 1];
     else {
       const cz = fanZ(z, fz.size, true);
@@ -922,17 +966,17 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const t1: [number, number] = hi - a1 >= 8 ? [a1, Math.min(hi, a1 + tk)] : [a1 - tk, a1];
     // What it takes up, for checking what it runs into: the radiator with its end tanks, and its own fans on the inner
     // side (over the core only).
-    const fanD = fanZ(z, fz.size, true);
+    const fanD = fanZ(z, fz.size, true, rfd);
     const [c0, c1] = [t0[1], t1[0]];
     let ext: Ext[];
     if (z.ax === 'v') {
-      const [f0, f1] = z.inw[0] < 0 ? [rr.x - 26, rr.x] : [rr.x + rr.w, rr.x + rr.w + 26];
+      const [f0, f1] = z.inw[0] < 0 ? [rr.x - rfd - 1, rr.x] : [rr.x + rr.w, rr.x + rr.w + rfd + 1];
       ext = [[rr.x, rr.x + rr.w, t0[0], t1[1], z0, z1], [f0, f1, c0, c1, z0, z1]];
     } else if (z.ax === 'h') {
-      const [f0, f1] = z.inw[1] > 0 ? [rr.y + rr.h, rr.y + rr.h + 26] : [rr.y - 26, rr.y];
+      const [f0, f1] = z.inw[1] > 0 ? [rr.y + rr.h, rr.y + rr.h + rfd + 1] : [rr.y - rfd - 1, rr.y];
       ext = [[t0[0], t1[1], rr.y, rr.y + rr.h, z0, z1], [c0, c1, f0, f1, z0, z1]];
     } else {
-      const fd: [number, number] = [fanD - 12.5, fanD + 12.5];
+      const fd: [number, number] = [fanD - rfd / 2, fanD + rfd / 2];
       ext = long
         ? [[t0[0], t1[1], rr.y, rr.y + rr.h, z0, z1], [c0, c1, rr.y, rr.y + rr.h, ...fd]]
         : [[rr.x, rr.x + rr.w, t0[0], t1[1], z0, z1], [rr.x, rr.x + rr.w, c0, c1, ...fd]];
@@ -1003,42 +1047,26 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const g = slotRect(z, zs.size, i, zs.slots.length, zs.shift);
       // Slid along the rail to clear the radiator (see radSlide), and up onto the shroud (see lift).
       const along = withRad ? radSlide : z === rz ? 0 : (rowSlide[z.id] ?? 0);
-      const cx = g.x + g.w / 2 + (withRad ? off.dx : 0) + (alongX(z) ? along : 0);
-      const cy = g.y + g.h / 2 + (withRad ? off.dy : 0) + (alongX(z) ? 0 : along) - lift(z);
-      const cz = fanZ(z, zs.size, withRad);
+      const { cad, look, seg, d } = slotFan(z, i);
+      const ts = thickShift(z, d);
+      const cx = g.x + g.w / 2 + (withRad ? off.dx : 0) + (alongX(z) ? along : 0) + (z.ax === 'v' ? Math.sign(z.inw[0]) * ts : 0);
+      const cy = g.y + g.h / 2 + (withRad ? off.dy : 0) + (alongX(z) ? 0 : along) - lift(z) + (z.ax === 'h' ? Math.sign(z.inw[1]) * ts : 0);
+      const cz = fanZ(z, zs.size, withRad, d);
       const inward = inwardOf(z);
       // Air goes inward for intake, outward for exhaust.
       const flow = zs.dir === 'in' ? inward.clone() : inward.clone().negate();
-      const cad = cadFor(zs);
-      // A fan with no maker model may still have its own drawn look (Lian Li, TRYX, Formula V...).
-      let look = cad || zs.model === 'none' ? null : fanLookFor(zs.model ?? s.fan?.slug, zs.size);
-      // A one-piece frame (FOBR 360, Air Fusion 3) only where the position takes exactly its fans, all on and all on
-      // the radiator or all off it; elsewhere it can't be fitted, so a plain fan is drawn.
-      const uni = look ? LOOK_INFO[look].uni : undefined;
-      let seg: { i: number; n: number } | undefined;
-      if (uni) {
-        const n = zs.slots.length;
-        const radAll = z !== rz || radCount === 0 || radCount >= n;
-        if (n !== uni || !zs.slots.every((q) => q.on) || !radAll) look = null;
-        else {
-          // Its place along the row (model x, or case y going down), whichever end the zone counts from.
-          const at = (k: number) => {
-            const r = slotRect(z, zs.size, k, n, zs.shift);
-            return alongX(z) ? r.x : r.y;
-          };
-          seg = { i: zs.slots.filter((_, k) => at(k) < at(i)).length, n };
-        }
-      }
       // Rows run along x in case mm (model x) or down y (model -y).
       const row = alongX(z) ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, -1, 0);
-      addFan(zs.size, f, cx, cy, cz, flow, { cad, rev: !!s.reverse?.[z.id], look, row, phase: (seg?.i ?? i) / 3, seg });
+      // The AIO's own fans are standard-blade; the position's reverse setting is for the fans picked there.
+      const rev = !!s.reverse?.[z.id] && !(withRad && !zs.model && aioFanLookFor(L?.slug, zs.size));
+      addFan(zs.size, f, cx, cy, cz, flow, { cad, rev, look, row, phase: (seg?.i ?? i) / 3, seg, depth: d });
       group.children[group.children.length - 1]!.userData.zone = z.id;
       if (opt.airflow) {
         const c = P(cx, cy, cz);
         // Intake arrows sit outside the case pointing in. Exhaust arrows sit just inside, on the fan's inner face,
         // pointing out at it: outside they would be hidden behind the panel (or inside a radiator) from most angles.
         const len = 56;
-        const start = zs.dir === 'in' ? c.clone().addScaledVector(inward, -(len + 18 + (withRad ? radT + 2 : 0))) : c.clone().addScaledVector(inward, 12.5 + 8 + len);
+        const start = zs.dir === 'in' ? c.clone().addScaledVector(inward, -(len + 18 + (withRad ? radT + 2 : 0))) : c.clone().addScaledVector(inward, d / 2 + 8 + len);
         arrow(start, flow, len);
       }
     });

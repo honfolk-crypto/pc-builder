@@ -6,7 +6,7 @@ import { Money } from './Money';
 import { renderScene, type SceneInput } from '../lib/renderSvg';
 import { caseOf, typed, type BuilderState } from '../store';
 import { PumpScreenControls } from './PumpScreen';
-import { pumpColours } from '../lib/pumpLookList';
+import { pumpColours, pumpLookFor } from '../lib/pumpLookList';
 import { coolerFlow } from '../lib/coolerFlow';
 
 // three.js is large, so the 3D view loads only when it is first shown.
@@ -60,6 +60,18 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
     }
     return out;
   }, [state.fans, p.fan, fanCat]);
+  // Frame thickness of each position's fan model when it isn't 25 mm (TL and Air Fusion 28, Phanteks T30 and D30 30),
+  // so the 3D view draws them at their real size.
+  const thick = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const [id, zs] of Object.entries(state.fans)) {
+      const slug = zoneFanSlug(zs, asFan(p.fan));
+      const part = slug ? (slug === p.fan?.slug ? p.fan : fanCat.get(slug)) : null;
+      const sp = part ? (part.specs as unknown as FanSpecs) : null;
+      if (sp?.t && sp.size === zs.size) out[id] = sp.t;
+    }
+    return out;
+  }, [state.fans, p.fan, fanCat]);
   const scene = useMemo<SceneInput>(
     () => ({
         case: c,
@@ -76,11 +88,12 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
         gpuMount: state.gpuMount,
         fans,
         reverse,
+        thick,
         lcd: state.lcd,
         selected: state.sel,
         spin: state.spin,
       }),
-    [c, p, state.radPos, state.radTubes, state.gpuMount, fans, reverse, state.lcd, state.sel, state.spin],
+    [c, p, state.radPos, state.radTubes, state.gpuMount, fans, reverse, thick, state.lcd, state.sel, state.spin],
   );
   const svg = useMemo(() => renderScene(scene), [scene]);
   const flow = useMemo(() => coolerFlow(c, scene.cool, state.radPos, state.fans), [c, scene.cool, state.radPos, state.fans]);
@@ -156,7 +169,7 @@ export function Preview({ state, problems, onSelect, onLcd, onChooseCase, fanEdi
           <span>{flow.text}</span>
         </p>
       )}
-      {scene.cool?.type === 'AIO' && scene.cool.specs.lcd && <PumpScreenControls name={`${scene.cool.brand} ${scene.cool.name}`} screen={scene.cool.specs.lcd} est={!!scene.cool.specs.pump?.est} colours={pumpColours(scene.cool.slug)} lcd={state.lcd} onLcd={onLcd} />}
+      {scene.cool?.type === 'AIO' && scene.cool.specs.lcd && <PumpScreenControls name={`${scene.cool.brand} ${scene.cool.name}`} screen={scene.cool.specs.lcd} est={!!scene.cool.specs.pump?.est} hinge={pumpLookFor(scene.cool.slug) === 'holo'} colours={pumpColours(scene.cool.slug)} lcd={state.lcd} onLcd={onLcd} />}
       {(count > 0 || c) && (
       <div className="between">
         <div>
