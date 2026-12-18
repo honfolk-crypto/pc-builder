@@ -12352,7 +12352,7 @@
    "l3": 32,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r5-7000-box.webp"
  },
  {
   "category": "cpu",
@@ -12457,7 +12457,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r5-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12478,7 +12478,7 @@
    "l3": 96,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r7-5000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -12604,7 +12604,7 @@
    "l3": 16,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r5-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12625,7 +12625,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r5-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12646,7 +12646,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r5-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12666,7 +12666,7 @@
    "l3": 16,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r5-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12687,7 +12687,7 @@
    "l3": 16,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r5-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12708,7 +12708,7 @@
    "l3": 16,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r5-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12729,7 +12729,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r7-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12749,7 +12749,7 @@
    "l3": 16,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r7-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12770,7 +12770,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r7-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12791,7 +12791,7 @@
    "l3": 96,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r7-5000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -12812,7 +12812,7 @@
    "l3": 64,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r9-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12833,7 +12833,7 @@
    "l3": 64,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r9-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12854,7 +12854,7 @@
    "l3": 64,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r9-5000-box.webp"
  },
  {
   "category": "cpu",
@@ -12875,7 +12875,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r5-7000-box.webp"
  },
  {
   "category": "cpu",
@@ -12896,7 +12896,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r5-7000-box.webp"
  },
  {
   "category": "cpu",
@@ -12917,7 +12917,7 @@
    "l3": 32,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r5-7000-box.webp"
  },
  {
   "category": "cpu",
@@ -12938,7 +12938,7 @@
    "l3": 32,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r7-7700-box.webp"
  },
  {
   "category": "cpu",
@@ -12959,7 +12959,7 @@
    "l3": 32,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r7-7000-box.webp"
  },
  {
   "category": "cpu",
@@ -12980,7 +12980,7 @@
    "l3": 64,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r9-7000-box.webp"
  },
  {
   "category": "cpu",
@@ -13001,7 +13001,7 @@
    "l3": 64,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r9-7000-box.webp"
  },
  {
   "category": "cpu",
@@ -13043,7 +13043,7 @@
    "l3": 64,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r9-7000-box.webp"
  },
  {
   "category": "cpu",
@@ -14008,7 +14008,7 @@
    "l3": 96,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r5-7000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -14554,7 +14554,7 @@
    "l3": 96,
    "igpu": 1
   },
-  "image": "/parts/commons/amd-ryzen-7000.webp"
+  "image": "/parts/maker/amd-r5-7000x3d-box.webp"
  },
  {
   "category": "cpu",
@@ -14575,7 +14575,7 @@
    "l3": 32,
    "igpu": 0
   },
-  "image": "/parts/commons/amd-ryzen-5000.webp"
+  "image": "/parts/maker/amd-r5-5000-box.webp"
  },
  {
   "category": "cpu",

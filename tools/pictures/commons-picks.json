@@ -1,13 +1,13 @@
 [
  {
   "key": "amd-ryzen-7000",
-  "slugs": "^cpu-amd-ryzen-\\d-(?!7800x3d|79[05]0x3d|8[5-7]00g)[78]\\d{3}",
+  "slugs": "^cpu-amd-ryzen-\\d-8(300g|400f|700f)$",
   "shows": "Ryzen 7 7800X3D",
   "file": "File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen 7 7800X3D@100-000000910 BS 2312PGY 9LW3390030138 DSCx01.jpg"
  },
  {
   "key": "amd-ryzen-5000",
-  "slugs": "^cpu-amd-ryzen-\\d-5\\d{3}",
+  "slugs": "^cpu-amd-ryzen-5-5500x3d$",
   "shows": "Ryzen 9 5900X",
   "file": "File:AMD Ryzen 9 5900X by BugWarp 02.jpg"
  }
