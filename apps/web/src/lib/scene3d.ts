@@ -56,8 +56,9 @@ import { cadFanForSize } from './cadList';
 import { cadModel, cadSize } from './cadModels';
 import { fanLookFor, lookDepth, type FanLookId } from './fanLookList';
 import { styledFan } from './fanStyles';
-import { PUMP_LOOK_INFO, pumpFinish, pumpLookFor } from './pumpLookList';
+import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
+import { STOCK_WORDS } from './screenArt';
 
 /** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
 const FAN_LCD = { sh: 'round', in: 1.6, px: [400, 400] } as const satisfies { sh: 'round'; in: number; px: [number, number] };
@@ -1286,6 +1287,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const z1 = z0 + pb.h;
     const lcd = L.specs.lcd;
     /** What the screen shows, as a texture painted at `at`'s pixel size, repainted when the user's picture loads. */
+    const look = lcd ? pumpLookFor(L.slug) : null;
     const screenTexture = (at: PumpScreen) => {
       const cv = document.createElement('canvas');
       const tex = new THREE.CanvasTexture(cv);
@@ -1293,7 +1295,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       tex.anisotropy = 4;
       textures.add(tex);
       const paint = (img?: HTMLImageElement) => {
-        paintScreen(cv, at, s.lcd, img);
+        paintScreen(cv, at, s.lcd, img, look);
         tex.needsUpdate = true;
       };
       paint();
@@ -1309,14 +1311,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       return tex;
     };
     // Popular screen AIOs have their own pump head (pumpStyles.ts): block, screen shape and bezel, lights, colour.
-    const look = lcd ? pumpLookFor(L.slug) : null;
     let tubeAt = P(sx, sy, z0 + pb.h * 0.6);
     let tubeReach = pb.w / 2 + 2;
     let sleeve = '#121318';
     if (look && lcd) {
       const finish = pumpFinish(L.slug, s.lcd?.finish);
+      const accent = pumpColour(L.slug, s.lcd?.finish)?.[2];
       const sp = styledPump(
-        { look, finish, pump: pb, lcd, screen: screenTexture(screenCanvas(look, lcd)) },
+        { look, finish, accent, pump: pb, lcd, screen: screenTexture(screenCanvas(look, lcd)) },
         { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t) },
       );
       sp.group.position.copy(P(sx, sy, z0));
@@ -1440,7 +1442,9 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
   if (s.mobo) parts.push(`${s.mobo.name} motherboard`);
   if (s.cool) {
     const lcd = s.cool.specs.lcd;
-    const screen = lcd ? `, its pump facing the glass has ${describeScreen(lcd)} ${describeLcdContent(s.lcd)}` : '';
+    const sl = pumpLookFor(s.cool.slug);
+    const content = sl && (!s.lcd || s.lcd.show === 'stock') ? `showing ${STOCK_WORDS[sl]}` : describeLcdContent(s.lcd);
+    const screen = lcd ? `, its pump facing the glass has ${describeScreen(lcd)} ${content}` : '';
     const col = pumpLookFor(s.cool.slug) && pumpFinish(s.cool.slug, s.lcd?.finish) === 'white' ? 'white ' : '';
     parts.push(s.cool.type === 'AIO' ? `${col}${s.cool.brand} ${s.cool.name} liquid cooler with a ${s.cool.specs.r} mm radiator${screen}` : `${s.cool.name} tower air cooler`);
   }

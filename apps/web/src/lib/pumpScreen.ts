@@ -1,4 +1,6 @@
 import { DEFAULT_LCD, type LcdChoice, type PumpScreen } from '@pcbuilder/shared';
+import type { PumpLookId } from './pumpLookList';
+import { paintStock } from './screenArt';
 
 /**
  * Draws what an AIO pump screen shows, for the 3D model (as a canvas texture) and the flat plan (as SVG). The
@@ -15,8 +17,9 @@ export function canvasSize(l: PumpScreen): [number, number] {
 }
 
 /** Paint the screen onto a canvas. `img` is the user's picture once it has loaded. */
-export function paintScreen(cv: HTMLCanvasElement, l: PumpScreen, choice: LcdChoice | null | undefined, img?: HTMLImageElement | null) {
-  const c = choice ?? DEFAULT_LCD;
+export function paintScreen(cv: HTMLCanvasElement, l: PumpScreen, choice: LcdChoice | null | undefined, img?: HTMLImageElement | null, look?: PumpLookId | null) {
+  // Coolers drawn in their own look show their maker's default screen until the user picks something else.
+  const c = choice ?? (look ? { ...DEFAULT_LCD, show: 'stock' as const } : DEFAULT_LCD);
   const [w, h] = canvasSize(l);
   cv.width = w;
   cv.height = h;
@@ -34,7 +37,11 @@ export function paintScreen(cv: HTMLCanvasElement, l: PumpScreen, choice: LcdCho
     g.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
     return;
   }
-  if (c.show === 'temp') {
+  if (c.show === 'stock' && look) {
+    paintStock(g, w, h, look);
+    return;
+  }
+  if (c.show === 'temp' || c.show === 'stock') {
     const wide = l.sh === 'rect' && w > h;
     // A portrait panel (the MAGCurve's, painted upright: its lower part faces the glass and the top wraps over the
     // block) stacks the two readings instead, the gauge on the front.
@@ -111,18 +118,40 @@ export function paintScreen(cv: HTMLCanvasElement, l: PumpScreen, choice: LcdCho
   g.fillRect(0, 0, w, h);
 }
 
+const stockCache = new Map<string, string>();
+/** The cooler's default screen as a small PNG for the flat plan (browser only; null where there is no canvas). */
+function stockUrl(l: PumpScreen, look: PumpLookId): string | null {
+  const key = `${look}:${l.px.join('x')}`;
+  const have = stockCache.get(key);
+  if (have) return have;
+  if (typeof document === 'undefined') return null;
+  try {
+    const cv = document.createElement('canvas');
+    paintScreen(cv, l, { show: 'stock', color: DEFAULT_LCD.color }, null, look);
+    const url = cv.toDataURL('image/png');
+    if (!url.startsWith('data:image/png')) return null;
+    stockCache.set(key, url);
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
 
 /** The screen as SVG, centred on (x, y), w × h mm. */
-export function screenSvg(x: number, y: number, w: number, h: number, l: PumpScreen, choice: LcdChoice | null | undefined): string {
-  const c = choice ?? DEFAULT_LCD;
+export function screenSvg(x: number, y: number, w: number, h: number, l: PumpScreen, choice: LcdChoice | null | undefined, look?: PumpLookId | null): string {
+  const c = choice ?? (look ? { ...DEFAULT_LCD, show: 'stock' as const } : DEFAULT_LCD);
   const round = l.sh === 'round';
   const shape = round ? `<circle cx="${x}" cy="${y}" r="${w / 2}"` : `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="2"`;
   let s = `<clipPath id="lcdclip">${shape}/></clipPath>${shape} fill="#020305" stroke="#3a4150" stroke-width="1"/>`;
   const m = Math.min(w, h);
-  if (c.show === 'image' && c.image) {
+  const stock = c.show === 'stock' && look ? stockUrl(l, look) : null;
+  if (stock) {
+    s += `<image href="${stock}" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#lcdclip)"/>`;
+  } else if (c.show === 'image' && c.image) {
     s += `<image href="${esc(c.image)}" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#lcdclip)"/>`;
-  } else if (c.show === 'temp') {
+  } else if (c.show === 'temp' || c.show === 'stock') {
     const wide = l.sh === 'rect';
     const r = m * (wide ? 0.36 : 0.4);
     const gx = wide ? x - w * 0.2 : x;

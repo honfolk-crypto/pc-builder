@@ -25,8 +25,11 @@ export type PumpLookId =
   | 'hs2-lcd-s'
   | 'hs2-oled';
 
-/** A colour the cooler is sold in: the maker's name for it, and whether it is drawn black or white. */
-export type PumpColour = [name: string, finish: 'black' | 'white'];
+/**
+ * A colour the cooler is sold in: the maker's name for it, whether the body is drawn black or white, and an accent
+ * colour for trim (the Frozen Warframe's grip panels on its red version).
+ */
+export type PumpColour = [name: string, finish: 'black' | 'white', accent?: string];
 
 interface LookInfo {
   /** Colours the maker sells, the first shown first. */
@@ -40,6 +43,8 @@ const BW: PumpColour[] = [
   ['White', 'white'],
 ];
 /** Thermaltake calls its white "Snow". */
+/** Thermalright also sells the Frozen Warframe line in black with red trim. */
+const WARFRAME: PumpColour[] = [...BW, ['Red/Black', 'black', '#c4202b']];
 const SNOW: PumpColour[] = [
   ['Black', 'black'],
   ['Snow', 'white'],
@@ -54,8 +59,8 @@ export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   magcurve: { cols: SNOW },
   'th-v3': { cols: SNOW },
   'lb-ultra': { cols: SNOW },
-  warframe: { cols: BW },
-  'warframe-pro': { cols: BW, sleeve: 1 },
+  warframe: { cols: WARFRAME },
+  'warframe-pro': { cols: WARFRAME, sleeve: 1 },
   'grand-vision': { cols: BW },
   'hyper-vision': { cols: BW },
   trofeo: { cols: BW },
@@ -114,6 +119,11 @@ export const pumpColours = (slug: string | null | undefined): PumpColour[] => {
 
 /** The colour to draw, from the saved choice (index), kept in range. */
 export function pumpFinish(slug: string | null | undefined, finish: number | undefined): 'black' | 'white' {
+  return pumpColour(slug, finish)?.[1] ?? 'black';
+}
+
+/** The colour to draw (name, body, accent), from the saved choice, kept in range. */
+export function pumpColour(slug: string | null | undefined, finish: number | undefined): PumpColour | undefined {
   const cols = pumpColours(slug);
-  return cols[Math.min(cols.length - 1, Math.max(0, finish ?? 0))]?.[1] ?? 'black';
+  return cols[Math.min(cols.length - 1, Math.max(0, finish ?? 0))];
 }

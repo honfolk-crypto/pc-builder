@@ -376,7 +376,8 @@ export interface PumpBlock {
 
 /** What the pump screen shows in the preview. Saved with the build. */
 export interface LcdChoice {
-  show: 'temp' | 'image' | 'text' | 'off';
+  /** stock: the cooler's own default screen (screen AIOs drawn in their own look; the default for them). */
+  show: 'stock' | 'temp' | 'image' | 'text' | 'off';
   /** Accent colour for the temperature gauge and text. */
   color: string;
   /** A small picture (JPEG data URL) when show is 'image'. */

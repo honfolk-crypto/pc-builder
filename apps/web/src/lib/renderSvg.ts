@@ -1,5 +1,6 @@
 import { placeGpu, shroudEnd } from './gpuPlace';
 import { screenSvg } from './pumpScreen';
+import { pumpLookFor } from './pumpLookList';
 import {
   BOARD_SIZE,
   PCIE_X16_MM,
@@ -405,7 +406,7 @@ export function renderScene(s: SceneInput): string {
     if (L.specs.lcd) {
       // A curved panel shows the half that faces the glass.
       const [lw, lh] = screenFaceMm(L.specs.lcd);
-      h += screenSvg(sx, sy, lw, lh, L.specs.lcd, s.lcd);
+      h += screenSvg(sx, sy, lw, lh, L.specs.lcd, s.lcd, pumpLookFor(L.slug));
     } else {
       h += `<circle class="rgbr" cx="${sx}" cy="${sy}" r="${Math.min(14, pb.w * 0.22)}" fill="#ff2d95" opacity=".85"/>`;
     }

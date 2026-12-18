@@ -44,6 +44,8 @@ export function describeScreen(l: PumpScreen): string {
 export function describeLcdContent(choice: LcdChoice | null | undefined): string {
   const c = choice ?? DEFAULT_LCD;
   switch (c.show) {
+    case 'stock':
+      return "showing the maker's default screen";
     case 'off':
       return 'switched off (plain black glass)';
     case 'image':

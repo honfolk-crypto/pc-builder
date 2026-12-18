@@ -11,7 +11,7 @@ import { PUMP_LOOKS, PUMP_LOOK_INFO, type PumpLookId } from './pumpLookList';
 import type { PumpRegistry } from './pumpStyles';
 
 // Labels are painted on canvases; tests run without a DOM, so give them a canvas that draws nothing.
-const ctx2d = new Proxy({}, { get: () => () => ({}) });
+const ctx2d = new Proxy({}, { get: () => () => ({ addColorStop() {} }) });
 (globalThis as { document?: unknown }).document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx2d }) };
 
 let styled: typeof import('./pumpStyles');
@@ -65,6 +65,14 @@ describe('AIO pump looks', () => {
       }
     });
   }
+
+  it("paints every look's own default screen", async () => {
+    const { paintStock, STOCK_WORDS } = await import('./screenArt');
+    for (const look of Object.keys(PUMP_LOOK_INFO) as PumpLookId[]) {
+      expect(() => paintStock(ctx2d as CanvasRenderingContext2D, 320, 240, look), look).not.toThrow();
+      expect(STOCK_WORDS[look], look).toBeTruthy();
+    }
+  });
 
   it('paints the MAGCurve upright, the Stage across both panels, and the rest as the maker quotes', () => {
     const l = { sh: 'rect', in: 6.67, px: [2240, 1080], curve: 1 } as const;

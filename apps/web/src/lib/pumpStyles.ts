@@ -28,6 +28,8 @@ export interface PumpRegistry {
 export interface PumpInput {
   look: PumpLookId;
   finish: 'black' | 'white';
+  /** Trim colour for versions sold with coloured trim (red Frozen Warframe grips). */
+  accent?: string;
   /** Head size from the catalogue, mm. */
   pump: { w: number; d: number; h: number };
   lcd: PumpScreen;
@@ -383,7 +385,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // The body is drawn 1 mm inside the maker's outline so the raised grip panels on its sides stay within it.
       mesh(extrude(chamfered(W - 2, D, 9), 0, H - 2, 1.2), body);
       mesh(extrude(chamfered(W - 3, D - 3, 8), H - 2.5, H, 0.5), white ? body : black);
-      const grip = pro && white ? std({ color: '#86dde8', metalness: 0.2, roughness: 0.4 }) : white ? std({ color: '#c3c8cf', roughness: 0.5 }) : black;
+      const grip = inp.accent ? std({ color: inp.accent, metalness: 0.3, roughness: 0.4 }) : pro && white ? std({ color: '#86dde8', metalness: 0.2, roughness: 0.4 }) : white ? std({ color: '#c3c8cf', roughness: 0.5 }) : black;
       for (const sg of [-1, 1]) box(Math.min(sg * (W / 2 - 1.8), sg * (W / 2 - 0.2)), Math.max(sg * (W / 2 - 1.8), sg * (W / 2 - 0.2)), -D / 2 + 13, D / 2 - 13, 10, H - 12, grip);
       const sy = pro ? 3 : 5;
       if (pro) {
@@ -581,77 +583,153 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       break;
     }
     case 'holo': {
-      // An open display box beside the pump. A bar across the top hides the screen; a glass sheet at 45 degrees
-      // reflects it so the picture floats inside the box behind the opening. Parallelogram side plates, a thin lip
-      // along the bottom front, a dark grooved back wall. The finned Asetek pump sits beside the box, tubes down.
-      // Drawn with the box over the CPU and lifted clear of the memory; on the real cooler it hangs off the pump on
-      // a hinge that swings up to 60 degrees.
-      const px0 = 13;
-      const px1 = RAM_CLEAR_X - 3;
-      base(26, -2, 56);
-      rbox(px1 - px0, 68, 0, 62, 4, body, (px0 + px1) / 2, 0, 1);
-      for (let i = 0; i < 12; i++) {
-        const y = -30 + i * 5.4;
-        box(px1 - 0.2, px1 + 3, y - 0.8, y + 0.8, 8, 56, body);
-      }
-      const fit = std({ color: '#2b2f37', metalness: 0.7, roughness: 0.35 });
-      for (const z of [22, 40]) {
-        const g = new THREE.CylinderGeometry(4.5, 4.5, 10, 20);
-        mesh(g, fit, 31, -39, z);
-      }
-      const bx0 = -73;
-      const bx1 = px0;
+      // Built from TRYX's product photo and manual drawing: an open display box with no pump showing. A closed bar
+      // across the top (brushed panel, spaced TRYX wordmark) hides the 3.5" screen; a framed glass sheet at 45
+      // degrees reflects it so the picture floats in the box behind the opening. Thick side plates with rounded
+      // corners and screws, the front edge sloping back about 30 degrees going down; a rounded lip along the bottom
+      // front; a dark back wall with faint vertical grooves. The Asetek pump sits hidden under the box, its tube
+      // fittings coming out underneath. Lifted clear of the memory (the real box sits on a hinge).
+      const x0 = RAM_CLEAR_X - W;
+      const x1 = RAM_CLEAR_X;
+      const t = 6;
       const z0 = 26;
       const yTop = D / 2;
-      const yBar = yTop - D * 0.2;
-      const yBot = -D / 2;
-      const slope = Math.tan((30 * Math.PI) / 180);
-      const zFrontBot = H - slope * (yBar - yBot);
-      // Side plates.
-      const ps = new THREE.Shape();
-      ps.moveTo(z0, yTop);
-      ps.lineTo(H, yTop);
-      ps.lineTo(H, yBar);
-      ps.lineTo(zFrontBot, yBot);
-      ps.lineTo(z0, yBot);
-      ps.closePath();
-      for (const x of [bx0 + 3, bx1]) {
-        const g = new THREE.ExtrudeGeometry(ps, { depth: 3, bevelEnabled: false });
+      const yBar = yTop - 22;
+      const yBot = -D / 2 + 6;
+      const zFront = H - Math.tan((30 * Math.PI) / 180) * (yBar - yBot);
+      base(z0, -10, 56);
+      // Side plates: the outline in (z, y) with rounded corners, pushed out t mm along x.
+      const plate = roundedPoly(
+        [
+          [z0, yTop],
+          [H, yTop],
+          [H, yBar],
+          [zFront, yBot],
+          [z0, yBot],
+        ],
+        [8, 10, 3, 9, 6],
+      );
+      for (const x of [x0 + t, x1]) {
+        const g = new THREE.ExtrudeGeometry(plate, { depth: t - 2, bevelEnabled: true, bevelThickness: 1, bevelSize: 1, bevelOffset: -1, bevelSegments: 3, curveSegments: 10 });
+        g.translate(0, 0, 1);
         g.rotateY(-Math.PI / 2);
         mesh(g, body, x, 0, 0);
       }
-      // Top bar, with its spun-metal front panel and the spaced TRYX wordmark.
-      box(bx0 + 3, bx1 - 3, yBar, yTop, z0, H, body);
-      const sp = reg.mat(new THREE.MeshStandardMaterial({ map: spun(white ? 'light' : 'dark'), metalness: 0.85, roughness: 0.35 }));
-      face(bx1 - bx0 - 10, yTop - yBar - 4, H + 0.2, sp, (bx0 + bx1) / 2, (yTop + yBar) / 2);
-      face(28, 3.5, H + 0.4, label('TRYX', white ? '#6a717c' : '#9ba2ac', true), bx1 - 22, (yTop + yBar) / 2);
-      // Back wall with faint vertical grooves, floor and front lip.
-      box(bx0 + 3, bx1 - 3, yBot, yBar, z0, z0 + 3, black);
-      const groove = std({ color: '#1d2027', metalness: 0.3, roughness: 0.6 });
-      for (let x = bx0 + 9; x < bx1 - 6; x += 7) box(x - 0.4, x + 0.4, yBot + 3, yBar - 2, z0 + 3, z0 + 3.4, groove);
-      box(bx0, bx1, yBot, yBot + 2, z0, zFrontBot, body);
-      box(bx0, bx1, yBot + 2, yBot + 5, zFrontBot - 4, zFrontBot, body);
-      // The 45 degree glass.
-      const gl = mesh(
-        new THREE.PlaneGeometry(bx1 - bx0 - 6, Math.hypot(yBar - yBot - 20, yBar - yBot - 20)),
-        reg.mat(new THREE.MeshStandardMaterial({ color: '#a9bccd', metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide })),
-        (bx0 + bx1) / 2,
-        (yBar + yBot + 20) / 2 - 2,
-        H - 2 - (yBar - yBot - 20) / 2,
-      );
+      // Screws at the plates' corners, on their outer faces.
+      const screw = metal(white ? '#b9bec6' : '#3a3e46', 0.3);
+      for (const [x, sgn] of [
+        [x0, -1],
+        [x1, 1],
+      ] as const) {
+        for (const [z, y] of [
+          [z0 + 7, yTop - 7],
+          [z0 + 7, yBot + 7],
+          [zFront - 5, yBot + 7],
+          [H - 9, yTop - 7],
+        ]) {
+          const g = new THREE.CylinderGeometry(2.3, 2.3, 1, 16);
+          g.rotateZ(Math.PI / 2);
+          mesh(g, screw, x - sgn * 0.1, y, z);
+        }
+      }
+      // Top bar: brushed panel set in a thin dark frame, TRYX at the right.
+      const ix0 = x0 + t;
+      const ix1 = x1 - t;
+      box(ix0, ix1, yBar, yTop, z0, H, body);
+      face(ix1 - ix0 - 6, yTop - yBar - 6, H + 0.1, black, (ix0 + ix1) / 2, (yTop + yBar) / 2);
+      const br = reg.tex(brushedTexture(white));
+      br.repeat.set(3, 1);
+      face(ix1 - ix0 - 8, yTop - yBar - 8, H + 0.2, std({ map: br, metalness: 0.75, roughness: 0.4 }), (ix0 + ix1) / 2, (yTop + yBar) / 2);
+      face(56, 7, H + 0.35, label('TRYX', white ? '#f4f5f7' : '#c8ccd3', true), ix1 - 32, (yTop + yBar) / 2);
+      // Back wall with faint grooves, floor, and the rounded lip along the bottom front.
+      box(ix0, ix1, yBot + 3, yBar, z0, z0 + 3, black);
+      const groove = std({ color: '#121419', metalness: 0, roughness: 0.95 });
+      for (let x = ix0 + 7; x < ix1 - 4; x += 6) box(x - 0.35, x + 0.35, yBot + 4, yBar - 1, z0 + 3, z0 + 3.4, groove);
+      box(ix0, ix1, yBot, yBot + 3, z0, zFront - 3, body);
+      const lip = new THREE.CylinderGeometry(4, 4, ix1 - ix0, 24);
+      lip.rotateZ(Math.PI / 2);
+      mesh(lip, body, (ix0 + ix1) / 2, yBot + 4, zFront - 4.5);
+      // The 45 degree glass in a thin dark frame, from under the bar at the front down to the back.
+      const run = H - 3 - (z0 + 6);
+      const gw = ix1 - ix0 - 1;
+      const gl = new THREE.Group();
+      gl.position.set((ix0 + ix1) / 2, yBar - run / 2, H - 3 - run / 2);
       gl.rotation.x = Math.PI / 4;
-      gl.castShadow = false;
-      // The floating picture: light only (black shows nothing), a little see-through.
+      group.add(gl);
+      const gs = Math.SQRT2 * run;
+      mesh(
+        new THREE.PlaneGeometry(gw, gs),
+        reg.mat(new THREE.MeshStandardMaterial({ color: '#b8c8d6', metalness: 0.1, roughness: 0.04, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide })),
+        0,
+        0,
+        0,
+        gl,
+      ).castShadow = false;
+      const gf = std({ color: '#121418', metalness: 0.4, roughness: 0.35 });
+      box(-gw / 2, gw / 2, gs / 2 - 1.5, gs / 2, -0.8, 0.8, gf, gl);
+      box(-gw / 2, gw / 2, -gs / 2, -gs / 2 + 1.5, -0.8, 0.8, gf, gl);
+      box(-gw / 2, -gw / 2 + 1.5, -gs / 2, gs / 2, -0.8, 0.8, gf, gl);
+      box(gw / 2 - 1.5, gw / 2, -gs / 2, gs / 2, -0.8, 0.8, gf, gl);
+      // The floating picture: light only (black shows nothing), a little see-through, filling most of the box.
       const fl = inp.screen
-        ? reg.mat(new THREE.MeshBasicMaterial({ map: inp.screen, toneMapped: false, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false }))
+        ? reg.mat(new THREE.MeshBasicMaterial({ map: inp.screen, toneMapped: false, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }))
         : glass;
-      const fm = face(Math.min(lw, bx1 - bx0 - 12), Math.min(lh, yBar - yBot - 12), 52, fl, (bx0 + bx1) / 2, (yBar + yBot) / 2);
-      fm.castShadow = false;
-      tube = { at: new THREE.Vector3(31, -20, 30), reach: 36 };
+      const ih = Math.min(lh * 1.3, yBar - yBot - 10);
+      const iw = Math.min((ih * lw) / lh, ix1 - ix0 - 10);
+      face(iw, ih, 50, fl, (ix0 + ix1) / 2, (yBar + yBot) / 2).castShadow = false;
+      // Tube fittings under the box, over the CPU.
+      const fit = std({ color: white ? '#d9dce1' : '#2b2f37', metalness: 0.6, roughness: 0.35 });
+      for (const x of [-30, -18]) mesh(new THREE.CylinderGeometry(4, 4, 6, 20), fit, x, -D / 2 + 3, 36);
+      tube = { at: new THREE.Vector3(-24, -D / 2 + 2, 36), reach: 8 };
       break;
     }
   }
   return { group, hueMaps, tube };
+}
+
+/** A closed outline through the points with each corner rounded by its radius. */
+function roundedPoly(pts: [number, number][], radii: number[]): THREE.Shape {
+  const s = new THREE.Shape();
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const p = pts[i]!;
+    const a = pts[(i + n - 1) % n]!;
+    const b = pts[(i + 1) % n]!;
+    const r = radii[i] ?? 0;
+    const la = Math.hypot(a[0] - p[0], a[1] - p[1]);
+    const lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+    const k = Math.min(r, la / 2, lb / 2);
+    const s0: [number, number] = [p[0] + ((a[0] - p[0]) / la) * k, p[1] + ((a[1] - p[1]) / la) * k];
+    const s1: [number, number] = [p[0] + ((b[0] - p[0]) / lb) * k, p[1] + ((b[1] - p[1]) / lb) * k];
+    if (i === 0) s.moveTo(...s0);
+    else s.lineTo(...s0);
+    s.quadraticCurveTo(p[0], p[1], ...s1);
+  }
+  s.closePath();
+  return s;
+}
+
+/** Fine horizontal brush lines, for the HOLO's top-bar panel. */
+function brushedTexture(white: boolean): THREE.DataTexture {
+  const N = 64;
+  const d = new Uint8Array(N * N * 4);
+  let r = 12345;
+  const rows: number[] = [];
+  for (let y = 0; y < N; y++) {
+    r = (r * 1103515245 + 12345) >>> 0;
+    rows.push(((r >>> 16) % 40) - 20);
+  }
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      const v = Math.max(0, Math.min(255, (white ? 200 : 70) + rows[y]! + ((x * 7 + y * 13) % 9) - 4));
+      d.set([v, v, v + 4, 255], (y * N + x) * 4);
+    }
+  const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.needsUpdate = true;
+  return t;
 }
 
 /** Fine dots on a plate, for perforated grilles. */
