@@ -28842,5 +28842,637 @@
    }
   },
   "image": "/parts/maker/case-lian-li-a3-matx.webp"
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-retro-360-tg",
+  "name": "Retro 360 TG",
+  "brand": "Thermaltake",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11Q-00MQWN-00",
+  "makerUrl": "https://www.thermaltake.com/retro-360-tg-mid-tower-chassis.html",
+  "specs": {
+   "D": 467,
+   "W": 235,
+   "H": 493,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 400,
+   "cc": 170,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 275,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 440,
+     "y": 94,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2,
+      "140": 2
+     },
+     "rad": []
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 395,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ]
+    },
+    {
+     "id": "side",
+     "label": "Side (beside the motherboard)",
+     "ax": "fv",
+     "x": 312,
+     "y": 26,
+     "from": "t",
+     "inw": [
+      0,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": [
+      120,
+      240,
+      360
+     ],
+     "tray": 1
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 375,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": []
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × 120 mm front intake + 1 × 120 mm rear exhaust (1400 rpm)",
+   "notes": [
+    "Beige retro front with slatted vents over fixed mesh; the drive-bay cut-out at the top front takes Thermaltake's optional 6-inch LCD kit.",
+    "Thermaltake lists no front radiator. Radiators go on top (up to 360 mm), on the side mount beside the motherboard (up to 360 mm, Thermaltake calls it \"MB side\") or at the rear (120 mm).",
+    "The expansion slots rotate for a vertical graphics card. Thermaltake lists the card width limit as 157 mm.",
+    "Drives: 1 × 3.5\" + 1 × 2.5\", or 2 × 2.5\". Takes hidden-connector (back-connect) ATX and Micro-ATX boards.",
+    "Thermaltake doesn't publish where the front fans sit on the front panel; the preview puts them below the LCD bay."
+   ],
+   "src": [
+    "Thermaltake Retro 360 TG spec page and manual",
+    "https://www.thermaltake.com/retro-360-tg-mid-tower-chassis.html"
+   ],
+   "gm": [
+    {
+     "kind": "vertical",
+     "riser": 0,
+     "kit": "PCIe riser cable (Thermaltake doesn't list one in the box); the slot panel rotates, so no bracket is needed"
+    }
+   ],
+   "look": {
+    "col": [
+     [
+      "Beige",
+      "#dbd3cf"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "sb": 92,
+    "face": [
+     {
+      "k": "plate",
+      "u": 18,
+      "y": 16,
+      "w": 195,
+      "h": 133
+     },
+     {
+      "k": "odd",
+      "u": 33,
+      "y": 47,
+      "w": 168,
+      "h": 36
+     },
+     {
+      "k": "slats",
+      "u": 40,
+      "y": 86,
+      "w": 154,
+      "h": 34
+     },
+     {
+      "k": "fdd",
+      "u": 21,
+      "y": 164,
+      "w": 117,
+      "h": 49
+     },
+     {
+      "k": "slats",
+      "u": 142,
+      "y": 164,
+      "w": 70,
+      "h": 49
+     },
+     {
+      "k": "slats",
+      "u": 19,
+      "y": 218,
+      "w": 193,
+      "h": 248
+     },
+     {
+      "k": "io",
+      "u": 190,
+      "y": 326,
+      "w": 23,
+      "h": 126
+     }
+    ],
+    "ref": "Thermaltake product photos (straight-on front measured at about 1 mm per pixel) and the fan and radiator diagrams on the product page"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-thermaltake-retro-260-tg",
+  "name": "Retro 260 TG",
+  "brand": "Thermaltake",
+  "type": "Micro tower",
+  "samplePriceCents": null,
+  "mpn": "CA-11P-00SQWN-00",
+  "makerUrl": "https://www.thermaltake.com/retro-260-tg-micro-tower-chassis.html",
+  "specs": {
+   "D": 432,
+   "W": 216,
+   "H": 422,
+   "ff": [
+    "mATX",
+    "ITX"
+   ],
+   "gp": 370,
+   "cc": 165,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 220,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 405,
+     "y": 60,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": []
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 362,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280
+     ]
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1
+     },
+     "rad": [
+      120
+     ]
+    },
+    {
+     "id": "bottom",
+     "label": "Bottom (PSU shroud)",
+     "ax": "h",
+     "x": 60,
+     "y": 304,
+     "w": 360,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      -1
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 3
+     },
+     "rad": []
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     1,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "1 × 120 mm front intake + 1 × 120 mm rear exhaust (1400 rpm)",
+   "notes": [
+    "Beige retro front, the smaller sibling of the Retro 360 TG.",
+    "Thermaltake lists no front radiator: top up to 280 mm, rear 120 mm.",
+    "Graphics cards up to 370 mm long and 103 mm thick; a card holder is built in.",
+    "Drives: 2 × 3.5\" + 1 × 2.5\", or 3 × 2.5\". Thermaltake suggests a power supply of about 180 mm.",
+    "Thermaltake doesn't publish where the front fans sit on the front panel; the preview puts them in the middle."
+   ],
+   "src": [
+    "Thermaltake Retro 260 TG spec page and manual",
+    "https://www.thermaltake.com/retro-260-tg-micro-tower-chassis.html"
+   ],
+   "look": {
+    "col": [
+     [
+      "Beige",
+      "#dbd3cf"
+     ]
+    ],
+    "fr": "mesh",
+    "sd": [
+     "glass"
+    ],
+    "tp": "mesh",
+    "sb": 84,
+    "face": [
+     {
+      "k": "plate",
+      "u": 18,
+      "y": 13,
+      "w": 182,
+      "h": 113
+     },
+     {
+      "k": "odd",
+      "u": 34,
+      "y": 34,
+      "w": 159,
+      "h": 37
+     },
+     {
+      "k": "slats",
+      "u": 38,
+      "y": 76,
+      "w": 150,
+      "h": 36
+     },
+     {
+      "k": "fdd",
+      "u": 18,
+      "y": 142,
+      "w": 126,
+      "h": 51
+     },
+     {
+      "k": "slats",
+      "u": 147,
+      "y": 142,
+      "w": 51,
+      "h": 51
+     },
+     {
+      "k": "slats",
+      "u": 18,
+      "y": 196,
+      "w": 180,
+      "h": 205
+     },
+     {
+      "k": "io",
+      "u": 174,
+      "y": 275,
+      "w": 24,
+      "h": 118
+     }
+    ],
+    "ref": "Thermaltake product photos (straight-on front measured at about 1 mm per pixel) and the fan and radiator diagrams on the product page"
+   }
+  }
+ },
+ {
+  "category": "case",
+  "slug": "case-silverstone-flp02",
+  "name": "FLP02",
+  "brand": "SilverStone",
+  "type": "Mid tower",
+  "samplePriceCents": null,
+  "mpn": "SST-FLP02W",
+  "makerUrl": "https://www.silverstonetek.com/en/product/info/computer-chassis/flp02/",
+  "specs": {
+   "D": 472,
+   "W": 232,
+   "H": 494,
+   "ff": [
+    "ATX",
+    "mATX",
+    "ITX"
+   ],
+   "gp": 386,
+   "cc": 182,
+   "psu": {
+    "t": [
+     "ATX"
+    ],
+    "len": 250,
+    "pos": "bottom rear, under the PSU shroud"
+   },
+   "lay": "std",
+   "bd": {
+    "x": 46,
+    "y": 56
+   },
+   "zones": [
+    {
+     "id": "front",
+     "label": "Front",
+     "ax": "v",
+     "x": 445,
+     "y": 134,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      -1,
+      0
+     ],
+     "dir": "in",
+     "opts": {
+      "120": 2
+     },
+     "rad": []
+    },
+    {
+     "id": "top",
+     "label": "Top",
+     "ax": "h",
+     "x": 60,
+     "y": 2,
+     "w": 395,
+     "h": 25,
+     "from": "f",
+     "inw": [
+      0,
+      1
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 3,
+      "140": 2,
+      "160": 2
+     },
+     "rad": [
+      120,
+      140,
+      240,
+      280,
+      360
+     ],
+     "rn": {
+      "360": "SilverStone: a 360 mm top radiator can't be used with a drive in the top 5.25\" bay"
+     }
+    },
+    {
+     "id": "rear",
+     "label": "Rear",
+     "ax": "v",
+     "x": 2,
+     "y": 44,
+     "w": 25,
+     "from": "t",
+     "inw": [
+      1,
+      0
+     ],
+     "dir": "out",
+     "opts": {
+      "120": 1,
+      "140": 1
+     },
+     "rad": [
+      120,
+      140
+     ]
+    }
+   ],
+   "stock": [
+    [
+     "front",
+     2,
+     120
+    ],
+    [
+     "rear",
+     1,
+     120
+    ]
+   ],
+   "sv": 1,
+   "inc": "2 × 120 mm front intake + 1 × 120 mm rear exhaust",
+   "notes": [
+    "Late-80s style beige tower: three working 5.25\" bays, turbo button, key lock and a two-digit display on the front. Both side panels are solid steel (no window).",
+    "Graphics cards up to 386 mm long with the front 3.5\"/2.5\" drive cage removed, 279 mm with it fitted.",
+    "No front or bottom radiator support; the PSU shroud has no fan mounts.",
+    "Also takes SSI-CEB boards. Two extra vertical slots sit by the side panel; SilverStone doesn't list a riser cable in the box.",
+    "Drives: 3 × 5.25\" external; 2 × 3.5\", 2 × 2.5\" and 2 × 3.5\"/2.5\" inside."
+   ],
+   "src": [
+    "SilverStone FLP02 specifications",
+    "https://www.silverstonetek.com/en/product/info/computer-chassis/flp02/"
+   ],
+   "look": {
+    "col": [
+     [
+      "Beige",
+      "#dcdacd"
+     ]
+    ],
+    "fr": "solid",
+    "sd": [
+     "solid"
+    ],
+    "tp": "mesh",
+    "rib": 1,
+    "face": [
+     {
+      "k": "bay",
+      "u": 41,
+      "y": 32,
+      "w": 151,
+      "h": 40
+     },
+     {
+      "k": "bay",
+      "u": 41,
+      "y": 76,
+      "w": 151,
+      "h": 40
+     },
+     {
+      "k": "bay",
+      "u": 41,
+      "y": 119,
+      "w": 151,
+      "h": 40
+     },
+     {
+      "k": "ctl",
+      "u": 41,
+      "y": 163,
+      "w": 151,
+      "h": 44
+     },
+     {
+      "k": "slats",
+      "u": 31,
+      "y": 228,
+      "w": 173,
+      "h": 243,
+      "d": "v"
+     }
+    ],
+    "ref": "SilverStone product photos (straight-on front measured at about 0.9 mm per pixel) and the APH Networks review"
+   }
+  }
  }
 ]

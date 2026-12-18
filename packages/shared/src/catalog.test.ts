@@ -15,6 +15,12 @@ const optFlag = (v: unknown) => v === undefined || flag(v);
 
 const HEX = /^#[0-9a-f]{6}$/i;
 /** Every catalogue case says how it looks, so the 3D model can resemble it. */
+/** A retro front detail: a known kind, inside a case-sized front (mm), slats running across or up and down. */
+function faceOk(p: any): boolean {
+  const n = (v: unknown, lo: number, hi: number) => typeof v === 'number' && v >= lo && v <= hi;
+  return ['plate', 'odd', 'fdd', 'bay', 'slats', 'io', 'ctl'].includes(p.k) && n(p.u, 0, 300) && n(p.y, 0, 700) && n(p.w, 5, 300) && n(p.h, 5, 700) && (p.d === undefined || ['h', 'v'].includes(p.d));
+}
+
 function lookOk(l: any): boolean {
   if (!l || typeof l !== 'object') return false;
   const colsOk =
@@ -35,6 +41,9 @@ function lookOk(l: any): boolean {
     optFlag(l.gap) && optFlag(l.fold) && optFlag(l.trim) &&
     (l.led === undefined || ['edges', 'base'].includes(l.led)) &&
     optNum(l.base, 1, 200) &&
+    optNum(l.sb, 1, 200) &&
+    optFlag(l.rib) &&
+    (l.face === undefined || (Array.isArray(l.face) && l.face.length > 0 && l.face.every((p: any) => faceOk(p)))) &&
     typeof l.ref === 'string' && l.ref.length > 0
   );
 }
@@ -52,6 +61,7 @@ function problems(p: Part<any>): string[] {
       need(Array.isArray(s.psu?.t) && num(s.psu?.len, 50, 400), 'psu');
       need(Array.isArray(s.zones), 'zones');
       need(lookOk(s.look), 'look (outside appearance)');
+      need(!s.look?.face || s.look.face.every((f: any) => f.u + f.w <= s.W && f.y + f.h <= s.H), 'look.face details inside the front');
       break;
     case 'mobo':
       need(FF.includes(s.ff), 'ff');

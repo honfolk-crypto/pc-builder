@@ -8,6 +8,7 @@
  * Sizes that makers don't publish (graphics card height, cooler fin depth, chamber widths) use typical values.
  */
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
   BOARD_SIZE,
   FAN_COLORS,
@@ -40,6 +41,7 @@ import {
   type SlotRect,
   type AirLook,
   type CaseLook,
+  type FrontPart,
   type CaseSpecs,
   type Part,
   type Zone,
@@ -266,6 +268,95 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const frameTrim = LK.trim ? wood : shell;
   const band = LK.base ?? 0;
 
+  type Rect = [number, number, number, number, number, number];
+  /** Many small boxes (slats, ribs) as one mesh, so a vent of forty slats costs one draw. */
+  const bars = (rects: Rect[], m: THREE.Material) => {
+    if (!rects.length) return null;
+    const parts = rects.map(([x0, x1, y0, y1, z0, z1]) => {
+      const g = new THREE.BoxGeometry(Math.max(0.5, x1 - x0), Math.max(0.5, y1 - y0), Math.max(0.5, z1 - z0));
+      g.translate((x0 + x1) / 2 - D / 2, H / 2 - (y0 + y1) / 2, (z0 + z1) / 2 - W / 2);
+      return g;
+    });
+    const g = mergeGeometries(parts)!;
+    for (const q of parts) q.dispose();
+    geos.add(g);
+    const mesh = new THREE.Mesh(g, m);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  };
+  const darkVent = mat({ color: '#121316', roughness: 0.85, metalness: 0.1 });
+
+  /**
+   * A retro front drawn from the details measured off the maker's front photo: a closed panel, then raised drive-bay
+   * covers, a floppy drive, slatted vents, the I/O strip and a control panel on it. u runs from the glass-side edge.
+   */
+  const drawFace = (face: FrontPart[], fy1: number) => {
+    const f0 = D + 2; // the face of the closed panel
+    box(D - t, f0, R, fy1, R, W - R, shell);
+    const zr = (u: number, w: number): [number, number] => [W - u - w, W - u];
+    const tone = (dl: number) => {
+      const c = new THREE.Color(shellCol);
+      c.offsetHSL(0, 0, dl);
+      return mat({ color: c, metalness: 0.15, roughness: 0.6 });
+    };
+    const face2 = tone(white ? -0.035 : 0.04);
+    const grey = mat({ color: '#8e9297', metalness: 0.3, roughness: 0.5 });
+    const red = mat({ color: '#c8231e', roughness: 0.5 });
+    const ledRed = mat({ color: '#160303', emissive: '#ff2a1a', emissiveIntensity: 0.35 });
+    const slats: Rect[] = [];
+    const dark: Rect[] = [];
+    for (const p of face) {
+      const [z0, z1] = zr(p.u, p.w);
+      const y0 = p.y;
+      const y1 = p.y + p.h;
+      if (p.k === 'plate') box(f0, f0 + 3, y0, y1, z0, z1, shell);
+      else if (p.k === 'odd') {
+        // An optical-drive face: a tray line across it and an eject button at the right.
+        box(f0, f0 + 6, y0, y1, z0, z1, face2);
+        dark.push([f0 + 6, f0 + 6.4, y0 + p.h * 0.45, y0 + p.h * 0.45 + 1.2, z0 + 6, z1 - 6]);
+        box(f0 + 6, f0 + 7.5, y1 - 10, y1 - 5, z0 + 8, z0 + 26, face2);
+      } else if (p.k === 'fdd' || p.k === 'bay') {
+        // A floppy drive: a slot, with a push button (3.5") or a turn lever (5.25" bay cover).
+        box(f0, f0 + 5, y0, y1, z0, z1, p.k === 'bay' ? face2 : shell);
+        const sy = y0 + p.h * (p.k === 'bay' ? 0.42 : 0.5);
+        dark.push([f0 + 5, f0 + 5.4, sy - 1.5, sy + 1.5, z1 - p.w * 0.1 - p.w * 0.62, z1 - p.w * 0.1]);
+        if (p.k === 'bay') box(f0 + 5, f0 + 9, y0 + 3, y1 - 3, z0 + p.w * 0.17, z0 + p.w * 0.17 + 7, face2);
+        else box(f0 + 5, f0 + 7, y1 - p.h * 0.38, y1 - p.h * 0.15, z0 + 8, z0 + 24, face2);
+      } else if (p.k === 'slats') {
+        dark.push([f0 - 0.6, f0 + 0.2, y0, y1, z0, z1]);
+        if (p.d === 'v') {
+          for (let z = z0 + 1.5; z + 3 <= z1 - 1; z += 7) slats.push([f0, f0 + 4, y0, y1, z, z + 3.6]);
+          // Side rails and two cross bars, as on the FLP02's grille.
+          slats.push([f0, f0 + 4, y0, y1, z0 - 1.5, z0], [f0, f0 + 4, y0, y1, z1, z1 + 1.5]);
+          for (const at of [1 / 3, 2 / 3]) slats.push([f0, f0 + 4.5, y0 + p.h * at - 1.5, y0 + p.h * at + 1.5, z0, z1]);
+        } else for (let y = y0 + 1.5; y + 3 <= y1 - 1; y += 7) slats.push([f0, f0 + 4, y, y + 3.6, z0, z1]);
+        // A frame round the vent.
+        slats.push([f0, f0 + 4, y0 - 1.5, y0, z0, z1], [f0, f0 + 4, y1, y1 + 1.5, z0, z1]);
+      } else if (p.k === 'io') {
+        // Power and reset buttons, the audio jack and the USB ports, top to bottom.
+        box(f0, f0 + 6, y0, y1, z0, z1, shell);
+        const zc = (z0 + z1) / 2;
+        box(f0 + 6, f0 + 8, y0 + 6, y0 + 16, zc - 5, zc + 5, face2);
+        box(f0 + 6, f0 + 7.5, y0 + 21, y0 + 27, zc - 3, zc + 3, face2);
+        dark.push([f0 + 6, f0 + 6.5, y0 + 36, y0 + 41, zc - 2.5, zc + 2.5]);
+        dark.push([f0 + 6, f0 + 6.5, y0 + p.h * 0.62, y0 + p.h * 0.62 + 9, zc - 2, zc + 2]);
+        box(f0 + 6, f0 + 6.5, y0 + p.h * 0.78, y0 + p.h * 0.78 + 12, zc - 3, zc + 3, mat({ color: '#1f5fd6', roughness: 0.5 }));
+      } else {
+        // A grey control panel: red power switch, key lock, two round buttons and a red two-digit display.
+        box(f0, f0 + 4, y0, y1, z0, z1, grey);
+        const cy0 = y0 + p.h * 0.35;
+        const cy1 = y0 + p.h * 0.75;
+        box(f0 + 4, f0 + 7, cy0, cy1, z1 - 22, z1 - 10, red);
+        for (const at of [0.33, 0.48, 0.61]) box(f0 + 4, f0 + 7, cy0 + 1, cy1 - 1, z1 - p.w * at - 6, z1 - p.w * at + 6, at === 0.33 ? darkVent : shell);
+        box(f0 + 4, f0 + 5, cy0 - 3, cy1 + 3, z0 + 10, z0 + 36, ledRed);
+      }
+    }
+    bars(dark, darkVent);
+    bars(slats, shell);
+  };
+
   // Frame edges. The bars along the glass side stop where a cut corner begins.
   for (const [y0, y1] of [[0, R], [H - R, H]] as const) {
     const top = y0 === 0;
@@ -307,7 +398,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   const fz1 = W - R - cut;
   const fy1 = H - R - band;
   if (band) box(D - t, D, fy1, H - R, R, W - R, shell);
-  if (LK.fr === 'glass') {
+  if (LK.face) {
+    drawFace(LK.face, fy1);
+  } else if (LK.fr === 'glass') {
     const f = box(D - t, D, R, fy1, fz0, fz1 + (pillar ? 0 : R), glass);
     f.castShadow = false;
   } else if (LK.fr === 'solid') {
@@ -368,10 +461,30 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   // Main side panel: glass, mesh or solid steel.
   const sx1 = D - (pillar ? R : 0) - cut;
   const sideM = sidePanel === 'glass' ? glass : sidePanel === 'mesh' ? perfFor(D, H) : shell;
-  const side = box(R, sx1, R, H - R - band, W - t, W, sideM);
+  const sideBand = LK.sb ?? 0;
+  const side = box(R, sx1, R, H - R - band - sideBand, W - t, W, sideM);
   side.castShadow = sidePanel === 'solid';
   side.renderOrder = 2;
   if (band) box(R, D - R, H - R - band, H - R, W - t, W, shell);
+  if (sideBand) {
+    // A closed band under the glass with a slatted vent at its rear end (Thermaltake Retro).
+    const y0 = H - R - sideBand;
+    box(R, sx1, y0, H - R, W - t, W, shell);
+    const vx1 = R + Math.round((sx1 - R) * 0.42);
+    box(R + 12, vx1, y0 + 12, H - R - 12, W - 0.5, W + 0.5, darkVent);
+    const ribs: Rect[] = [];
+    for (let x = R + 14; x + 3 <= vx1 - 2; x += 7) ribs.push([x, x + 3.5, y0 + 12, H - R - 12, W - 0.5, W + 1.5]);
+    bars(ribs, shell);
+  }
+  if (LK.rib) {
+    // Ribs down the front edges wrap round onto both side panels (FLP02).
+    const ribs: Rect[] = [];
+    for (let y = R + 6; y + 4 <= H - R - 6; y += 9) {
+      ribs.push([D - 16, D - 2, y, y + 4.5, W - 0.5, W + 1.5], [D - 16, D - 2, y, y + 4.5, -1.5, 0.5]);
+      if (LK.face) ribs.push([D + 2, D + 4.5, y, y + 4.5, W - 25, W - R], [D + 2, D + 4.5, y, y + 4.5, R, 25]);
+    }
+    bars(ribs, shell);
+  }
 
   // Built-in lighting.
   if (LK.led === 'edges') {
@@ -1259,6 +1372,19 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
   return `${c ? describeCase(c, opt) : 'black mid-tower PC case with a tempered glass side panel'}${size}. Parts: ${parts.join(', ') || 'none yet'}. Fans: ${fs.join('; ') || 'none'}.`;
 }
 
+/** The details of a retro front in words, e.g. "three 5.25 inch floppy bay covers, a control panel ...". */
+function retroWords(face: FrontPart[]): string {
+  const n = (k: FrontPart['k']) => face.filter((p) => p.k === k).length;
+  const num = ['', 'a', 'two', 'three', 'four'];
+  const out: string[] = [];
+  if (n('bay')) out.push(`${num[n('bay')] ?? n('bay')} 5.25 inch floppy bay cover${n('bay') > 1 ? 's' : ''}`);
+  if (n('odd')) out.push('an optical drive bay');
+  if (n('fdd')) out.push('a 3.5 inch floppy drive');
+  if (n('ctl')) out.push('a grey control panel with a red power switch, turbo button and red LED display');
+  if (n('slats')) out.push(`slatted ${face.some((p) => p.k === 'slats' && p.d === 'v') ? 'vertical ' : ''}air vents`);
+  return out.length > 1 ? `${out.slice(0, -1).join(', ')} and ${out[out.length - 1]}` : out[0] ?? 'drive bays';
+}
+
 const PANEL_WORDS: Record<string, string> = { mesh: 'perforated mesh', glass: 'tempered glass', solid: 'solid', wood: 'wooden slat' };
 
 /** The case's colour and panels in words, e.g. "white Lian Li Lancool 216 PC case with a perforated mesh front ...". */
@@ -1266,7 +1392,12 @@ export function describeCase(c: Part<CaseSpecs>, opt: Pick<Scene3dOptions, 'colo
   const L = caseLook(c);
   const col = L.col[Math.min(L.col.length - 1, Math.max(0, opt.colour ?? 0))]!;
   const side = opt.side && L.sd.includes(opt.side) ? opt.side : L.sd[0]!;
-  const bits = [`a ${PANEL_WORDS[L.fr]} front${L.fold ? ' folded into angled facets' : ''}${L.gap ? ' with intake slots down its edges' : ''}`, `a ${PANEL_WORDS[side]} side panel`, `a ${PANEL_WORDS[L.tp]} top`];
+  const bits = [
+    L.face ? `a retro front with ${retroWords(L.face)}` : `a ${PANEL_WORDS[L.fr]} front${L.fold ? ' folded into angled facets' : ''}${L.gap ? ' with intake slots down its edges' : ''}`,
+    `a ${PANEL_WORDS[side]} side panel`,
+    `a ${PANEL_WORDS[L.tp]} top`,
+  ];
+  if (L.rib) bits.push('ribbed front edges');
   if (L.cn === 'pano') bits.push('front and side glass meeting with no corner pillar');
   if (L.cn === 'angle') bits.push('a 45 degree angled glass strip at the front corner');
   if (L.cn === 'curve') bits.push('curved glass wrapping round the front corner');
