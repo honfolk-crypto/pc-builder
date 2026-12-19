@@ -1,58 +1,29 @@
 == maker-picks.mjs fetch
-  ✓ psu-corsair-rm850e
-  ✗ gpu-sapphire-pulse-radeon-rx-9070: the maker's robots.txt asks robots not to fetch this picture
-  ✓ stor-wd-black-sn8100-1tb
-  ✓ stor-wd-black-sn8100-2tb
-  ✓ stor-wd-black-sn8100-4tb
-  ✗ psu-thermaltake-smart-bx1-650w: answered 404
-  ✓ psu-corsair-sf850-platinum
-  ✓ psu-corsair-sf1000-platinum
-  ✓ psu-corsair-rm1000x-shift
-  ✓ gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb
-  ✓ gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc
-  ✓ gpu-asrock-intel-arc-b570-challenger-10gb-oc
-  ✗ stor-sk-hynix-platinum-p41-1tb: the maker's robots.txt asks robots not to fetch this picture
-  ✗ stor-sk-hynix-platinum-p41-2tb: the maker's robots.txt asks robots not to fetch this picture
-  ✓ gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc
-  ✓ gpu-pny-geforce-rtx-5080-16gb-slim-oc
-  ✓ gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan
-  ✓ gpu-pny-geforce-rtx-5050-8gb-dual-fan
-  ✓ gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc
-  ✓ gpu-msi-geforce-rtx-5080-16g-vanguard-soc
-  ✓ gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc
-  ✓ gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc
-  ✓ gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc
-  ✓ gpu-msi-geforce-rtx-5080-16g-ventus-3x
-  ✓ gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g
-  ✓ gpu-gigabyte-radeon-rx-9070-gaming-oc-16g
-  ✓ gpu-gigabyte-aorus-geforce-rtx-5090-master-32g
-  ✓ gpu-asus-tuf-gaming-geforce-rtx-5090-oc
-  ✓ psu-asus-tuf-gaming-850w-gold
-  ✗ gpu-sapphire-pulse-radeon-rx-7900-gre: the maker's robots.txt asks robots not to fetch this picture
-  ✗ gpu-sapphire-nitro-radeon-rx-7700-xt: the maker's robots.txt asks robots not to fetch this picture
-  ✗ gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x: the maker's robots.txt asks robots not to fetch this picture
-  ✗ gpu-sapphire-nitro-radeon-rx-7900-gre: the maker's robots.txt asks robots not to fetch this picture
-  ✓ gpu-asrock-intel-arc-b580-challenger-12gb-oc
-  ✓ gpu-asrock-intel-arc-b580-steel-legend-12gb-oc
-  ✓ gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc
-  ✓ gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc
-  ✓ gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc
-Saved 30, failed 8.
-== maker-picks.mjs candidates
-  gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan: 8 picture(s)
-  gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan: 8 picture(s)
-  gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan: 8 picture(s)
-  gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan: 8 picture(s)
-  gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan: 8 picture(s)
-  gpu-pny-geforce-rtx-5060-8gb-single-fan: 8 picture(s)
-  psu-corsair-rm750e: 8 picture(s)
-  psu-corsair-rm1000e: 8 picture(s)
-  psu-corsair-hx1000i-shift-crystal: 8 picture(s)
-== cutout.py stor-sk-hynix-platinum-p41
-[0;93m2026-12-19 12:18:52.896627306 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx' to file '/home/runner/.u2net/isnet-general-use.onnx'.
-  0%|                                               | 0.00/179M [00:00<?, ?B/s]  3%|█▏                                    | 5.60M/179M [00:00<00:03, 56.0MB/s] 14%|█████▍                                 | 25.0M/179M [00:00<00:01, 137MB/s] 25%|█████████▊                             | 44.8M/179M [00:00<00:00, 165MB/s] 36%|██████████████                         | 64.1M/179M [00:00<00:00, 176MB/s] 47%|██████████████████▏                    | 83.2M/179M [00:00<00:00, 181MB/s] 57%|██████████████████████▊                 | 102M/179M [00:00<00:00, 184MB/s] 68%|███████████████████████████▏            | 121M/179M [00:00<00:00, 186MB/s] 78%|███████████████████████████████▎        | 140M/179M [00:00<00:00, 184MB/s] 89%|███████████████████████████████████▍    | 158M/179M [00:00<00:00, 165MB/s] 99%|███████████████████████████████████████▋| 177M/179M [00:01<00:00, 173MB/s]  0%|                                               | 0.00/179M [00:00<?, ?B/s]100%|███████████████████████████████████████| 179M/179M [00:00<00:00, 1.13TB/s]
-Cut out 0 picture(s); 0 were already on white.
-== cutout.py gpu-intel-arc-b580-limited-edition
-[0;93m2026-12-19 12:19:28.477588237 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-Cut out 0 picture(s); 0 were already on white.
+  ✓ gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan
+  ✓ gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan
+  ✓ gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan
+  ✓ gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan
+  ✓ gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan
+  ✓ gpu-pny-geforce-rtx-5060-8gb-single-fan
+  ✓ psu-corsair-rm750e
+  ✓ psu-corsair-rm1000e
+  ✓ psu-corsair-hx1000i-shift-crystal
+Saved 9, failed 0.
+== maker-picks.mjs check-robots
+  removed gpu-sapphire-pulse-radeon-rx-9070-xt: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-9070-xt: robots.txt says no
+  removed gpu-sapphire-pure-radeon-rx-9070-xt: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-9060-xt-16gb: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-9070: robots.txt says no
+  removed gpu-sapphire-pure-radeon-rx-9070: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-9060-xt-8gb: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-9060-xt-16gb: robots.txt says no
+  removed gpu-sapphire-pure-radeon-rx-9060-xt-16gb: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7800-xt: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-7800-xt: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7600: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7700-xt: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7600-xt: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-7900-xtx-vapor-x: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7900-xt: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7900-xtx: robots.txt says no

@@ -1,76 +1,14 @@
 {
  "saved": [
-  "psu-corsair-rm850e",
-  "stor-wd-black-sn8100-1tb",
-  "stor-wd-black-sn8100-2tb",
-  "stor-wd-black-sn8100-4tb",
-  "psu-corsair-sf850-platinum",
-  "psu-corsair-sf1000-platinum",
-  "psu-corsair-rm1000x-shift",
-  "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb",
-  "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc",
-  "gpu-asrock-intel-arc-b570-challenger-10gb-oc",
-  "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc",
-  "gpu-pny-geforce-rtx-5080-16gb-slim-oc",
-  "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan",
-  "gpu-pny-geforce-rtx-5050-8gb-dual-fan",
-  "gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc",
-  "gpu-msi-geforce-rtx-5080-16g-vanguard-soc",
-  "gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc",
-  "gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc",
-  "gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc",
-  "gpu-msi-geforce-rtx-5080-16g-ventus-3x",
-  "gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g",
-  "gpu-gigabyte-radeon-rx-9070-gaming-oc-16g",
-  "gpu-gigabyte-aorus-geforce-rtx-5090-master-32g",
-  "gpu-asus-tuf-gaming-geforce-rtx-5090-oc",
-  "psu-asus-tuf-gaming-850w-gold",
-  "gpu-asrock-intel-arc-b580-challenger-12gb-oc",
-  "gpu-asrock-intel-arc-b580-steel-legend-12gb-oc",
-  "gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc",
-  "gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc",
-  "gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc"
+  "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan",
+  "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan",
+  "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan",
+  "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan",
+  "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan",
+  "gpu-pny-geforce-rtx-5060-8gb-single-fan",
+  "psu-corsair-rm750e",
+  "psu-corsair-rm1000e",
+  "psu-corsair-hx1000i-shift-crystal"
  ],
- "failed": [
-  {
-   "slug": "gpu-sapphire-pulse-radeon-rx-9070",
-   "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11349_03_rx9070_pulse_16ggddr6/rx9070_pulse_photo_c01_800x500.ashx?v=51b7d77b198b4083a5ce21af531a6630",
-   "reason": "the maker's robots.txt asks robots not to fetch this picture"
-  },
-  {
-   "slug": "psu-thermaltake-smart-bx1-650w",
-   "url": "https://www.thermaltake.com/pub/media/wysiwyg/key3/db/products/psu/SmartBX1non/main_650.jpg",
-   "reason": "answered 404"
-  },
-  {
-   "slug": "stor-sk-hynix-platinum-p41-1tb",
-   "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_1080.jpg",
-   "reason": "the maker's robots.txt asks robots not to fetch this picture"
-  },
-  {
-   "slug": "stor-sk-hynix-platinum-p41-2tb",
-   "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_1080.jpg",
-   "reason": "the maker's robots.txt asks robots not to fetch this picture"
-  },
-  {
-   "slug": "gpu-sapphire-pulse-radeon-rx-7900-gre",
-   "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11325_04_rx7900gre_pulse_16ggddr6/11325_04_rx7900gre_pulse_16gbgddr6_c01_800x500.ashx?v=6631d7dfdb754a5794495e2c350a27ee",
-   "reason": "the maker's robots.txt asks robots not to fetch this picture"
-  },
-  {
-   "slug": "gpu-sapphire-nitro-radeon-rx-7700-xt",
-   "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11335_02_rx7700xt_nitro_12gddr6/11335_02_rx7700xt_nitro_12gbgddr6_c01_800x500.ashx?v=664fbfd898794d6ea13b3cc3b24f7f5b",
-   "reason": "the maker's robots.txt asks robots not to fetch this picture"
-  },
-  {
-   "slug": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x",
-   "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11323_01_rx7900xt_vaporx_nitro_20gddr6/11323_01_rx7900xt_nitro_20ggddr6_c01_800x500.ashx?v=b0654c03053c400b90775c686083095f",
-   "reason": "the maker's robots.txt asks robots not to fetch this picture"
-  },
-  {
-   "slug": "gpu-sapphire-nitro-radeon-rx-7900-gre",
-   "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11325_02_rx7900gre_nitro_16gddr6/11325_02_rx7900gre_nitro_16gddr6/11325_02_rx7900gre_nitro_16gbgddr6_c01_800x500.ashx?v=5f6368d043e24ba6bb04348d0fc9e8a7",
-   "reason": "the maker's robots.txt asks robots not to fetch this picture"
-  }
- ]
+ "failed": []
 }

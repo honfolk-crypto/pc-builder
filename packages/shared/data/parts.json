@@ -29491,8 +29491,7 @@
       "th": 61.6,
       "h": 120.25,
       "fans": 3
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-9070-xt.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30053,8 +30052,7 @@
       "h": 128.5,
       "fans": 3,
       "led": "rgb"
-    },
-    "image": "/parts/maker/gpu-sapphire-nitro-radeon-rx-9070-xt.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30075,8 +30073,7 @@
       "th": 61.6,
       "h": 120.25,
       "fans": 3
-    },
-    "image": "/parts/maker/gpu-sapphire-pure-radeon-rx-9070-xt.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30118,8 +30115,7 @@
       "th": 46.08,
       "h": 111.25,
       "fans": 2
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-9060-xt-16gb.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30162,8 +30158,7 @@
       "h": 128.5,
       "fans": 3,
       "led": "rgb"
-    },
-    "image": "/parts/maker/gpu-sapphire-nitro-radeon-rx-9070.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30184,8 +30179,7 @@
       "th": 61.6,
       "h": 120.25,
       "fans": 3
-    },
-    "image": "/parts/maker/gpu-sapphire-pure-radeon-rx-9070.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30206,8 +30200,7 @@
       "th": 46.1,
       "h": 111.25,
       "fans": 2
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-9060-xt-8gb.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30229,8 +30222,7 @@
       "h": 131,
       "fans": 3,
       "led": "rgb"
-    },
-    "image": "/parts/maker/gpu-sapphire-nitro-radeon-rx-9060-xt-16gb.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30251,8 +30243,7 @@
       "th": 46.1,
       "h": 124,
       "fans": 2
-    },
-    "image": "/parts/maker/gpu-sapphire-pure-radeon-rx-9060-xt-16gb.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30542,7 +30533,8 @@
       "th": 48,
       "h": 120,
       "fans": 3
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan.webp"
   },
   {
     "category": "gpu",
@@ -30563,7 +30555,8 @@
       "th": 59.6,
       "h": 120,
       "fans": 3
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan.webp"
   },
   {
     "category": "gpu",
@@ -30606,7 +30599,8 @@
       "th": 59.7,
       "h": 137.7,
       "fans": 3
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan.webp"
   },
   {
     "category": "gpu",
@@ -30649,7 +30643,8 @@
       "th": 70,
       "h": 137.7,
       "fans": 3
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan.webp"
   },
   {
     "category": "gpu",
@@ -30820,8 +30815,7 @@
       "th": 52.57,
       "h": 128.75,
       "fans": 2
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-7800-xt.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30843,8 +30837,7 @@
       "h": 134.85,
       "fans": 3,
       "led": "rgb"
-    },
-    "image": "/parts/maker/gpu-sapphire-nitro-radeon-rx-7800-xt.webp"
+    }
   },
   {
     "category": "gpu",
@@ -30865,8 +30858,7 @@
       "th": 44.07,
       "h": 107.1,
       "fans": 2
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-7600.webp"
+    }
   },
   {
     "category": "gpu",
@@ -31487,7 +31479,8 @@
       "th": 39.9,
       "h": 120,
       "fans": 2
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan.webp"
   },
   {
     "category": "gpu",
@@ -31508,7 +31501,8 @@
       "th": 40,
       "h": 125,
       "fans": 1
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5060-8gb-single-fan.webp"
   },
   {
     "category": "gpu",
@@ -31701,8 +31695,7 @@
       "th": 52.57,
       "h": 128.75,
       "fans": 2
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-7700-xt.webp"
+    }
   },
   {
     "category": "gpu",
@@ -31723,8 +31716,7 @@
       "th": 45,
       "h": 129,
       "fans": 2
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-7600-xt.webp"
+    }
   },
   {
     "category": "gpu",
@@ -31746,8 +31738,7 @@
       "h": 136,
       "fans": 3,
       "led": "rgb"
-    },
-    "image": "/parts/maker/gpu-sapphire-nitro-radeon-rx-7900-xtx-vapor-x.webp"
+    }
   },
   {
     "category": "gpu",
@@ -31768,8 +31759,7 @@
       "th": 52.67,
       "h": 133.75,
       "fans": 3
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-7900-xt.webp"
+    }
   },
   {
     "category": "gpu",
@@ -31790,8 +31780,7 @@
       "th": 52.67,
       "h": 133.75,
       "fans": 3
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-7900-xtx.webp"
+    }
   },
   {
     "category": "gpu",
@@ -33254,7 +33243,8 @@
       "len": 140,
       "eff": "Gold",
       "mod": "Full"
-    }
+    },
+    "image": "/parts/maker/psu-corsair-rm750e.webp"
   },
   {
     "category": "psu",
@@ -33271,7 +33261,8 @@
       "len": 140,
       "eff": "Gold",
       "mod": "Full"
-    }
+    },
+    "image": "/parts/maker/psu-corsair-rm1000e.webp"
   },
   {
     "category": "psu",
@@ -34229,7 +34220,8 @@
       "len": 200,
       "eff": "Platinum",
       "mod": "Full"
-    }
+    },
+    "image": "/parts/maker/psu-corsair-hx1000i-shift-crystal.webp"
   },
   {
     "category": "fan",
