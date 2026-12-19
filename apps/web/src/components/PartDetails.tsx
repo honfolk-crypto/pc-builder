@@ -5,6 +5,7 @@ import { api } from '../api';
 import { COMPARE, brandInName, daysAgo, isPgrid, partName, specLine } from '../format';
 import { CAD_MODELS, IN_3D, hasCadModel } from '../lib/cadList';
 import { hasPumpLook } from '../lib/pumpLookList';
+import { gpuLookFor } from '../lib/gpuLookList';
 import { useDialog } from '../lib/useDialog';
 import { toResolved, type Parts } from '../store';
 import { CaseFanPositions } from './CaseFanPositions';
@@ -236,6 +237,8 @@ export function PartDetails({ slug, build, onPick, onClose }: Props) {
                   <span className="tag model">3D look</span> The pump head is drawn in its own look: block, screen and lighting from the maker's specs and photos
                   {(part.specs as { pump?: { est?: 1 } }).pump?.est ? ' (the maker doesn\'t publish the pump size, so it is estimated from photos)' : ''}.
                 </div>
+              ) : part.category === 'gpu' && gpuLookFor(part) ? (
+                <div><span className="tag model">3D look</span> Drawn at its real size in its line's own look: shroud trim, fans, lights, backplate cut-out and power plugs, from reviews and the maker's specs.</div>
               ) : (
                 <div><span className="tag nomodel">No model</span> {part.category === 'case' ? 'Drawn to scale from its measurements, without the maker\'s detailed model.' : 'Drawn from simple shapes at its real size. No detailed model yet.'}</div>
               )}
