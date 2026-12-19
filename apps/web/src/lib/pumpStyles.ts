@@ -380,31 +380,35 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
     case 'warframe':
     case 'warframe-pro': {
       // Armoured block with chamfered corners and grip panels on the sides. The Warframe's screen sits in a gold
-      // rounded frame with a gold tab above; the Pro's is bigger and squarer, in a cyan (white) or dark inner frame.
+      // rounded frame with a gold tab above (black on the white version, with dark slate grips); the Pro's is bigger
+      // and squarer, in a cyan (white) or dark inner frame.
       const pro = look === 'warframe-pro';
       // The body is drawn 1 mm inside the maker's outline so the raised grip panels on its sides stay within it.
       mesh(extrude(chamfered(W - 2, D, 9), 0, H - 2, 1.2), body);
       mesh(extrude(chamfered(W - 3, D - 3, 8), H - 2.5, H, 0.5), white ? body : black);
-      const grip = inp.accent ? std({ color: inp.accent, metalness: 0.3, roughness: 0.4 }) : pro && white ? std({ color: '#86dde8', metalness: 0.2, roughness: 0.4 }) : white ? std({ color: '#c3c8cf', roughness: 0.5 }) : black;
+      const grip = inp.accent ? std({ color: inp.accent, metalness: 0.3, roughness: 0.4 }) : pro && white ? std({ color: '#86dde8', metalness: 0.2, roughness: 0.4 }) : white ? std({ color: pro ? '#c3c8cf' : '#4a525d', roughness: 0.5 }) : black;
       for (const sg of [-1, 1]) box(Math.min(sg * (W / 2 - 1.8), sg * (W / 2 - 0.2)), Math.max(sg * (W / 2 - 1.8), sg * (W / 2 - 0.2)), -D / 2 + 13, D / 2 - 13, 10, H - 12, grip);
       const sy = pro ? 3 : 5;
       if (pro) {
         rbox(lw + 5, lh + 5, H, H + 0.5, 3, white ? std({ color: '#9fe6ef', roughness: 0.35 }) : std({ color: '#2a2e36', metalness: 0.6, roughness: 0.3 }), 0, sy);
       } else {
-        rbox(lw + 8, lh + 8, H, H + 0.6, 4, gold, 0, sy);
-        box(-7, 7, sy + lh / 2 + 4, sy + lh / 2 + 8.5, H - 0.5, H + 0.8, gold);
+        const trim = white ? black : gold;
+        rbox(lw + 8, lh + 8, H, H + 0.6, 4, trim, 0, sy);
+        box(-7, 7, sy + lh / 2 + 4, sy + lh / 2 + 8.5, H - 0.5, H + 0.8, trim);
       }
       flatScreen(H + 0.5, 0, sy, 0.6);
-      box(-W / 2 + 10, W / 2 - 10, -D / 2 + 3, -D / 2 + 11, H - 0.5, H + 1, black);
-      face(W - 26, (W - 26) / 9, H + 1.1, label('THERMALRIGHT', '#d9dde3'), 0, -D / 2 + 7);
+      // The band under the screen: black with light letters, white with dark letters on the plain white version.
+      const band = white && !pro && !inp.accent;
+      box(-W / 2 + 10, W / 2 - 10, -D / 2 + 3, -D / 2 + 11, H - 0.5, H + 1, band ? body : black);
+      face(W - 26, (W - 26) / 9, H + 1.1, label('THERMALRIGHT', band ? '#3a3f48' : '#d9dde3'), 0, -D / 2 + 7);
       break;
     }
     case 'grand-vision': {
-      // Tall square block; black glass over the whole front with the screen behind it and THERMALRIGHT at the
-      // bottom; a thin rainbow strip round the edge between the glass and the body.
+      // Tall square block; black glass (white on the white version) over the whole front with the screen behind it
+      // and THERMALRIGHT at the bottom; a thin rainbow strip round the edge between the glass and the body.
       rbox(W, D, 0, H - 5, 5, body, 0, 0, 1.5);
       frame(W - 1.2, D - 1.2, 0.8, H - 5, H - 3, lit());
-      rbox(W, D, H - 3, H, 5, glass, 0, 0, 0.6);
+      rbox(W, D, H - 3, H, 5, white ? std({ color: '#eef0f3', metalness: 0.1, roughness: 0.08 }) : glass, 0, 0, 0.6);
       flatScreen(H, 0, 1.6, 0.5);
       thermalright(-D / 2 + 2.8, H, 0, 24);
       break;
@@ -441,11 +445,11 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       break;
     }
     case 'core-matrix': {
-      // Small black block with the screen in the top half and a gold plate at one corner.
+      // Small black block with the screen in the top half and a gold plate at one corner (silver on the white version).
       rbox(W, D, 0, H, 5, body, 0, 0, 1.5);
       const sy = D / 2 - 6 - lh / 2;
       flatScreen(H, 0, sy, 2);
-      rbox(16, 16, H, H + 0.8, 2, gold, -W / 2 + 11, -D / 2 + 11, 0.3);
+      rbox(16, 16, H, H + 0.8, 2, white ? metal('#c9ccd2', 0.3) : gold, -W / 2 + 11, -D / 2 + 11, 0.3);
       thermalright(-D / 2 + 20, H, 6, 30);
       break;
     }
@@ -462,11 +466,11 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       break;
     }
     case 'th-v3': {
-      // Square block with the screen behind a thin black bezel and a rainbow strip down one front edge.
+      // Square block with the screen behind a thin black bezel and a rainbow strip along the top front edge.
       rbox(W, D, 0, H - 2.5, 4, body, 0, 0, 1);
       rbox(W - 1, D - 1, H - 2.5, H, 3.5, glass, 0, 0, 0.5);
       face(lw, lh, H + 0.3, screenM);
-      box(W / 2 - 3, W / 2 + 0.3, -D / 2 + 4, D / 2 - 4, H - 7, H + 0.2, lit());
+      box(-W / 2 + 4, W / 2 - 4, D / 2 - 3, D / 2 + 0.3, H - 7, H + 0.2, lit());
       break;
     }
     case 'lb-ultra': {
@@ -588,7 +592,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // degrees reflects it so the picture floats in the box behind the opening. Thick side plates with rounded
       // corners and screws, the front edge sloping back about 30 degrees going down; a rounded lip along the bottom
       // front; a dark back wall with faint vertical grooves. The Asetek pump sits hidden under the box, its tube
-      // fittings coming out underneath. Lifted clear of the memory (the real box sits on a hinge).
+      // fittings coming out underneath. Lifted clear of the memory, on the hinge it turns on.
       const x0 = RAM_CLEAR_X - W;
       const x1 = RAM_CLEAR_X;
       const t = 6;
@@ -677,6 +681,18 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       const ih = Math.min(lh * 1.3, yBar - yBot - 10);
       const iw = Math.min((ih * lw) / lh, ix1 - ix0 - 10);
       face(iw, ih, 50, fl, (ix0 + ix1) / 2, (yBar + yBot) / 2).castShadow = false;
+      // The hinge the box turns on (up to 60 degrees, from TRYX's manual drawing): three knuckles along the pump's side
+      // edge where it meets the box, the axis running across the case. Drawn with the box straight; its exact spot on
+      // the pump is read off the drawing, not measured.
+      const hm = metal(white ? '#c3c8cf' : '#41454d', 0.3);
+      for (const [y0, y1] of [
+        [-24, -9],
+        [-7, 7],
+        [9, 24],
+      ]) {
+        const k = new THREE.CylinderGeometry(3.5, 3.5, y1 - y0, 20);
+        mesh(k, hm, 18 - 3.5, (y0 + y1) / 2, z0 - 3.5);
+      }
       // Tube fittings under the box, over the CPU.
       const fit = std({ color: white ? '#d9dce1' : '#2b2f37', metalness: 0.6, roughness: 0.35 });
       for (const x of [-30, -18]) mesh(new THREE.CylinderGeometry(4, 4, 6, 20), fit, x, -D / 2 + 3, 36);

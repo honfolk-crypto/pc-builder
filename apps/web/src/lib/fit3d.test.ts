@@ -131,6 +131,67 @@ function expectOnlyKnown(bad: Map<string, string>, kind: 'inside' | 'radiator') 
   expect(fixed, 'fixed: take these off KNOWN').toEqual([]);
 }
 
+/**
+ * Builds with fans thicker than 25 mm: 28 mm Lian Li TL and 30 mm Phanteks D30 case fans everywhere, with a plain
+ * 360 AIO and one whose own fans are 28 mm (Thermalright Grand Vision), in every position the radiator fits. `thin`
+ * draws the same builds with plain 25 mm case fans, to compare against.
+ */
+function* thickBuilds(thin: boolean): Generator<Build & { s: SceneInput }> {
+  const [, mobo, psu] = BOARDS[0]!;
+  for (const c of cases)
+    for (const cool of ['cool-arctic-liquid-freezer-iii-360', 'cool-thermalright-grand-vision-360'].map(by))
+      for (const fan of ['fan-lian-li-uni-fan-tl-120', 'fan-phanteks-d30-120'].map(by)) {
+        const gpu = by(GPUS[1]!);
+        const b = { case: c, mobo: by(mobo), cpu: by(CPU), cool, ram: by(RAM), gpu, stor: null, psu: by(psu), gpuMount: null };
+        for (const radPos of c.specs.zones.filter((z) => z.rad.includes(cool.specs.r) && !z.need && !zoneBlockedByGpu(c, z, null)).map((z) => z.id)) {
+          if (checkCompat({ ...b, radPos } as never).length) continue;
+          const fans = buildFanState(c.specs);
+          const thick: Record<string, number> = {};
+          for (const [id, z] of Object.entries(fans)) {
+            z.slots.forEach((f) => (f.on = true));
+            if (!thin && z.size === 120) thick[id] = fan.specs.t;
+          }
+          const s = { ...b, fan: thin ? null : fan, radPos, fans, thick, selected: null, spin: false } as unknown as SceneInput;
+          yield { c, ff: 'ATX', cool, gpu, radPos, gpuMount: null, s };
+        }
+      }
+}
+
+/** Fans poking out of the case, and fans running into the radiator (more than 0.5 mm every way), by case and position. */
+function thickProblems(thin: boolean) {
+  const out = new Set<string>();
+  let checked = 0;
+  let thickest = 0;
+  for (const b of thickBuilds(thin)) {
+    checked++;
+    const { D, H, W } = b.c.specs;
+    const shell = new THREE.Box3(new THREE.Vector3(-D / 2 - 1, -H / 2 - 1, -W / 2 - 1), new THREE.Vector3(D / 2 + 1, H / 2 + 1, W / 2 + 1));
+    const all = boxes(b.s);
+    const rad = all.filter((x) => x.part === 'radiator');
+    for (const f of all.filter((x) => x.part === 'fans')) {
+      thickest = Math.max(thickest, Math.min(...f.box.getSize(new THREE.Vector3()).toArray()));
+      if (!shell.containsBox(f.box)) out.add(`${name(b)}: fan (${f.zone}) pokes out`);
+      for (const r of rad) {
+        const i = r.box.clone().intersect(f.box);
+        if (!i.isEmpty() && Math.min(...i.getSize(new THREE.Vector3()).toArray()) > 0.5) out.add(`${name(b)}: radiator and fans (${f.zone}) overlap`);
+      }
+    }
+  }
+  return { out, checked, thickest };
+}
+
+describe('3D view: fans thicker than 25 mm', () => {
+  it('draws 28 and 30 mm fans at their real thickness with no fit problem that 25 mm fans in the same build lack', () => {
+    const thin = thickProblems(true);
+    const thick = thickProblems(false);
+    expect(thick.checked).toBeGreaterThan(80);
+    // Drawn at their real thickness: the D30s 30 mm deep, the plain fans 25.
+    expect(thick.thickest).toBeCloseTo(30, 0);
+    expect(thin.thickest).toBeLessThan(28.5);
+    expect([...thick.out].filter((k) => !thin.out.has(k))).toEqual([]);
+  }, 300_000);
+});
+
 describe('3D view: parts fit in the case', () => {
   it('draws every part, fans and radiators included, inside the case', () => {
     const bad = new Map<string, string>();

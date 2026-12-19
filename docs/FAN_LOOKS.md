@@ -19,8 +19,11 @@ are close estimates, not measurements.
 | `rota-pro` | TRYX ROTA Pro 120 | Same frame and pads, 9 grey (white fan) or black blades, reflective hub sticker, no lights | |
 | `air-fusion` | Formula V Line Air Fusion 1, Reverse | Soft rounded block with no visible screws, thin lit outline on the front, three stacked light lines in a slot on each side face, dark spun-metal hub with a lit ring, 9 blades | Blade count (about 9) read off renders |
 | `light-wings` | be quiet! Light Wings 120 PWM high-speed (3 pack) | Bright light ring round the duct at the front, a softer one at the back, 9 blades | |
-| `fobr` | TRYX FOBR ARGB 360 | One plain frame holding three fans, a thin light ring round each opening, a long light bar on each long side, scimitar blades in the frame colour, small hub cap with a lit ring | The TRYX "X" logo in the middle of the side bars is left as a gap |
+| `fobr` | TRYX FOBR ARGB 360 | One plain frame holding three fans, one thin light loop round all three on the front (straight along the top and bottom, turning round the end fans, as on TRYX's photos), a long light bar on each long side, scimitar blades in the frame colour, small hub cap with a lit ring | The TRYX "X" logo in the middle of the side bars is left as a gap |
 | `air-fusion-3` | Formula V Line Air Fusion 3, Reverse | The Air Fusion block for three fans: rounded-square openings, one lit outline round all three, stacked side lines on the long sides and both ends, spun-metal hubs with lit rings | Blade count (about 9) read off renders |
+| `rx120` | Corsair iCUE LINK RX120 RGB (the fans of the iCUE LINK TITAN 360 RX RGB) | Plain square frame, 7 frosted blades lit from 8 hub LEDs, black cap, 9 vanes at the back | The back vanes are drawn straight, not curved |
+| `d30` | Phanteks D30-120 D-RGB | 30 mm frame, 7 blades, a lit ring round the duct front and back and a lit band round the side faces | Phanteks' page says the light is in the frame and seen from every side but shows no layout we could read: the band is a best guess |
+| `p12-argb` | ARCTIC P12 PWM PST A-RGB 0dB, P14 PWM PST A-RGB (27 mm) | Standard frame (not lit), milky blades lit from 12 hub LEDs, white hub | Blade count isn't published: 5, as on the plain P12 / P14 |
 
 ## Colours
 
@@ -42,15 +45,17 @@ matching colour item.
 
 ## Known limits
 
-- Thickness: TL, TL LCD, SL V2 120 and Air Fusion are 28 mm thick, but every case fan is still drawn 25 mm thick,
-  because fan positions, radiator stacks and the fit tests all assume 25 mm. Drawing them at 28 mm needs the fan
-  thickness carried into placement and the fit checks.
+- Thickness: fans are drawn at their real thickness (the catalogue's `t`, or an AIO's `ft`: 28 mm TL, Air Fusion,
+  SL V2 120 and Grand Vision fans, 30 mm Phanteks T30 and D30). A fan thicker than its position's outline moves into
+  the case so its outer face stays against the wall or 1 mm off the radiator; `fit3d.test.ts` checks they add no fit
+  problem that 25 mm fans in the same build don't have. The flat plan still draws every fan 25 mm.
 - Width: the extra 2 to 4 mm of slide-in connectors on SL-INF and TL frames is left out, so fans sit in the usual
   120 / 140 mm slots.
 - One-piece frames (FOBR 360, Air Fusion 3): the 3D view places case fans one by one, so each of the three fan
   positions draws its share of the frame and the shares meet as one piece. They only show as one piece where a
   position takes exactly three 120 mm fans, all switched on, and either all on a radiator or none; anywhere else the
-  3D view draws plain fans, and the fan editor says why. The compatibility check doesn't yet stop a one-piece frame
-  being picked for a position it can't fit.
-- Not yet drawn: Corsair iCUE LINK RX120 RGB (not in the catalogue), Phanteks D30 (strip layout not confirmed),
-  ARCTIC P12 / P14 A-RGB (blade count not published), Lian Li TL Wireless, SL Wireless and P28 (not researched).
+  3D view draws plain fans, and the fan editor says why. Catalogue fans with `uni` can't be picked for a position
+  that doesn't take exactly that many fans, and the compatibility check stops one picked under Case Fans when no
+  position in the case does (a 2-fan spot is too short, a 4-fan spot's holes are spaced for single fans).
+- Not yet drawn: Lian Li TL Wireless, SL Wireless and P28 (not researched). The RX120 is drawn only as the TITAN's
+  fans: the single fan isn't in the catalogue.

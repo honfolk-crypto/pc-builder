@@ -57,7 +57,7 @@ async function fetchAll(force) {
       console.log(`  ✗ ${slug}: ${e?.message ?? e}`);
     }
   }
-  writeFileSync(partsPath, JSON.stringify(parts, null, 2) + '\n');
+  writeFileSync(partsPath, JSON.stringify(parts, null, 1) + '\n');
   writeFileSync(here + 'maker-picks-result.json', JSON.stringify(result, null, 1) + '\n');
   console.log(`Saved ${result.saved.length}, failed ${result.failed.length}.`);
 }
@@ -152,7 +152,7 @@ async function checkRobots() {
     console.log(`  removed ${slug}: robots.txt says no`);
   }
   writeFileSync(here + 'maker-picks.json', JSON.stringify(picks, null, 1) + '\n');
-  writeFileSync(partsPath, JSON.stringify(parts, null, 2) + '\n');
+  writeFileSync(partsPath, JSON.stringify(parts, null, 1) + '\n');
 }
 
 const [mode, flag] = process.argv.slice(2);
