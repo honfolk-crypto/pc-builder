@@ -55,5 +55,8 @@ colour ("UNI FAN TL 120 White"), and slug with the colour added (`fan-lian-li-un
 keeps the old slug. List the line in `COLOUR_ITEMS` in `packages/shared/src/colourItems.ts`; the colour items test
 checks that every listed colour is in `parts.json` with the same specs. Only add colours the maker sells, give a
 colour item its own `mpn` and picture only when they are that colour's, and never copy another colour's price.
-Done so far: case fans, screen AIOs and cases. Other coolers, graphics cards and the rest still list other colours in
-`notes` ("Also sold as ...") until they are split.
+Done so far: case fans, screen AIOs, cases, and the colour versions other parts listed in their notes (Noctua
+chromax.black and Thermalright Digital White air coolers, white Galahad II Trinity and Aqua Elite AIOs, white memory,
+white and ICE graphics cards and boards). The colour shows in the 3D view through the part's own colour fields: `c` on
+memory and cards, `air.col` / `air.fc` on air coolers, `fin: "white"` on AIOs, `look` on boards. Noctua's
+chromax.black.swap case fans are still one listing with the standard fan (their 3D model is the maker's brown fan).

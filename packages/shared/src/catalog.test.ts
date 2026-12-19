@@ -90,6 +90,7 @@ function problems(p: Part<any>): string[] {
       need(optNum(s.tdp, 30, 400), 'tdp');
       need(optNum(s.t, 10, 80) && optNum(s.ft, 10, 40), 't / ft (radiator and fan thickness)');
       need(s.sk === undefined || (Array.isArray(s.sk) && s.sk.length > 0 && s.sk.every((k: string) => SOCKETS.includes(k))), 'sk (sockets)');
+      need(s.fin === undefined || (p.type === 'AIO' && s.fin === 'white'), 'fin (white AIO)');
       need(
         s.lcd === undefined ||
           (p.type === 'AIO' && ['round', 'square', 'rect'].includes(s.lcd.sh) && num(s.lcd.in, 1, 7) && Array.isArray(s.lcd.px) && s.lcd.px.length === 2 && s.lcd.px.every((n: number) => Number.isInteger(n) && n >= 64 && n <= 2500) && (s.lcd.sh !== 'rect' || s.lcd.px[0] !== s.lcd.px[1]) && [undefined, 1].includes(s.lcd.curve) && [undefined, 2].includes(s.lcd.n) && !(s.lcd.curve && s.lcd.sh !== 'rect')),

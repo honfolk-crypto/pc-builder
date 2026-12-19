@@ -9,8 +9,10 @@ import type { BuildData, Category } from './types';
  * colours in the order the old colour choice offered them. It is used to move old saved builds (which saved a colour
  * choice) onto the right item, and to find the other colours of an item. The catalogue test checks that every item
  * listed here is in parts.json. `size` is the fan size, so a build's Case Fans pick is matched to the right positions.
+ * `plain: 1` when the maker's name for the first colour has no colour in it (Noctua's standard NH-D15 next to the
+ * NH-D15 chromax.black): the first item keeps that name.
  */
-export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number }> = {
+export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number; plain?: 1 }> = {
   'cool-thermalright-frozen-warframe-360-black': { c: ['Black', 'White', 'Red/Black'] },
   'cool-lian-li-hydroshift-ii-lcd-c-360tl': { c: ['Black', 'White'] },
   'cool-lian-li-hydroshift-ii-lcd-c-360cl': { c: ['Black', 'White'] },
@@ -157,6 +159,27 @@ export const COLOUR_ITEMS: Record<string, { c: string[]; size?: number }> = {
   'case-fractal-pop-air-rgb': { c: ['Black', 'White'] },
   'case-cooler-master-td500-mesh-v2': { c: ['Black', 'White'] },
   'case-lian-li-a3-matx': { c: ['Black', 'White'] },
+  // Coolers, memory, graphics cards and boards
+  'cool-noctua-nh-l9a-am5': { c: ['Standard', 'chromax.black'], plain: 1 },
+  'cool-noctua-nh-u12a': { c: ['Standard', 'chromax.black'], plain: 1 },
+  'cool-noctua-nh-u9s': { c: ['Standard', 'chromax.black'], plain: 1 },
+  'cool-noctua-nh-d15s': { c: ['Standard', 'chromax.black'], plain: 1 },
+  'cool-noctua-nh-d12l': { c: ['Standard', 'chromax.black'], plain: 1 },
+  'cool-noctua-nh-u12s': { c: ['Standard', 'chromax.black'], plain: 1 },
+  'cool-noctua-nh-l9i-17xx': { c: ['Standard', 'chromax.black'], plain: 1 },
+  'cool-noctua-nh-d15': { c: ['Standard', 'chromax.black'], plain: 1 },
+  'cool-thermalright-peerless-assassin-120-digital-black': { c: ['Black', 'White'] },
+  'cool-thermalright-royal-pretor-130-digital-black': { c: ['Black', 'White'] },
+  'cool-thermalright-aqua-elite-360-v3': { c: ['Black', 'White'], plain: 1 },
+  'cool-thermalright-aqua-elite-240-v3': { c: ['Black', 'White'], plain: 1 },
+  'cool-lian-li-galahad-ii-trinity-360': { c: ['Black', 'White'], plain: 1 },
+  'cool-lian-li-galahad-ii-trinity-360-sl-inf': { c: ['Black', 'White'], plain: 1 },
+  'ram-g-skill-trident-z5-rgb-64gb-2-32gb-ddr5-6000-cl30': { c: ['Black', 'White'], plain: 1 },
+  'ram-crucial-pro-overclocking-32gb-2-16gb-ddr5-6000-cl36': { c: ['Black', 'White'], plain: 1 },
+  'gpu-msi-geforce-rtx-5080-16g-ventus-3x': { c: ['Black', 'White'], plain: 1 },
+  'gpu-gigabyte-geforce-rtx-5070-ti-eagle-sff-16g': { c: ['Black', 'ICE'], plain: 1 },
+  'mobo-gigabyte-b650-aorus-elite-ax': { c: ['Black', 'ICE'], plain: 1 },
+  'mobo-gigabyte-b850m-ds3h': { c: ['Black', 'ICE'], plain: 1 },
 };
 
 const kebab = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
