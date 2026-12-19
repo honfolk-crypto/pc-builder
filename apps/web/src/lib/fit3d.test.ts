@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { buildFanState, checkCompat, gpuMounts, zoneBlockedByGpu, type CaseSpecs, type GpuMountKind, type Part } from '@pcbuilder/shared';
+import { buildFanState, checkCompat, colourBase, gpuMounts, zoneBlockedByGpu, type CaseSpecs, type GpuMountKind, type Part } from '@pcbuilder/shared';
 import type { SceneInput } from './renderSvg';
 
 // The model paints a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -26,7 +26,8 @@ const by = (slug: string) => {
   if (!p) throw new Error(`missing ${slug}`);
   return p;
 };
-const cases = parts.filter((p) => p.category === 'case') as Part<CaseSpecs>[];
+// Colours of one case are separate catalogue items with the same sizes (checked in colourItems.test.ts): check one.
+const cases = parts.filter((p) => p.category === 'case' && colourBase(p.slug) === p.slug) as Part<CaseSpecs>[];
 
 const BOARDS: [string, string, string][] = [
   ['ATX', 'mobo-msi-mag-b650-tomahawk-wifi', 'psu-corsair-rm850e'],
