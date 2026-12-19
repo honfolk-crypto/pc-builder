@@ -58,6 +58,8 @@ import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from 
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
+import { psuLookFor } from './psuLookList';
+import { styledPsu } from './psuStyles';
 import { STOCK_WORDS } from './screenArt';
 
 /** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
@@ -546,18 +548,16 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       const pw = atx ? 150 : 125;
       // Centred in the main chamber, but kept inside the glass where the tray sits far over (SUP 01).
       const pz = Math.min(midZ, W - t - 4 - pw / 2);
-      const y0 = H - 9 - ph;
-      box(px, px + len, y0, H - 9, pz - pw / 2, pz + pw / 2, psuMat);
-      // The maker's label on the side facing the glass, and the modular cable sockets on the end facing into the case.
-      box(px + len * 0.12, px + len * 0.88, y0 + ph * 0.25, y0 + ph * 0.75, pz + pw / 2, pz + pw / 2 + 0.6, mat({ color: '#2b2e35', metalness: 0.3, roughness: 0.6 }));
-      box(px + len * 0.12, px + len * 0.88, y0 + ph * 0.25 - 2, y0 + ph * 0.25, pz + pw / 2, pz + pw / 2 + 0.8, mat({ color: '#8a8f99', metalness: 0.8, roughness: 0.3 }));
-      if (W_.specs.mod !== 'None') {
-        const ex = px === 9 ? px + len : px;
-        const sock = mat({ color: '#0c0d10', roughness: 0.8 });
-        for (let r = 0; r < 2; r++)
-          for (let c = 0; c < Math.floor((pw - 18) / 26); c++)
-            box(ex - (px === 9 ? 0 : 1.5), ex + (px === 9 ? 1.5 : 0), y0 + 14 + r * 26, y0 + 32 + r * 26, pz - pw / 2 + 12 + c * 26, pz - pw / 2 + 32 + c * 26, sock);
-      }
+      // Drawn as the real unit (psuStyles.ts): fan grille underneath, vent and AC socket on the end against the case
+      // wall, cable sockets (or fixed cables) on the end facing into the case, label or lights on the glass side.
+      const unit = styledPsu(
+        { look: psuLookFor(W_), len, h: ph, w: pw, modular: W_.specs.mod !== 'None', glassAtZ0: px !== 9 },
+        { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => glow('#ff2d95', 'rainbow') },
+      );
+      const rear = px === 9;
+      unit.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(rear ? 1 : -1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, rear ? 1 : -1)));
+      unit.position.copy(rear ? P(px, H - 9, pz - pw / 2) : P(px + len, H - 9, pz + pw / 2));
+      group.add(unit);
     }
   }
   void bl;
