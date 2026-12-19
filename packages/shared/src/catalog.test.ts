@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, MAX_SLOTS, screenFaceMm, type FormFactor, type Part } from './index';
+import { CATEGORIES, itemColour, MAX_SLOTS, screenFaceMm, type FormFactor, type Part } from './index';
 
 /** Checks every part in parts.json has the specs the compatibility rules rely on, in the right shape. */
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../data/parts.json', import.meta.url), 'utf8'));
@@ -171,8 +171,9 @@ describe('parts.json', () => {
   });
 
   it('lists each product once: no two parts share a name, a maker part number, or the same specs under a colour/RGB/OC variant name', () => {
-    // Variants that differ only in colour, lighting or a factory overclock are one listing, with the others named in
-    // its notes ("Also sold as ...").
+    // Variants that differ only in lighting or a factory overclock are one listing, with the others named in its notes
+    // ("Also sold as ..."). Colours are sold as separate products, so the colour items in COLOUR_ITEMS are told apart
+    // by their colour.
     const VARIANT = /(?<![\w.-])(?:chromax\.black(?:\.swap)?|ultra black|ultra white|black|white|snow|ice|a-rgb|argb|rgb|oc)(?![\w.-])/gi;
     const IGNORE = new Set(['src', 'notes', 'look', 'img', 'c', 'inc', 'col']);
     const baseName = (n: string) => n.replace(VARIANT, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -191,7 +192,7 @@ describe('parts.json', () => {
       for (const code of new Set((p.mpn ?? '').split(',').map((c) => c.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean))) {
         note(`mpn|${code}`, p.slug, 'same maker part number');
       }
-      note(`variant|${p.category}|${brand}|${baseName(p.name)}|${specKey(p)}`, p.slug, 'same specs, name differs only by colour/RGB/OC');
+      note(`variant|${p.category}|${brand}|${baseName(p.name)}|${specKey(p)}|${itemColour(p.slug) ?? ''}`, p.slug, 'same specs, name differs only by colour/RGB/OC');
     }
     expect(bad).toEqual([]);
   });

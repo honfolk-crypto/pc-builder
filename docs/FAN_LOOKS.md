@@ -24,9 +24,13 @@ are close estimates, not measurements.
 
 ## Colours
 
-Each fan lists the frame colours the maker sells it in (`col` in `parts.json`; all of these come in black and white).
-Formula V Line sells every Air Fusion model, the 360 included, in black and white only (no rose gold as of Dec 2026). The fan editor shows a Colour choice for them, and the 3D view draws the
-frame and blades in it. Fans without `col` take their colour from their name, as before.
+Each colour a fan is sold in is its own catalogue item (for example UNI FAN TL 120 Black and UNI FAN TL 120 White),
+since the colours are sold as separate products. Each item's `col` in `parts.json` holds its one frame colour, and the
+3D view draws the frame and blades in it. The lines and their colours are listed in `COLOUR_ITEMS`
+(`packages/shared/src/colourItems.ts`); the looks in `fanLookList.ts` are listed once, by the first colour's slug.
+Formula V Line sells every Air Fusion model, the 360 included, in black and white only (no rose gold as of Dec 2026).
+Fans without `col` take their colour from their name, as before. Builds saved with the old colour choice open on the
+matching colour item.
 
 ## Lighting
 
