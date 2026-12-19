@@ -58,6 +58,8 @@ import { LOOK_INFO, fanLookFor, lookDepth, type FanLookId } from './fanLookList'
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
+import { GPU_LOOKS, gpuLookFor, powerPlugs } from './gpuLookList';
+import { styledGpu } from './gpuStyles';
 import { STOCK_WORDS } from './screenArt';
 
 /** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
@@ -1211,10 +1213,7 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     const over = G.specs.l > p.lim;
     const len = G.specs.l;
     const th = p.th;
-    const shroudM = mat({ color: G.specs.c, metalness: 0.45, roughness: 0.45, emissive: over ? '#ff0000' : '#000', emissiveIntensity: over ? 0.35 : 0 });
-    // White cards have a light backplate and white fans to match.
     const whiteCard = colourWord(G.specs.c) === 'white';
-    const back = mat({ color: whiteCard ? '#d9dbe0' : '#22252d', metalness: whiteCard ? 0.4 : 0.8, roughness: 0.3 });
     const bracketM = mat({ color: '#9aa0aa', metalness: 0.9, roughness: 0.3 });
     const finTx = (n: number, kind: 'alu' | 'black' = 'alu') => {
       const ftx = fins(kind).clone();
@@ -1224,62 +1223,64 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     };
     // The maker's fan count where checked, else a guess from the length. Founders Edition cards have one fan at each
     // end, blowing through the card; the rest spread theirs evenly.
-    const n = Math.max(1, G.specs.fans ?? (len >= 260 ? 3 : 2));
+    // A fan on the backplate side (ROG Astral's fourth) is drawn by the card's look, not along the front.
+    const look = gpuLookFor(G);
+    const n = Math.max(1, (G.specs.fans ?? (len >= 260 ? 3 : 2)) - (look && GPU_LOOKS[look].backFan ? 1 : 0));
     const fe = G.specs.fe === 1;
     const fs = Math.round(Math.min(fe ? 95 : 100, (fe ? len * 0.34 : (len - 20) / n - 6), p.cardH - 16));
-    const fanPos = (i: number) => (fe ? (i === 0 ? fs / 2 + 14 : len - fs / 2 - 14) : 12 + (len - 24) * ((i + 0.5) / n));
-    const black = { on: true, color: whiteCard ? 'White' : 'Black', rgb: 'none', glow: '#000' } as const;
-    const fanLook = { frameColor: whiteCard ? '#e3e5e9' : '#1d2027', bare: true };
     // Lighting only on cards that have it: an RGB bar, or a white-lit logo.
     const lightM = G.specs.led === 'rgb' ? glow('#ff2d95', 'rainbow') : G.specs.led === 'white' ? mat({ color: '#fff', emissive: '#ffffff', emissiveIntensity: 1.4 }) : null;
+    // The card in its line's own look (gpuStyles.ts), built in its own frame and turned into place for the mount.
+    const styled = (cardH: number, thick: number, size: number) => {
+      const sg = styledGpu(
+        { look, len, h: cardH, th: thick, colour: G.specs.c, white: whiteCard, fans: n, fanSize: size, fe, led: G.specs.led, plugs: powerPlugs(G, look), over },
+        {
+          geo: (g) => (geos.add(g), g),
+          mat: (q) => mat(q),
+          tex: (t) => (textures.add(t), t),
+          // Fins seen edge-on through the shroud's openings and the cut-out sit in their own shade.
+          fins: (mm) => {
+            const f = finTx(mm);
+            f.color.set('#7a8089');
+            return f;
+          },
+          light: () => lightM ?? mat({ color: '#222' }),
+        },
+      );
+      for (const r of sg.rotors) rotors.push(r);
+      sg.group.traverse((o) => ((o as THREE.Mesh).isMesh && ((o as THREE.Mesh).castShadow = true)));
+      return sg.group;
+    };
+    /** Place a card group: its x, y, z axes along the given model-space directions, its origin at case point o. */
+    const put = (g: THREE.Group, ax: THREE.Vector3, ay: THREE.Vector3, az: THREE.Vector3, o: THREE.Vector3) => {
+      g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ax, ay, az));
+      g.position.copy(o);
+      group.add(g);
+    };
+    const X = new THREE.Vector3(1, 0, 0);
+    const Y = new THREE.Vector3(0, 1, 0);
+    const Z = new THREE.Vector3(0, 0, 1);
     if (p.mount === 'flat') {
+      // Backplate on top, fans on the underside, the top edge (lights, power plugs) facing the glass.
       const ht = Math.min(p.cardH, W - boardZ - 12);
       const z0 = boardZ + 2;
-      const gy0 = p.y;
-      // Backplate on top, shroud below, fans on the underside.
-      box(gx, gx + len, gy0, gy0 + 5, z0, z0 + ht, back);
-      box(gx, gx + len, gy0 + 5, gy0 + th - 22, z0, z0 + ht, shroudM);
-      // Heatsink fins between the shroud and the fans, and the shroud's edges around the fans.
-      box(gx + 6, gx + len - 6, gy0 + th - 22, gy0 + th - 10, z0 + 10, z0 + ht - 10, finTx(len));
-      box(gx, gx + len, gy0 + th - 22, gy0 + th, z0, z0 + 8, shroudM);
-      box(gx, gx + len, gy0 + th - 22, gy0 + th, z0 + ht - 8, z0 + ht, shroudM);
+      put(styled(ht, th, fs), X, Z, Y.clone().negate(), P(gx, p.y, z0));
       // PCIe bracket at the rear.
-      box(1, 4, gy0 - 4, gy0 + th + 2, z0 + 8, z0 + ht - 10, bracketM);
-      // Light bar on the glass-facing edge.
-      if (lightM) box(gx + len * (fe ? 0.4 : 0.55), gx + len * (fe ? 0.6 : 0.93), gy0 + 12, gy0 + 17, z0 + ht, z0 + ht + 1.5, lightM);
-      // Flow-through ends: the fins show through the backplate above each Founders Edition fan.
-      if (fe) for (let i = 0; i < 2; i++) box(gx + fanPos(i) - fs / 2, gx + fanPos(i) + fs / 2, gy0 - 0.5, gy0 + 1, z0 + 8, z0 + ht - 8, finTx(fs, 'black'));
-      for (let i = 0; i < n; i++) addFan(fs, black, gx + fanPos(i), gy0 + th - 12.5, z0 + ht / 2, new THREE.Vector3(0, 1, 0), fanLook);
+      box(1, 4, p.y - 4, p.y + th + 2, z0 + 8, z0 + ht - 10, bracketM);
     } else if (p.mount === 'vertical') {
       // Fans face the glass, about 20 mm behind it (8 mm in a small case, where the card fills the width); the
-      // backplate faces the board.
+      // backplate faces the board and the top edge faces up.
       const zf = W - t - (itx ? 8 : 20);
       const zb = Math.max(boardZ + 12, zf - th);
-      box(p.x, p.x + len, p.y, p.y + p.h, zb, zb + 5, back);
-      box(p.x + 6, p.x + len - 6, p.y + 6, p.y + p.h - 6, zb + 5, zf - 22, finTx(len));
-      box(p.x, p.x + len, p.y, p.y + 8, zb + 5, zf, shroudM);
-      box(p.x, p.x + len, p.y + p.h - 8, p.y + p.h, zb + 5, zf, shroudM);
-      box(p.x, p.x + len, p.y, p.y + p.h, zf - 22, zf - 18, shroudM);
+      put(styled(p.h, zf - zb, Math.round(Math.min(fs, p.h - 20))), X, Y, Z, P(p.x, p.y + p.h, zb));
       box(1, 4, p.y + 4, p.y + p.h - 4, zb - 2, zf + 2, bracketM);
-      if (lightM) box(p.x + 10, p.x + len * 0.5, p.y + 1, p.y + 5, zf - 1, zf + 0.5, lightM);
-      for (let i = 0; i < n; i++) addFan(Math.round(Math.min(fs, p.h - 20)), black, p.x + fanPos(i), p.y + p.h / 2, zf - 10, new THREE.Vector3(0, 0, -1), fanLook);
       if (slotAt) riser(slotAt, P(p.x + 40, p.y + p.h, zb + 8));
     } else {
-      // Standing on its end with fans facing the front panel, centred across the case.
+      // Standing on its end with fans facing the front panel, centred across the case, the top edge facing the glass.
       const ht = Math.min(p.cardH, W - 20);
       const z0 = Math.max(t + 4, (W - ht) / 2);
-      box(p.x, p.x + 5, p.y, p.y + p.h, z0, z0 + ht, back);
-      box(p.x + 5, p.x + th - 22, p.y, p.y + p.h, z0, z0 + ht, shroudM);
-      const ftx = fins().clone();
-      textures.add(ftx);
-      ftx.repeat.set(1, len / 6);
-      ftx.rotation = Math.PI / 2;
-      box(p.x + th - 22, p.x + th - 10, p.y + 6, p.y + p.h - 6, z0 + 10, z0 + ht - 10, mat({ map: ftx, metalness: 0.6, roughness: 0.5 }));
-      box(p.x + th - 22, p.x + th, p.y, p.y + p.h, z0, z0 + 8, shroudM);
-      box(p.x + th - 22, p.x + th, p.y, p.y + p.h, z0 + ht - 8, z0 + ht, shroudM);
+      put(styled(ht, th, fs), Y, Z, X, P(p.x, p.y + p.h, z0));
       box(p.x - 2, p.x + th + 2, p.y + p.h, p.y + p.h + 3, z0 + 8, z0 + ht - 10, bracketM);
-      if (lightM) box(p.x + 8, p.x + 12, p.y + p.h * 0.1, p.y + p.h * 0.5, z0 + ht, z0 + ht + 1.5, lightM);
-      for (let i = 0; i < n; i++) addFan(fs, black, p.x + th - 12.5, p.y + fanPos(i), z0 + ht / 2, new THREE.Vector3(-1, 0, 0), fanLook);
       if (slotAt) riser(slotAt, P(p.x + th / 2, p.y + p.h - 10, z0 + ht / 2));
     }
   }
