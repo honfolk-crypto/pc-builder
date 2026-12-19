@@ -1,1 +1,1 @@
-maker-picks.mjs fetch
+maker-picks.mjs candidates

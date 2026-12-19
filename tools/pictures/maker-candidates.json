@@ -1,0 +1,368 @@
+{
+ "ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl30": [
+  "https://www.gskill.com/specification/165/396/1673491242/F5-6000J3038F16GX2-FX5-Specification"
+ ],
+ "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6000-cl30": [
+  "https://www.gskill.com/product/165/374/1692167090/F5-6000J3036F16GX2-TZ5RK"
+ ],
+ "ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30": [
+  "https://www.gskill.com/specification/165/390/1661410135/F5-6000J3038F16GX2-TZ5NR-Specification"
+ ],
+ "ram-g-skill-trident-z5-neo-rgb-64gb-2-32gb-ddr5-6000-cl30": [
+  "https://www.gskill.com/specification/165/390/1665020865/F5-6000J3040G32GX2-TZ5NR-Specification"
+ ],
+ "ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl36": [
+  "https://www.gskill.com/specification/165/396/1662622664/F5-6000J3636F16GX2-FX5-Specification"
+ ],
+ "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6400-cl32": [
+  "https://www.gskill.com/specification/165/374/1642064699/F5-6400J3239G16GX2-TZ5RK-F5-6400J3239G16GA2-TZ5RK-Specification"
+ ],
+ "ram-g-skill-ripjaws-v-16gb-2-8gb-ddr4-3200-cl16": [
+  "https://www.gskill.com/specification/165/184/1536110676/F4-3200C16D-16GVKB-Specification"
+ ],
+ "ram-g-skill-ripjaws-v-32gb-2-16gb-ddr4-3600-cl16": [
+  "https://www.gskill.com/specification/165/184/1562831784/F4-3600C16D-32GVKC-Specification"
+ ],
+ "ram-g-skill-trident-z-neo-32gb-2-16gb-ddr4-3600-cl16": [
+  "https://www.gskill.com/specification/165/326/1562839473/F4-3600C16D-32GTZN-EOL-Specification"
+ ],
+ "ram-g-skill-flare-x5-64gb-2-32gb-ddr5-6000-cl30": [
+  "https://www.gskill.com/specification/165/396/1691400033/F5-6000J3040G32GX2-FX5-Specification"
+ ],
+ "ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl28": [
+  "https://www.gskill.com/specification/165/390/1743132866/F5-6000J2836G16GX2-TZ5NR-Specification"
+ ],
+ "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6000-cl28-white": [
+  "https://www.gskill.com/specification/165/374/1735194360/F5-6000J2836G16GX2-TZ5RW-Specification"
+ ],
+ "ram-g-skill-ripjaws-m5-rgb-32gb-2-16gb-ddr5-6000-cl28-white": [
+  "https://www.gskill.com/product/165/421/1735193644/F5-6000J2836G16GX2-RM5RW"
+ ],
+ "ram-g-skill-trident-z5-rgb-64gb-2-32gb-ddr5-6000-cl30": [
+  "https://www.gskill.com/specification/165/374/1649234977/F5-6000J3040G32GX2-TZ5RK-F5-6000J3040G32GA2-TZ5RK-Specification"
+ ],
+ "psu-corsair-rm750e": [
+  "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/"
+ ],
+ "psu-corsair-rm1000e": [
+  "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/"
+ ],
+ "psu-corsair-sf850-platinum": [
+  "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/"
+ ],
+ "psu-corsair-sf1000-platinum": [
+  "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/"
+ ],
+ "psu-corsair-hx1000i-shift-crystal": [
+  "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/"
+ ],
+ "psu-corsair-rm1000x-shift": [
+  "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na"
+ ],
+ "gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc": [
+  "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification"
+ ],
+ "gpu-asus-tuf-gaming-geforce-rtx-5090-oc": [
+  "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5090-o32g-gaming/techspec/"
+ ],
+ "gpu-msi-geforce-rtx-5080-16g-vanguard-soc": [
+  "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VANGUARD-SOC/Specification"
+ ],
+ "gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc": [
+  "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-VENTUS-3X-OC/Specification"
+ ],
+ "gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc": [
+  "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC/Specification"
+ ],
+ "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb": [
+  "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/"
+ ],
+ "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc": [
+  "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/"
+ ],
+ "gpu-asrock-intel-arc-b570-challenger-10gb-oc": [
+  "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B570%20Challenger%2010GB%20OC/"
+ ],
+ "gpu-asrock-intel-arc-b580-challenger-12gb-oc": [
+  "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC/"
+ ],
+ "gpu-asrock-intel-arc-b580-steel-legend-12gb-oc": [
+  "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Steel%20Legend%2012GB%20OC/"
+ ],
+ "gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g": [
+  "https://www.gigabyte.com/Graphics-Card/GV-R9060XTGAMING-OC-16GD/sp"
+ ],
+ "gpu-gigabyte-radeon-rx-9070-gaming-oc-16g": [
+  "https://www.gigabyte.com/Graphics-Card/GV-R9070GAMING-OC-16GD/sp"
+ ],
+ "gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc": [
+  "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Challenger%2016GB%20OC/"
+ ],
+ "gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc": [
+  "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Steel%20Legend%2016GB%20OC/"
+ ],
+ "gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc": [
+  "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Taichi%2016GB%20OC/index.asp"
+ ],
+ "gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc": [
+  "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-GAMING-TRIO-OC/Specification"
+ ],
+ "gpu-gigabyte-aorus-geforce-rtx-5090-master-32g": [
+  "https://www.gigabyte.com/Graphics-Card/GV-N5090AORUS-M-32GD/sp"
+ ],
+ "gpu-msi-geforce-rtx-5080-16g-ventus-3x": [
+  "https://us.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X/Specification"
+ ],
+ "psu-asus-tuf-gaming-850w-gold": [
+  "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-850g/techspec/"
+ ],
+ "gpu-sapphire-pulse-radeon-rx-7900-gre": [
+  "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6"
+ ],
+ "gpu-sapphire-nitro-radeon-rx-7700-xt": [
+  "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6"
+ ],
+ "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x": [
+  "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6"
+ ],
+ "gpu-sapphire-nitro-radeon-rx-7900-gre": [
+  "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6"
+ ],
+ "stor-crucial-p3-plus-2tb": [
+  "https://www.crucial.com/ssd/p3-plus/ct2000p3pssd8"
+ ],
+ "stor-crucial-t500-2tb": [
+  "https://www.crucial.com/ssd/t500/ct2000t500ssd8"
+ ],
+ "stor-crucial-t705-2tb": [
+  "https://www.crucial.com/ssd/t705/ct2000t705ssd3"
+ ],
+ "stor-crucial-p310-2tb": [
+  "https://www.crucial.com/ssd/p310/ct2000p310ssd8"
+ ],
+ "stor-sk-hynix-platinum-p41-2tb": [
+  "https://ssd.skhynix.com/platinum_p41"
+ ],
+ "stor-crucial-t710-1tb": [
+  "https://www.crucial.com/ssd/t710/ct1000t710ssd8"
+ ],
+ "stor-crucial-t710-2tb": [
+  "https://www.crucial.com/ssd/t710/ct2000t710ssd8"
+ ],
+ "stor-crucial-t710-4tb": [
+  "https://www.crucial.com/ssd/t710/ct4000t710ssd8"
+ ],
+ "stor-crucial-p510-1tb": [
+  "https://www.crucial.com/ssd/p510/ct1000p510ssd8"
+ ],
+ "stor-crucial-p510-2tb": [
+  "https://www.crucial.com/ssd/p510/ct2000p510ssd8"
+ ],
+ "stor-sk-hynix-platinum-p41-1tb": [
+  "https://ssd.skhynix.com/platinum_p41"
+ ],
+ "psu-super-flower-leadex-iii-gold-850w-white": [
+  "https://www.super-flower.com.tw/en/products/leadex-iii-gold-850w-wh"
+ ],
+ "gpu-intel-arc-b580-limited-edition": [
+  "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
+ ],
+ "psu-corsair-rm850e": [
+  "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na"
+ ],
+ "gpu-sapphire-pulse-radeon-rx-9070": [
+  "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6"
+ ],
+ "mon-aoc-q27g3xmn": [
+  "https://www.aoc.com/us/gaming/monitors/q27g3xmn"
+ ],
+ "mobo-msi-mag-b650-tomahawk-wifi": [
+  "https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification"
+ ],
+ "mobo-msi-pro-b760m-a-ddr4-ii": [
+  "https://www.msi.com/Motherboard/PRO-B760M-A-DDR4-II/Specification"
+ ],
+ "mobo-msi-mag-b850m-mortar-max-wifi": [
+  "https://www.msi.com/Motherboard/MAG-B850M-MORTAR-MAX-WIFI/Specification"
+ ],
+ "mobo-asrock-b650m-pro-rs-wifi": [
+  "https://www.asrock.com/mb/AMD/B650M%20Pro%20RS%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-x870-steel-legend-wifi": [
+  "https://www.asrock.com/mb/AMD/X870%20Steel%20Legend%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-b850m-pro-rs-wifi": [
+  "https://www.asrock.com/mb/AMD/B850M%20Pro%20RS%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-x870e-taichi": [
+  "https://www.asrock.com/mb/AMD/X870E%20Taichi/index.asp#Specification"
+ ],
+ "mobo-asrock-b650-steel-legend-wifi": [
+  "https://www.asrock.com/mb/AMD/B650%20Steel%20Legend%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-z890-steel-legend-wifi": [
+  "https://www.asrock.com/mb/Intel/Z890%20Steel%20Legend%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-b860m-pro-rs-wifi": [
+  "https://www.asrock.com/mb/Intel/B860M%20Pro%20RS%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-b760m-pro-rs": [
+  "https://www.asrock.com/mb/Intel/B760M%20Pro%20RS/index.asp#Specification"
+ ],
+ "mobo-asrock-b550m-pro4": [
+  "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification"
+ ],
+ "mobo-asrock-b850m-pro-a-wifi": [
+  "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-b850-steel-legend-wifi": [
+  "https://www.asrock.com/mb/AMD/B850%20Steel%20Legend%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-x870-pro-rs-wifi": [
+  "https://www.asrock.com/mb/AMD/X870%20Pro%20RS%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-b850-pro-rs-wifi": [
+  "https://www.asrock.com/mb/AMD/B850%20Pro%20RS%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-z890-pro-rs-wifi": [
+  "https://www.asrock.com/mb/Intel/Z890%20Pro%20RS%20WiFi/index.asp#Specification"
+ ],
+ "mobo-asrock-a620m-hdv-m-2": [
+  "https://www.asrock.com/mb/AMD/A620M-HDVM.2+/index.asp#Specification"
+ ],
+ "mobo-asrock-b650m-hdv-m-2": [
+  "https://asrock.com/mb/amd/B650M-HDVM.2"
+ ],
+ "mobo-asrock-b850m-x-wifi-r2-0": [
+  "https://www.asrock.com/MB/AMD/B850M-X%20WiFi%20R2.0/index.asp"
+ ],
+ "mobo-asrock-b860m-x-wifi": [
+  "https://www.asrock.com/MB/Intel/B860M-X%20WiFi/index.asp"
+ ],
+ "mobo-gigabyte-z890-eagle-wifi7-plus": [
+  "https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7-PLUS/sp"
+ ],
+ "mobo-gigabyte-b860m-aorus-elite-wifi6e": [
+  "https://www.aorus.com/motherboards/B860M-AORUS-ELITE-WIFI6E/specification"
+ ],
+ "mobo-gigabyte-b850-aorus-elite-wifi7": [
+  "https://www.aorus.com/motherboards/b850-aorus-elite-wifi7-rev-1x/specification"
+ ],
+ "mobo-gigabyte-b850m-aorus-elite-wifi6e": [
+  "https://www.gigabyte.com/Motherboard/B850M-AORUS-ELITE-WIFI6E-rev-1x/sp"
+ ],
+ "mobo-gigabyte-b850m-gaming-x-wifi6e": [
+  "https://www.gigabyte.com/Motherboard/B850M-GAMING-X-WIFI6E-rev-1x/sp"
+ ],
+ "mobo-gigabyte-b860-aorus-elite-wifi7-ice": [
+  "https://www.gigabyte.com/Motherboard/B860-AORUS-ELITE-WIFI7-ICE/sp"
+ ],
+ "gpu-msi-geforce-rtx-5070-ti-16g-shadow-3x-oc": [
+  "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-SHADOW-3X-OC/Specification"
+ ],
+ "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5070-models"
+ ],
+ "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5070-ti-models"
+ ],
+ "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc": [
+  "https://www.pny.com/geforce-rtx-5070-ti-slim-models"
+ ],
+ "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5080-models"
+ ],
+ "gpu-pny-geforce-rtx-5080-16gb-slim-oc": [
+  "https://www.pny.com/geforce-rtx-5080-slim-models"
+ ],
+ "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5090-models"
+ ],
+ "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5060-ti-16gb-models"
+ ],
+ "gpu-pny-geforce-rtx-5050-8gb-dual-fan": [
+  "https://www.pny.com/geforce-rtx-5050-models"
+ ],
+ "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan": [
+  "https://www.pny.com/geforce-rtx-5060-ti-8gb-models"
+ ],
+ "gpu-pny-geforce-rtx-5060-8gb-single-fan": [
+  "https://www.pny.com/geforce-rtx-5060-8gb-models"
+ ],
+ "ram-g-skill-ripjaws-s5-32gb-2-16gb-ddr5-6000-cl30": [
+  "https://www.gskill.com/product/165/377/1649234797/F5-6000J3040F16GX2-RS5K-F5-6000J3040F16GA2-RS5K"
+ ],
+ "ram-crucial-pro-32gb-2-16gb-ddr5-5600-cl46": [
+  "https://www.crucial.com/memory/ddr5/cp2k16g56c46u5"
+ ],
+ "ram-crucial-pro-64gb-2-32gb-ddr5-5600-cl46": [
+  "https://www.crucial.com/memory/ddr5/cp2k16g56c46u5"
+ ],
+ "ram-crucial-32gb-2-16gb-ddr5-5600-cl46": [
+  "https://www.crucial.com/memory/ddr5/ct2k16g56c46u5"
+ ],
+ "ram-crucial-pro-overclocking-32gb-2-16gb-ddr5-6000-cl36": [
+  "https://www.crucial.com/catalog/memory/crucial-pro-memory"
+ ],
+ "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34": [
+  "https://www.lexar.com/global/products/Lexar-ARES-RGB-DDR5-Desktop-Memory/"
+ ],
+ "stor-crucial-t500-1tb": [
+  "https://www.crucial.com/ssd/t500/ct2000t500ssd8"
+ ],
+ "stor-crucial-p3-plus-1tb": [
+  "https://www.crucial.com/ssd/p3-plus/ct2000p3pssd8"
+ ],
+ "stor-crucial-p3-plus-4tb": [
+  "https://www.crucial.com/ssd/p3-plus/ct2000p3pssd8"
+ ],
+ "stor-crucial-p310-1tb": [
+  "https://www.crucial.com/ssd/p310/ct2000p310ssd8"
+ ],
+ "stor-crucial-mx500-1tb": [
+  "https://www.crucial.com/ssd/mx500/ct1000mx500ssd1"
+ ],
+ "stor-crucial-mx500-2tb": [
+  "https://www.crucial.com/ssd/mx500/ct2000mx500ssd1"
+ ],
+ "stor-seagate-barracuda-12tb": [
+  "https://origin-www.seagate.com/internal-hard-drives/hdd/barracuda/"
+ ],
+ "stor-wd-black-sn8100-1tb": [
+  "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd"
+ ],
+ "stor-wd-black-sn8100-2tb": [
+  "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd"
+ ],
+ "stor-wd-black-sn8100-4tb": [
+  "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5060-twin-edge-plus": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-twin-edge-plus"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-amp": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-16gb-amp"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5070-twin-edge-oc": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-twin-edge-oc"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5070-solid-oc": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-solid-oc"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-ti-solid-sff"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5050-twin-edge-oc": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5050-twin-edge-oc"
+ ],
+ "gpu-zotac-gaming-geforce-rtx-5080-solid-core-oc": [
+  "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5080-solid-core-oc"
+ ]
+}
