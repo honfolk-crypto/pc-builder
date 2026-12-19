@@ -1,102 +1,123 @@
-== maker-picks.mjs fetch
-  ✓ ram-corsair-vengeance-lpx-32gb-2-16gb-ddr4-3200
-  ✓ ram-corsair-vengeance-lpx-16gb-2-8gb-ddr4-3200-cl16
-  ✓ ram-corsair-vengeance-lpx-64gb-2-32gb-ddr4-3200-cl16
-  ✓ ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl30
-  ✓ ram-corsair-vengeance-32gb-2-16gb-ddr5-6000-cl36
-  ✓ ram-corsair-vengeance-64gb-2-32gb-ddr5-6000-cl30
-  ✓ ram-corsair-vengeance-96gb-2-48gb-ddr5-6000-cl30
-  ✓ ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6000-white
-  ✓ ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6000-cl30
-  ✓ ram-corsair-vengeance-rgb-64gb-2-32gb-ddr5-6000-cl30
-  ✓ ram-corsair-vengeance-rgb-32gb-2-16gb-ddr5-6400-cl32
-  ✓ ram-corsair-dominator-titanium-rgb-32gb-2-16gb-ddr5-6000-cl30
-  ✓ ram-corsair-vengeance-rgb-pro-32gb-2-16gb-ddr4-3600-cl18
-  ✓ ram-corsair-dominator-platinum-rgb-64gb-2-32gb-ddr5-6400-cl32
-  ✓ stor-corsair-mp700-elite-2tb
-  ✓ psu-corsair-rm850e
-  ✓ psu-corsair-sf750
-  ✓ psu-corsair-rm850x-2024
-  ✓ psu-corsair-rm1000x-2024
-  ✓ psu-corsair-rm750x-2024
-  ✓ psu-corsair-rm850x-shift
-  ✓ psu-corsair-rm650e
-  ✓ psu-corsair-cx650
-  ✓ mobo-msi-mag-b650-tomahawk-wifi
-  ✓ mobo-msi-pro-b760m-a-ddr4-ii
-  ✓ mobo-msi-mag-b850m-mortar-max-wifi
-  ✓ mobo-asus-prime-b650-plus
-  ✓ mobo-asus-tuf-gaming-z890-plus-wifi
-  ✓ mobo-asus-tuf-gaming-b860-plus-wifi
-  ✓ mobo-asus-prime-b860m-a-wifi
-  ✓ mobo-asus-tuf-gaming-z790-plus-wifi
-  ✓ mobo-asus-tuf-gaming-b860m-plus-wifi
-  ✓ mobo-asus-prime-b850m-a
-  ✓ mobo-asus-prime-b860-plus
-  ✓ mobo-asrock-b650m-pro-rs-wifi
-  ✓ mobo-asrock-x870-steel-legend-wifi
-  ✓ mobo-asrock-b850m-pro-rs-wifi
-  ✓ mobo-asrock-x870e-taichi
-  ✓ mobo-asrock-b650-steel-legend-wifi
-  ✓ mobo-asrock-z890-steel-legend-wifi
-  ✓ mobo-asrock-b860m-pro-rs-wifi
-  ✓ mobo-asrock-b760m-pro-rs
-  ✓ mobo-asrock-b550m-pro4
-  ✓ mobo-asrock-b850m-pro-a-wifi
-  ✓ mobo-asrock-b850-steel-legend-wifi
-  ✓ mobo-asrock-x870-pro-rs-wifi
-  ✓ mobo-asrock-b850-pro-rs-wifi
-  ✓ mobo-asrock-z890-pro-rs-wifi
-  ✓ mobo-asrock-a620m-hdv-m-2
-  ✓ mobo-asrock-b650m-hdv-m-2
-  ✓ mobo-asrock-b850m-x-wifi-r2-0
-  ✓ mobo-asrock-b860m-x-wifi
-  ✓ mobo-gigabyte-z890-eagle-wifi7-plus
-  ✓ mobo-gigabyte-b860m-aorus-elite-wifi6e
-  ✓ mobo-gigabyte-b850-aorus-elite-wifi7
-  ✓ mobo-gigabyte-b850m-aorus-elite-wifi6e
-  ✓ mobo-gigabyte-b850m-gaming-x-wifi6e
-  ✓ mobo-gigabyte-b860-aorus-elite-wifi7-ice
-  ✓ gpu-msi-geforce-rtx-5070-ti-16g-shadow-3x-oc
-  ✓ gpu-sapphire-pulse-radeon-rx-9070-xt
-  ✓ gpu-sapphire-nitro-radeon-rx-9070-xt
-  ✓ gpu-sapphire-pure-radeon-rx-9070-xt
-  ✓ gpu-sapphire-pulse-radeon-rx-9070
-  ✓ gpu-sapphire-pulse-radeon-rx-9060-xt-16gb
-  ✓ gpu-sapphire-nitro-radeon-rx-9070
-  ✓ gpu-sapphire-pure-radeon-rx-9070
-  ✓ gpu-sapphire-pulse-radeon-rx-9060-xt-8gb
-  ✓ gpu-sapphire-nitro-radeon-rx-9060-xt-16gb
-  ✓ gpu-sapphire-pure-radeon-rx-9060-xt-16gb
-  ✓ gpu-sapphire-pulse-radeon-rx-7800-xt
-  ✓ gpu-sapphire-nitro-radeon-rx-7800-xt
-  ✓ gpu-sapphire-pulse-radeon-rx-7600
-  ✓ gpu-sapphire-pulse-radeon-rx-7700-xt
-  ✓ gpu-sapphire-pulse-radeon-rx-7600-xt
-  ✓ gpu-sapphire-nitro-radeon-rx-7900-xtx-vapor-x
-  ✓ gpu-sapphire-pulse-radeon-rx-7900-xt
-  ✓ gpu-sapphire-pulse-radeon-rx-7900-xtx
-  ✓ ram-teamgroup-t-force-delta-rgb-32gb-2-16gb-ddr5-6000-cl30
-  ✓ ram-teamgroup-t-force-vulcan-z-32gb-2-16gb-ddr4-3200-cl16
-  ✓ stor-teamgroup-mp44-1tb
-  ✓ stor-teamgroup-mp44-2tb
-  ✓ stor-teamgroup-mp44-4tb
-  ✓ ram-patriot-viper-venom-32gb-2-16gb-ddr5-6000-cl30
-  ✓ gpu-intel-arc-b580-limited-edition
-  ✓ stor-wd-black-sn8100-1tb
-  ✓ stor-wd-black-sn8100-2tb
-  ✓ stor-wd-black-sn8100-4tb
-  ✓ stor-samsung-9100-pro-1tb
-  ✓ stor-samsung-9100-pro-4tb
-  ✗ psu-thermaltake-smart-bx1-650w: answered 404
-  ✓ psu-cooler-master-v850-sfx-gold-atx-3-1
-  ✓ psu-cooler-master-mwe-gold-1050-v2-atx-3-1
-  ✓ psu-deepcool-pn850m
-  ✓ os-microsoft-windows-11-home
-  ✓ os-microsoft-windows-11-pro
-  ✓ mon-samsung-odyssey-oled-g6-g60sd
-  ✓ mon-samsung-odyssey-g5-g50d-27
-  ✓ mon-dell-alienware-aw3425dw
-  ✓ mon-dell-alienware-aw2525hm
-  ✓ mon-aoc-q27g3xmn
-Saved 99, failed 1.
+== maker-picks.mjs candidates
+  ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl30: 0 picture(s) https://www.gskill.com/specification/165/396/1673491242/F5-6000J3038F16GX2-FX5-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6000-cl30: 0 picture(s) https://www.gskill.com/product/165/374/1692167090/F5-6000J3036F16GX2-TZ5RK: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30: 0 picture(s) https://www.gskill.com/specification/165/390/1661410135/F5-6000J3038F16GX2-TZ5NR-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-trident-z5-neo-rgb-64gb-2-32gb-ddr5-6000-cl30: 0 picture(s) https://www.gskill.com/specification/165/390/1665020865/F5-6000J3040G32GX2-TZ5NR-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl36: 0 picture(s) https://www.gskill.com/specification/165/396/1662622664/F5-6000J3636F16GX2-FX5-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6400-cl32: 0 picture(s) https://www.gskill.com/specification/165/374/1642064699/F5-6400J3239G16GX2-TZ5RK-F5-6400J3239G16GA2-TZ5RK-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-ripjaws-v-16gb-2-8gb-ddr4-3200-cl16: 0 picture(s) https://www.gskill.com/specification/165/184/1536110676/F4-3200C16D-16GVKB-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-ripjaws-v-32gb-2-16gb-ddr4-3600-cl16: 0 picture(s) https://www.gskill.com/specification/165/184/1562831784/F4-3600C16D-32GVKC-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-trident-z-neo-32gb-2-16gb-ddr4-3600-cl16: 0 picture(s) https://www.gskill.com/specification/165/326/1562839473/F4-3600C16D-32GTZN-EOL-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-flare-x5-64gb-2-32gb-ddr5-6000-cl30: 0 picture(s) https://www.gskill.com/specification/165/396/1691400033/F5-6000J3040G32GX2-FX5-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl28: 0 picture(s) https://www.gskill.com/specification/165/390/1743132866/F5-6000J2836G16GX2-TZ5NR-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6000-cl28-white: 0 picture(s) https://www.gskill.com/specification/165/374/1735194360/F5-6000J2836G16GX2-TZ5RW-Specification: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-ripjaws-m5-rgb-32gb-2-16gb-ddr5-6000-cl28-white: 0 picture(s) https://www.gskill.com/product/165/421/1735193644/F5-6000J2836G16GX2-RM5RW: the maker's robots.txt asks robots not to read this page
+  ram-g-skill-trident-z5-rgb-64gb-2-32gb-ddr5-6000-cl30: 0 picture(s) https://www.gskill.com/specification/165/374/1649234977/F5-6000J3040G32GX2-TZ5RK-F5-6000J3040G32GA2-TZ5RK-Specification: the maker's robots.txt asks robots not to read this page
+  psu-corsair-rm750e: 8 picture(s)
+  psu-corsair-rm1000e: 8 picture(s)
+  psu-corsair-sf850-platinum: 8 picture(s)
+  psu-corsair-sf1000-platinum: 8 picture(s)
+  psu-corsair-hx1000i-shift-crystal: 8 picture(s)
+  psu-corsair-rm1000x-shift: 8 picture(s)
+  gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc: 0 picture(s) https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification: answered 403
+  gpu-asus-tuf-gaming-geforce-rtx-5090-oc: 1 picture(s)
+  gpu-msi-geforce-rtx-5080-16g-vanguard-soc: 0 picture(s) https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VANGUARD-SOC/Specification: answered 403
+  gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc: 0 picture(s) https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-VENTUS-3X-OC/Specification: answered 403
+  gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc: 0 picture(s) https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC/Specification: answered 403
+  gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb: 8 picture(s)
+  gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc: 8 picture(s)
+  gpu-asrock-intel-arc-b570-challenger-10gb-oc: 1 picture(s)
+  gpu-asrock-intel-arc-b580-challenger-12gb-oc: 0 picture(s) https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC/: fetch failed
+  gpu-asrock-intel-arc-b580-steel-legend-12gb-oc: 0 picture(s) https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Steel%20Legend%2012GB%20OC/: fetch failed
+  gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g: 0 picture(s) https://www.gigabyte.com/Graphics-Card/GV-R9060XTGAMING-OC-16GD/sp: answered 403
+  gpu-gigabyte-radeon-rx-9070-gaming-oc-16g: 0 picture(s) https://www.gigabyte.com/Graphics-Card/GV-R9070GAMING-OC-16GD/sp: answered 403
+  gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc: 0 picture(s) https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Challenger%2016GB%20OC/: fetch failed
+  gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc: 0 picture(s) https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Steel%20Legend%2016GB%20OC/: fetch failed
+  gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc: 0 picture(s) https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Taichi%2016GB%20OC/index.asp: fetch failed
+  gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc: 0 picture(s) https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-GAMING-TRIO-OC/Specification: answered 403
+  gpu-gigabyte-aorus-geforce-rtx-5090-master-32g: 0 picture(s) https://www.gigabyte.com/Graphics-Card/GV-N5090AORUS-M-32GD/sp: answered 403
+  gpu-msi-geforce-rtx-5080-16g-ventus-3x: 0 picture(s) https://us.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X/Specification: answered 403
+  psu-asus-tuf-gaming-850w-gold: 1 picture(s)
+  gpu-sapphire-pulse-radeon-rx-7900-gre: 8 picture(s)
+  gpu-sapphire-nitro-radeon-rx-7700-xt: 8 picture(s)
+  gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x: 8 picture(s)
+  gpu-sapphire-nitro-radeon-rx-7900-gre: 8 picture(s)
+  stor-crucial-p3-plus-2tb: 0 picture(s)
+  stor-crucial-t500-2tb: 0 picture(s)
+  stor-crucial-t705-2tb: 0 picture(s)
+  stor-crucial-p310-2tb: 0 picture(s)
+  stor-sk-hynix-platinum-p41-2tb: 8 picture(s)
+  stor-crucial-t710-1tb: 0 picture(s)
+  stor-crucial-t710-2tb: 0 picture(s)
+  stor-crucial-t710-4tb: 0 picture(s)
+  stor-crucial-p510-1tb: 0 picture(s)
+  stor-crucial-p510-2tb: 0 picture(s)
+  stor-sk-hynix-platinum-p41-1tb: 8 picture(s)
+  psu-super-flower-leadex-iii-gold-850w-white: 0 picture(s) https://www.super-flower.com.tw/en/products/leadex-iii-gold-850w-wh: answered 404
+  gpu-intel-arc-b580-limited-edition: 0 picture(s)
+  psu-corsair-rm850e: 8 picture(s)
+  gpu-sapphire-pulse-radeon-rx-9070: 8 picture(s)
+  mon-aoc-q27g3xmn: 8 picture(s)
+  mobo-msi-mag-b650-tomahawk-wifi: 0 picture(s) https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification: answered 403
+  mobo-msi-pro-b760m-a-ddr4-ii: 0 picture(s) https://www.msi.com/Motherboard/PRO-B760M-A-DDR4-II/Specification: answered 403
+  mobo-msi-mag-b850m-mortar-max-wifi: 0 picture(s) https://www.msi.com/Motherboard/MAG-B850M-MORTAR-MAX-WIFI/Specification: answered 403
+  mobo-asrock-b650m-pro-rs-wifi: 0 picture(s)
+  mobo-asrock-x870-steel-legend-wifi: 0 picture(s)
+  mobo-asrock-b850m-pro-rs-wifi: 0 picture(s)
+  mobo-asrock-x870e-taichi: 0 picture(s)
+  mobo-asrock-b650-steel-legend-wifi: 0 picture(s)
+  mobo-asrock-z890-steel-legend-wifi: 0 picture(s)
+  mobo-asrock-b860m-pro-rs-wifi: 0 picture(s)
+  mobo-asrock-b760m-pro-rs: 0 picture(s)
+  mobo-asrock-b550m-pro4: 8 picture(s)
+  mobo-asrock-b850m-pro-a-wifi: 8 picture(s)
+  mobo-asrock-b850-steel-legend-wifi: 0 picture(s)
+  mobo-asrock-x870-pro-rs-wifi: 0 picture(s)
+  mobo-asrock-b850-pro-rs-wifi: 0 picture(s)
+  mobo-asrock-z890-pro-rs-wifi: 0 picture(s)
+  mobo-asrock-a620m-hdv-m-2: 0 picture(s)
+  mobo-asrock-b650m-hdv-m-2: 8 picture(s)
+  mobo-asrock-b850m-x-wifi-r2-0: 0 picture(s)
+  mobo-asrock-b860m-x-wifi: 0 picture(s)
+  mobo-gigabyte-z890-eagle-wifi7-plus: 0 picture(s) https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7-PLUS/sp: answered 403
+  mobo-gigabyte-b860m-aorus-elite-wifi6e: 0 picture(s) https://www.aorus.com/motherboards/B860M-AORUS-ELITE-WIFI6E/specification: answered 403
+  mobo-gigabyte-b850-aorus-elite-wifi7: 0 picture(s) https://www.aorus.com/motherboards/b850-aorus-elite-wifi7-rev-1x/specification: answered 403
+  mobo-gigabyte-b850m-aorus-elite-wifi6e: 0 picture(s) https://www.gigabyte.com/Motherboard/B850M-AORUS-ELITE-WIFI6E-rev-1x/sp: answered 403
+  mobo-gigabyte-b850m-gaming-x-wifi6e: 0 picture(s) https://www.gigabyte.com/Motherboard/B850M-GAMING-X-WIFI6E-rev-1x/sp: answered 403
+  mobo-gigabyte-b860-aorus-elite-wifi7-ice: 0 picture(s) https://www.gigabyte.com/Motherboard/B860-AORUS-ELITE-WIFI7-ICE/sp: answered 403
+  gpu-msi-geforce-rtx-5070-ti-16g-shadow-3x-oc: 0 picture(s) https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-SHADOW-3X-OC/Specification: answered 403
+  gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan: 8 picture(s)
+  gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan: 8 picture(s)
+  gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc: 8 picture(s)
+  gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan: 8 picture(s)
+  gpu-pny-geforce-rtx-5080-16gb-slim-oc: 8 picture(s)
+  gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan: 8 picture(s)
+  gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan: 8 picture(s)
+  gpu-pny-geforce-rtx-5050-8gb-dual-fan: 8 picture(s)
+  gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan: 8 picture(s)
+  gpu-pny-geforce-rtx-5060-8gb-single-fan: 8 picture(s)
+  ram-g-skill-ripjaws-s5-32gb-2-16gb-ddr5-6000-cl30: 0 picture(s) https://www.gskill.com/product/165/377/1649234797/F5-6000J3040F16GX2-RS5K-F5-6000J3040F16GA2-RS5K: the maker's robots.txt asks robots not to read this page
+  ram-crucial-pro-32gb-2-16gb-ddr5-5600-cl46: 0 picture(s)
+  ram-crucial-pro-64gb-2-32gb-ddr5-5600-cl46: 0 picture(s)
+  ram-crucial-32gb-2-16gb-ddr5-5600-cl46: 0 picture(s)
+  ram-crucial-pro-overclocking-32gb-2-16gb-ddr5-6000-cl36: 0 picture(s)
+  ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34: 7 picture(s)
+  stor-crucial-t500-1tb: 0 picture(s)
+  stor-crucial-p3-plus-1tb: 0 picture(s)
+  stor-crucial-p3-plus-4tb: 0 picture(s)
+  stor-crucial-p310-1tb: 0 picture(s)
+  stor-crucial-mx500-1tb: 0 picture(s)
+  stor-crucial-mx500-2tb: 0 picture(s)
+  stor-seagate-barracuda-12tb: 0 picture(s) https://origin-www.seagate.com/internal-hard-drives/hdd/barracuda/: fetch failed
+  stor-wd-black-sn8100-1tb: 8 picture(s)
+  stor-wd-black-sn8100-2tb: 8 picture(s)
+  stor-wd-black-sn8100-4tb: 8 picture(s)
+  gpu-zotac-gaming-geforce-rtx-5060-twin-edge-plus: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-twin-edge-plus: answered 468
+  gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-amp: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-16gb-amp: answered 468
+  gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition: answered 468
+  gpu-zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition: answered 468
+  gpu-zotac-gaming-geforce-rtx-5070-twin-edge-oc: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-twin-edge-oc: answered 468
+  gpu-zotac-gaming-geforce-rtx-5070-solid-oc: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-solid-oc: answered 468
+  gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-ti-solid-sff: answered 468
+  gpu-zotac-gaming-geforce-rtx-5050-twin-edge-oc: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5050-twin-edge-oc: answered 468
+  gpu-zotac-gaming-geforce-rtx-5080-solid-core-oc: 0 picture(s) https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5080-solid-core-oc: answered 468
