@@ -592,7 +592,7 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       // degrees reflects it so the picture floats in the box behind the opening. Thick side plates with rounded
       // corners and screws, the front edge sloping back about 30 degrees going down; a rounded lip along the bottom
       // front; a dark back wall with faint vertical grooves. The Asetek pump sits hidden under the box, its tube
-      // fittings coming out underneath. Lifted clear of the memory (the real box sits on a hinge).
+      // fittings coming out underneath. Lifted clear of the memory, on the hinge it turns on.
       const x0 = RAM_CLEAR_X - W;
       const x1 = RAM_CLEAR_X;
       const t = 6;
@@ -681,6 +681,18 @@ export function styledPump(inp: PumpInput, reg: PumpRegistry): StyledPump {
       const ih = Math.min(lh * 1.3, yBar - yBot - 10);
       const iw = Math.min((ih * lw) / lh, ix1 - ix0 - 10);
       face(iw, ih, 50, fl, (ix0 + ix1) / 2, (yBar + yBot) / 2).castShadow = false;
+      // The hinge the box turns on (up to 60 degrees, from TRYX's manual drawing): three knuckles along the pump's side
+      // edge where it meets the box, the axis running across the case. Drawn with the box straight; its exact spot on
+      // the pump is read off the drawing, not measured.
+      const hm = metal(white ? '#c3c8cf' : '#41454d', 0.3);
+      for (const [y0, y1] of [
+        [-24, -9],
+        [-7, 7],
+        [9, 24],
+      ]) {
+        const k = new THREE.CylinderGeometry(3.5, 3.5, y1 - y0, 20);
+        mesh(k, hm, 18 - 3.5, (y0 + y1) / 2, z0 - 3.5);
+      }
       // Tube fittings under the box, over the CPU.
       const fit = std({ color: white ? '#d9dce1' : '#2b2f37', metalness: 0.6, roughness: 0.35 });
       for (const x of [-30, -18]) mesh(new THREE.CylinderGeometry(4, 4, 6, 20), fit, x, -D / 2 + 3, 36);

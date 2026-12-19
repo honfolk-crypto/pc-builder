@@ -62,7 +62,16 @@ Vision in every case against the memory and graphics card.
 
 - The pump is always drawn with its screen facing the glass and the wrap towards the front of the case; the real
   coolers can be turned.
-- The AIO's own fans (TRYX FOBR single-frame, Thermaltake SWAFAN EX / TOUGHFAN EX, Thermalright TL series) aren't
-  drawn in their own look yet: the radiator's fans follow the fan picked for that position.
+- The AIO's own fans are drawn on its radiator in their own look (`AIO_FAN_LOOKS` in `fanLookList.ts`, models in
+  `fanStyles.ts`), from the sheet's maker spec and photos: TRYX FOBR (HOLO, PANORAMA SE V2) and ROTA SL (PANORAMA,
+  STAGE); Thermaltake SWAFAN EX (MAGFloe, dual lit rings), TOUGHFAN EX (MAGCurve, lit face outline) and the TH360 V3 /
+  LB360 one-piece frame (lit milky blades); Thermalright TL-P12 (Frozen Warframe, lit hub ring), TL-H12-X28 (Grand
+  Vision, 28 mm, lit blades), Hyper Vision fans (corner arcs), the TL-UB36 / Wonder Vision one-piece frame (corner
+  strips) and TL-M12Q (Core Matrix, dashed edge lines); Lian Li Galahad II LCD RGB fans (lit blades), SL-INF and TL;
+  Corsair RX120 (TITAN 360 RX RGB). A fan model picked for that position replaces them. PANORAMA SE and HydroShift II
+  CL keep plain fans (their fans aren't sheeted). The Core Matrix's 4 mm light bar on the TL-M12Q is left out.
+- TRYX HOLO: the display box is drawn straight. Its hinge (three knuckles along the pump's side, from TRYX's manual
+  drawing; mostly hidden under the box) is drawn, and the pump controls say it turns up to 60°. Drawing it turned
+  would need the swing axis measured, so it isn't offered.
 - Not drawn: NZXT Kraken (keeps the plain round pump), Thermaltake ST360 Ultra (sold out), Lian Li Galahad II Trinity
   (no screen).

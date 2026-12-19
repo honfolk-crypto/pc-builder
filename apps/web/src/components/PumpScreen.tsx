@@ -9,6 +9,8 @@ interface Props {
   colours?: PumpColour[];
   /** The pump head's size is an estimate from the maker's photos. */
   est?: boolean;
+  /** The head turns on a hinge (TRYX HOLO): say how far, since the 3D view draws it in one pose. */
+  hinge?: boolean;
   lcd: LcdChoice | null;
   onLcd: (lcd: LcdChoice) => void;
 }
@@ -43,7 +45,7 @@ async function shrink(file: File, [a, b]: [number, number]): Promise<string> {
 }
 
 /** Choose what the AIO pump screen shows in the 3D view, the flat plan and the AI photo. */
-export function PumpScreenControls({ name, screen, colours = [], est, lcd, onLcd }: Props) {
+export function PumpScreenControls({ name, screen, colours = [], est, hinge, lcd, onLcd }: Props) {
   // Coolers drawn in their own look start on their maker's default screen.
   const own = colours.length > 0;
   const c = lcd ?? (own ? { ...DEFAULT_LCD, show: 'stock' as const } : DEFAULT_LCD);
@@ -75,6 +77,7 @@ export function PumpScreenControls({ name, screen, colours = [], est, lcd, onLcd
         <b>Pump screen</b> · {name}: {size}, {screen.px[0]} × {screen.px[1]} pixels
         {est && <> · pump size estimated from the maker's photos</>}
       </div>
+      {hinge && <p className="hint small" style={{ margin: '4px 0 0' }}>The display box turns up to 60° on its hinge (TRYX's manual). The 3D view shows it straight.</p>}
       <div className="row" style={{ marginTop: 4, flexWrap: 'wrap' }}>
         {shows.map((o) => (
           <button key={o.id} className={c.show === o.id ? 'on' : ''} onClick={() => onLcd({ ...c, show: o.id, ...(o.id === 'text' && !c.text ? { text: 'MY PC' } : {}) })}>
