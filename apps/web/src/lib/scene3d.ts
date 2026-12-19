@@ -58,6 +58,8 @@ import { LOOK_INFO, aioFanLookFor, fanLookFor, lookDepth, type FanLookId } from 
 import { styledFan } from './fanStyles';
 import { PUMP_LOOK_INFO, pumpColour, pumpFinish, pumpLookFor } from './pumpLookList';
 import { screenCanvas, styledPump } from './pumpStyles';
+import { ramLookFor } from './ramLookList';
+import { STICK_T, styledRam } from './ramStyles';
 import { STOCK_WORDS } from './screenArt';
 
 /** Lian Li UNI FAN TL LCD: a round 1.6" 400 x 400 screen in the hub (maker spec). */
@@ -630,15 +632,22 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     if (Rm) {
       // Fill slots 2 and 4 first, as boards recommend for two sticks.
       const order = Rm.specs.k === 2 && slots >= 4 ? [1, 3] : Array.from({ length: Rm.specs.k }, (_, i) => i);
-      const ramMat = mat({ color: Rm.specs.c, metalness: 0.5, roughness: 0.4 });
+      // Each stick in its line's own look (ramStyles.ts), turned so it runs down the board and stands off it.
+      const look = ramLookFor(Rm);
       const len = Math.min(133, b.h * 0.6);
+      // Height off the board from the maker where known; typical sticks are 34 mm, or 44 mm with a light bar.
+      const ht = Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34);
+      const ramLight = Rm.specs.rgb ? glow('#ff2d95', 'rainbow') : null;
       for (const i of order) {
         const x = ramX(i) - 0.5;
-        // Height off the board from the maker where known; typical sticks are 34 mm, or 44 mm with a light bar.
-        const ht = Rm.specs.ht ?? (Rm.specs.rgb ? 44 : 34);
-        const bar = Rm.specs.rgb ? Math.min(8, ht * 0.2) : 0;
-        box(x, x + 7, b.y + 14, b.y + 14 + len, boardZ + 4, boardZ + ht - bar, ramMat);
-        if (Rm.specs.rgb) box(x + 1, x + 6, b.y + 15, b.y + 13 + len, boardZ + ht - bar, boardZ + ht, glow('#ff2d95', 'rainbow'));
+        const stick = styledRam(
+          { look, len, h: ht - 4, colour: Rm.specs.c, rgb: !!Rm.specs.rgb },
+          { geo: (g) => (geos.add(g), g), mat: (q) => mat(q), light: () => ramLight ?? mat({ color: '#222' }) },
+        );
+        // Local x runs down the board, y off it, z across the slot row (mirrored, so the stick fills x to x + 7).
+        stick.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)));
+        stick.position.copy(P(x + STICK_T, b.y + 14, boardZ + 4));
+        group.add(stick);
       }
     }
     mark('ram');
