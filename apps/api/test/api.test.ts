@@ -35,9 +35,12 @@ describe('parts and prices', () => {
 
   it('shows the lowest in-stock offer as the best price', async () => {
     const body = json(await app.inject('/api/parts?category=case&q=lancool%20216'));
-    expect(body.items).toHaveLength(1);
-    expect(body.items[0].best).toMatchObject({ priceCents: 14900, retailer: 'Mwave' });
-    expect(body.items[0].offerCount).toBe(6);
+    // Black and White are separate items; the store prices are for the black one, and the white one has none of its own.
+    expect(body.items.map((p: any) => p.slug).sort()).toEqual(['case-lian-li-lancool-216', 'case-lian-li-lancool-216-white']);
+    const black = body.items.find((p: any) => p.slug === 'case-lian-li-lancool-216');
+    expect(black.best).toMatchObject({ priceCents: 14900, retailer: 'Mwave' });
+    expect(black.offerCount).toBe(6);
+    expect(body.items.find((p: any) => p.slug === 'case-lian-li-lancool-216-white').best).toBeNull();
   });
 
   it('leaves parts without offers priced as null', async () => {

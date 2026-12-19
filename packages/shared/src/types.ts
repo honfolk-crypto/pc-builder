@@ -138,7 +138,10 @@ export type CasePanel = 'mesh' | 'glass' | 'solid' | 'wood';
  * reviews. Cases without it are drawn the generic way (mesh front, or glass front on dual-chamber cases).
  */
 export interface CaseLook {
-  /** Colours it is sold in: [name, panel colour, wood colour where the front has wood]. The first is shown first. */
+  /**
+   * Colours: [name, panel colour, wood colour where the front has wood]. Catalogue cases list only their own colour
+   * (each colour is its own item, see colourItems.ts); cases added from photos may list several, the first shown first.
+   */
   col: [string, string, string?][];
   /**
    * Which of col the part's picture shows (index), when it isn't the first. The 3D view starts in this colour so the

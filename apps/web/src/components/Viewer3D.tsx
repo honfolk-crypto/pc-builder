@@ -404,7 +404,8 @@ export default function Viewer3D({ scene, below }: Props) {
         <button className={turn ? 'on' : ''} aria-pressed={turn} onClick={() => setTurn((t) => !t)} title="Slowly turn the build">Turntable</button>
       </div>
       <div className="row scroll" style={{ marginTop: 6 }}>
-        {L?.col.map(([name, hex], i) => (
+        {/* Each colour of a case is its own catalogue item; user-added cases may still list several colours. */}
+        {L && L.col.length > 1 && L.col.map(([name, hex], i) => (
           <button key={name} className={(finish.colour ?? 0) === i ? 'on' : ''} title={`Show the ${name.toLowerCase()} version`} onClick={() => setLook({ slug: caseSlug, colour: i, side: finish.side })}>
             <span className="swatch" style={{ background: hex }} aria-hidden="true" />
             {name}

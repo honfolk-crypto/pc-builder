@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { buildFanState, checkCompat, type CaseSpecs, type FormFactor, type Part } from '@pcbuilder/shared';
+import { buildFanState, checkCompat, colourBase, type CaseSpecs, type FormFactor, type Part } from '@pcbuilder/shared';
 import type { SceneInput } from './renderSvg';
 
 // The model paints a few textures on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -23,7 +23,8 @@ const by = (slug: string) => {
   if (!p) throw new Error(`missing ${slug}`);
   return p;
 };
-const cases = parts.filter((p) => p.category === 'case') as Part<CaseSpecs>[];
+// Colours of one case are separate catalogue items with the same sizes (checked in colourItems.test.ts): check one.
+const cases = parts.filter((p) => p.category === 'case' && colourBase(p.slug) === p.slug) as Part<CaseSpecs>[];
 
 /** A typical board of each size, the CPU for it, and memory with a tall light bar. */
 const BOARDS: Partial<Record<FormFactor, string>> = {
