@@ -1,0 +1,14 @@
+{
+ "saved": [
+  "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan",
+  "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan",
+  "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan",
+  "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan",
+  "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan",
+  "gpu-pny-geforce-rtx-5060-8gb-single-fan",
+  "psu-corsair-rm750e",
+  "psu-corsair-rm1000e",
+  "psu-corsair-hx1000i-shift-crystal"
+ ],
+ "failed": []
+}

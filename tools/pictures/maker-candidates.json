@@ -1,0 +1,29 @@
+{
+ "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O"
+ ],
+ "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O"
+ ],
+ "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O"
+ ],
+ "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan": [
+  "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O"
+ ],
+ "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan": [
+  "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O"
+ ],
+ "gpu-pny-geforce-rtx-5060-8gb-single-fan": [
+  "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1"
+ ],
+ "psu-corsair-rm750e": [
+  "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na"
+ ],
+ "psu-corsair-rm1000e": [
+  "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na"
+ ],
+ "psu-corsair-hx1000i-shift-crystal": [
+  "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na"
+ ]
+}

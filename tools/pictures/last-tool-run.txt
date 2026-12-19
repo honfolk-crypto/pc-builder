@@ -1,25 +1,29 @@
-== cpu-boxes.mjs fetch
-  ✗ amd-ryzen-5-5600x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-7-5800x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-9-5900x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-5-5600: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-5-5500: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-7-5700x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-9-5950x: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-5-5600g: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-7-5700g: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-7-5800x3d: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-7-5700x3d: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-5-7600x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-7-7700x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-9-7900x: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-5-7600: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-7-7700: The operation was aborted due to timeout; answered 429 text/html
-  ✗ amd-ryzen-9-7900: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-5-7600x3d: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-8000-product: The operation was aborted due to timeout; fetch failed
-  ✗ amd-ryzen-8000: The operation was aborted due to timeout; answered 429 text/html
-  ✓ intel-core-ultra-7-badge
-  ✓ intel-core-ultra-5-badge
-  ✓ intel-core-ultra-9-badge
-  ✓ intel-i3-badge
+== maker-picks.mjs fetch
+  ✓ gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan
+  ✓ gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan
+  ✓ gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan
+  ✓ gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan
+  ✓ gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan
+  ✓ gpu-pny-geforce-rtx-5060-8gb-single-fan
+  ✓ psu-corsair-rm750e
+  ✓ psu-corsair-rm1000e
+  ✓ psu-corsair-hx1000i-shift-crystal
+Saved 9, failed 0.
+== maker-picks.mjs check-robots
+  removed gpu-sapphire-pulse-radeon-rx-9070-xt: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-9070-xt: robots.txt says no
+  removed gpu-sapphire-pure-radeon-rx-9070-xt: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-9060-xt-16gb: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-9070: robots.txt says no
+  removed gpu-sapphire-pure-radeon-rx-9070: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-9060-xt-8gb: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-9060-xt-16gb: robots.txt says no
+  removed gpu-sapphire-pure-radeon-rx-9060-xt-16gb: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7800-xt: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-7800-xt: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7600: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7700-xt: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7600-xt: robots.txt says no
+  removed gpu-sapphire-nitro-radeon-rx-7900-xtx-vapor-x: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7900-xt: robots.txt says no
+  removed gpu-sapphire-pulse-radeon-rx-7900-xtx: robots.txt says no

@@ -1,2 +1,2 @@
-cpu-boxes.mjs fetch
-# 2026-12-18T03:05:12
+maker-picks.mjs fetch
+maker-picks.mjs check-robots

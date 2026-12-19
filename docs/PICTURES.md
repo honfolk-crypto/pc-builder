@@ -62,6 +62,28 @@ remove the `"image": "/parts/maker/..."` lines from `parts.json`.
 Both scripts shrink pictures to at most 600 px and save them as WebP when the optional `sharp` package is installed
 (`npm install --no-save sharp`). Without it they keep the original file.
 
+## Hand-picked maker photos (GPUs, boards, RAM, drives, PSUs, monitors)
+
+When neither lookup above finds a picture, a person (or Claude) picks the product photo by hand from the maker's own
+product page or the maker's own picture server, never from a shop. `tools/pictures/maker-picks.json` lists one
+picture per part (`{ "<slug>": { "url": ..., "page": ... } }`). Write `maker-picks.mjs fetch` into
+`tools/pictures/request.txt` on a `claude/*` branch and the "Picture tools" workflow downloads them, puts them on white,
+shrinks them to 600 px and saves them under `/parts/maker/` (credited as the maker's website, like the others).
+
+- `maker-picks.mjs candidates` opens the pages in `maker-candidates.json` and saves small previews of every product
+  picture on them into `tools/pictures/candidates/`, to choose the right one by eye (the right model and colour).
+- `maker-picks.mjs check-robots` takes away any pick whose picture the maker's robots.txt asks robots not to fetch.
+
+Each picture is checked by eye before it goes in: same model, same colour (a white item gets the white photo). Some
+makers only show the card or board next to its retail box (ASRock, MSI, Gigabyte); those are kept, as they are the
+maker's own main picture.
+
+**Still without a picture** (no maker photo we may fetch): G.Skill RAM (robots.txt says no), Sapphire cards (its
+picture server's robots.txt says no), ZOTAC cards (the site refuses automated visits), Crucial RAM and SSDs (the site
+refuses automated visits), SK hynix P41 (robots.txt says no), Seagate BarraCuda, Super Flower Leadex III white,
+Thermaltake Smart BX1, Patriot Viper Venom and Lexar ARES RGB (only photos of another version or colour), and the
+Intel Arc B580 Limited Edition (only a launch banner).
+
 ## Free-licence photos from Wikimedia Commons (CPUs)
 
 Neither source above had CPU photos, so CPU families without a retail box picture (below) use one free-licence photo from Wikimedia Commons (CC0,
