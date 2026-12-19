@@ -1,4 +1,2 @@
 maker-picks.mjs fetch
-maker-picks.mjs candidates
-cutout.py stor-sk-hynix-platinum-p41
-cutout.py gpu-intel-arc-b580-limited-edition
+maker-picks.mjs check-robots

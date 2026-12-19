@@ -5,10 +5,11 @@
 //          that the part doesn't have yet, puts it on white, shrinks it to 600 px, saves it as
 //          apps/web/public/parts/maker/<slug>.webp and sets the part's "image". Results go to maker-picks-result.json.
 //          Add "--force" after fetch to download again pictures that were already saved.
+//   check-robots  takes away saved picks whose picture the maker's robots.txt asks robots not to fetch.
 //   candidates  reads maker-candidates.json ({ "<part slug>": ["<maker page>", ...] }), opens each page and saves small
 //          previews of the product pictures it shows into candidates/ with candidates/list.json, so the right one can be
 //          picked by eye and added to maker-picks.json.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -136,7 +137,26 @@ async function candidates() {
   writeFileSync(dir + 'list.json', JSON.stringify(out, null, 1) + '\n');
 }
 
+/** Takes away any saved pick whose picture the maker's robots.txt (now) asks robots not to fetch. */
+async function checkRobots() {
+  const picks = JSON.parse(readFileSync(here + 'maker-picks.json', 'utf8'));
+  const partsPath = root + 'packages/shared/data/parts.json';
+  const parts = JSON.parse(readFileSync(partsPath, 'utf8'));
+  const dir = root + 'apps/web/public/parts/maker/';
+  for (const [slug, pick] of Object.entries(picks)) {
+    if (await robotsAllow(pick.url)) continue;
+    delete picks[slug];
+    const part = parts.find((p) => p.slug === slug);
+    if (part?.image === `/parts/maker/${slug}.webp`) delete part.image;
+    if (existsSync(dir + slug + '.webp')) unlinkSync(dir + slug + '.webp');
+    console.log(`  removed ${slug}: robots.txt says no`);
+  }
+  writeFileSync(here + 'maker-picks.json', JSON.stringify(picks, null, 1) + '\n');
+  writeFileSync(partsPath, JSON.stringify(parts, null, 2) + '\n');
+}
+
 const [mode, flag] = process.argv.slice(2);
 if (mode === 'fetch') await fetchAll(flag === '--force');
 else if (mode === 'candidates') await candidates();
+else if (mode === 'check-robots') await checkRobots();
 else { console.error('Use: node tools/pictures/maker-picks.mjs fetch [--force] | candidates'); process.exit(1); }

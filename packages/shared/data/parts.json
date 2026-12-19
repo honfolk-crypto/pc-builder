@@ -30140,8 +30140,7 @@
       "h": 115,
       "fans": 2,
       "led": "white"
-    },
-    "image": "/parts/maker/gpu-intel-arc-b580-limited-edition.webp"
+    }
   },
   {
     "category": "gpu",
