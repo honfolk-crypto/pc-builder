@@ -34196,6 +34196,48 @@
  },
  {
   "category": "fan",
+  "slug": "fan-phanteks-d30-120",
+  "name": "D30-120 D-RGB Black",
+  "brand": "Phanteks",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://phanteks.com/product/d30-120-black/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 30,
+   "led": "ARGB",
+   "col": [
+    "Black"
+   ],
+   "notes": [
+    "30 D-RGB LEDs in a lighting ring round the frame, seen from every side; seven blades."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-d30-120-white",
+  "name": "D30-120 D-RGB White",
+  "brand": "Phanteks",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://phanteks.com/product/d30-120-black/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 30,
+   "led": "ARGB",
+   "col": [
+    "White"
+   ],
+   "notes": [
+    "30 D-RGB LEDs in a lighting ring round the frame, seen from every side; seven blades."
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-corsair-rs120-argb-3-pack",
   "name": "RS120 ARGB Black (3 pack)",
   "brand": "Corsair",
@@ -36119,6 +36161,7 @@
   "specs": {
    "size": 120,
    "n": 3,
+   "uni": 3,
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
    "col": [
@@ -36140,6 +36183,7 @@
   "specs": {
    "size": 120,
    "n": 3,
+   "uni": 3,
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
    "col": [
@@ -36161,6 +36205,7 @@
   "specs": {
    "size": 120,
    "n": 3,
+   "uni": 3,
    "t": 28,
    "rpm": 1800,
    "cfm": 39.64,
@@ -36185,6 +36230,7 @@
   "specs": {
    "size": 120,
    "n": 3,
+   "uni": 3,
    "t": 28,
    "rpm": 1800,
    "cfm": 39.64,
@@ -36209,6 +36255,7 @@
   "specs": {
    "size": 120,
    "n": 3,
+   "uni": 3,
    "t": 28,
    "rpm": 1800,
    "cfm": 38.48,
@@ -36234,6 +36281,7 @@
   "specs": {
    "size": 120,
    "n": 3,
+   "uni": 3,
    "t": 28,
    "rpm": 1800,
    "cfm": 38.48,

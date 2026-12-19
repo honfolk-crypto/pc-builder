@@ -60,6 +60,23 @@ describe('checkCompat', () => {
   });
 });
 
+describe('one-piece fan frames', () => {
+  const fobr = by('fan-tryx-fobr-argb-360');
+  it('rejects a 360 one-piece frame in a case with no position for exactly three 120 mm fans', () => {
+    // NR200P: 2-fan positions only. Define 7 XL: 4-fan front and top, whose fan holes are spaced for single fans.
+    for (const c of [nr200p, by('case-fractal-design-define-7-xl')]) {
+      const p = checkCompat({ case: c, fan: fobr });
+      expect(p.map((x) => x.message), c.slug).toEqual([expect.stringContaining('one 360 mm frame holding 3 fans')]);
+      expect(checkCompat({ case: c, fan: by('fan-lian-li-uni-fan-tl-120-3-pack') }), c.slug).toEqual([]);
+    }
+  });
+  it('accepts it where a position takes exactly three, and says which', () => {
+    expect(checkCompat({ case: lancool, fan: fobr })).toEqual([]);
+    const note = buildNotes({ case: lancool, fan: fobr }).find((n) => n.includes('one 360 mm frame'));
+    expect(note).toMatch(/fits the .* position only/);
+  });
+});
+
 describe('radiators and fans', () => {
   it('fits a shorter radiator where the maker lists only a longer one with the same fan size', () => {
     const top = (o11 as Part<CaseSpecs>).specs.zones.find((z) => z.id === 'top')!;

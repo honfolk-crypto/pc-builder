@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { FanSlot, Part } from '@pcbuilder/shared';
-import { FAN_LOOKS, LOOK_INFO, lookDepth, type FanLookId } from './fanLookList';
+import { AIO_FAN_LOOKS, FAN_LOOKS, LOOK_INFO, lookDepth, type FanLookId } from './fanLookList';
 import { styledFan, type Registry } from './fanStyles';
 
 const parts: Part<any>[] = JSON.parse(readFileSync(new URL('../../../../packages/shared/data/parts.json', import.meta.url), 'utf8'));
@@ -21,6 +21,17 @@ describe('fan looks', () => {
       expect(p!.category).toBe('fan');
       expect(LOOK_INFO[look].sizes, slug).toContain(p!.specs.size);
       expect(lookDepth(look, p!.specs.size), `${slug} thickness`).toBe(p!.specs.t ?? 25);
+    }
+  });
+
+  it("lists only catalogue AIOs, with fans in their radiator's size and thickness", () => {
+    for (const [slug, look] of Object.entries(AIO_FAN_LOOKS)) {
+      const p = parts.find((q) => q.slug === slug);
+      expect(p, slug).toBeDefined();
+      expect(p!.type, slug).toBe('AIO');
+      const size = [280, 420].includes(p!.specs.r) || p!.specs.r === 140 ? 140 : 120;
+      expect(LOOK_INFO[look].sizes, slug).toContain(size);
+      expect(lookDepth(look, size), `${slug} fan thickness`).toBe(p!.specs.ft ?? 25);
     }
   });
 
@@ -51,7 +62,7 @@ describe('fan looks', () => {
   }
 
   it('draws one-piece frames as one piece: the shares of a FOBR 360 or Air Fusion 3 make one 360 mm frame', () => {
-    for (const look of ['fobr', 'air-fusion-3'] as const) {
+    for (const look of ['fobr', 'air-fusion-3', 'tt-uni', 'tr-uni'] as const) {
       const row = new THREE.Group();
       for (let i = 0; i < 3; i++) {
         const f = styledFan(look, 120, lookDepth(look, 120), slot('rainbow'), i / 3, reg, { i, n: 3 });

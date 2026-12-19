@@ -104,6 +104,11 @@ export function radiatorOptions(c?: Part<CaseSpecs> | null, cooler?: Part<CoolSp
 /** Radiator lengths (mm) the case maker lists for any position, shortest first. */
 export const caseRadiators = (c: Part<CaseSpecs>): number[] => [...new Set(c.specs.zones.flatMap((z) => z.rad))].sort((a, b) => a - b);
 
+/** Positions that take a one-piece fan frame (FanSpecs.uni): exactly that many fans of its size in a row. */
+export function uniPositions(c: CaseSpecs, f: Pick<FanSpecs, 'size' | 'uni'>): CaseSpecs['zones'] {
+  return f.uni ? c.zones.filter((z) => z.opts[String(f.size)] === f.uni) : [];
+}
+
 /** Thickness of an AIO's radiator plus its fans (mm). Radiators without a maker figure count as the usual 27 mm. */
 export const radiatorStack = (cooler: Part<CoolSpecs>): number => (cooler.specs.t ?? 27) + (cooler.specs.ft ?? 25);
 
@@ -328,6 +333,13 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
     const other = F.size === 140 ? 120 : 140;
     if (slots === 0) bad(['case', 'fan'], `This case has no ${F.size} mm fan mounts`, caseFanSlots(C, other) ? `Pick ${other} mm fans` : undefined);
     else if (F.n > slots) bad(['case', 'fan'], `This pack has ${F.n} fans but the case has room for ${slots} × ${F.size} mm`, `Pick a smaller pack (up to ${slots} fans)`);
+    else if (F.uni) {
+      // One frame holding F.uni fans: it needs a position that takes exactly that many in a row (a 2-fan spot is too
+      // short; a 4-fan spot's fan holes are spaced for single fans).
+      const fits = uniPositions(C.specs, F);
+      const frame = `one ${F.uni * F.size} mm frame holding ${F.uni} fans`;
+      if (!fits.length) bad(['case', 'fan'], `This fan is ${frame}; no position in this case takes exactly ${F.uni} × ${F.size} mm fans`, `Pick single ${F.size} mm fans or a pack`);
+    }
   }
   if (M && U && M.specs.sk !== U.specs.sk) bad(['mobo', 'cpu'], `CPU is ${U.specs.sk}, board is ${M.specs.sk}`, `Pick an ${U.specs.sk} board, or an ${M.specs.sk} CPU`);
   if (M && R && M.specs.mem !== R.specs.mem) bad(['mobo', 'ram'], `Memory is ${R.specs.mem}, board takes ${M.specs.mem}`, `Pick ${M.specs.mem} memory`);
@@ -349,6 +361,11 @@ export function checkCompat(b: ResolvedBuild): Problem[] {
 export function buildNotes(b: ResolvedBuild): string[] {
   const notes: string[] = [];
   const { case: C, cool: L, psu: W, cpu: U, gpu: G, mobo: M } = b;
+  if (C && b.fan?.specs.uni) {
+    const fits = uniPositions(C.specs, b.fan.specs);
+    if (fits.length)
+      notes.push(`The fan is one ${b.fan.specs.uni * b.fan.specs.size} mm frame holding ${b.fan.specs.uni} fans: it fits the ${fits.map((z) => z.label.toLowerCase()).join(' or ')} position only, and the other positions need their own fans`);
+  }
   if (M && U && mayNeedBios(M, U)) {
     notes.push(`The ${M.specs.chipset} board may need a BIOS update before it will start with this CPU. Check the board's CPU support list; boards sold now often have it already`);
   }
