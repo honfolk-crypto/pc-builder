@@ -26,7 +26,7 @@ Required fields are **bold**. Everything else is optional and only used for disp
 | Video card (`gpu`) | **`l`** length mm, **`tdp`** board power watts, **`c`** colour hex, `chip`, `vram` GB, `psu` maker's recommended PSU watts; for the 3D view: `fans` fan count, `led` (`rgb` or `white`) only if it has lighting, `fe: 1` for NVIDIA Founders Edition; `c` white (`#e6e7ea`) for white cards |
 | Storage (`stor`) | **`cap`** (e.g. `2TB`), **`m`** (1 = M.2 NVMe, 0 = SATA), `if` (`PCIe 4.0`, `PCIe 5.0`, `SATA`) |
 | Power supply (`psu`) | **`ff`** (`ATX`, `SFX`, `SFX-L`), **`w`** watts, **`len`** depth mm, `eff` 80 Plus rating, `mod` (`Full`, `Semi`, `None`) |
-| Case fans (`fan`) | **`size`** mm, **`n`** fans in the box, `t` thickness mm (if not 25), `rpm` top speed, `cfm` top airflow, `led` (`ARGB`, `RGB`), `conn` connector, `rev: 1` for reverse-blade fans (name says "Reverse"), `col` the frame colours the maker sells it in (`["Black", "White"]`; `Grey` for grey frames such as the Phanteks T30), checked on the maker's page; leave it out when the maker's page doesn't say. The pack is checked against the case's fan mounts. |
+| Case fans (`fan`) | **`size`** mm, **`n`** fans in the box, `t` thickness mm (if not 25), `rpm` top speed, `cfm` top airflow, `led` (`ARGB`, `RGB`), `conn` connector, `rev: 1` for reverse-blade fans (name says "Reverse"), `col` the item's frame colour (`["White"]`; `Grey` for grey frames such as the Phanteks T30), checked on the maker's page; leave it out when the maker's page doesn't say. Each colour the maker sells is its own item (see Colours below). The pack is checked against the case's fan mounts. |
 | Operating system (`os`) | **`fam`** (`Windows`, `Linux`), **`ed`** edition, `media` how it is sold (e.g. `["Download", "USB"]`). Doesn't affect compatibility. |
 | Monitor (`mon`) | **`in`** size inches, **`res`** `[width, height]`, **`hz`** refresh rate, **`panel`** (`IPS`, `VA`, `TN`, `OLED`, `Mini-LED`), `curve` (1/0). Monitors don't affect compatibility. |
 | Case (`case`) | See the `CaseSpecs` type in `packages/shared/src/types.ts`; cases need fan and radiator positions measured, so they take the most work. Every case also needs **`look`** (`CaseLook`): the colours it is sold in, what its front, side and top panels are made of, and corner, trim and lighting details, read from the maker's photos. The 3D view draws the case from it. If the case's picture shows a colour other than the first in `col`, set `pic` to that colour's index so the 3D view starts in the colour the picture shows. Fronts that aren't one plain panel (retro cases with drive bays) list their details in `face` (`FrontPart` in `types.ts`), measured in mm off the maker's straight-on front photo; `sb` is a closed band under the side glass and `rib` ribbed front edges. |
@@ -47,3 +47,13 @@ maker's recommended (or minimum) power supply and only feeds a note, not a pass/
 
 `eff` is the 80 Plus rating. Some makers (Corsair's 2024 RMx, for example) only publish a Cybenetics rating, so
 `eff` is left blank for those.
+
+## Colours
+
+Colour versions are sold as separate products, so each colour is its own item: its own entry, name ending in the
+colour ("UNI FAN TL 120 White"), and slug with the colour added (`fan-lian-li-uni-fan-tl-120-white`). The first colour
+keeps the old slug. List the line in `COLOUR_ITEMS` in `packages/shared/src/colourItems.ts`; the colour items test
+checks that every listed colour is in `parts.json` with the same specs. Only add colours the maker sells, give a
+colour item its own `mpn` and picture only when they are that colour's, and never copy another colour's price.
+Done so far: case fans and screen AIOs. Cases, other coolers, graphics cards and the rest still list other colours in
+`notes` ("Also sold as ...") until they are split.

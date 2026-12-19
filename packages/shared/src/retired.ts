@@ -1,3 +1,4 @@
+import { withColourItems } from './colourItems';
 import type { BuildData, Category } from './types';
 
 /**
@@ -17,11 +18,14 @@ export const RETIRED_PARTS: Record<string, string> = {
 /** The slug to use now for a part a saved build names. */
 export const currentSlug = (slug: string): string => RETIRED_PARTS[slug] ?? slug;
 
-/** A saved build with any retired parts (picked parts, extra drives and per-position fans) swapped for their replacement. */
+/**
+ * A saved build with any retired parts (picked parts, extra drives and per-position fans) swapped for their replacement,
+ * and an old colour choice moved onto the colour's own item.
+ */
 export function withCurrentParts(data: BuildData): BuildData {
   const parts: BuildData['parts'] = {};
   for (const [k, v] of Object.entries(data.parts) as [Category, string | null][]) parts[k] = v ? currentSlug(v) : v;
   const fans: BuildData['fans'] = {};
   for (const [id, z] of Object.entries(data.fans ?? {})) fans[id] = z.model ? { ...z, model: currentSlug(z.model) } : z;
-  return { ...data, parts, ...(data.extraStor ? { extraStor: data.extraStor.map(currentSlug) } : {}), fans };
+  return withColourItems({ ...data, parts, ...(data.extraStor ? { extraStor: data.extraStor.map(currentSlug) } : {}), fans });
 }

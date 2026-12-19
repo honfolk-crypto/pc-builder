@@ -384,7 +384,10 @@ export interface LcdChoice {
   image?: string;
   /** Up to 14 characters when show is 'text'. */
   text?: string;
-  /** Which of the cooler's colours the 3D view shows (index, 0 = the first, usually black). */
+  /**
+   * Builds saved before colours were separate items: which of the cooler's colours was picked (index). Read once when
+   * the build is opened (see withColourItems) and not saved again.
+   */
   finish?: number;
 }
 export interface RamSpecs {
@@ -578,4 +581,6 @@ export interface BuildData {
   fans: Record<string, SavedFanZone>;
   /** What the AIO pump screen shows. Older saved builds don't have it. */
   lcd?: LcdChoice;
+  /** Format version (BUILD_DATA_VERSION). Older saved builds don't have it. */
+  v?: number;
 }

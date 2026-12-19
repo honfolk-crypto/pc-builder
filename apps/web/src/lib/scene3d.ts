@@ -1362,8 +1362,8 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
     let tubeReach = pb.w / 2 + 2;
     let sleeve = '#121318';
     if (look && lcd) {
-      const finish = pumpFinish(L.slug, s.lcd?.finish);
-      const accent = pumpColour(L.slug, s.lcd?.finish)?.[2];
+      const finish = pumpFinish(L.slug);
+      const accent = pumpColour(L.slug)?.[2];
       const sp = styledPump(
         { look, finish, accent, pump: pb, lcd, screen: screenTexture(screenCanvas(look, lcd)) },
         { geo: (g) => (geos.add(g), g), mat: (m) => (mats.add(m), m), tex: (t) => (textures.add(t), t) },
@@ -1492,7 +1492,7 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
     const sl = pumpLookFor(s.cool.slug);
     const content = sl && (!s.lcd || s.lcd.show === 'stock') ? `showing ${STOCK_WORDS[sl]}` : describeLcdContent(s.lcd);
     const screen = lcd ? `, its pump facing the glass has ${describeScreen(lcd)} ${content}` : '';
-    const col = pumpLookFor(s.cool.slug) && pumpFinish(s.cool.slug, s.lcd?.finish) === 'white' ? 'white ' : '';
+    const col = pumpLookFor(s.cool.slug) && pumpFinish(s.cool.slug) === 'white' ? 'white ' : '';
     parts.push(s.cool.type === 'AIO' ? `${col}${s.cool.brand} ${s.cool.name} liquid cooler with a ${s.cool.specs.r} mm radiator${screen}` : `${s.cool.name} tower air cooler`);
   }
   if (s.ram) parts.push(`${s.ram.specs.k} sticks of ${s.ram.specs.rgb ? 'RGB ' : ''}memory`);

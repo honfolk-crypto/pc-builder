@@ -2,6 +2,7 @@ import {
   applyRadiatorFans,
   boardSizeClash,
   buildFanState,
+  BUILD_DATA_VERSION,
   CATEGORIES,
   effectiveRadPos,
   fillPack,
@@ -188,7 +189,7 @@ export function toBuildData(s: BuilderState): BuildData {
   for (const { key } of CATEGORIES) parts[key] = s.parts[key]?.slug ?? null;
   const fans: BuildData['fans'] = {};
   for (const [id, z] of Object.entries(s.fans)) fans[id] = { size: z.size, dir: z.dir, slots: z.slots.map((f) => ({ ...f })), ...(z.shift !== undefined ? { shift: z.shift } : {}), ...(z.model ? { model: z.model } : {}) };
-  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), ...(s.gpuMount ? { gpuMount: s.gpuMount } : {}), fans, ...(s.lcd ? { lcd: s.lcd } : {}) };
+  return { parts, ...(s.extra.length ? { extraStor: s.extra.map((p) => p.slug) } : {}), radPos: s.radPos, ...(s.radTubes ? { radTubes: s.radTubes } : {}), ...(s.gpuMount ? { gpuMount: s.gpuMount } : {}), fans, ...(s.lcd ? { lcd: s.lcd } : {}), v: BUILD_DATA_VERSION };
 }
 
 export { setZoneSize };

@@ -4,6 +4,8 @@
  * (cadList.ts) use that instead. Kept apart from fanStyles.ts so the parts picker can tag them without three.js.
  */
 
+import { colourBase } from '@pcbuilder/shared';
+
 export type FanLookId =
   | 'sl-v2'
   | 'sl-inf'
@@ -67,7 +69,10 @@ export const LOOK_INFO: Record<FanLookId, LookInfo> = {
   'galahad-rgb': { sizes: [120, 140] },
 };
 
-/** Catalogue slug -> look. Pack and reverse-blade versions of a fan look the same from the front. */
+/**
+ * Catalogue slug -> look. Pack and reverse-blade versions of a fan look the same from the front. Colour items are
+ * listed by their first colour's slug (see colourItems.ts); the other colours share the look.
+ */
 export const FAN_LOOKS: Record<string, FanLookId> = {
   'fan-lian-li-uni-fan-sl-v2-120': 'sl-v2',
   'fan-lian-li-uni-fan-sl-v2-120-3-pack': 'sl-v2',
@@ -132,16 +137,16 @@ export const AIO_FAN_LOOKS: Record<string, FanLookId> = {
 
 /** The look of the fans this AIO comes with, at the radiator's fan size, or null. */
 export function aioFanLookFor(coolerSlug: string | null | undefined, size: number): FanLookId | null {
-  const look = coolerSlug ? AIO_FAN_LOOKS[coolerSlug] : undefined;
+  const look = coolerSlug ? AIO_FAN_LOOKS[colourBase(coolerSlug)] : undefined;
   return look && LOOK_INFO[look].sizes.includes(size) ? look : null;
 }
 
 /** Whether the 3D view draws this fan in its own look. */
-export const hasFanLook = (slug: string | null | undefined): boolean => !!slug && slug in FAN_LOOKS;
+export const hasFanLook = (slug: string | null | undefined): boolean => !!slug && colourBase(slug) in FAN_LOOKS;
 
 /** The look to draw for this fan in a mount of this size, or null (the line isn't made in that size). */
 export function fanLookFor(slug: string | null | undefined, size: number): FanLookId | null {
-  const look = slug ? FAN_LOOKS[slug] : undefined;
+  const look = slug ? FAN_LOOKS[colourBase(slug)] : undefined;
   return look && LOOK_INFO[look].sizes.includes(size) ? look : null;
 }
 

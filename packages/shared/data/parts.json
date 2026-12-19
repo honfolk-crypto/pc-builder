@@ -15859,10 +15859,71 @@
     "sh": "square",
     "w": 69,
     "h": 60
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-warframe-360-white",
+  "name": "Frozen Warframe 360 White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-warframe-360-black/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.4,
+    "px": [
+     320,
+     240
+    ]
    },
-   "notes": [
-    "Also sold as White and Red/Black (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 69,
+    "h": 60
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-warframe-360-red-black",
+  "name": "Frozen Warframe 360 Red/Black",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-warframe-360-black/",
+  "specs": {
+   "r": 360,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.4,
+    "px": [
+     320,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69,
+    "h": 60
+   }
   }
  },
  {
@@ -15972,7 +16033,7 @@
  {
   "category": "cool",
   "slug": "cool-lian-li-hydroshift-ii-lcd-c-360tl",
-  "name": "HydroShift II LCD-C 360TL",
+  "name": "HydroShift II LCD-C 360TL Black",
   "brand": "Lian Li",
   "type": "AIO",
   "samplePriceCents": null,
@@ -16001,17 +16062,48 @@
     "sh": "round",
     "w": 88,
     "h": 69
-   },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-c-360tl.webp"
  },
  {
   "category": "cool",
+  "slug": "cool-lian-li-hydroshift-ii-lcd-c-360tl-white",
+  "name": "HydroShift II LCD-C 360TL White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/hydroshift-ii/",
+  "specs": {
+   "r": 360,
+   "rl": 400,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 24,
+   "ft": 28,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 88,
+    "h": 69
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-lian-li-hydroshift-ii-lcd-c-360cl",
-  "name": "HydroShift II LCD-C 360CL",
+  "name": "HydroShift II LCD-C 360CL Black",
   "brand": "Lian Li",
   "type": "AIO",
   "samplePriceCents": null,
@@ -16040,12 +16132,43 @@
     "sh": "round",
     "w": 88,
     "h": 69
-   },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-c-360cl.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-ii-lcd-c-360cl-white",
+  "name": "HydroShift II LCD-C 360CL White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/hydroshift-ii/",
+  "specs": {
+   "r": 360,
+   "rl": 400,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 24,
+   "ft": 28,
+   "lcd": {
+    "sh": "round",
+    "in": 2.1,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "round",
+    "w": 88,
+    "h": 69
+   }
+  }
  },
  {
   "category": "cool",
@@ -16648,7 +16771,7 @@
  {
   "category": "cool",
   "slug": "cool-lian-li-galahad-ii-lcd-360",
-  "name": "Galahad II LCD 360",
+  "name": "Galahad II LCD 360 Black",
   "brand": "Lian Li",
   "type": "AIO",
   "samplePriceCents": null,
@@ -16677,17 +16800,48 @@
     "w": 72,
     "d": 73,
     "h": 62
-   },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-360.webp"
  },
  {
   "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-lcd-360-white",
+  "name": "Galahad II LCD 360 White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 72,
+    "d": 73,
+    "h": 62
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-lian-li-galahad-ii-lcd-360-sl-inf",
-  "name": "Galahad II LCD 360 SL-INF",
+  "name": "Galahad II LCD 360 SL-INF Black",
   "brand": "Lian Li",
   "type": "AIO",
   "samplePriceCents": null,
@@ -16716,17 +16870,48 @@
     "w": 72,
     "d": 73,
     "h": 62
-   },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-360-sl-inf.webp"
  },
  {
   "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-lcd-360-sl-inf-white",
+  "name": "Galahad II LCD 360 SL-INF White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 72,
+    "d": 73,
+    "h": 62
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-lian-li-galahad-ii-lcd-280",
-  "name": "Galahad II LCD 280",
+  "name": "Galahad II LCD 280 Black",
   "brand": "Lian Li",
   "type": "AIO",
   "samplePriceCents": null,
@@ -16755,12 +16940,43 @@
     "w": 72,
     "d": 73,
     "h": 62
-   },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-lian-li-galahad-ii-lcd-280.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-galahad-ii-lcd-280-white",
+  "name": "Galahad II LCD 280 White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/galahad-ii-lcd/",
+  "specs": {
+   "r": 280,
+   "rl": 319.5,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 30,
+   "lcd": {
+    "sh": "square",
+    "in": 2.88,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 72,
+    "d": 73,
+    "h": 62
+   }
+  }
  },
  {
   "category": "cool",
@@ -16962,10 +17178,71 @@
     "sh": "square",
     "w": 69,
     "h": 60
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-warframe-240-white",
+  "name": "Frozen Warframe 240 White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-warframe-240-black/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.4,
+    "px": [
+     320,
+     240
+    ]
    },
-   "notes": [
-    "Also sold as White and Red/Black (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 69,
+    "h": 60
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-warframe-240-red-black",
+  "name": "Frozen Warframe 240 Red/Black",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-warframe-240-black/",
+  "specs": {
+   "r": 240,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2.4,
+    "px": [
+     320,
+     240
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69,
+    "h": 60
+   }
   }
  },
  {
@@ -16994,7 +17271,7 @@
  {
   "category": "cool",
   "slug": "cool-lian-li-hydroshift-ii-lcd-s-360tl",
-  "name": "HydroShift II LCD-S 360TL",
+  "name": "HydroShift II LCD-S 360TL Black",
   "brand": "Lian Li",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17024,17 +17301,49 @@
     "w": 91,
     "d": 99,
     "h": 62
-   },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-s-360tl.webp"
  },
  {
   "category": "cool",
+  "slug": "cool-lian-li-hydroshift-ii-lcd-s-360tl-white",
+  "name": "HydroShift II LCD-S 360TL White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/hydroshift-ii-lcd/",
+  "specs": {
+   "r": 360,
+   "rl": 400,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 24,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 3.4,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 91,
+    "d": 99,
+    "h": 62
+   }
+  }
+ },
+ {
+  "category": "cool",
   "slug": "cool-lian-li-hydroshift-ii-lcd-s-360cl",
-  "name": "HydroShift II LCD-S 360CL",
+  "name": "HydroShift II LCD-S 360CL Black",
   "brand": "Lian Li",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17064,12 +17373,44 @@
     "w": 91,
     "d": 99,
     "h": 62
-   },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   }
   },
   "image": "/parts/maker/cool-lian-li-hydroshift-ii-lcd-s-360cl.webp"
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-ii-lcd-s-360cl-white",
+  "name": "HydroShift II LCD-S 360CL White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/hydroshift-ii-lcd/",
+  "specs": {
+   "r": 360,
+   "rl": 400,
+   "sk": [
+    "AM4",
+    "AM5",
+    "LGA1700",
+    "LGA1851"
+   ],
+   "t": 24,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 3.4,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 91,
+    "d": 99,
+    "h": 62
+   }
+  }
  },
  {
   "category": "cool",
@@ -17238,7 +17579,7 @@
  {
   "category": "cool",
   "slug": "cool-tryx-holo-argb-360",
-  "name": "HOLO ARGB 360",
+  "name": "HOLO ARGB 360 Black",
   "brand": "TRYX",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17262,7 +17603,37 @@
     "h": 92
    },
    "notes": [
-    "Also sold as White (same size and specs; colour differs).",
+    "Holographic display: a 3.5\" screen in the top bar reflected off a 45° glass, so the picture floats inside the box."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-holo-argb-360-white",
+  "name": "HOLO ARGB 360 White",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/holo/holo/black-360",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 3.5,
+    "px": [
+     640,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 125,
+    "d": 94,
+    "h": 92
+   },
+   "notes": [
     "Holographic display: a 3.5\" screen in the top bar reflected off a 45° glass, so the picture floats inside the box."
    ]
   }
@@ -17270,7 +17641,7 @@
  {
   "category": "cool",
   "slug": "cool-tryx-panorama-argb-240",
-  "name": "PANORAMA ARGB 240",
+  "name": "PANORAMA ARGB 240 Black",
   "brand": "TRYX",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17293,16 +17664,42 @@
     "w": 118,
     "d": 92,
     "h": 92
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-argb-240-white",
+  "name": "PANORAMA ARGB 240 White",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-argb/white-360",
+  "specs": {
+   "r": 240,
+   "rl": 279.5,
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 118,
+    "d": 92,
+    "h": 92
+   }
   }
  },
  {
   "category": "cool",
   "slug": "cool-tryx-panorama-argb-280",
-  "name": "PANORAMA ARGB 280",
+  "name": "PANORAMA ARGB 280 Black",
   "brand": "TRYX",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17325,16 +17722,42 @@
     "w": 115.5,
     "d": 92,
     "h": 92
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-argb-280-white",
+  "name": "PANORAMA ARGB 280 White",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-argb/white-360",
+  "specs": {
+   "r": 280,
+   "rl": 320,
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 115.5,
+    "d": 92,
+    "h": 92
+   }
   }
  },
  {
   "category": "cool",
   "slug": "cool-tryx-panorama-argb-360",
-  "name": "PANORAMA ARGB 360",
+  "name": "PANORAMA ARGB 360 Black",
   "brand": "TRYX",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17357,16 +17780,42 @@
     "w": 118,
     "d": 92,
     "h": 92
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-argb-360-white",
+  "name": "PANORAMA ARGB 360 White",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-argb/white-360",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "t": 30,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 118,
+    "d": 92,
+    "h": 92
+   }
   }
  },
  {
   "category": "cool",
   "slug": "cool-tryx-panorama-se-360",
-  "name": "PANORAMA SE 360",
+  "name": "PANORAMA SE 360 Black",
   "brand": "TRYX",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17389,16 +17838,42 @@
     "w": 125,
     "d": 94,
     "h": 92
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-se-360-white",
+  "name": "PANORAMA SE 360 White",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-se/white-360",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 125,
+    "d": 94,
+    "h": 92
+   }
   }
  },
  {
   "category": "cool",
   "slug": "cool-tryx-panorama-se-v2-360",
-  "name": "PANORAMA SE V2 360",
+  "name": "PANORAMA SE V2 360 Black",
   "brand": "TRYX",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17423,7 +17898,38 @@
     "h": 92
    },
    "notes": [
-    "Also sold as White (same size and specs; colour differs).",
+    "The maker doesn't list the SE V2 screen's pixels; shown with the SE's 2240 × 1080."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-panorama-se-v2-360-white",
+  "name": "PANORAMA SE V2 360 White",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/panorama/panorama-se-v2/white-360",
+  "specs": {
+   "r": 360,
+   "rl": 399.5,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 125,
+    "d": 94,
+    "h": 92
+   },
+   "notes": [
     "The maker doesn't list the SE V2 screen's pixels; shown with the SE's 2240 × 1080."
    ]
   }
@@ -17431,7 +17937,7 @@
  {
   "category": "cool",
   "slug": "cool-tryx-stage-argb-360",
-  "name": "STAGE ARGB 360",
+  "name": "STAGE ARGB 360 Black",
   "brand": "TRYX",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17457,7 +17963,40 @@
     "est": 1
    },
    "notes": [
-    "Also sold as White (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos.",
+    "Radiator length from Tom's Hardware's review."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-tryx-stage-argb-360-white",
+  "name": "STAGE ARGB 360 White",
+  "brand": "TRYX",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/cooling/stage/stage/white-360",
+  "specs": {
+   "r": 360,
+   "rl": 394,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 4,
+    "px": [
+     720,
+     720
+    ],
+    "n": 2
+   },
+   "pump": {
+    "sh": "square",
+    "w": 118,
+    "d": 90,
+    "h": 90,
+    "est": 1
+   },
+   "notes": [
     "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos.",
     "Radiator length from Tom's Hardware's review."
    ]
@@ -17466,7 +18005,7 @@
  {
   "category": "cool",
   "slug": "cool-thermaltake-magfloe-360-ultra-argb-sync",
-  "name": "MAGFloe 360 Ultra ARGB Sync",
+  "name": "MAGFloe 360 Ultra ARGB Sync Black",
   "brand": "Thermaltake",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17491,7 +18030,38 @@
     "est": 1
    },
    "notes": [
-    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-magfloe-360-ultra-argb-sync-snow",
+  "name": "MAGFloe 360 Ultra ARGB Sync Snow",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltakeusa.com/products/magfloe-360-ultra-argb-sync-aio-liquid-cooler-cl-w432-pl12sw-a",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 80,
+    "h": 70,
+    "est": 1
+   },
+   "notes": [
     "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
    ]
   }
@@ -17499,7 +18069,7 @@
  {
   "category": "cool",
   "slug": "cool-thermaltake-magfloe-420-ultra-argb-sync",
-  "name": "MAGFloe 420 Ultra ARGB Sync",
+  "name": "MAGFloe 420 Ultra ARGB Sync Black",
   "brand": "Thermaltake",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17523,7 +18093,37 @@
     "est": 1
    },
    "notes": [
-    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-magfloe-420-ultra-argb-sync-snow",
+  "name": "MAGFloe 420 Ultra ARGB Sync Snow",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://uk.thermaltake.com/magfloe-360-ultra-argb-sync-aio-liquid-cooler.html",
+  "specs": {
+   "r": 420,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 76,
+    "d": 80,
+    "h": 70,
+    "est": 1
+   },
+   "notes": [
     "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
    ]
   }
@@ -17531,7 +18131,7 @@
  {
   "category": "cool",
   "slug": "cool-thermaltake-magcurve-360-ultra-argb-sync",
-  "name": "MAGCurve 360 Ultra ARGB Sync",
+  "name": "MAGCurve 360 Ultra ARGB Sync Black",
   "brand": "Thermaltake",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17557,7 +18157,39 @@
     "est": 1
    },
    "notes": [
-    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-magcurve-360-ultra-argb-sync-snow",
+  "name": "MAGCurve 360 Ultra ARGB Sync Snow",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltakeusa.com/products/magcurve-360-ultra-argb-sync-aio-liquid-cooler-cl-w453-pl12sw-a",
+  "specs": {
+   "r": 360,
+   "rl": 396,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2240,
+     1080
+    ],
+    "curve": 1
+   },
+   "pump": {
+    "sh": "square",
+    "w": 100,
+    "d": 95,
+    "h": 90,
+    "est": 1
+   },
+   "notes": [
     "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
    ]
   }
@@ -17565,7 +18197,7 @@
  {
   "category": "cool",
   "slug": "cool-thermaltake-th360-v3-ultra-argb-sync",
-  "name": "TH360 V3 Ultra ARGB Sync",
+  "name": "TH360 V3 Ultra ARGB Sync Black",
   "brand": "Thermaltake",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17590,7 +18222,38 @@
     "est": 1
    },
    "notes": [
-    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-th360-v3-ultra-argb-sync-snow",
+  "name": "TH360 V3 Ultra ARGB Sync Snow",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltakeusa.com/products/th360-v3-ultra-argb-sync-aio-liquid-cooler-cl-w474-pl12sw-a",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     720,
+     720
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 70,
+    "est": 1
+   },
+   "notes": [
     "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
    ]
   }
@@ -17598,7 +18261,7 @@
  {
   "category": "cool",
   "slug": "cool-thermaltake-lb360-ultra-argb-sync",
-  "name": "LB360 Ultra ARGB Sync",
+  "name": "LB360 Ultra ARGB Sync Black",
   "brand": "Thermaltake",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17623,7 +18286,38 @@
     "est": 1
    },
    "notes": [
-    "Also sold as Snow (same size and specs; colour differs).",
+    "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermaltake-lb360-ultra-argb-sync-snow",
+  "name": "LB360 Ultra ARGB Sync Snow",
+  "brand": "Thermaltake",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://thermaltakeusa.com/products/lb360-ultra-argb-sync-aio-liquid-cooler-cl-w507-pl12sw-a",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 80,
+    "d": 80,
+    "h": 62,
+    "est": 1
+   },
+   "notes": [
     "The maker doesn't publish the pump size: the head size here is estimated from the maker's photos."
    ]
   }
@@ -17631,7 +18325,7 @@
  {
   "category": "cool",
   "slug": "cool-thermalright-frozen-warframe-pro-360",
-  "name": "Frozen Warframe Pro 360",
+  "name": "Frozen Warframe Pro 360 Black",
   "brand": "Thermalright",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17655,7 +18349,68 @@
     "h": 60
    },
    "notes": [
-    "Also sold as White and Red/Black (same size and specs; colour differs).",
+    "The maker doesn't publish the screen size: 2.8\" 480 × 480 is read off the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-warframe-pro-360-white",
+  "name": "Frozen Warframe Pro 360 White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-warframe-pro-360-white-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 2.8,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69,
+    "d": 69,
+    "h": 60
+   },
+   "notes": [
+    "The maker doesn't publish the screen size: 2.8\" 480 × 480 is read off the maker's photos."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-frozen-warframe-pro-360-red-black",
+  "name": "Frozen Warframe Pro 360 Red/Black",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/frozen-warframe-pro-360-white-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 2.8,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 69,
+    "d": 69,
+    "h": 60
+   },
+   "notes": [
     "The maker doesn't publish the screen size: 2.8\" 480 × 480 is read off the maker's photos."
    ]
   }
@@ -17663,7 +18418,7 @@
  {
   "category": "cool",
   "slug": "cool-thermalright-grand-vision-240",
-  "name": "Grand Vision 240",
+  "name": "Grand Vision 240 Black",
   "brand": "Thermalright",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17687,7 +18442,37 @@
     "h": 72.5
    },
    "notes": [
-    "Also sold as White (same size and specs; colour differs).",
+    "Screen size from Tom's Hardware's review of the 360."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-grand-vision-240-white",
+  "name": "Grand Vision 240 White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/grand-vision-360-black-argb/",
+  "specs": {
+   "r": 240,
+   "t": 27,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 3.4,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 77.5,
+    "d": 70.5,
+    "h": 72.5
+   },
+   "notes": [
     "Screen size from Tom's Hardware's review of the 360."
    ]
   }
@@ -17695,7 +18480,7 @@
  {
   "category": "cool",
   "slug": "cool-thermalright-grand-vision-360",
-  "name": "Grand Vision 360",
+  "name": "Grand Vision 360 Black",
   "brand": "Thermalright",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17720,7 +18505,38 @@
     "h": 72.5
    },
    "notes": [
-    "Also sold as White (same size and specs; colour differs).",
+    "Screen size from Tom's Hardware's review."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-grand-vision-360-white",
+  "name": "Grand Vision 360 White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/grand-vision-360-black-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "t": 27,
+   "ft": 28,
+   "lcd": {
+    "sh": "square",
+    "in": 3.4,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 77.5,
+    "d": 70.5,
+    "h": 72.5
+   },
+   "notes": [
     "Screen size from Tom's Hardware's review."
    ]
   }
@@ -17728,7 +18544,7 @@
  {
   "category": "cool",
   "slug": "cool-thermalright-hyper-vision-360",
-  "name": "Hyper Vision 360",
+  "name": "Hyper Vision 360 Black",
   "brand": "Thermalright",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17752,7 +18568,37 @@
     "h": 68
    },
    "notes": [
-    "Also sold as White (same size and specs; colour differs).",
+    "Screen size from Tom's Hardware's review."
+   ]
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-hyper-vision-360-white",
+  "name": "Hyper Vision 360 White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/hyper-vision-360-black-argb/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "t": 27,
+   "lcd": {
+    "sh": "square",
+    "in": 3.95,
+    "px": [
+     480,
+     480
+    ]
+   },
+   "pump": {
+    "sh": "square",
+    "w": 78.65,
+    "d": 80.7,
+    "h": 68
+   },
+   "notes": [
     "Screen size from Tom's Hardware's review."
    ]
   }
@@ -17760,7 +18606,7 @@
  {
   "category": "cool",
   "slug": "cool-thermalright-trofeo-vision-360",
-  "name": "Trofeo Vision 360",
+  "name": "Trofeo Vision 360 Black",
   "brand": "Thermalright",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17782,16 +18628,41 @@
     "w": 187.2,
     "d": 81.7,
     "h": 81
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-trofeo-vision-360-white",
+  "name": "Trofeo Vision 360 White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/trofeo-vision-360-argb-black/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.86,
+    "px": [
+     1280,
+     480
+    ]
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 187.2,
+    "d": 81.7,
+    "h": 81
+   }
   }
  },
  {
   "category": "cool",
   "slug": "cool-thermalright-wonder-vision-360",
-  "name": "Wonder Vision 360",
+  "name": "Wonder Vision 360 Black",
   "brand": "Thermalright",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17814,16 +18685,42 @@
     "w": 120.1,
     "d": 80,
     "h": 107
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-wonder-vision-360-white",
+  "name": "Wonder Vision 360 White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/wonder-vision-360-ub-argb-black/",
+  "specs": {
+   "r": 360,
+   "rl": 403,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2400,
+     1080
+    ],
+    "curve": 1
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 120.1,
+    "d": 80,
+    "h": 107
+   }
   }
  },
  {
   "category": "cool",
   "slug": "cool-thermalright-core-matrix-240-vision",
-  "name": "Core Matrix 240 Vision",
+  "name": "Core Matrix 240 Vision Black",
   "brand": "Thermalright",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17845,16 +18742,41 @@
     "w": 67,
     "d": 67,
     "h": 64.4
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-core-matrix-240-vision-white",
+  "name": "Core Matrix 240 Vision White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/core-matrix-360-vision-argb-black/",
+  "specs": {
+   "r": 240,
+   "rl": 277,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2,
+    "px": [
+     320,
+     240
+    ]
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 67,
+    "d": 67,
+    "h": 64.4
+   }
   }
  },
  {
   "category": "cool",
   "slug": "cool-thermalright-core-matrix-360-vision",
-  "name": "Core Matrix 360 Vision",
+  "name": "Core Matrix 360 Vision Black",
   "brand": "Thermalright",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17876,16 +18798,41 @@
     "w": 67,
     "d": 67,
     "h": 64.4
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-thermalright-core-matrix-360-vision-white",
+  "name": "Core Matrix 360 Vision White",
+  "brand": "Thermalright",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/core-matrix-360-vision-argb-black/",
+  "specs": {
+   "r": 360,
+   "rl": 397,
+   "t": 27,
+   "lcd": {
+    "sh": "rect",
+    "in": 2,
+    "px": [
+     320,
+     240
+    ]
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 67,
+    "d": 67,
+    "h": 64.4
+   }
   }
  },
  {
   "category": "cool",
   "slug": "cool-lian-li-hydroshift-ii-oled-curved-360tl",
-  "name": "HydroShift II OLED Curved 360TL",
+  "name": "HydroShift II OLED Curved 360TL Black",
   "brand": "Lian Li",
   "type": "AIO",
   "samplePriceCents": null,
@@ -17909,10 +18856,37 @@
     "w": 126.5,
     "d": 87.1,
     "h": 108
+   }
+  }
+ },
+ {
+  "category": "cool",
+  "slug": "cool-lian-li-hydroshift-ii-oled-curved-360tl-white",
+  "name": "HydroShift II OLED Curved 360TL White",
+  "brand": "Lian Li",
+  "type": "AIO",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/hs2-oled-curved/",
+  "specs": {
+   "r": 360,
+   "rl": 400,
+   "t": 24,
+   "ft": 28,
+   "lcd": {
+    "sh": "rect",
+    "in": 6.67,
+    "px": [
+     2288,
+     1048
+    ],
+    "curve": 1
    },
-   "notes": [
-    "Also sold as White (same size and specs; colour differs)."
-   ]
+   "pump": {
+    "sh": "square",
+    "w": 126.5,
+    "d": 87.1,
+    "h": 108
+   }
   }
  },
  {
@@ -23871,7 +24845,7 @@
  {
   "category": "fan",
   "slug": "fan-phanteks-d30-120",
-  "name": "D30-120 D-RGB",
+  "name": "D30-120 D-RGB Black",
   "brand": "Phanteks",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -23882,7 +24856,27 @@
    "t": 30,
    "led": "ARGB",
    "col": [
-    "Black",
+    "Black"
+   ],
+   "notes": [
+    "30 D-RGB LEDs in a lighting ring round the frame, seen from every side; seven blades."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-phanteks-d30-120-white",
+  "name": "D30-120 D-RGB White",
+  "brand": "Phanteks",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://phanteks.com/product/d30-120-black/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 30,
+   "led": "ARGB",
+   "col": [
     "White"
    ],
    "notes": [
@@ -23893,7 +24887,7 @@
  {
   "category": "fan",
   "slug": "fan-corsair-rs120-argb-3-pack",
-  "name": "RS120 ARGB (3 pack)",
+  "name": "RS120 ARGB Black (3 pack)",
   "brand": "Corsair",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -23907,7 +24901,26 @@
    "led": "ARGB",
    "conn": "4-pin PWM",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-corsair-rs120-argb-3-pack-white",
+  "name": "RS120 ARGB White (3 pack)",
+  "brand": "Corsair",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.corsair.com/uk/en/p/case-fans/co-9050181-ww/rs120-argb-120mm-pwm-fans-triple-pack-co-9050181-ww",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "rpm": 2100,
+   "cfm": 72.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
     "White"
    ]
   }
@@ -23915,7 +24928,7 @@
  {
   "category": "fan",
   "slug": "fan-be-quiet-silent-wings-4-140mm-pwm-high-speed",
-  "name": "Silent Wings 4 140mm PWM high-speed",
+  "name": "Silent Wings 4 140mm PWM high-speed Black",
   "brand": "be quiet!",
   "type": "140 mm",
   "samplePriceCents": null,
@@ -23928,16 +24941,34 @@
    "cfm": 78.4,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-be-quiet-silent-wings-4-140mm-pwm-high-speed.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-4-140mm-pwm-high-speed-white",
+  "name": "Silent Wings 4 140mm PWM high-speed White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en-us/products/silent-wings-4-140mm-pwm-hs",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "rpm": 1900,
+   "cfm": 78.4,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-120-3-pack",
-  "name": "UNI FAN TL 120 (3 pack)",
+  "name": "UNI FAN TL 120 Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -23952,16 +24983,36 @@
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (included)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-3-pack.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-3-pack-white",
+  "name": "UNI FAN TL 120 White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 90.1,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (included)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-arctic-p12-pwm-pst-a-rgb-0db",
-  "name": "P12 PWM PST A-RGB 0dB",
+  "name": "P12 PWM PST A-RGB 0dB Black",
   "brand": "ARCTIC",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -23975,16 +25026,35 @@
    "led": "ARGB",
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-arctic-p12-pwm-pst-a-rgb-0db.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-arctic-p12-pwm-pst-a-rgb-0db-white",
+  "name": "P12 PWM PST A-RGB 0dB White",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.arctic.de/en/P12-PWM-PST-A-RGB-0dB",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 2000,
+   "cfm": 48.8,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-be-quiet-pure-wings-3-120mm-pwm",
-  "name": "Pure Wings 3 120mm PWM",
+  "name": "Pure Wings 3 120mm PWM Black",
   "brand": "be quiet!",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -23997,11 +25067,29 @@
    "cfm": 49.9,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-be-quiet-pure-wings-3-120mm-pwm.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-120mm-pwm-white",
+  "name": "Pure Wings 3 120mm PWM White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en-at/products/pure-wings-3-120mm-pwm",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 1600,
+   "cfm": 49.9,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -24023,7 +25111,7 @@
  {
   "category": "fan",
   "slug": "fan-arctic-p14-pwm-pst-a-rgb",
-  "name": "P14 PWM PST A-RGB",
+  "name": "P14 PWM PST A-RGB Black",
   "brand": "ARCTIC",
   "type": "140 mm",
   "samplePriceCents": null,
@@ -24038,11 +25126,31 @@
    "led": "ARGB",
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-arctic-p14-pwm-pst-a-rgb.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p14-pwm-pst-a-rgb-white",
+  "name": "P14 PWM PST A-RGB White",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.arctic.de/en/P14-PWM-PST-A-RGB/ACFAN00239A",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 1900,
+   "cfm": 68.9,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -24065,7 +25173,7 @@
  {
   "category": "fan",
   "slug": "fan-arctic-p14-pwm-pst",
-  "name": "P14 PWM PST",
+  "name": "P14 PWM PST Black",
   "brand": "ARCTIC",
   "type": "140 mm",
   "samplePriceCents": null,
@@ -24079,16 +25187,35 @@
    "cfm": 72.8,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-arctic-p14-pwm-pst.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-arctic-p14-pwm-pst-white",
+  "name": "P14 PWM PST White",
+  "brand": "ARCTIC",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.arctic.de/media/1d/98/04/1693306037/Spec_Sheet_P14_PWM_PST_EN.pdf",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 27,
+   "rpm": 1700,
+   "cfm": 72.8,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-be-quiet-light-wings-120mm-pwm-high-speed-3-pack",
-  "name": "Light Wings 120mm PWM high-speed (3 pack)",
+  "name": "Light Wings 120mm PWM high-speed Black (3 pack)",
   "brand": "be quiet!",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24102,11 +25229,30 @@
    "led": "ARGB",
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-be-quiet-light-wings-120mm-pwm-high-speed-3-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-light-wings-120mm-pwm-high-speed-3-pack-white",
+  "name": "Light Wings 120mm PWM high-speed White (3 pack)",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en-eur/products/light-wings-120mm-pwm-hs-3-pack",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "rpm": 2500,
+   "cfm": 52.3,
+   "led": "ARGB",
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -24147,7 +25293,7 @@
  {
   "category": "fan",
   "slug": "fan-be-quiet-silent-wings-pro-4-120mm-pwm",
-  "name": "Silent Wings Pro 4 120mm PWM",
+  "name": "Silent Wings Pro 4 120mm PWM Black",
   "brand": "be quiet!",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24160,11 +25306,29 @@
    "cfm": 83.9,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-be-quiet-silent-wings-pro-4-120mm-pwm.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-silent-wings-pro-4-120mm-pwm-white",
+  "name": "Silent Wings Pro 4 120mm PWM White",
+  "brand": "be quiet!",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en-row/products/silent-wings-pro-4-120mm-pwm",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "rpm": 3000,
+   "cfm": 83.9,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -24207,7 +25371,7 @@
  {
   "category": "fan",
   "slug": "fan-arctic-p12-max",
-  "name": "P12 Max",
+  "name": "P12 Max Black",
   "brand": "ARCTIC",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24221,11 +25385,30 @@
    "cfm": 81.04,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-arctic-p12-max.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-arctic-p12-max-white",
+  "name": "P12 Max White",
+  "brand": "ARCTIC",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.arctic.de/media/3e/53/14/1715586303/Spec_Sheet_P12_Max_Black+White_EN.pdf",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 3300,
+   "cfm": 81.04,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -24252,7 +25435,7 @@
  {
   "category": "fan",
   "slug": "fan-be-quiet-pure-wings-3-140mm-pwm-high-speed",
-  "name": "Pure Wings 3 140mm PWM high-speed",
+  "name": "Pure Wings 3 140mm PWM high-speed Black",
   "brand": "be quiet!",
   "type": "140 mm",
   "samplePriceCents": null,
@@ -24265,16 +25448,34 @@
    "cfm": 72.2,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-be-quiet-pure-wings-3-140mm-pwm-high-speed.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-140mm-pwm-high-speed-white",
+  "name": "Pure Wings 3 140mm PWM high-speed White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en-eur/products/pure-wings-3-140mm-pwm-high-speed",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "rpm": 1800,
+   "cfm": 72.2,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-inf-120-3-pack",
-  "name": "UNI FAN SL-INF 120 (3 pack)",
+  "name": "UNI FAN SL-INF 120 Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24289,11 +25490,31 @@
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (included)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120-3-pack.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-inf-120-3-pack-white",
+  "name": "UNI FAN SL-INF 120 White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-infinity/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 61.3,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (included)",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -24382,7 +25603,7 @@
  {
   "category": "fan",
   "slug": "fan-be-quiet-pure-wings-3-140mm-pwm",
-  "name": "Pure Wings 3 140mm PWM",
+  "name": "Pure Wings 3 140mm PWM Black",
   "brand": "be quiet!",
   "type": "140 mm",
   "samplePriceCents": null,
@@ -24396,11 +25617,30 @@
    "cfm": 57.4,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/icecat/fan-be-quiet-pure-wings-3-140mm-pwm.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-be-quiet-pure-wings-3-140mm-pwm-white",
+  "name": "Pure Wings 3 140mm PWM White",
+  "brand": "be quiet!",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.bequiet.com/en/casefans/4609",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1200,
+   "cfm": 57.4,
+   "conn": "4-pin PWM",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -24445,7 +25685,7 @@
  {
   "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-inf-120-reverse-blade",
-  "name": "UNI FAN SL-INF 120 Reverse Blade",
+  "name": "UNI FAN SL-INF 120 Reverse Blade Black",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24461,11 +25701,32 @@
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120-reverse-blade.webp"
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-inf-120-reverse-blade-white",
+  "name": "UNI FAN SL-INF 120 Reverse Blade White",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-infinity-reverse-blade/",
+  "specs": {
+   "rev": 1,
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 63.6,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
  },
  {
   "category": "fan",
@@ -24545,7 +25806,7 @@
  {
   "category": "fan",
   "slug": "fan-thermalright-tl-c12c-s",
-  "name": "TL-C12C-S",
+  "name": "TL-C12C-S Black",
   "brand": "Thermalright",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24559,7 +25820,27 @@
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin 5V ARGB",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12c-s-white",
+  "name": "TL-C12C-S White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12c-s/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1550,
+   "cfm": 66.17,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin 5V ARGB",
+   "col": [
     "White"
    ]
   }
@@ -24567,7 +25848,7 @@
  {
   "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-v2-120",
-  "name": "UNI FAN SL V2 120",
+  "name": "UNI FAN SL V2 120 Black",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24582,16 +25863,36 @@
    "led": "ARGB",
    "conn": "4-pin PWM + ARGB motherboard adaptor",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-v2-120.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-v2-120-white",
+  "name": "UNI FAN SL V2 120 White",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 64.5,
+   "led": "ARGB",
+   "conn": "4-pin PWM + ARGB motherboard adaptor",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-v2-120-3-pack",
-  "name": "UNI FAN SL V2 120 (3 pack)",
+  "name": "UNI FAN SL V2 120 Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24606,16 +25907,36 @@
    "led": "ARGB",
    "conn": "UNI FAN controller (included)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-v2-120-3-pack.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-v2-120-3-pack-white",
+  "name": "UNI FAN SL V2 120 White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-v2/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 64.5,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (included)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-lcd-120-3-pack",
-  "name": "UNI FAN TL LCD 120 (3 pack)",
+  "name": "UNI FAN TL LCD 120 Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24630,16 +25951,36 @@
    "led": "ARGB",
    "conn": "UNI FAN controller (included)",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-lcd-120-3-pack-white",
+  "name": "UNI FAN TL LCD 120 White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120-3-pack.webp",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl-lcd/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 1900,
+   "cfm": 62,
+   "led": "ARGB",
+   "conn": "UNI FAN controller (included)",
+   "col": [
     "White"
    ]
-  },
-  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120-3-pack.webp"
+  }
  },
  {
   "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-lcd-120",
-  "name": "UNI FAN TL LCD 120",
+  "name": "UNI FAN TL LCD 120 Black",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24654,16 +25995,36 @@
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-lcd-120-white",
+  "name": "UNI FAN TL LCD 120 White",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120.webp",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl-lcd/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 1900,
+   "cfm": 62,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
     "White"
    ]
-  },
-  "image": "/parts/maker/fan-lian-li-uni-fan-tl-lcd-120.webp"
+  }
  },
  {
   "category": "fan",
   "slug": "fan-lian-li-uni-fan-p28-120",
-  "name": "UNI FAN P28 120",
+  "name": "UNI FAN P28 120 Black",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24677,16 +26038,35 @@
    "cfm": 92,
    "conn": "Adaptor cable to motherboard (no controller)",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-p28-120-white",
+  "name": "UNI FAN P28 120 White",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120.webp",
+  "makerUrl": "https://lian-li.com/product/uni-fan-p28/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 92,
+   "conn": "Adaptor cable to motherboard (no controller)",
+   "col": [
     "White"
    ]
-  },
-  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120.webp"
+  }
  },
  {
   "category": "fan",
   "slug": "fan-lian-li-uni-fan-p28-120-3-pack",
-  "name": "UNI FAN P28 120 (3 pack)",
+  "name": "UNI FAN P28 120 Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24700,11 +26080,30 @@
    "cfm": 92,
    "conn": "Fan speed controller (included)",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-p28-120-3-pack-white",
+  "name": "UNI FAN P28 120 White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120-3-pack.webp",
+  "makerUrl": "https://lian-li.com/product/uni-fan-p28/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 92,
+   "conn": "Fan speed controller (included)",
+   "col": [
     "White"
    ]
-  },
-  "image": "/parts/maker/fan-lian-li-uni-fan-p28-120-3-pack.webp"
+  }
  },
  {
   "category": "fan",
@@ -24766,7 +26165,7 @@
  {
   "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-120-wireless-3-pack",
-  "name": "UNI FAN TL 120 Wireless (3 pack)",
+  "name": "UNI FAN TL 120 Wireless Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24781,16 +26180,36 @@
    "led": "ARGB",
    "conn": "Wireless controller (included)",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-wireless-3-pack-white",
+  "name": "UNI FAN TL 120 Wireless White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-wireless-3-pack.webp",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 90.1,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)",
+   "col": [
     "White"
    ]
-  },
-  "image": "/parts/maker/fan-lian-li-uni-fan-tl-120-wireless-3-pack.webp"
+  }
  },
  {
   "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack",
-  "name": "UNI FAN TL120 LCD Wireless (3 pack)",
+  "name": "UNI FAN TL120 LCD Wireless Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24805,16 +26224,36 @@
    "led": "ARGB",
    "conn": "Wireless controller (included)",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack-white",
+  "name": "UNI FAN TL120 LCD Wireless White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "image": "/parts/maker/fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack.webp",
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 1900,
+   "cfm": 62,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)",
+   "col": [
     "White"
    ]
-  },
-  "image": "/parts/maker/fan-lian-li-uni-fan-tl120-lcd-wireless-3-pack.webp"
+  }
  },
  {
   "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-wireless-120-3-pack",
-  "name": "UNI FAN SL Wireless 120 (3 pack)",
+  "name": "UNI FAN SL Wireless 120 Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24829,16 +26268,36 @@
    "led": "ARGB",
    "conn": "Wireless controller (included)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-wireless-120-3-pack.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-wireless-120-3-pack-white",
+  "name": "UNI FAN SL Wireless 120 White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 2000,
+   "cfm": 65.4,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack",
-  "name": "UNI FAN SL Wireless LCD 120 (3 pack)",
+  "name": "UNI FAN SL Wireless LCD 120 Black (3 pack)",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24853,16 +26312,36 @@
    "led": "ARGB",
    "conn": "Wireless controller (included)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-wireless-lcd-120-3-pack-white",
+  "name": "UNI FAN SL Wireless LCD 120 White (3 pack)",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-wireless/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "t": 28,
+   "rpm": 1900,
+   "cfm": 58.08,
+   "led": "ARGB",
+   "conn": "Wireless controller (included)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-120",
-  "name": "UNI FAN TL 120",
+  "name": "UNI FAN TL 120 Black",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24877,16 +26356,36 @@
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-120.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-120-white",
+  "name": "UNI FAN TL 120 White",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 2600,
+   "cfm": 90.1,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-tl-140",
-  "name": "UNI FAN TL 140",
+  "name": "UNI FAN TL 140 Black",
   "brand": "Lian Li",
   "type": "140 mm",
   "samplePriceCents": null,
@@ -24901,16 +26400,36 @@
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-tl-140.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-tl-140-white",
+  "name": "UNI FAN TL 140 White",
+  "brand": "Lian Li",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-tl/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 103.9,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-inf-120",
-  "name": "UNI FAN SL-INF 120",
+  "name": "UNI FAN SL-INF 120 Black",
   "brand": "Lian Li",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24925,16 +26444,36 @@
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-120.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-inf-120-white",
+  "name": "UNI FAN SL-INF 120 White",
+  "brand": "Lian Li",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-infinity/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 2100,
+   "cfm": 61.3,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-lian-li-uni-fan-sl-inf-140",
-  "name": "UNI FAN SL-INF 140",
+  "name": "UNI FAN SL-INF 140 Black",
   "brand": "Lian Li",
   "type": "140 mm",
   "samplePriceCents": null,
@@ -24949,16 +26488,36 @@
    "led": "ARGB",
    "conn": "Lian Li UNI FAN controller (sold separately)",
    "col": [
-    "Black",
-    "White"
+    "Black"
    ]
   },
   "image": "/parts/maker/fan-lian-li-uni-fan-sl-inf-140.webp"
  },
  {
   "category": "fan",
+  "slug": "fan-lian-li-uni-fan-sl-inf-140-white",
+  "name": "UNI FAN SL-INF 140 White",
+  "brand": "Lian Li",
+  "type": "140 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://lian-li.com/product/uni-fan-sl-infinity/",
+  "specs": {
+   "size": 140,
+   "n": 1,
+   "t": 25,
+   "rpm": 1600,
+   "cfm": 72.7,
+   "led": "ARGB",
+   "conn": "Lian Li UNI FAN controller (sold separately)",
+   "col": [
+    "White"
+   ]
+  }
+ },
+ {
+  "category": "fan",
   "slug": "fan-thermalright-tl-c12-pro",
-  "name": "TL-C12 PRO",
+  "name": "TL-C12 PRO Black",
   "brand": "Thermalright",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -24971,7 +26530,26 @@
    "cfm": 82,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-thermalright-tl-c12-pro-white",
+  "name": "TL-C12 PRO White",
+  "brand": "Thermalright",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.thermalright.com/product/tl-c12-pro/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 25,
+   "rpm": 1850,
+   "cfm": 82,
+   "conn": "4-pin PWM",
+   "col": [
     "White"
    ]
   }
@@ -25033,7 +26611,7 @@
  {
   "category": "fan",
   "slug": "fan-tryx-rota-sl-argb-120",
-  "name": "ROTA SL ARGB 120",
+  "name": "ROTA SL ARGB 120 Black",
   "brand": "TRYX",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -25043,18 +26621,31 @@
    "n": 1,
    "led": "ARGB",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-tryx-rota-sl-argb-120-white",
+  "name": "ROTA SL ARGB 120 White",
+  "brand": "TRYX",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/fans/rota/rota-sl-argb/black-120",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "led": "ARGB",
+   "col": [
     "White"
-   ],
-   "notes": [
-    "Also sold as ROTA SL ARGB 120 White (same size and specs; colour differs)."
    ]
   }
  },
  {
   "category": "fan",
   "slug": "fan-tryx-rota-sl-argb-120-reverse",
-  "name": "ROTA SL ARGB 120 Reverse",
+  "name": "ROTA SL ARGB 120 Reverse Black",
   "brand": "TRYX",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -25065,18 +26656,32 @@
    "led": "ARGB",
    "rev": 1,
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-tryx-rota-sl-argb-120-reverse-white",
+  "name": "ROTA SL ARGB 120 Reverse White",
+  "brand": "TRYX",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/fans/rota/rota-sl-argb-reverse/white120",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "led": "ARGB",
+   "rev": 1,
+   "col": [
     "White"
-   ],
-   "notes": [
-    "Also sold as ROTA SL ARGB 120 Reverse Black (same size and specs; colour differs)."
    ]
   }
  },
  {
   "category": "fan",
   "slug": "fan-tryx-rota-pro-120",
-  "name": "ROTA Pro 120",
+  "name": "ROTA Pro 120 Black",
   "brand": "TRYX",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -25086,18 +26691,31 @@
    "n": 1,
    "conn": "4-pin PWM",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-tryx-rota-pro-120-white",
+  "name": "ROTA Pro 120 White",
+  "brand": "TRYX",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/fans/rota/rota-pro/white-120",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "conn": "4-pin PWM",
+   "col": [
     "White"
-   ],
-   "notes": [
-    "Also sold as ROTA Pro 120 Black (same size and specs; colour differs)."
    ]
   }
  },
  {
   "category": "fan",
   "slug": "fan-formula-v-line-air-fusion-1",
-  "name": "Air Fusion 1",
+  "name": "Air Fusion 1 Black",
   "brand": "Formula V Line",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -25111,18 +26729,35 @@
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-formula-v-line-air-fusion-1-white",
+  "name": "Air Fusion 1 White",
+  "brand": "Formula V Line",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.formulav-line.com/production/air-fusion-1/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 42.65,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
     "White"
-   ],
-   "notes": [
-    "Also sold as Air Fusion 1 WH (same size and specs; colour differs)."
    ]
   }
  },
  {
   "category": "fan",
   "slug": "fan-formula-v-line-air-fusion-1-reverse",
-  "name": "Air Fusion 1 Reverse",
+  "name": "Air Fusion 1 Reverse Black",
   "brand": "Formula V Line",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -25137,18 +26772,36 @@
    "conn": "4-pin PWM + 3-pin ARGB",
    "rev": 1,
    "col": [
-    "Black",
+    "Black"
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-formula-v-line-air-fusion-1-reverse-white",
+  "name": "Air Fusion 1 Reverse White",
+  "brand": "Formula V Line",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.formulav-line.com/production/air-fusion-1/",
+  "specs": {
+   "size": 120,
+   "n": 1,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 39.11,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "rev": 1,
+   "col": [
     "White"
-   ],
-   "notes": [
-    "Also sold as Air Fusion 1 WH Reverse (same size and specs; colour differs)."
    ]
   }
  },
  {
   "category": "fan",
   "slug": "fan-tryx-fobr-argb-360",
-  "name": "FOBR ARGB 360",
+  "name": "FOBR ARGB 360 Black",
   "brand": "TRYX",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -25160,19 +26813,39 @@
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
    "col": [
-    "Black",
+    "Black"
+   ],
+   "notes": [
+    "One 360 × 120 × 25 mm frame holding three 120 mm fans."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-tryx-fobr-argb-360-white",
+  "name": "FOBR ARGB 360 White",
+  "brand": "TRYX",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.tryx.com/en/products/fans/fobr/fobr/white-360",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
     "White"
    ],
    "notes": [
-    "One 360 × 120 × 25 mm frame holding three 120 mm fans.",
-    "Also sold as FOBR ARGB 360 Black (same size and specs; colour differs)."
+    "One 360 × 120 × 25 mm frame holding three 120 mm fans."
    ]
   }
  },
  {
   "category": "fan",
   "slug": "fan-formula-v-line-air-fusion-3",
-  "name": "Air Fusion 3",
+  "name": "Air Fusion 3 Black",
   "brand": "Formula V Line",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -25187,19 +26860,42 @@
    "led": "ARGB",
    "conn": "4-pin PWM + 3-pin ARGB",
    "col": [
-    "Black",
+    "Black"
+   ],
+   "notes": [
+    "One 360 × 120 × 28 mm frame holding three 120 mm fans."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-formula-v-line-air-fusion-3-white",
+  "name": "Air Fusion 3 White",
+  "brand": "Formula V Line",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.formulav-line.com/production/air-fusion-3/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 39.64,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "col": [
     "White"
    ],
    "notes": [
-    "One 360 × 120 × 28 mm frame holding three 120 mm fans.",
-    "Also sold as Air Fusion 3 WH (same size and specs; colour differs)."
+    "One 360 × 120 × 28 mm frame holding three 120 mm fans."
    ]
   }
  },
  {
   "category": "fan",
   "slug": "fan-formula-v-line-air-fusion-3-reverse",
-  "name": "Air Fusion 3 Reverse",
+  "name": "Air Fusion 3 Reverse Black",
   "brand": "Formula V Line",
   "type": "120 mm",
   "samplePriceCents": null,
@@ -25215,12 +26911,36 @@
    "conn": "4-pin PWM + 3-pin ARGB",
    "rev": 1,
    "col": [
-    "Black",
+    "Black"
+   ],
+   "notes": [
+    "One 360 × 120 × 28 mm frame holding three 120 mm fans."
+   ]
+  }
+ },
+ {
+  "category": "fan",
+  "slug": "fan-formula-v-line-air-fusion-3-reverse-white",
+  "name": "Air Fusion 3 Reverse White",
+  "brand": "Formula V Line",
+  "type": "120 mm",
+  "samplePriceCents": null,
+  "makerUrl": "https://www.formulav-line.com/production/air-fusion-3/",
+  "specs": {
+   "size": 120,
+   "n": 3,
+   "uni": 3,
+   "t": 28,
+   "rpm": 1800,
+   "cfm": 38.48,
+   "led": "ARGB",
+   "conn": "4-pin PWM + 3-pin ARGB",
+   "rev": 1,
+   "col": [
     "White"
    ],
    "notes": [
-    "One 360 × 120 × 28 mm frame holding three 120 mm fans.",
-    "Also sold as Air Fusion 3 WH Reverse (same size and specs; colour differs)."
+    "One 360 × 120 × 28 mm frame holding three 120 mm fans."
    ]
   }
  },

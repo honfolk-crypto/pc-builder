@@ -86,9 +86,12 @@ a test to make it pass. Fix the code or the data instead.
 1. Read `docs/CATALOGUE.md` for the fields each part type needs.
 2. Use real, current products only. Take every size from the maker's own spec page and put that page in
    `makerUrl`. If a number is not published, leave the optional field out. Never guess a size.
-3. Search `parts.json` for the name and maker part number first. **No duplicates:** colour, RGB or factory
-   overclock versions of the same product are one entry, with the others listed in its `notes`
-   ("Also sold as ...").
+3. Search `parts.json` for the name and maker part number first. **No duplicates:** RGB or factory overclock
+   versions of the same product are one entry, with the others listed in its `notes` ("Also sold as ...").
+   **Colours are separate items**, because they are sold as separate products: each colour gets its own entry
+   (name ending in the colour, slug with the colour added), listed in `COLOUR_ITEMS` in
+   `packages/shared/src/colourItems.ts`. Only add colours the maker actually sells. The first colour keeps the old
+   slug so saved builds and prices still find it.
 4. The `slug` is the category plus the name in lowercase with dashes, for example `gpu-...`, and must be unique.
 5. Run the catalogue test and the 3D overlap test (commands above), then `npm test`.
 

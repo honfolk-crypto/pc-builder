@@ -5,7 +5,7 @@ import type { PumpColour } from '../lib/pumpLookList';
 interface Props {
   name: string;
   screen: Screen;
-  /** Colours the cooler is sold in, when the 3D view draws its own pump head (pumpLookList.ts). */
+  /** The cooler's colour (one item), when the 3D view draws its own pump head (pumpLookList.ts). */
   colours?: PumpColour[];
   /** The pump head's size is an estimate from the maker's photos. */
   est?: boolean;
@@ -57,7 +57,6 @@ export function PumpScreenControls({ name, screen, colours = [], est, hinge, lcd
   const size =
     (screen.n === 2 ? 'two ' : '') +
     (screen.sh === 'round' ? `${screen.in}" round, ${Math.round(w)} mm across` : `${screen.in}" ${shape}, ${Math.round(w)} × ${Math.round(h)} mm`);
-  const finish = Math.min(colours.length - 1, Math.max(0, c.finish ?? 0));
 
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -79,16 +78,6 @@ export function PumpScreenControls({ name, screen, colours = [], est, hinge, lcd
         {est && <> · pump size estimated from the maker's photos</>}
       </div>
       {hinge && <p className="hint small" style={{ margin: '4px 0 0' }}>The display box turns up to 60° on its hinge (TRYX's manual). The 3D view shows it straight.</p>}
-      {colours.length > 1 && (
-        <div className="row" style={{ marginTop: 4, flexWrap: 'wrap', alignItems: 'center' }} aria-label="Cooler colour">
-          <span className="hint small">Colour</span>
-          {colours.map(([n, f, accent], i) => (
-            <button key={n} className={finish === i ? 'on' : ''} title={`Show the ${n.toLowerCase()} version`} onClick={() => onLcd({ ...c, finish: i })}>
-              <span className="swatch" style={{ background: accent ? `linear-gradient(135deg, #1b1e25 50%, ${accent} 50%)` : f === 'white' ? '#eceef1' : '#1b1e25' }} aria-hidden="true" /> {n}
-            </button>
-          ))}
-        </div>
-      )}
       <div className="row" style={{ marginTop: 4, flexWrap: 'wrap' }}>
         {shows.map((o) => (
           <button key={o.id} className={c.show === o.id ? 'on' : ''} onClick={() => onLcd({ ...c, show: o.id, ...(o.id === 'text' && !c.text ? { text: 'MY PC' } : {}) })}>
