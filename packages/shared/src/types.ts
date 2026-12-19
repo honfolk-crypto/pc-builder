@@ -327,6 +327,8 @@ export interface CoolSpecs {
   pump?: PumpBlock;
   /** Air coolers: how the cooler looks, for the 3D view. Left out when not checked (drawn as a plain single tower). */
   air?: AirLook;
+  /** AIOs sold in white: 'white' draws the pump, radiator and tube sleeves white. Left out for black. */
+  fin?: 'white';
 }
 
 /**

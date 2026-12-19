@@ -16,7 +16,7 @@ const WARFRAME = 'cool-thermalright-frozen-warframe-360-black';
 describe('colour items', () => {
   it('lists every colour of a product line as its own catalogue item, in that colour', () => {
     const bad: string[] = [];
-    for (const [base, { c, size }] of Object.entries(COLOUR_ITEMS)) {
+    for (const [base, { c, size, plain }] of Object.entries(COLOUR_ITEMS)) {
       for (const colour of c) {
         const slug = colourSlug(base, colour);
         const p = bySlug.get(slug);
@@ -24,17 +24,20 @@ describe('colour items', () => {
           bad.push(`${slug}: missing from parts.json`);
           continue;
         }
-        if (!p.name.includes(colour)) bad.push(`${slug}: name "${p.name}" doesn't say ${colour}`);
+        if (!(plain && colour === c[0]) && !p.name.includes(colour)) bad.push(`${slug}: name "${p.name}" doesn't say ${colour}`);
         if (p.category === 'case' && (p.specs.look.col.length !== 1 || p.specs.look.col[0][0] !== colour)) bad.push(`${slug}: look.col should be just ${colour}`);
         if (p.category === 'fan') {
           if (JSON.stringify(p.specs.col) !== JSON.stringify([colour])) bad.push(`${slug}: col should be ["${colour}"]`);
           if (p.specs.size !== size) bad.push(`${slug}: size ${p.specs.size}, COLOUR_ITEMS says ${size}`);
         }
         // Every colour of a line is the same product apart from the colour.
+        // Fields that only say what colour it is: fan frame (col), case panels (look.col, pic), memory and card colour
+        // (c), air cooler fins and fans (air.col, air.fc), white AIO (fin) and board colours (mobo look).
         const same = (sp: any) => {
-          const { col: _a, notes: _b, look, ...rest } = sp ?? {};
-          const { col: _c, pic: _d, ...lk } = look ?? {};
-          return { ...rest, lk };
+          const { col: _a, notes: _b, look, c: _c, fin: _f, air, ...rest } = sp ?? {};
+          const { col: _d, pic: _e, pcb: _g, hs: _h, ...lk } = look ?? {};
+          const { col: _i, fc: _j, ...ar } = air ?? {};
+          return { ...rest, lk, ar };
         };
         const specs = same(p.specs);
         const baseSpecs = same(bySlug.get(base)?.specs);

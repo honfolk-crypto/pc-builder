@@ -44,6 +44,7 @@ import {
   type CaseLook,
   type FrontPart,
   type CaseSpecs,
+  type CoolSpecs,
   type Part,
   type Zone,
 } from '@pcbuilder/shared';
@@ -116,6 +117,15 @@ function perforation(): THREE.Texture {
   meshTex = new THREE.CanvasTexture(c);
   meshTex.wrapS = meshTex.wrapT = THREE.RepeatWrapping;
   return meshTex;
+}
+
+/**
+ * Whether an AIO is a white version: drawn with a white radiator (and, without a pump look of its own, a white pump and
+ * sleeves). Screen AIOs drawn in their own look are white when their catalogue item is; others say so with fin.
+ */
+function aioWhite(c: Part<CoolSpecs> | null | undefined): boolean {
+  if (!c || c.type !== 'AIO') return false;
+  return c.specs.fin === 'white' || (!!pumpLookFor(c.slug) && pumpFinish(c.slug) === 'white');
 }
 
 const finTex: Record<'alu' | 'black' | 'white', THREE.Texture | null> = { alu: null, black: null, white: null };
@@ -1080,12 +1090,14 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
   if (rz && L?.specs.r && !hidden(rz)) {
     // The fins cover the fan row; the end tanks stick out past it at both ends, so the tubes leave clear of the fans.
     const { rr, long, face, z0, z1, t0, t1 } = radGeom(rz, radSlide);
-    const ftx = fins('black').clone();
+    // White versions of an AIO have a white radiator (see aioWhite).
+    const white = aioWhite(L);
+    const ftx = fins(white ? 'white' : 'black').clone();
     textures.add(ftx);
     ftx.repeat.set(long ? rr.w / 6 : 1, long ? 1 : rr.h / 6);
     if (!long) ftx.rotation = Math.PI / 2;
     const core = mat({ map: ftx, metalness: 0.3, roughness: 0.7 });
-    const tank = mat({ color: '#15171d', metalness: 0.4, roughness: 0.5 });
+    const tank = mat({ color: white ? '#e6e8ec' : '#15171d', metalness: white ? 0.2 : 0.4, roughness: 0.5 });
     const span = (p: [number, number], m: THREE.Material) =>
       long ? box(p[0], p[1], rr.y, rr.y + rr.h, z0, z1, m) : box(rr.x, rr.x + rr.w, p[0], p[1], z0, z1, m);
     span([t0[1], t1[0]], core);
@@ -1376,7 +1388,9 @@ export function buildPcModel(s: SceneInput, opt: Scene3dOptions): PcModel {
       // Sleeves match the cooler on the white versions that ship with white sleeves.
       if (finish === 'white' && PUMP_LOOK_INFO[look].sleeve) sleeve = '#e4e6ea';
     } else {
-      const body = mat({ color: '#1a1d24', metalness: 0.5, roughness: 0.4 });
+      const white = aioWhite(L);
+      if (white) sleeve = '#e4e6ea';
+      const body = mat({ color: white ? '#eceef1' : '#1a1d24', metalness: white ? 0.2 : 0.5, roughness: 0.4 });
       if (pb.sh === 'round') {
         const pg = new THREE.CylinderGeometry(pb.w / 2, pb.w / 2, pb.h, 64);
         geos.add(pg);
@@ -1492,7 +1506,7 @@ export function describeBuild(s: SceneInput, opt: Pick<Scene3dOptions, 'colour' 
     const sl = pumpLookFor(s.cool.slug);
     const content = sl && (!s.lcd || s.lcd.show === 'stock') ? `showing ${STOCK_WORDS[sl]}` : describeLcdContent(s.lcd);
     const screen = lcd ? `, its pump facing the glass has ${describeScreen(lcd)} ${content}` : '';
-    const col = pumpLookFor(s.cool.slug) && pumpFinish(s.cool.slug) === 'white' ? 'white ' : '';
+    const col = aioWhite(s.cool) ? 'white ' : '';
     parts.push(s.cool.type === 'AIO' ? `${col}${s.cool.brand} ${s.cool.name} liquid cooler with a ${s.cool.specs.r} mm radiator${screen}` : `${s.cool.name} tower air cooler`);
   }
   if (s.ram) parts.push(`${s.ram.specs.k} sticks of ${s.ram.specs.rgb ? 'RGB ' : ''}memory`);
