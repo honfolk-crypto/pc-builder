@@ -1,1649 +1,59 @@
 {
- "ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl30": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/396/1673491242/F5-6000J3038F16GX2-FX5-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6000-cl30": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/product/165/374/1692167090/F5-6000J3036F16GX2-TZ5RK: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl30": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/390/1661410135/F5-6000J3038F16GX2-TZ5NR-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-trident-z5-neo-rgb-64gb-2-32gb-ddr5-6000-cl30": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/390/1665020865/F5-6000J3040G32GX2-TZ5NR-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-flare-x5-32gb-2-16gb-ddr5-6000-cl36": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/396/1662622664/F5-6000J3636F16GX2-FX5-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6400-cl32": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/374/1642064699/F5-6400J3239G16GX2-TZ5RK-F5-6400J3239G16GA2-TZ5RK-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-ripjaws-v-16gb-2-8gb-ddr4-3200-cl16": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/184/1536110676/F4-3200C16D-16GVKB-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-ripjaws-v-32gb-2-16gb-ddr4-3600-cl16": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/184/1562831784/F4-3600C16D-32GVKC-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-trident-z-neo-32gb-2-16gb-ddr4-3600-cl16": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/326/1562839473/F4-3600C16D-32GTZN-EOL-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-flare-x5-64gb-2-32gb-ddr5-6000-cl30": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/396/1691400033/F5-6000J3040G32GX2-FX5-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-trident-z5-neo-rgb-32gb-2-16gb-ddr5-6000-cl28": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/390/1743132866/F5-6000J2836G16GX2-TZ5NR-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-trident-z5-rgb-32gb-2-16gb-ddr5-6000-cl28-white": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/374/1735194360/F5-6000J2836G16GX2-TZ5RW-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-ripjaws-m5-rgb-32gb-2-16gb-ddr5-6000-cl28-white": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/product/165/421/1735193644/F5-6000J2836G16GX2-RM5RW: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-g-skill-trident-z5-rgb-64gb-2-32gb-ddr5-6000-cl30": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/specification/165/374/1649234977/F5-6000J3040G32GX2-TZ5RK-F5-6000J3040G32GA2-TZ5RK-Specification: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "psu-corsair-rm750e": {
-  "pics": [
-   {
-    "id": "psu-corsair-rm750e-0",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/RMe-Series_Main_Visual.width-1500.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 1500,
-    "h": 943
-   },
-   {
-    "id": "psu-corsair-rm750e-1",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/18-PC_Components.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-rm750e-2",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/19-Gaming_Gear_ak3sUO.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-rm750e-3",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/16-Origin.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-rm750e-4",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/RMe-Series_Main_Visual.width-1000.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 1000,
-    "h": 628
-   },
-   {
-    "id": "psu-corsair-rm750e-5",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/RM750e_Efficiency_2.width-1000.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 1000,
-    "h": 465
-   },
-   {
-    "id": "psu-corsair-rm750e-6",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/RM750e_FanNoise_2.width-1000.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 1000,
-    "h": 465
-   },
-   {
-    "id": "psu-corsair-rm750e-7",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/ATX_24_Blank_1.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 420,
-    "h": 419
-   }
-  ],
-  "errors": []
- },
- "psu-corsair-rm1000e": {
-  "pics": [
-   {
-    "id": "psu-corsair-rm1000e-0",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/RMe-Series_Main_Visual.width-1500.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 1500,
-    "h": 943
-   },
-   {
-    "id": "psu-corsair-rm1000e-1",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/18-PC_Components.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-rm1000e-2",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/19-Gaming_Gear_ak3sUO.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-rm1000e-3",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/16-Origin.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-rm1000e-4",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/RMe-Series_Main_Visual.width-1000.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 1000,
-    "h": 628
-   },
-   {
-    "id": "psu-corsair-rm1000e-5",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/RM750e_Efficiency_2.width-1000.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 1000,
-    "h": 465
-   },
-   {
-    "id": "psu-corsair-rm1000e-6",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/RM750e_FanNoise_2.width-1000.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 1000,
-    "h": 465
-   },
-   {
-    "id": "psu-corsair-rm1000e-7",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/ATX_24_Blank_1.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/ww/en/explorer/diy-builder/power-supply-units/corsair-rme-series/",
-    "w": 420,
-    "h": 419
-   }
-  ],
-  "errors": []
- },
- "psu-corsair-sf850-platinum": {
-  "pics": [
-   {
-    "id": "psu-corsair-sf850-platinum-0",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF1000_RENDER_08.width-1500.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 1500,
-    "h": 1000
-   },
-   {
-    "id": "psu-corsair-sf850-platinum-1",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/18-PC_Components.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-sf850-platinum-2",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/19-Gaming_Gear_ak3sUO.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-sf850-platinum-3",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/16-Origin.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-sf850-platinum-4",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF750_RENDER_08.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 420,
-    "h": 280
-   },
-   {
-    "id": "psu-corsair-sf850-platinum-5",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF850_RENDER_08.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 420,
-    "h": 280
-   },
-   {
-    "id": "psu-corsair-sf850-platinum-6",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF1000_RENDER_08.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 420,
-    "h": 280
-   },
-   {
-    "id": "psu-corsair-sf850-platinum-7",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF750_FN_ONBL.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 420,
-    "h": 161
-   }
-  ],
-  "errors": []
- },
- "psu-corsair-sf1000-platinum": {
-  "pics": [
-   {
-    "id": "psu-corsair-sf1000-platinum-0",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF1000_RENDER_08.width-1500.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 1500,
-    "h": 1000
-   },
-   {
-    "id": "psu-corsair-sf1000-platinum-1",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/18-PC_Components.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-sf1000-platinum-2",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/19-Gaming_Gear_ak3sUO.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-sf1000-platinum-3",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/16-Origin.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-sf1000-platinum-4",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF750_RENDER_08.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 420,
-    "h": 280
-   },
-   {
-    "id": "psu-corsair-sf1000-platinum-5",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF850_RENDER_08.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 420,
-    "h": 280
-   },
-   {
-    "id": "psu-corsair-sf1000-platinum-6",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF1000_RENDER_08.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 420,
-    "h": 280
-   },
-   {
-    "id": "psu-corsair-sf1000-platinum-7",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF750_FN_ONBL.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
-    "w": 420,
-    "h": 161
-   }
-  ],
-  "errors": []
- },
- "psu-corsair-hx1000i-shift-crystal": {
-  "pics": [
-   {
-    "id": "psu-corsair-hx1000i-shift-crystal-0",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/HXi_SHIFT_Series_Main_Visual.width-1500.format-webp.webp",
-    "page": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
-    "w": 1500,
-    "h": 943
-   },
-   {
-    "id": "psu-corsair-hx1000i-shift-crystal-1",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/18-PC_Components.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-hx1000i-shift-crystal-2",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/19-Gaming_Gear_ak3sUO.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-hx1000i-shift-crystal-3",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/16-Origin.2e16d0ba.fill-300x300.format-webp.webp",
-    "page": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
-    "w": 300,
-    "h": 300
-   },
-   {
-    "id": "psu-corsair-hx1000i-shift-crystal-4",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/HXi_SHIFT_Series_Main_Visual.width-1000.format-webp.webp",
-    "page": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
-    "w": 1000,
-    "h": 628
-   },
-   {
-    "id": "psu-corsair-hx1000i-shift-crystal-5",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/ATX_Motherboard_24-pin.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
-    "w": 420,
-    "h": 419
-   },
-   {
-    "id": "psu-corsair-hx1000i-shift-crystal-6",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/EPS12V_44-pin_2x.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
-    "w": 420,
-    "h": 419
-   },
-   {
-    "id": "psu-corsair-hx1000i-shift-crystal-7",
-    "url": "https://d1q3zw97enxzq2.cloudfront.net/images/8-pin_PCIe_62-pin_1.width-420.format-webp.webp",
-    "page": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
-    "w": 420,
-    "h": 419
-   }
-  ],
-  "errors": []
- },
- "psu-corsair-rm1000x-shift": {
-  "pics": [
-   {
-    "id": "psu-corsair-rm1000x-shift-0",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_01.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm1000x-shift-1",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_02.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm1000x-shift-2",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_03.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm1000x-shift-3",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_04.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm1000x-shift-4",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_05.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm1000x-shift-5",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_06.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm1000x-shift-6",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_07.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm1000x-shift-7",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_08.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na",
-    "w": 1024,
-    "h": 1024
-   }
-  ],
-  "errors": []
- },
- "gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification: answered 403"
-  ]
- },
- "gpu-asus-tuf-gaming-geforce-rtx-5090-oc": {
-  "pics": [
-   {
-    "id": "gpu-asus-tuf-gaming-geforce-rtx-5090-oc-0",
-    "url": "https://www.asus.com/media/Odin/Websites/global/SiteSetting/20200825052736.png",
-    "page": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5090-o32g-gaming/techspec/",
-    "w": 626,
-    "h": 251
-   }
-  ],
-  "errors": []
- },
- "gpu-msi-geforce-rtx-5080-16g-vanguard-soc": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VANGUARD-SOC/Specification: answered 403"
-  ]
- },
- "gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-VENTUS-3X-OC/Specification: answered 403"
-  ]
- },
- "gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC/Specification: answered 403"
-  ]
- },
- "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb": {
-  "pics": [
-   {
-    "id": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb-0",
-    "url": "https://www.asrock.com/Graphics-Card/photo/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB(M1).png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
-    "w": 600,
-    "h": 500
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb-1",
-    "url": "https://www.asrock.com/images/menu-MB.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb-2",
-    "url": "https://www.asrock.com/images/menu-GraphicsCard.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb-3",
-    "url": "https://www.asrock.com/images/menu-Monitors.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb-4",
-    "url": "https://www.asrock.com/images/menu-PSU.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb-5",
-    "url": "https://www.asrock.com/images/menu-MiniPC.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb-6",
-    "url": "https://www.asrock.com/images/menu-CPU-Coolers.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb-7",
-    "url": "https://www.asrock.com/images/menu-IPC.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/",
-    "w": 300,
-    "h": 250
-   }
-  ],
-  "errors": []
- },
- "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc": {
-  "pics": [
-   {
-    "id": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc-0",
-    "url": "https://www.asrock.com/Graphics-Card/photo/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC(M1).png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
-    "w": 600,
-    "h": 500
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc-1",
-    "url": "https://www.asrock.com/images/menu-MB.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc-2",
-    "url": "https://www.asrock.com/images/menu-GraphicsCard.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc-3",
-    "url": "https://www.asrock.com/images/menu-Monitors.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc-4",
-    "url": "https://www.asrock.com/images/menu-PSU.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc-5",
-    "url": "https://www.asrock.com/images/menu-MiniPC.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc-6",
-    "url": "https://www.asrock.com/images/menu-CPU-Coolers.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc-7",
-    "url": "https://www.asrock.com/images/menu-IPC.png",
-    "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/",
-    "w": 300,
-    "h": 250
-   }
-  ],
-  "errors": []
- },
- "gpu-asrock-intel-arc-b570-challenger-10gb-oc": {
-  "pics": [
-   {
-    "id": "gpu-asrock-intel-arc-b570-challenger-10gb-oc-0",
-    "url": "https://www.asrock.com/Graphics-Card/photo/Intel%20Arc%20B570%20Challenger%2010GB%20OC(M1).png",
-    "page": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B570%20Challenger%2010GB%20OC/",
-    "w": 600,
-    "h": 500
-   }
-  ],
-  "errors": []
- },
- "gpu-asrock-intel-arc-b580-challenger-12gb-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC/: fetch failed"
-  ]
- },
- "gpu-asrock-intel-arc-b580-steel-legend-12gb-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Steel%20Legend%2012GB%20OC/: fetch failed"
-  ]
- },
- "gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g": {
-  "pics": [],
-  "errors": [
-   "https://www.gigabyte.com/Graphics-Card/GV-R9060XTGAMING-OC-16GD/sp: answered 403"
-  ]
- },
- "gpu-gigabyte-radeon-rx-9070-gaming-oc-16g": {
-  "pics": [],
-  "errors": [
-   "https://www.gigabyte.com/Graphics-Card/GV-R9070GAMING-OC-16GD/sp: answered 403"
-  ]
- },
- "gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Challenger%2016GB%20OC/: fetch failed"
-  ]
- },
- "gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Steel%20Legend%2016GB%20OC/: fetch failed"
-  ]
- },
- "gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Taichi%2016GB%20OC/index.asp: fetch failed"
-  ]
- },
- "gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-GAMING-TRIO-OC/Specification: answered 403"
-  ]
- },
- "gpu-gigabyte-aorus-geforce-rtx-5090-master-32g": {
-  "pics": [],
-  "errors": [
-   "https://www.gigabyte.com/Graphics-Card/GV-N5090AORUS-M-32GD/sp: answered 403"
-  ]
- },
- "gpu-msi-geforce-rtx-5080-16g-ventus-3x": {
-  "pics": [],
-  "errors": [
-   "https://us.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X/Specification: answered 403"
-  ]
- },
- "psu-asus-tuf-gaming-850w-gold": {
-  "pics": [
-   {
-    "id": "psu-asus-tuf-gaming-850w-gold-0",
-    "url": "https://www.asus.com/media/Odin/Websites/global/SiteSetting/20200825052736.png",
-    "page": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-850g/techspec/",
-    "w": 626,
-    "h": 251
-   }
-  ],
-  "errors": []
- },
- "gpu-sapphire-pulse-radeon-rx-7900-gre": {
-  "pics": [
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-7900-gre-0",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11317_01_rx6950xtle_toxic_16ggddr6/rx6950xtle_toxic_c02_r_light_yellow_374x265.ashx?v=89d3679184cf4eb197297fad89c2eb66",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-7900-gre-1",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_11_rx6900xtac_toxic_16ggddr6/rx6900xt_toxic_aircooler_c02_r_light_374x265.ashx?v=d23f5c6a15a74d6197287ad7d4f8b7ac",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-7900-gre-2",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_08_rx6900xtee_toxic_16ggddr6/rx6900xtee_toxic_c02_r_light_yellow_374x265.ashx?v=402d1df290c14c83b1c721bfa604cdd7",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-7900-gre-3",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_06_rx6900xtle_toxic_16ggddr6/rx6900xtle_toxic_c02_r_light_yellow_374x265.ashx?v=f6a52603b4be4deab06ceb70745a5d9a",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-7900-gre-4",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_08_rx9070xt_nitro_phantomlink_16ggddr6/rx9070xt_nitro_phantomlink_photo_374x265.ashx?v=f78680b22a1a4a3fab06c5552e47112d",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-7900-gre-5",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_09_rx9070xt_nitro_phantomlink_polar_16ggddr6/rx9070xt_nitro_phantomlink_polar_photo_374x265.ashx?v=18d239e616d947d38319e5901b0ae96f",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-7900-gre-6",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_12_rx9070xt_nitro_valormortis_16ggddr6/rx9070xt_nitro_valormortis_photo_374x265.ashx?v=304be16e5e8d47ebbc30f43d2fc082c2",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-7900-gre-7",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_10_rx9070xt_nitro_crimsondesert_16ggddr6/rx9070xt_nitro_crimsondesert_374x265.ashx?v=b60c36e762634a139a74095120dfbfb6",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   }
-  ],
-  "errors": []
- },
- "gpu-sapphire-nitro-radeon-rx-7700-xt": {
-  "pics": [
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7700-xt-0",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11317_01_rx6950xtle_toxic_16ggddr6/rx6950xtle_toxic_c02_r_light_yellow_374x265.ashx?v=89d3679184cf4eb197297fad89c2eb66",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7700-xt-1",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_11_rx6900xtac_toxic_16ggddr6/rx6900xt_toxic_aircooler_c02_r_light_374x265.ashx?v=d23f5c6a15a74d6197287ad7d4f8b7ac",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7700-xt-2",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_08_rx6900xtee_toxic_16ggddr6/rx6900xtee_toxic_c02_r_light_yellow_374x265.ashx?v=402d1df290c14c83b1c721bfa604cdd7",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7700-xt-3",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_06_rx6900xtle_toxic_16ggddr6/rx6900xtle_toxic_c02_r_light_yellow_374x265.ashx?v=f6a52603b4be4deab06ceb70745a5d9a",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7700-xt-4",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_08_rx9070xt_nitro_phantomlink_16ggddr6/rx9070xt_nitro_phantomlink_photo_374x265.ashx?v=f78680b22a1a4a3fab06c5552e47112d",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7700-xt-5",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_09_rx9070xt_nitro_phantomlink_polar_16ggddr6/rx9070xt_nitro_phantomlink_polar_photo_374x265.ashx?v=18d239e616d947d38319e5901b0ae96f",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7700-xt-6",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_12_rx9070xt_nitro_valormortis_16ggddr6/rx9070xt_nitro_valormortis_photo_374x265.ashx?v=304be16e5e8d47ebbc30f43d2fc082c2",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7700-xt-7",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_10_rx9070xt_nitro_crimsondesert_16ggddr6/rx9070xt_nitro_crimsondesert_374x265.ashx?v=b60c36e762634a139a74095120dfbfb6",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6",
-    "w": 374,
-    "h": 265
-   }
-  ],
-  "errors": []
- },
- "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x": {
-  "pics": [
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x-0",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11317_01_rx6950xtle_toxic_16ggddr6/rx6950xtle_toxic_c02_r_light_yellow_374x265.ashx?v=89d3679184cf4eb197297fad89c2eb66",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x-1",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_11_rx6900xtac_toxic_16ggddr6/rx6900xt_toxic_aircooler_c02_r_light_374x265.ashx?v=d23f5c6a15a74d6197287ad7d4f8b7ac",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x-2",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_08_rx6900xtee_toxic_16ggddr6/rx6900xtee_toxic_c02_r_light_yellow_374x265.ashx?v=402d1df290c14c83b1c721bfa604cdd7",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x-3",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_06_rx6900xtle_toxic_16ggddr6/rx6900xtle_toxic_c02_r_light_yellow_374x265.ashx?v=f6a52603b4be4deab06ceb70745a5d9a",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x-4",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_08_rx9070xt_nitro_phantomlink_16ggddr6/rx9070xt_nitro_phantomlink_photo_374x265.ashx?v=f78680b22a1a4a3fab06c5552e47112d",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x-5",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_09_rx9070xt_nitro_phantomlink_polar_16ggddr6/rx9070xt_nitro_phantomlink_polar_photo_374x265.ashx?v=18d239e616d947d38319e5901b0ae96f",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x-6",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_12_rx9070xt_nitro_valormortis_16ggddr6/rx9070xt_nitro_valormortis_photo_374x265.ashx?v=304be16e5e8d47ebbc30f43d2fc082c2",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x-7",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_10_rx9070xt_nitro_crimsondesert_16ggddr6/rx9070xt_nitro_crimsondesert_374x265.ashx?v=b60c36e762634a139a74095120dfbfb6",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6",
-    "w": 374,
-    "h": 265
-   }
-  ],
-  "errors": []
- },
- "gpu-sapphire-nitro-radeon-rx-7900-gre": {
-  "pics": [
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-gre-0",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11317_01_rx6950xtle_toxic_16ggddr6/rx6950xtle_toxic_c02_r_light_yellow_374x265.ashx?v=89d3679184cf4eb197297fad89c2eb66",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-gre-1",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_11_rx6900xtac_toxic_16ggddr6/rx6900xt_toxic_aircooler_c02_r_light_374x265.ashx?v=d23f5c6a15a74d6197287ad7d4f8b7ac",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-gre-2",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_08_rx6900xtee_toxic_16ggddr6/rx6900xtee_toxic_c02_r_light_yellow_374x265.ashx?v=402d1df290c14c83b1c721bfa604cdd7",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-gre-3",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_06_rx6900xtle_toxic_16ggddr6/rx6900xtle_toxic_c02_r_light_yellow_374x265.ashx?v=f6a52603b4be4deab06ceb70745a5d9a",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-gre-4",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_08_rx9070xt_nitro_phantomlink_16ggddr6/rx9070xt_nitro_phantomlink_photo_374x265.ashx?v=f78680b22a1a4a3fab06c5552e47112d",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-gre-5",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_09_rx9070xt_nitro_phantomlink_polar_16ggddr6/rx9070xt_nitro_phantomlink_polar_photo_374x265.ashx?v=18d239e616d947d38319e5901b0ae96f",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-gre-6",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_12_rx9070xt_nitro_valormortis_16ggddr6/rx9070xt_nitro_valormortis_photo_374x265.ashx?v=304be16e5e8d47ebbc30f43d2fc082c2",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-nitro-radeon-rx-7900-gre-7",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_10_rx9070xt_nitro_crimsondesert_16ggddr6/rx9070xt_nitro_crimsondesert_374x265.ashx?v=b60c36e762634a139a74095120dfbfb6",
-    "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6",
-    "w": 374,
-    "h": 265
-   }
-  ],
-  "errors": []
- },
- "stor-crucial-p3-plus-2tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-t500-2tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-t705-2tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-p310-2tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-sk-hynix-platinum-p41-2tb": {
-  "pics": [
-   {
-    "id": "stor-sk-hynix-platinum-p41-2tb-0",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_speed_mobile.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1500,
-    "h": 1071
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-2tb-1",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_efficiency_mobile.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1500,
-    "h": 1500
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-2tb-2",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_1080.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1080,
-    "h": 1080
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-2tb-3",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_768.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 768,
-    "h": 768
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-2tb-4",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/gold_p31_02-1.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1080,
-    "h": 1080
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-2tb-5",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/gold_p31_02-1-768x768.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 768,
-    "h": 768
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-2tb-6",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/gold_p31_03-1.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1080,
-    "h": 1080
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-2tb-7",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/gold_p31_03-1-768x768.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 768,
-    "h": 768
-   }
-  ],
-  "errors": []
- },
- "stor-crucial-t710-1tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-t710-2tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-t710-4tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-p510-1tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-p510-2tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-sk-hynix-platinum-p41-1tb": {
-  "pics": [
-   {
-    "id": "stor-sk-hynix-platinum-p41-1tb-0",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_speed_mobile.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1500,
-    "h": 1071
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-1tb-1",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_efficiency_mobile.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1500,
-    "h": 1500
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-1tb-2",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_1080.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1080,
-    "h": 1080
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-1tb-3",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_768.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 768,
-    "h": 768
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-1tb-4",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/gold_p31_02-1.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1080,
-    "h": 1080
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-1tb-5",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/gold_p31_02-1-768x768.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 768,
-    "h": 768
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-1tb-6",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/gold_p31_03-1.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 1080,
-    "h": 1080
-   },
-   {
-    "id": "stor-sk-hynix-platinum-p41-1tb-7",
-    "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/gold_p31_03-1-768x768.jpg",
-    "page": "https://ssd.skhynix.com/platinum_p41",
-    "w": 768,
-    "h": 768
-   }
-  ],
-  "errors": []
- },
- "psu-super-flower-leadex-iii-gold-850w-white": {
-  "pics": [],
-  "errors": [
-   "https://www.super-flower.com.tw/en/products/leadex-iii-gold-850w-wh: answered 404"
-  ]
- },
- "gpu-intel-arc-b580-limited-edition": {
-  "pics": [],
-  "errors": []
- },
- "psu-corsair-rm850e": {
-  "pics": [
-   {
-    "id": "psu-corsair-rm850e-0",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_01.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm850e-1",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_02.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm850e-2",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_03.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm850e-3",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_04.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm850e-4",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_05.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm850e-5",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_06.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm850e-6",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_07.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
-    "w": 1024,
-    "h": 1024
-   },
-   {
-    "id": "psu-corsair-rm850e-7",
-    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_08.webp",
-    "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
-    "w": 1024,
-    "h": 1024
-   }
-  ],
-  "errors": []
- },
- "gpu-sapphire-pulse-radeon-rx-9070": {
-  "pics": [
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-9070-0",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11317_01_rx6950xtle_toxic_16ggddr6/rx6950xtle_toxic_c02_r_light_yellow_374x265.ashx?v=89d3679184cf4eb197297fad89c2eb66",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-9070-1",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_11_rx6900xtac_toxic_16ggddr6/rx6900xt_toxic_aircooler_c02_r_light_374x265.ashx?v=d23f5c6a15a74d6197287ad7d4f8b7ac",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-9070-2",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_08_rx6900xtee_toxic_16ggddr6/rx6900xtee_toxic_c02_r_light_yellow_374x265.ashx?v=402d1df290c14c83b1c721bfa604cdd7",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-9070-3",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11308_06_rx6900xtle_toxic_16ggddr6/rx6900xtle_toxic_c02_r_light_yellow_374x265.ashx?v=f6a52603b4be4deab06ceb70745a5d9a",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-9070-4",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_08_rx9070xt_nitro_phantomlink_16ggddr6/rx9070xt_nitro_phantomlink_photo_374x265.ashx?v=f78680b22a1a4a3fab06c5552e47112d",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-9070-5",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_09_rx9070xt_nitro_phantomlink_polar_16ggddr6/rx9070xt_nitro_phantomlink_polar_photo_374x265.ashx?v=18d239e616d947d38319e5901b0ae96f",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-9070-6",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_12_rx9070xt_nitro_valormortis_16ggddr6/rx9070xt_nitro_valormortis_photo_374x265.ashx?v=304be16e5e8d47ebbc30f43d2fc082c2",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
-    "w": 374,
-    "h": 265
-   },
-   {
-    "id": "gpu-sapphire-pulse-radeon-rx-9070-7",
-    "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11348_10_rx9070xt_nitro_crimsondesert_16ggddr6/rx9070xt_nitro_crimsondesert_374x265.ashx?v=b60c36e762634a139a74095120dfbfb6",
-    "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
-    "w": 374,
-    "h": 265
-   }
-  ],
-  "errors": []
- },
- "mon-aoc-q27g3xmn": {
-  "pics": [
-   {
-    "id": "mon-aoc-q27g3xmn-0",
-    "url": "https://www.aoc.com/theme/assets/images/share-image-agon.png",
-    "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
-    "w": 1200,
-    "h": 630
-   },
-   {
-    "id": "mon-aoc-q27g3xmn-1",
-    "url": "https://cdn.sanity.io/images/hf5b3axp/production/5ebb99a6f32790ce3b1636cf30754f744ab5d615-2000x2000.png?w=1200&q=75&auto=format",
-    "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
-    "w": 1200,
-    "h": 1200
-   },
-   {
-    "id": "mon-aoc-q27g3xmn-2",
-    "url": "https://cdn.sanity.io/images/hf5b3axp/production/aa6a0cd061a4b1766a5fa732185d01ba0f6cf2b9-3000x2209.png?w=1920&fit=max&auto=format",
-    "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
-    "w": 1920,
-    "h": 1414
-   },
-   {
-    "id": "mon-aoc-q27g3xmn-3",
-    "url": "https://cdn.sanity.io/images/hf5b3axp/production/aa6a0cd061a4b1766a5fa732185d01ba0f6cf2b9-3000x2209.png?w=3072&fit=max&auto=format",
-    "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
-    "w": 3000,
-    "h": 2209
-   },
-   {
-    "id": "mon-aoc-q27g3xmn-4",
-    "url": "https://cdn.sanity.io/images/hf5b3axp/production/5b5cd000520296dcbab4550cdda3120ae2ec40ac-3000x1389.png?w=1920&fit=max&auto=format",
-    "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
-    "w": 1920,
-    "h": 889
-   },
-   {
-    "id": "mon-aoc-q27g3xmn-5",
-    "url": "https://cdn.sanity.io/images/hf5b3axp/production/5b5cd000520296dcbab4550cdda3120ae2ec40ac-3000x1389.png?w=3072&fit=max&auto=format",
-    "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
-    "w": 3000,
-    "h": 1389
-   },
-   {
-    "id": "mon-aoc-q27g3xmn-6",
-    "url": "https://cdn.sanity.io/images/hf5b3axp/production/8917ffce6675512221b012da044c29663027563b-3000x1699.png?w=1920&fit=max&auto=format",
-    "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
-    "w": 1920,
-    "h": 1088
-   },
-   {
-    "id": "mon-aoc-q27g3xmn-7",
-    "url": "https://cdn.sanity.io/images/hf5b3axp/production/8917ffce6675512221b012da044c29663027563b-3000x1699.png?w=3072&fit=max&auto=format",
-    "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
-    "w": 3000,
-    "h": 1699
-   }
-  ],
-  "errors": []
- },
- "mobo-msi-mag-b650-tomahawk-wifi": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification: answered 403"
-  ]
- },
- "mobo-msi-pro-b760m-a-ddr4-ii": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Motherboard/PRO-B760M-A-DDR4-II/Specification: answered 403"
-  ]
- },
- "mobo-msi-mag-b850m-mortar-max-wifi": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Motherboard/MAG-B850M-MORTAR-MAX-WIFI/Specification: answered 403"
-  ]
- },
- "mobo-asrock-b650m-pro-rs-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-x870-steel-legend-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-b850m-pro-rs-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-x870e-taichi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-b650-steel-legend-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-z890-steel-legend-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-b860m-pro-rs-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-b760m-pro-rs": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-b550m-pro4": {
-  "pics": [
-   {
-    "id": "mobo-asrock-b550m-pro4-0",
-    "url": "https://www.asrock.com/mb/photo/B550M%20Pro4(M1).png",
-    "page": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
-    "w": 600,
-    "h": 500
-   },
-   {
-    "id": "mobo-asrock-b550m-pro4-1",
-    "url": "https://www.asrock.com/images/menu-MB.png",
-    "page": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b550m-pro4-2",
-    "url": "https://www.asrock.com/images/menu-GraphicsCard.png",
-    "page": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b550m-pro4-3",
-    "url": "https://www.asrock.com/images/menu-Monitors.png",
-    "page": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b550m-pro4-4",
-    "url": "https://www.asrock.com/images/menu-PSU.png",
-    "page": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b550m-pro4-5",
-    "url": "https://www.asrock.com/images/menu-MiniPC.png",
-    "page": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b550m-pro4-6",
-    "url": "https://www.asrock.com/images/menu-CPU-Coolers.png",
-    "page": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b550m-pro4-7",
-    "url": "https://www.asrock.com/images/menu-IPC.png",
-    "page": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   }
-  ],
-  "errors": []
- },
- "mobo-asrock-b850m-pro-a-wifi": {
-  "pics": [
-   {
-    "id": "mobo-asrock-b850m-pro-a-wifi-0",
-    "url": "https://www.asrock.com/mb/photo/B850M%20Pro-A%20WiFi(M1).png",
-    "page": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
-    "w": 600,
-    "h": 500
-   },
-   {
-    "id": "mobo-asrock-b850m-pro-a-wifi-1",
-    "url": "https://www.asrock.com/images/menu-MB.png",
-    "page": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b850m-pro-a-wifi-2",
-    "url": "https://www.asrock.com/images/menu-GraphicsCard.png",
-    "page": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b850m-pro-a-wifi-3",
-    "url": "https://www.asrock.com/images/menu-Monitors.png",
-    "page": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b850m-pro-a-wifi-4",
-    "url": "https://www.asrock.com/images/menu-PSU.png",
-    "page": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b850m-pro-a-wifi-5",
-    "url": "https://www.asrock.com/images/menu-MiniPC.png",
-    "page": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b850m-pro-a-wifi-6",
-    "url": "https://www.asrock.com/images/menu-CPU-Coolers.png",
-    "page": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b850m-pro-a-wifi-7",
-    "url": "https://www.asrock.com/images/menu-IPC.png",
-    "page": "https://www.asrock.com/mb/AMD/B850M%20Pro-A%20WiFi/index.asp#Specification",
-    "w": 300,
-    "h": 250
-   }
-  ],
-  "errors": []
- },
- "mobo-asrock-b850-steel-legend-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-x870-pro-rs-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-b850-pro-rs-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-z890-pro-rs-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-a620m-hdv-m-2": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-b650m-hdv-m-2": {
-  "pics": [
-   {
-    "id": "mobo-asrock-b650m-hdv-m-2-0",
-    "url": "https://asrock.com/images/menu-MB.png",
-    "page": "https://asrock.com/mb/amd/B650M-HDVM.2",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b650m-hdv-m-2-1",
-    "url": "https://asrock.com/images/menu-GraphicsCard.png",
-    "page": "https://asrock.com/mb/amd/B650M-HDVM.2",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b650m-hdv-m-2-2",
-    "url": "https://asrock.com/images/menu-Monitors.png",
-    "page": "https://asrock.com/mb/amd/B650M-HDVM.2",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b650m-hdv-m-2-3",
-    "url": "https://asrock.com/images/menu-PSU.png",
-    "page": "https://asrock.com/mb/amd/B650M-HDVM.2",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b650m-hdv-m-2-4",
-    "url": "https://asrock.com/images/menu-MiniPC.png",
-    "page": "https://asrock.com/mb/amd/B650M-HDVM.2",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b650m-hdv-m-2-5",
-    "url": "https://asrock.com/images/menu-CPU-Coolers.png",
-    "page": "https://asrock.com/mb/amd/B650M-HDVM.2",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b650m-hdv-m-2-6",
-    "url": "https://asrock.com/images/menu-IPC.png",
-    "page": "https://asrock.com/mb/amd/B650M-HDVM.2",
-    "w": 300,
-    "h": 250
-   },
-   {
-    "id": "mobo-asrock-b650m-hdv-m-2-7",
-    "url": "https://asrock.com/images/menu-Server.png",
-    "page": "https://asrock.com/mb/amd/B650M-HDVM.2",
-    "w": 300,
-    "h": 250
-   }
-  ],
-  "errors": []
- },
- "mobo-asrock-b850m-x-wifi-r2-0": {
-  "pics": [],
-  "errors": []
- },
- "mobo-asrock-b860m-x-wifi": {
-  "pics": [],
-  "errors": []
- },
- "mobo-gigabyte-z890-eagle-wifi7-plus": {
-  "pics": [],
-  "errors": [
-   "https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7-PLUS/sp: answered 403"
-  ]
- },
- "mobo-gigabyte-b860m-aorus-elite-wifi6e": {
-  "pics": [],
-  "errors": [
-   "https://www.aorus.com/motherboards/B860M-AORUS-ELITE-WIFI6E/specification: answered 403"
-  ]
- },
- "mobo-gigabyte-b850-aorus-elite-wifi7": {
-  "pics": [],
-  "errors": [
-   "https://www.aorus.com/motherboards/b850-aorus-elite-wifi7-rev-1x/specification: answered 403"
-  ]
- },
- "mobo-gigabyte-b850m-aorus-elite-wifi6e": {
-  "pics": [],
-  "errors": [
-   "https://www.gigabyte.com/Motherboard/B850M-AORUS-ELITE-WIFI6E-rev-1x/sp: answered 403"
-  ]
- },
- "mobo-gigabyte-b850m-gaming-x-wifi6e": {
-  "pics": [],
-  "errors": [
-   "https://www.gigabyte.com/Motherboard/B850M-GAMING-X-WIFI6E-rev-1x/sp: answered 403"
-  ]
- },
- "mobo-gigabyte-b860-aorus-elite-wifi7-ice": {
-  "pics": [],
-  "errors": [
-   "https://www.gigabyte.com/Motherboard/B860-AORUS-ELITE-WIFI7-ICE/sp: answered 403"
-  ]
- },
- "gpu-msi-geforce-rtx-5070-ti-16g-shadow-3x-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-SHADOW-3X-OC/Specification: answered 403"
-  ]
- },
  "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan": {
   "pics": [
    {
     "id": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/1-pny-rtx-5070-argb-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/1-pny-rtx-5070-std-triple-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/2-pny-rtx-5070-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/2-pny-rtx-5070-std-oc-triple-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/3-pny-rtx-5070-argb-oc-epic-x-triple-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/3-pny-rtx-5070-std-oc-triple-fan-top.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/4-pny-rtx-5070-argb-oc-epic-x-triple-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/4-pny-rtx-5070-std-oc-triple-fan-ra-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/5-pny-rtx-5070-argb-oc-epic-x-triple-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/5-pny-rtx-5070-std-oc-triple-fan-la.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/6-pny-rtx-5070-argb-oc-epic-x-triple-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/6-pny-rtx-5070-std-oc-triple-fan-top-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/7-pny-rtx-5070-argb-oc-epic-x-triple-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/7-pny-rtx-5070-std-oc-triple-fan-top-3.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-12gb-oc-triple-fan-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/8-pny-rtx-5070-argb-oc-epic-x-triple-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/d3266c6f-d466-41a0-b948-b25f00b01415/images/8-pny-rtx-5070-std-oc-triple-fan-fr.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-models?sku=VCG507012TFXPB1-O",
     "w": 800,
     "h": 800
    }
@@ -1654,118 +64,57 @@
   "pics": [
    {
     "id": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/1-pny-rtx-5070-ti-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/1-pny-rtx-5070-ti-std-oc-epic-x-triple-fan-extra.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/2-pny-rtx-5070-ti-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/2-pny-rtx-5070-ti-std-oc-epic-x-triple-fan-extra.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/3-pny-rtx-5070-ti-argb-oc-epic-x-triple-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/3-pny-rtx-5070-ti-std-oc-epic-x-triple-fan-top.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/4-pny-rtx-5070-ti-argb-oc-epic-x-triple-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/4-pny-rtx-5070-ti-std-oc-epic-x-triple-fan-ra-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/5-pny-rtx-5070-ti-argb-oc-epic-x-triple-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/5-pny-rtx-5070-ti-std-oc-epic-x-triple-fan-la.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/6-pny-rtx-5070-ti-argb-oc-epic-x-triple-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/6-pny-rtx-5070-ti-std-oc-epic-x-triple-fan-top-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/7-pny-rtx-5070-ti-argb-oc-epic-x-triple-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/7-pny-rtx-5070-ti-std-oc-epic-x-triple-fan-top-3.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5070-ti-16gb-oc-triple-fan-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/8-pny-rtx-5070-ti-argb-oc-epic-x-triple-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-models",
-    "w": 800,
-    "h": 800
-   }
-  ],
-  "errors": []
- },
- "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc": {
-  "pics": [
-   {
-    "id": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/0-pny-rtx-5070-ti-slim-oc-dual-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/1-pny-rtx-5070-ti-slim-oc-dual-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/2-pny-rtx-5070-ti-slim-oc-dual-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/3-pny-rtx-5070-ti-slim-oc-dual-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/4-pny-rtx-5070-ti-slim-oc-dual-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/5-pny-rtx-5070-ti-slim-oc-dual-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/6-pny-rtx-5070-ti-slim-oc-dual-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/7-pny-rtx-5070-ti-slim-oc-dual-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/a63a730f-6141-4b90-9c4a-b25f00f56a7d/images/8-pny-rtx-5070-ti-std-oc-epic-x-triple-fan-fr.png",
+    "page": "https://www.pny.com/geforce-rtx-5070-ti-models?sku=VCG5070T16TFXPB1-O",
     "w": 800,
     "h": 800
    }
@@ -1776,118 +125,57 @@
   "pics": [
    {
     "id": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/2-pny-rtx-5080-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/2-pny-rtx-5080-std-oc-triple-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/3-pny-rtx-5080-argb-oc-epic-x-triple-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/3-pny-rtx-5080-std-oc-triple-fan-top.png",
+    "page": "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/4-pny-rtx-5080-argb-oc-epic-x-triple-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/4-pny-rtx-5080-std-oc-triple-fan-ra-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/5-pny-rtx-5080-argb-oc-epic-x-triple-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/5-pny-rtx-5080-std-oc-triple-fan-la.png",
+    "page": "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/6-pny-rtx-5080-argb-oc-epic-x-triple-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/6-pny-rtx-5080-std-oc-triple-fan-top-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/7-pny-rtx-5080-argb-oc-epic-x-triple-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/7-pny-rtx-5080-std-oc-triple-fan-top-3.png",
+    "page": "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/8-pny-rtx-5080-argb-oc-epic-x-triple-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/8-pny-rtx-5080-std-oc-triple-fan-fr.png",
+    "page": "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5080-16gb-oc-triple-fan-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/9-pny-rtx-5080-argb-oc-epic-x-triple-fan-backplate.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-models",
-    "w": 800,
-    "h": 800
-   }
-  ],
-  "errors": []
- },
- "gpu-pny-geforce-rtx-5080-16gb-slim-oc": {
-  "pics": [
-   {
-    "id": "gpu-pny-geforce-rtx-5080-16gb-slim-oc-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/0-pny-rtx-5080-slim-dual-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5080-16gb-slim-oc-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/1-pny-rtx-5080-slim-dual-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5080-16gb-slim-oc-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/2-pny-rtx-5080-slim-dual-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5080-16gb-slim-oc-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/3-pny-rtx-5080-slim-dual-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5080-16gb-slim-oc-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/4-pny-rtx-5080-slim-dual-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5080-16gb-slim-oc-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/5-pny-rtx-5080-slim-dual-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5080-16gb-slim-oc-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/6-pny-rtx-5080-slim-dual-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-slim-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5080-16gb-slim-oc-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/7-pny-rtx-5080-slim-dual-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5080-slim-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/261d17b4-064c-424d-8d3e-b25f00dc49b3/images/9-pny-rtx-5080-std-oc-triple-fan-backplate.png",
+    "page": "https://www.pny.com/geforce-rtx-5080-series?sku=VCG508016TFXPB1-O",
     "w": 800,
     "h": 800
    }
@@ -1898,179 +186,57 @@
   "pics": [
    {
     "id": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/1-pny-rtx-5090-argb-oc-epic-x-triple-fan-ra-new.png",
-    "page": "https://www.pny.com/geforce-rtx-5090-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/1-pny-rtx-5090-std-triple-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/2-pny-rtx-5090-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5090-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/2-pny-rtx-5090-std-oc-triple-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/3-pny-rtx-5090-argb-oc-epic-x-triple-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5090-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/3-pny-rtx-5090-std-oc-triple-fan-top.png",
+    "page": "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/4-pny-rtx-5090-argb-oc-epic-x-triple-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5090-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/4-pny-rtx-5090-std-oc-triple-fan-ra-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/5-pny-rtx-5090-argb-oc-epic-x-triple-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5090-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/5-pny-rtx-5090-std-oc-triple-fan-la.png",
+    "page": "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/6-pny-rtx-5090-argb-oc-epic-x-triple-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5090-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/6-pny-rtx-5090-std-oc-triple-fan-top-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/7-pny-rtx-5090-argb-oc-epic-x-triple-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5090-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/7-pny-rtx-5090-std-oc-triple-fan-top-3.png",
+    "page": "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5090-32gb-oc-triple-fan-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/8-pny-rtx-5090-argb-oc-epic-x-triple-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5090-models",
-    "w": 800,
-    "h": 800
-   }
-  ],
-  "errors": []
- },
- "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan": {
-  "pics": [
-   {
-    "id": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/1-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/2-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/3-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/4-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/5-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/6-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/7-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/8-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models",
-    "w": 800,
-    "h": 800
-   }
-  ],
-  "errors": []
- },
- "gpu-pny-geforce-rtx-5050-8gb-dual-fan": {
-  "pics": [
-   {
-    "id": "gpu-pny-geforce-rtx-5050-8gb-dual-fan-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/1-pny-rtx-5050-std-dual-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5050-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5050-8gb-dual-fan-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/2-pny-rtx-5050-std-dual-fan-ra-copy.png",
-    "page": "https://www.pny.com/geforce-rtx-5050-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5050-8gb-dual-fan-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/3-pny-rtx-5050-std-dual-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5050-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5050-8gb-dual-fan-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/4-pny-rtx-5050-std-dual-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5050-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5050-8gb-dual-fan-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/5-pny-rtx-5050-std-dual-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5050-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5050-8gb-dual-fan-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/6-pny-rtx-5050-std-dual-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5050-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5050-8gb-dual-fan-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/7-pny-rtx-5050-std-dual-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5050-models",
-    "w": 800,
-    "h": 800
-   },
-   {
-    "id": "gpu-pny-geforce-rtx-5050-8gb-dual-fan-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/8-pny-rtx-5050-std-dual-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5050-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/74e8f739-cf99-4cad-bccd-b25f00affcce/images/8-pny-rtx-5090-std-oc-triple-fan-fr.png",
+    "page": "https://www.pny.com/geforce-rtx-5090-models?sku=VCG509032TFXPB1-O",
     "w": 800,
     "h": 800
    }
@@ -2081,57 +247,57 @@
   "pics": [
    {
     "id": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/1-pny-rtx-5060-ti-8gb-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/1-pny-rtx-5060-ti-std-8gb-epic-x-triple-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/2-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/2-pny-rtx-5060-ti-std-oc-8gb-epic-x-triple-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/3-pny-rtx-5060-ti-8gb-argb-oc-epic-x-triple-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/3-pny-rtx-5060-ti-std-oc-8gb-epic-x-triple-fan-top.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/4-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-ra-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/4-pny-rtx-5060-ti-std-oc-8gb-epic-x-triple-fan-ra-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/5-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/5-pny-rtx-5060-ti-std-oc-8gb-epic-x-triple-fan-la.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/6-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/6-pny-rtx-5060-ti-std-oc-8gb-epic-x-triple-fan-top-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/7-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/7-pny-rtx-5060-ti-std-oc-8gb-epic-x-triple-fan-top-3.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-ti-8gb-oc-dual-fan-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/8-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/2b791396-1f66-4dbe-ad17-b2c000b8f155/images/8-pny-rtx-5060-ti-std-oc-8gb-epic-x-triple-fan-fr.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-ti-8gb-models?sku=VCG5060T8DFXPB1-O",
     "w": 800,
     "h": 800
    }
@@ -2142,404 +308,244 @@
   "pics": [
    {
     "id": "gpu-pny-geforce-rtx-5060-8gb-single-fan-0",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/0-pny-rtx-5060-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/0-pny-rtx-5060-std-single-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-8gb-single-fan-1",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/1-pny-rtx-5060-argb-oc-epic-x-triple-fan-ra.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/1-pny-rtx-5060-std-single-fan-ra.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-8gb-single-fan-2",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/2-pny-rtx-5060-argb-oc-epic-x-triple-fan-top.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/2-pny-rtx-5060-std-single-fan-top.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-8gb-single-fan-3",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/3-pny-rtx-5060-argb-oc-epic-x-triple-fan-extra.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/3-pny-rtx-5060-std-single-fan-ra-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-8gb-single-fan-4",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/4-pny-rtx-5060-argb-oc-epic-x-triple-fan-la.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/4-pny-rtx-5060-std-single-fan-la.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-8gb-single-fan-5",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/5-pny-rtx-5060-argb-oc-epic-x-triple-fan-top-2.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/5-pny-rtx-5060-std-single-fan-top-2.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-8gb-single-fan-6",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/6-pny-rtx-5060-argb-oc-epic-x-triple-fan-top-3.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/6-pny-rtx-5060-std-single-fan-top-3.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1",
     "w": 800,
     "h": 800
    },
    {
     "id": "gpu-pny-geforce-rtx-5060-8gb-single-fan-7",
-    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/7-pny-rtx-5060-argb-oc-epic-x-triple-fan-fr.png",
-    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models",
+    "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/026769ef-e581-4b5f-bc57-b2c0009c7bee/images/7-pny-rtx-5060-std-single-fan-fr.png",
+    "page": "https://www.pny.com/geforce-rtx-5060-8gb-models?sku=VCG50608SFXPB1",
     "w": 800,
     "h": 800
    }
   ],
   "errors": []
  },
- "ram-g-skill-ripjaws-s5-32gb-2-16gb-ddr5-6000-cl30": {
-  "pics": [],
-  "errors": [
-   "https://www.gskill.com/product/165/377/1649234797/F5-6000J3040F16GX2-RS5K-F5-6000J3040F16GA2-RS5K: the maker's robots.txt asks robots not to read this page"
-  ]
- },
- "ram-crucial-pro-32gb-2-16gb-ddr5-5600-cl46": {
-  "pics": [],
-  "errors": []
- },
- "ram-crucial-pro-64gb-2-32gb-ddr5-5600-cl46": {
-  "pics": [],
-  "errors": []
- },
- "ram-crucial-32gb-2-16gb-ddr5-5600-cl46": {
-  "pics": [],
-  "errors": []
- },
- "ram-crucial-pro-overclocking-32gb-2-16gb-ddr5-6000-cl36": {
-  "pics": [],
-  "errors": []
- },
- "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34": {
+ "psu-corsair-rm750e": {
   "pics": [
    {
-    "id": "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34-0",
-    "url": "https://www-oss.lexar.com/lexar/images/2024-05-07/e24deb703de74f81bd8b864a00ca8be0.png?202612181029",
-    "page": "https://www.lexar.com/global/products/Lexar-ARES-RGB-DDR5-Desktop-Memory/",
-    "w": 1920,
-    "h": 1080
+    "id": "psu-corsair-rm750e-0",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020295-NA_01.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34-1",
-    "url": "https://www-oss.lexar.com/lexar/images/2024-05-07/678b5e8792654913aca8fb737e65017c.png",
-    "page": "https://www.lexar.com/global/products/Lexar-ARES-RGB-DDR5-Desktop-Memory/",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm750e-1",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020295-NA_02.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34-2",
-    "url": "https://www.lexar.com/global/_nuxt/img/typecard.2b084cf.webp",
-    "page": "https://www.lexar.com/global/products/Lexar-ARES-RGB-DDR5-Desktop-Memory/",
-    "w": 350,
-    "h": 350
+    "id": "psu-corsair-rm750e-2",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020295-NA_03.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34-3",
-    "url": "https://www.lexar.com/global/_nuxt/img/movecard.dde6bb1.webp",
-    "page": "https://www.lexar.com/global/products/Lexar-ARES-RGB-DDR5-Desktop-Memory/",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm750e-3",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020295-NA_04.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34-4",
-    "url": "https://www.lexar.com/global/_nuxt/img/ssdall.9879a45.webp",
-    "page": "https://www.lexar.com/global/products/Lexar-ARES-RGB-DDR5-Desktop-Memory/",
-    "w": 478,
-    "h": 478
+    "id": "psu-corsair-rm750e-4",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020295-NA_05.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34-5",
-    "url": "https://www.lexar.com/global/_nuxt/img/memoryall.54745fe.webp",
-    "page": "https://www.lexar.com/global/products/Lexar-ARES-RGB-DDR5-Desktop-Memory/",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm750e-5",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020295-NA_06.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "ram-lexar-ares-rgb-32gb-2-16gb-ddr5-6000-cl34-6",
-    "url": "https://www.lexar.com/global/_nuxt/img/accessorieimg.171a605.webp",
-    "page": "https://www.lexar.com/global/products/Lexar-ARES-RGB-DDR5-Desktop-Memory/",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm750e-6",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020295-NA_07.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "w": 1024,
+    "h": 1024
+   },
+   {
+    "id": "psu-corsair-rm750e-7",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020295-NA_08.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "w": 1024,
+    "h": 1024
    }
   ],
   "errors": []
  },
- "stor-crucial-t500-1tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-p3-plus-1tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-p3-plus-4tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-p310-1tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-mx500-1tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-crucial-mx500-2tb": {
-  "pics": [],
-  "errors": []
- },
- "stor-seagate-barracuda-12tb": {
-  "pics": [],
-  "errors": [
-   "https://origin-www.seagate.com/internal-hard-drives/hdd/barracuda/: fetch failed"
-  ]
- },
- "stor-wd-black-sn8100-1tb": {
+ "psu-corsair-rm1000e": {
   "pics": [
    {
-    "id": "stor-wd-black-sn8100-1tb-0",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 1680,
-    "h": 1680
+    "id": "psu-corsair-rm1000e-0",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020297-NA_01.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-1tb-1",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm1000e-1",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020297-NA_02.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-1tb-2",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.jpg",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm1000e-2",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020297-NA_03.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-1tb-3",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm1000e-3",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020297-NA_04.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-1tb-4",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.1280.1280.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 1280,
-    "h": 1280
+    "id": "psu-corsair-rm1000e-4",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020297-NA_05.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-1tb-5",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm1000e-5",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020297-NA_06.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-1tb-6",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.jpg",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm1000e-6",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020297-NA_07.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-1tb-7",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-rm1000e-7",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020297-NA_08.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
+    "w": 1024,
+    "h": 1024
    }
   ],
   "errors": []
  },
- "stor-wd-black-sn8100-2tb": {
+ "psu-corsair-hx1000i-shift-crystal": {
   "pics": [
    {
-    "id": "stor-wd-black-sn8100-2tb-0",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 1680,
-    "h": 1680
+    "id": "psu-corsair-hx1000i-shift-crystal-0",
+    "url": "https://assets.corsair.com/image/upload/v1793314705/products/Power-Supply-Units/hx1000i-shift-crystal/Gallery/HX1000i_SHIFT_Crystal_Artboard01_AA.png",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na",
+    "w": 2560,
+    "h": 2560
    },
    {
-    "id": "stor-wd-black-sn8100-2tb-1",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-hx1000i-shift-crystal-1",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/hx1000i-shift-crystal/Gallery/HX1000i_SHIFT_Crystal_Artboard01_AA.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-2tb-2",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.jpg",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-hx1000i-shift-crystal-2",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/hx1000i-shift-crystal/Gallery/HX1000i_SHIFT_Crystal_Artboard02_AA.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-2tb-3",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-hx1000i-shift-crystal-3",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/hx1000i-shift-crystal/Gallery/HX1000i_SHIFT_Crystal_Artboard03_AA.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-2tb-4",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.1280.1280.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 1280,
-    "h": 1280
+    "id": "psu-corsair-hx1000i-shift-crystal-4",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/hx1000i-shift-crystal/Gallery/HX1000i_SHIFT_Crystal_Artboard04_AA.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-2tb-5",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-hx1000i-shift-crystal-5",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/hx1000i-shift-crystal/Gallery/HX1000i_SHIFT_Crystal_Artboard05_AA.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-2tb-6",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.jpg",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-hx1000i-shift-crystal-6",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/hx1000i-shift-crystal/Gallery/HX1000i_SHIFT_Crystal_Artboard06_AA.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na",
+    "w": 1024,
+    "h": 1024
    },
    {
-    "id": "stor-wd-black-sn8100-2tb-7",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
+    "id": "psu-corsair-hx1000i-shift-crystal-7",
+    "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/hx1000i-shift-crystal/Gallery/HX1000i_SHIFT_Crystal_Artboard07_AA.webp",
+    "page": "https://www.corsair.com/us/en/p/psu/cp-9020315-na/hx1000i-shift-crystal-fully-modular-high-performance-atx-power-supply-cp-9020315-na",
+    "w": 1024,
+    "h": 1024
    }
   ],
   "errors": []
- },
- "stor-wd-black-sn8100-4tb": {
-  "pics": [
-   {
-    "id": "stor-wd-black-sn8100-4tb-0",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 1680,
-    "h": 1680
-   },
-   {
-    "id": "stor-wd-black-sn8100-4tb-1",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
-   },
-   {
-    "id": "stor-wd-black-sn8100-4tb-2",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.jpg",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
-   },
-   {
-    "id": "stor-wd-black-sn8100-4tb-3",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.500.500.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
-   },
-   {
-    "id": "stor-wd-black-sn8100-4tb-4",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-front.png.wdthumb.1280.1280.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 1280,
-    "h": 1280
-   },
-   {
-    "id": "stor-wd-black-sn8100-4tb-5",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.webp",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
-   },
-   {
-    "id": "stor-wd-black-sn8100-4tb-6",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.jpg",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
-   },
-   {
-    "id": "stor-wd-black-sn8100-4tb-7",
-    "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.png",
-    "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd",
-    "w": 500,
-    "h": 500
-   }
-  ],
-  "errors": []
- },
- "gpu-zotac-gaming-geforce-rtx-5060-twin-edge-plus": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-twin-edge-plus: answered 468"
-  ]
- },
- "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-amp": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-16gb-amp: answered 468"
-  ]
- },
- "gpu-zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge-oc-white-edition: answered 468"
-  ]
- },
- "gpu-zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge-oc-white-edition: answered 468"
-  ]
- },
- "gpu-zotac-gaming-geforce-rtx-5070-twin-edge-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-twin-edge-oc: answered 468"
-  ]
- },
- "gpu-zotac-gaming-geforce-rtx-5070-solid-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-solid-oc: answered 468"
-  ]
- },
- "gpu-zotac-gaming-geforce-rtx-5070-ti-solid-sff": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5070-ti-solid-sff: answered 468"
-  ]
- },
- "gpu-zotac-gaming-geforce-rtx-5050-twin-edge-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5050-twin-edge-oc: answered 468"
-  ]
- },
- "gpu-zotac-gaming-geforce-rtx-5080-solid-core-oc": {
-  "pics": [],
-  "errors": [
-   "https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5080-solid-core-oc: answered 468"
-  ]
  }
 }

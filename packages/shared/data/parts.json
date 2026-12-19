@@ -29762,7 +29762,8 @@
       "h": 140,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc.webp"
   },
   {
     "category": "gpu",
@@ -29962,7 +29963,8 @@
       "h": 146,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-asus-tuf-gaming-geforce-rtx-5090-oc.webp"
   },
   {
     "category": "gpu",
@@ -30273,7 +30275,8 @@
       "h": 151,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-vanguard-soc.webp"
   },
   {
     "category": "gpu",
@@ -30294,7 +30297,8 @@
       "th": 67,
       "h": 139,
       "fans": 3
-    }
+    },
+    "image": "/parts/maker/gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc.webp"
   },
   {
     "category": "gpu",
@@ -30315,7 +30319,8 @@
       "th": 49,
       "h": 121,
       "fans": 3
-    }
+    },
+    "image": "/parts/maker/gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc.webp"
   },
   {
     "category": "gpu",
@@ -30471,7 +30476,8 @@
       "h": 131,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb.webp"
   },
   {
     "category": "gpu",
@@ -30493,7 +30499,8 @@
       "h": 131,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc.webp"
   },
   {
     "category": "gpu",
@@ -30514,7 +30521,8 @@
       "th": 41,
       "h": 132,
       "fans": 2
-    }
+    },
+    "image": "/parts/maker/gpu-asrock-intel-arc-b570-challenger-10gb-oc.webp"
   },
   {
     "category": "gpu",
@@ -30577,7 +30585,8 @@
       "th": 40,
       "h": 150,
       "fans": 3
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc.webp"
   },
   {
     "category": "gpu",
@@ -30619,7 +30628,8 @@
       "th": 40,
       "h": 150,
       "fans": 3
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5080-16gb-slim-oc.webp"
   },
   {
     "category": "gpu",
@@ -30877,7 +30887,8 @@
       "th": 41,
       "h": 132,
       "fans": 2
-    }
+    },
+    "image": "/parts/maker/gpu-asrock-intel-arc-b580-challenger-12gb-oc.webp"
   },
   {
     "category": "gpu",
@@ -30898,7 +30909,8 @@
       "h": 131,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-asrock-intel-arc-b580-steel-legend-12gb-oc.webp"
   },
   {
     "category": "gpu",
@@ -31208,7 +31220,8 @@
       "h": 118,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g.webp"
   },
   {
     "category": "gpu",
@@ -31230,7 +31243,8 @@
       "h": 132,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-gigabyte-radeon-rx-9070-gaming-oc-16g.webp"
   },
   {
     "category": "gpu",
@@ -31251,7 +31265,8 @@
       "th": 41,
       "h": 132,
       "fans": 2
-    }
+    },
+    "image": "/parts/maker/gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc.webp"
   },
   {
     "category": "gpu",
@@ -31273,7 +31288,8 @@
       "h": 131,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc.webp"
   },
   {
     "category": "gpu",
@@ -31295,7 +31311,8 @@
       "h": 140,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc.webp"
   },
   {
     "category": "gpu",
@@ -31359,7 +31376,8 @@
       "h": 149,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc.webp"
   },
   {
     "category": "gpu",
@@ -31426,7 +31444,8 @@
       "h": 120,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan.webp"
   },
   {
     "category": "gpu",
@@ -31447,7 +31466,8 @@
       "th": 39.8,
       "h": 120,
       "fans": 2
-    }
+    },
+    "image": "/parts/maker/gpu-pny-geforce-rtx-5050-8gb-dual-fan.webp"
   },
   {
     "category": "gpu",
@@ -31511,7 +31531,8 @@
       "h": 150,
       "fans": 3,
       "led": "rgb"
-    }
+    },
+    "image": "/parts/maker/gpu-gigabyte-aorus-geforce-rtx-5090-master-32g.webp"
   },
   {
     "category": "gpu",
@@ -31659,7 +31680,8 @@
       "notes": [
         "Also sold as GeForce RTX 5080 16G Ventus 3X OC and GeForce RTX 5080 16G Ventus 3X OC White (same size and specs; colour, lighting or factory overclock differs)."
       ]
-    }
+    },
+    "image": "/parts/maker/gpu-msi-geforce-rtx-5080-16g-ventus-3x.webp"
   },
   {
     "category": "gpu",
@@ -32125,7 +32147,8 @@
       "cap": "2TB",
       "m": 1,
       "if": "PCIe 5.0"
-    }
+    },
+    "image": "/parts/maker/stor-wd-black-sn8100-2tb.webp"
   },
   {
     "category": "stor",
@@ -32506,7 +32529,8 @@
       "cap": "1TB",
       "m": 1,
       "if": "PCIe 5.0"
-    }
+    },
+    "image": "/parts/maker/stor-wd-black-sn8100-1tb.webp"
   },
   {
     "category": "stor",
@@ -32521,7 +32545,8 @@
       "cap": "4TB",
       "m": 1,
       "if": "PCIe 5.0"
-    }
+    },
+    "image": "/parts/maker/stor-wd-black-sn8100-4tb.webp"
   },
   {
     "category": "stor",
@@ -33140,7 +33165,8 @@
       "w": 850,
       "len": 140,
       "mod": "Full"
-    }
+    },
+    "image": "/parts/maker/psu-corsair-rm850e.webp"
   },
   {
     "category": "psu",
@@ -33388,7 +33414,8 @@
       "len": 100,
       "eff": "Platinum",
       "mod": "Full"
-    }
+    },
+    "image": "/parts/maker/psu-corsair-sf850-platinum.webp"
   },
   {
     "category": "psu",
@@ -33405,7 +33432,8 @@
       "len": 100,
       "eff": "Platinum",
       "mod": "Full"
-    }
+    },
+    "image": "/parts/maker/psu-corsair-sf1000-platinum.webp"
   },
   {
     "category": "psu",
@@ -33970,7 +33998,8 @@
       "w": 1000,
       "len": 160,
       "mod": "Full"
-    }
+    },
+    "image": "/parts/maker/psu-corsair-rm1000x-shift.webp"
   },
   {
     "category": "psu",
@@ -34113,7 +34142,8 @@
       "len": 150,
       "eff": "Gold",
       "mod": "Full"
-    }
+    },
+    "image": "/parts/maker/psu-asus-tuf-gaming-850w-gold.webp"
   },
   {
     "category": "psu",
