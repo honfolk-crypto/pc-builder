@@ -32,6 +32,7 @@ export const buildDataSchema = z.object({
   gpuMount: z.enum(['flat', 'vertical', 'upright']).nullable().optional(),
   fans: z.record(z.string().max(40), zoneState).refine((f) => Object.keys(f).length <= 12, 'Too many fan zones'),
   lcd: lcdSchema.optional(),
+  v: z.number().int().min(1).max(9).optional(),
 });
 
 export const slugParam = z.object({ slug: z.string().regex(/^[A-Za-z0-9_-]{6,20}$/) });

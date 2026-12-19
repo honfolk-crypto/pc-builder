@@ -6,8 +6,8 @@
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { pumpBlock, type Part } from '@pcbuilder/shared';
-import { PUMP_LOOKS, PUMP_LOOK_INFO, type PumpLookId } from './pumpLookList';
+import { colourSlug, COLOUR_ITEMS, pumpBlock, type Part } from '@pcbuilder/shared';
+import { pumpColour, pumpLookFor, PUMP_LOOKS, PUMP_LOOK_INFO, type PumpLookId } from './pumpLookList';
 import type { PumpRegistry } from './pumpStyles';
 
 // Labels are painted on canvases; tests run without a DOM, so give them a canvas that draws nothing.
@@ -38,6 +38,19 @@ describe('AIO pump looks', () => {
       expect(p!.type, slug).toBe('AIO');
       expect(p!.specs.lcd, `${slug} screen`).toBeDefined();
       expect(p!.specs.pump, `${slug} pump`).toBeDefined();
+    }
+  });
+
+  it('has each colour the maker sells as its own catalogue item, drawn in that colour', () => {
+    for (const [slug, look] of Object.entries(PUMP_LOOKS)) {
+      const cols = PUMP_LOOK_INFO[look].cols;
+      expect(COLOUR_ITEMS[slug]?.c, slug).toEqual(cols.map((c) => c[0]));
+      for (const c of cols) {
+        const item = colourSlug(slug, c[0]);
+        expect(parts.some((q) => q.slug === item), item).toBe(true);
+        expect(pumpLookFor(item), item).toBe(look);
+        expect(pumpColour(item), item).toEqual(c);
+      }
     }
   });
 

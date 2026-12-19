@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { FAN_COLORS, fanBill, fillPack, radBase, railSlack, setZoneSize, zoneFanSlug, type CaseSpecs, type CoolSpecs, type FanPreset, type FanRgb, type FanSlot, type FanSpecs, type FanState, type PartDto, type Part } from '@pcbuilder/shared';
+import { fanBill, fillPack, radBase, railSlack, setZoneSize, zoneFanSlug, type CaseSpecs, type CoolSpecs, type FanPreset, type FanRgb, type FanSlot, type FanSpecs, type FanState, type PartDto, type Part } from '@pcbuilder/shared';
 import { caseOf, typed, type BuilderState } from '../store';
 import { CAD_MODELS, cadFanForSize, hasCadModel } from '../lib/cadList';
 import { LOOK_INFO, fanLookFor, hasFanLook } from '../lib/fanLookList';
@@ -87,10 +87,6 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
     const s = fanSpecs(p);
     return [fullName(p), s.rev ? 'reverse blade' : null, s.n > 1 ? `${s.n} pack` : null].filter(Boolean).join(' · ');
   };
-
-  // Frame colours the fan here is sold in (from the catalogue), for the colour choice.
-  const colours = (partHere ? fanSpecs(partHere).col : undefined) ?? [];
-  const shownColour = colours.includes(f.color) ? f.color : colours[0];
 
   const pickModel = (v: string) => {
     const { model: _old, ...rest } = zs;
@@ -189,23 +185,6 @@ export function FanEditor({ state, onFans, onSelect, onPreset, onSpin }: Props) 
               ))}
             </div>
             {radHere && <span className="hint">Set by the radiator</span>}
-          </div>
-        )}
-
-        {colours.length > 1 && (
-          <div className="fe-line">
-            <span className="fe-lab">Colour</span>
-            <div className="row">
-              {colours.map((c) => (
-                <button key={c} className={shownColour === c ? 'on' : ''} aria-pressed={shownColour === c} onClick={() => setAll({ color: c })}>
-                  <span className="fe-swatch" style={{ background: FAN_COLORS[c] }} aria-hidden="true" />
-                  {c}
-                </button>
-              ))}
-            </div>
-            <button className="link" onClick={() => onFans(Object.fromEntries(Object.entries(state.fans).map(([id, q]) => [id, { ...q, slots: q.slots.map((x) => ({ ...x, color: shownColour! })) }])))}>
-              Use this colour on every fan
-            </button>
           </div>
         )}
 
