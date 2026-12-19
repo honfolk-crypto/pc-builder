@@ -31,6 +31,7 @@ Vitest for tests. npm workspaces, Node 20 or newer.
 | 3D overlap and fit tests | `apps/web/src/lib/scene3d.test.ts` (no part through another), `fit3d.test.ts` (parts inside the case, radiator in every position; known problems listed in it) |
 | AIO tube routing (tubes find their way round parts) | `apps/web/src/lib/tubeRoute.ts`, used by `addTubes` in `scene3d.ts`; test `tubes.test.ts` |
 | Popular fans drawn in their own look (Lian Li, TRYX, Formula V, be quiet!: frame, blades, hub, RGB) | `apps/web/src/lib/fanStyles.ts` (models), `fanLookList.ts` (which fans), test `fanStyles.test.ts`; sources and limits in `docs/FAN_LOOKS.md` |
+| Memory drawn in its line's own look (heatspreader outline, finish, light bar) | `apps/web/src/lib/ramStyles.ts` (models), `ramLookList.ts` (which line), test `ramStyles.test.ts`; sources and limits in `docs/RAM_LOOKS.md` |
 | Maker CAD models (real fan models etc.) | `apps/web/public/models/`, `apps/web/src/lib/cadList.ts` (which parts have one), `cadModels.ts` (loader); converter in `tools/cad/`; sources and licences in `docs/CAD_MODELS.md` |
 | AIO pump screens | `apps/web/src/lib/pumpScreen.ts`, `packages/shared/src/pump.ts` |
 | Popular screen AIOs drawn in their own pump-head look (TRYX HOLO / Panorama / Stage, Thermaltake, Thermalright, Lian Li: block, curved or flat screen, lights, colour) | `apps/web/src/lib/pumpStyles.ts` (models), `pumpLookList.ts` (which coolers, colours), test `pumpStyles.test.ts`; sources and limits in `docs/AIO_LOOKS.md` |
