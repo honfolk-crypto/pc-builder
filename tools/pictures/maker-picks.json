@@ -60,8 +60,8 @@
   "page": "https://corsair.com/us/en/p/data-storage/cssd-f2000gbmp700enh/mp700-elite-2tb-pcie-5-0-gen-5-x4-nvme-m-2-ssd-cssd-f2000gbmp700enh"
  },
  "psu-corsair-rm850e": {
-  "url": "https://assets.corsair.com/image/upload/c_pad,q_85,h_1920,w_1920,f_auto/products/Power-Supply-Units/base-rme-wht-2025-config/gallery/rm850e_wht_01.webp",
-  "page": "https://www.corsair.com/us/en/p/psu/cp-9020293-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-white-na-cp-9020293-na"
+  "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/rme-series-2025/Gallery/CP-9020296-NA_01.webp",
+  "page": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na"
  },
  "psu-corsair-sf750": {
   "url": "https://assets.corsair.com/image/upload/c_pad,q_85,h_1920,w_1920,f_auto/products/Power-Supply-Units/CP-9020186-NA/Gallery/SF750_01_300m.webp",
@@ -327,24 +327,20 @@
   "url": "https://images.teamgroupinc.com/products/ssd/m2/mp44/4tb_01.jpg",
   "page": "https://www.teamgroupinc.com/en/product-detail/ssd/TEAMGROUP/mp44/mp44-TM8FPW004T0C101/"
  },
- "ram-patriot-viper-venom-32gb-2-16gb-ddr5-6000-cl30": {
-  "url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Viper_Venom_DDR_5_RGB_A_3ce77dc150.jpg",
-  "page": "https://www.patriotmemory.com/products/viper-venom-ddr5-performance-ram"
- },
  "gpu-intel-arc-b580-limited-edition": {
   "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2024-12/newsroom-intel-arc-feat.jpg",
   "page": "https://www.intel.com/content/www/us/en/newsroom/news/intel-launches-arc-b-series-graphics-cards.html"
  },
  "stor-wd-black-sn8100-1tb": {
-  "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/featured/feature-sn8100-refresh.jpg.wdthumb.1280.1280.jpg",
+  "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.webp",
   "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd"
  },
  "stor-wd-black-sn8100-2tb": {
-  "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/featured/feature-sn8100-refresh.jpg.wdthumb.1280.1280.jpg",
-  "page": "https://www.sandisk.com/en-ua/products/ssd/internal-ssd/wd-black-sn8100-ssd?sku=WDS200T1X0M-00CMT0"
+  "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.webp",
+  "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd"
  },
  "stor-wd-black-sn8100-4tb": {
-  "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/featured/feature-sn8100-refresh.jpg.wdthumb.1280.1280.jpg",
+  "url": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/internal-storage/wd-black-sn8100-nvme-ssd/gallery/wd-black-sn8100-nvme-ssd-angled.png.wdthumb.500.500.webp",
   "page": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd"
  },
  "stor-samsung-9100-pro-1tb": {
@@ -398,5 +394,133 @@
  "mon-aoc-q27g3xmn": {
   "url": "https://cdn.sanity.io/images/hf5b3axp/production/5ebb99a6f32790ce3b1636cf30754f744ab5d615-2000x2000.png?w=1920&fit=max&auto=format",
   "page": "https://www.aoc.com/us/gaming/monitors/q27g3xmn"
+ },
+ "psu-corsair-sf850-platinum": {
+  "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF850_RENDER_08.width-420.format-webp.webp",
+  "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/"
+ },
+ "psu-corsair-sf1000-platinum": {
+  "url": "https://d1q3zw97enxzq2.cloudfront.net/images/SF1000_RENDER_08.width-420.format-webp.webp",
+  "page": "https://www.corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/"
+ },
+ "psu-corsair-rm1000x-shift": {
+  "url": "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/base-rmx-shift-2025-config/gallery/1000/rm1000x_shift_2025_01.webp",
+  "page": "https://www.corsair.com/us/en/p/psu/cp-9020300-na/rm1000x-shift-fully-modular-atx-power-supply-cp-9020300-na"
+ },
+ "gpu-asrock-radeon-rx-9070-xt-steel-legend-16gb": {
+  "url": "https://www.asrock.com/Graphics-Card/photo/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB(M1).png",
+  "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Steel%20Legend%2016GB/"
+ },
+ "gpu-asrock-radeon-rx-9070-steel-legend-16gb-oc": {
+  "url": "https://www.asrock.com/Graphics-Card/photo/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC(M1).png",
+  "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20Steel%20Legend%2016GB%20OC/"
+ },
+ "gpu-asrock-intel-arc-b570-challenger-10gb-oc": {
+  "url": "https://www.asrock.com/Graphics-Card/photo/Intel%20Arc%20B570%20Challenger%2010GB%20OC(M1).png",
+  "page": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B570%20Challenger%2010GB%20OC/"
+ },
+ "stor-sk-hynix-platinum-p41-1tb": {
+  "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_1080.jpg",
+  "page": "https://ssd.skhynix.com/platinum_p41"
+ },
+ "stor-sk-hynix-platinum-p41-2tb": {
+  "url": "https://ssd.skhynix.com/wp-content/uploads/2021/07/p41_1080.jpg",
+  "page": "https://ssd.skhynix.com/platinum_p41"
+ },
+ "gpu-pny-geforce-rtx-5070-ti-16gb-slim-oc": {
+  "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/72f5a630-50b7-4d9a-8f70-b3ca009bb5a9/images/3-pny-rtx-5070-ti-slim-oc-dual-fan-ra-2.png",
+  "page": "https://www.pny.com/geforce-rtx-5070-ti-slim-models"
+ },
+ "gpu-pny-geforce-rtx-5080-16gb-slim-oc": {
+  "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/09cfd7f3-797e-4cb0-ac0d-b3ca00a12e69/images/3-pny-rtx-5080-slim-dual-fan-ra-2.png",
+  "page": "https://www.pny.com/geforce-rtx-5080-slim-models"
+ },
+ "gpu-pny-geforce-rtx-5060-ti-16gb-argb-triple-fan": {
+  "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/b9fa980f-f3f3-445c-8098-b2c000a43881/images/4-pny-rtx-5060-ti-16gb-argb-oc-epic-x-triple-fan-ra-2.png",
+  "page": "https://www.pny.com/geforce-rtx-5060-ti-16gb-models"
+ },
+ "gpu-pny-geforce-rtx-5050-8gb-dual-fan": {
+  "url": "https://d2vfia6k6wrouk.cloudfront.net/productimages/ff12ae0e-7cc3-41e0-86a2-b30d00981d97/images/4-pny-rtx-5050-std-dual-fan-la.png",
+  "page": "https://www.pny.com/geforce-rtx-5050-models"
+ },
+ "gpu-msi-geforce-rtx-5080-16g-gaming-trio-oc": {
+  "url": "https://storage-asset.msi.com/global/picture/product/product_173710004234f04a0f44dd01f025e8bee23592ca90.webp",
+  "page": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC"
+ },
+ "gpu-msi-geforce-rtx-5080-16g-vanguard-soc": {
+  "url": "https://storage-asset.msi.com/global/picture/product/product_1737364968f92da35373ff0ee23b435925074bfcfa.webp",
+  "page": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VANGUARD-SOC"
+ },
+ "gpu-msi-geforce-rtx-5090-32g-ventus-3x-oc": {
+  "url": "https://storage-asset.msi.com/global/picture/product/product_17373640990ca0a03d5837c522f92eb9d1f487b252.webp",
+  "page": "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-VENTUS-3X-OC"
+ },
+ "gpu-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc": {
+  "url": "https://storage-asset.msi.com/global/picture/product/product_17375373017f070971309d34e5db4a0cbeed1e55b1.webp",
+  "page": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC"
+ },
+ "gpu-msi-geforce-rtx-5090-32g-gaming-trio-oc": {
+  "url": "https://storage-asset.msi.com/global/picture/product/product_1737081391df0edd81daeead5bd52c24e71abeae13.webp",
+  "page": "https://www.msi.com/Graphics-Card/GeForce-RTX-5090-32G-GAMING-TRIO-OC"
+ },
+ "gpu-msi-geforce-rtx-5080-16g-ventus-3x": {
+  "url": "https://storage-asset.msi.com/global/picture/product/product_17374448374aa165ea1c882c11c01c7c7305feaac2.webp",
+  "page": "https://us.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X"
+ },
+ "gpu-gigabyte-radeon-rx-9060-xt-gaming-oc-16g": {
+  "url": "https://static.gigabyte.com/StaticFile/Image/Global/3daa6a41d31bed31c0b1330330e4fd00/ProductRemoveBg/45406",
+  "page": "https://www.gigabyte.com/Graphics-Card/GV-R9060XTGAMING-OC-16GD"
+ },
+ "gpu-gigabyte-radeon-rx-9070-gaming-oc-16g": {
+  "url": "https://static.gigabyte.com/StaticFile/Image/Global/ae3c38613edbcb5849b3f3892d223df5/ProductRemoveBg/44329",
+  "page": "https://www.gigabyte.com/Graphics-Card/GV-R9070GAMING-OC-16GD"
+ },
+ "gpu-gigabyte-aorus-geforce-rtx-5090-master-32g": {
+  "url": "https://static.gigabyte.com/StaticFile/Image/Global/a67d9b9d9fe4c2d45c95946aec6375ee/ProductRemoveBg/43834",
+  "page": "https://www.gigabyte.com/Graphics-Card/GV-N5090AORUS-M-32GD"
+ },
+ "gpu-asus-tuf-gaming-geforce-rtx-5090-oc": {
+  "url": "https://dlcdnwebimgs.asus.com/gain/4aad6290-f858-4712-b9a7-f37b33d5211a/w800",
+  "page": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5090-o32g-gaming/"
+ },
+ "psu-asus-tuf-gaming-850w-gold": {
+  "url": "https://dlcdnwebimgs.asus.com/gain/955dbaac-8aa8-4704-b5f8-c4853f42438a/w800",
+  "page": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-850g/"
+ },
+ "gpu-sapphire-pulse-radeon-rx-7900-gre": {
+  "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11325_04_rx7900gre_pulse_16ggddr6/11325_04_rx7900gre_pulse_16gbgddr6_c01_800x500.ashx?v=6631d7dfdb754a5794495e2c350a27ee",
+  "page": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6"
+ },
+ "gpu-sapphire-nitro-radeon-rx-7700-xt": {
+  "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11335_02_rx7700xt_nitro_12gddr6/11335_02_rx7700xt_nitro_12gbgddr6_c01_800x500.ashx?v=664fbfd898794d6ea13b3cc3b24f7f5b",
+  "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7700-xt-12g-gddr6"
+ },
+ "gpu-sapphire-nitro-radeon-rx-7900-xt-vapor-x": {
+  "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11323_01_rx7900xt_vaporx_nitro_20gddr6/11323_01_rx7900xt_nitro_20ggddr6_c01_800x500.ashx?v=b0654c03053c400b90775c686083095f",
+  "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-xt-vaporx-20g-gddr6"
+ },
+ "gpu-sapphire-nitro-radeon-rx-7900-gre": {
+  "url": "https://media.cdn.sapphiretech.com.cn/-/media/sites/sapphire/pim/product-images/11325_02_rx7900gre_nitro_16gddr6/11325_02_rx7900gre_nitro_16gddr6/11325_02_rx7900gre_nitro_16gbgddr6_c01_800x500.ashx?v=5f6368d043e24ba6bb04348d0fc9e8a7",
+  "page": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7900-gre-16g-gddr6"
+ },
+ "gpu-asrock-intel-arc-b580-challenger-12gb-oc": {
+  "url": "https://www.asrock.com/Graphics-Card/photo/Intel%20Arc%20B580%20Challenger%2012GB%20OC(M1).png",
+  "page": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC/"
+ },
+ "gpu-asrock-intel-arc-b580-steel-legend-12gb-oc": {
+  "url": "https://www.asrock.com/Graphics-Card/photo/Intel%20Arc%20B580%20Steel%20Legend%2012GB%20OC(M1).png",
+  "page": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Steel%20Legend%2012GB%20OC/"
+ },
+ "gpu-asrock-radeon-rx-9060-xt-challenger-16gb-oc": {
+  "url": "https://www.asrock.com/Graphics-Card/photo/Radeon%20RX%209060%20XT%20Challenger%2016GB%20OC(M1).png",
+  "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Challenger%2016GB%20OC/"
+ },
+ "gpu-asrock-radeon-rx-9060-xt-steel-legend-16gb-oc": {
+  "url": "https://www.asrock.com/Graphics-Card/photo/Radeon%20RX%209060%20XT%20Steel%20Legend%2016GB%20OC(M1).png",
+  "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Steel%20Legend%2016GB%20OC/"
+ },
+ "gpu-asrock-radeon-rx-9070-xt-taichi-16gb-oc": {
+  "url": "https://www.asrock.com/Graphics-Card/photo/Radeon%20RX%209070%20XT%20Taichi%2016GB%20OC(M1).png",
+  "page": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Taichi%2016GB%20OC/"
  }
 }

@@ -29318,8 +29318,7 @@
       "speed": 6000,
       "cas": 30,
       "ht": 43
-    },
-    "image": "/parts/maker/ram-patriot-viper-venom-32gb-2-16gb-ddr5-6000-cl30.webp"
+    }
   },
   {
     "category": "ram",
@@ -30096,8 +30095,7 @@
       "th": 51.5,
       "h": 120.25,
       "fans": 2
-    },
-    "image": "/parts/maker/gpu-sapphire-pulse-radeon-rx-9070.webp"
+    }
   },
   {
     "category": "gpu",
@@ -32127,8 +32125,7 @@
       "cap": "2TB",
       "m": 1,
       "if": "PCIe 5.0"
-    },
-    "image": "/parts/maker/stor-wd-black-sn8100-2tb.webp"
+    }
   },
   {
     "category": "stor",
@@ -32509,8 +32506,7 @@
       "cap": "1TB",
       "m": 1,
       "if": "PCIe 5.0"
-    },
-    "image": "/parts/maker/stor-wd-black-sn8100-1tb.webp"
+    }
   },
   {
     "category": "stor",
@@ -32525,8 +32521,7 @@
       "cap": "4TB",
       "m": 1,
       "if": "PCIe 5.0"
-    },
-    "image": "/parts/maker/stor-wd-black-sn8100-4tb.webp"
+    }
   },
   {
     "category": "stor",
@@ -33145,8 +33140,7 @@
       "w": 850,
       "len": 140,
       "mod": "Full"
-    },
-    "image": "/parts/maker/psu-corsair-rm850e.webp"
+    }
   },
   {
     "category": "psu",
