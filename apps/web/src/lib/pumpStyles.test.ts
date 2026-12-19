@@ -25,6 +25,12 @@ const reg: PumpRegistry = { geo: (g) => g, mat: (m) => m, tex: (t) => t };
 const UNLIT: PumpLookId[] = ['holo', 'stage', 'magfloe', 'magcurve', 'warframe', 'warframe-pro', 'trofeo', 'wonder-vision', 'core-matrix', 'lb-ultra', 'panorama-se'];
 
 describe('AIO pump looks', () => {
+  it('gives white sleeves to every look sold in white (the makers\' photos of each white or Snow version show them)', () => {
+    for (const [look, info] of Object.entries(PUMP_LOOK_INFO)) {
+      if (info.cols.some((c) => c[1] === 'white')) expect(info.sleeve, look).toBe(1);
+    }
+  });
+
   it('lists only catalogue screen AIOs with a pump size', () => {
     for (const slug of Object.keys(PUMP_LOOKS)) {
       const p = parts.find((q) => q.slug === slug);

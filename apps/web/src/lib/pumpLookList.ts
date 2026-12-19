@@ -36,7 +36,10 @@ export type PumpColour = [name: string, finish: 'black' | 'white', accent?: stri
 interface LookInfo {
   /** Colours the maker sells, the first shown first. */
   cols: PumpColour[];
-  /** 1 when the tube sleeves match the cooler colour (white sleeves on the white version), from maker photos. */
+  /**
+   * 1 when the tube sleeves match the cooler colour (white sleeves on the white version), from maker photos. Every
+   * look listed so far ships its white (Snow) version with white sleeves (checked on the makers' own photos, Dec 2026).
+   */
   sleeve?: 1;
 }
 
@@ -54,20 +57,20 @@ const SNOW: PumpColour[] = [
 
 export const PUMP_LOOK_INFO: Record<PumpLookId, LookInfo> = {
   holo: { cols: BW, sleeve: 1 },
-  panorama: { cols: BW },
+  panorama: { cols: BW, sleeve: 1 },
   'panorama-se': { cols: BW, sleeve: 1 },
   stage: { cols: BW, sleeve: 1 },
-  magfloe: { cols: SNOW },
-  magcurve: { cols: SNOW },
-  'th-v3': { cols: SNOW },
-  'lb-ultra': { cols: SNOW },
-  warframe: { cols: WARFRAME },
+  magfloe: { cols: SNOW, sleeve: 1 },
+  magcurve: { cols: SNOW, sleeve: 1 },
+  'th-v3': { cols: SNOW, sleeve: 1 },
+  'lb-ultra': { cols: SNOW, sleeve: 1 },
+  warframe: { cols: WARFRAME, sleeve: 1 },
   'warframe-pro': { cols: WARFRAME, sleeve: 1 },
-  'grand-vision': { cols: BW },
-  'hyper-vision': { cols: BW },
-  trofeo: { cols: BW },
-  'wonder-vision': { cols: BW },
-  'core-matrix': { cols: BW },
+  'grand-vision': { cols: BW, sleeve: 1 },
+  'hyper-vision': { cols: BW, sleeve: 1 },
+  trofeo: { cols: BW, sleeve: 1 },
+  'wonder-vision': { cols: BW, sleeve: 1 },
+  'core-matrix': { cols: BW, sleeve: 1 },
   'galahad-lcd': { cols: BW, sleeve: 1 },
   'hs2-lcd-c': { cols: BW, sleeve: 1 },
   'hs2-lcd-s': { cols: BW, sleeve: 1 },

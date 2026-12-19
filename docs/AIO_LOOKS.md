@@ -18,15 +18,15 @@ estimates. The TRYX HOLO's layout was checked against the line drawing in TRYX's
 | `stage` | TRYX STAGE ARGB 360 | Two 4.0" square screens standing on a mirror base, meeting at a corner towards the glass like an open book; one picture across both | Whole head size (118 × 90 × 90) estimated from the 4" panels: TRYX doesn't publish it |
 | `magfloe` | Thermaltake MAGFloe 360 / 420 Ultra | Square box, 3.95" screen to the edge on three sides with a deeper strip at the bottom, thin copper line along the sides | Pump size estimated (Thermaltake doesn't publish it) |
 | `magcurve` | Thermaltake MAGCurve 360 Ultra | Curved AMOLED on the front wrapping back over the top edge, on a dark plinth; picture painted upright, readings stacked | Pump size estimated |
-| `th-v3` | Thermaltake TH360 V3 Ultra | Square block, screen behind a thin bezel, rainbow strip down one front edge | Pump size estimated |
+| `th-v3` | Thermaltake TH360 V3 Ultra | Square block, screen behind a thin bezel, rainbow strip along the top front edge | Pump size estimated |
 | `lb-ultra` | Thermaltake LB360 Ultra | Low fluted pump under a square screen slab bigger than the block | Pump size estimated |
-| `warframe` | Thermalright Frozen Warframe 240 / 360 | Armoured block with cut corners and side grip panels, screen in a gold rounded frame with a gold tab above, THERMALRIGHT on a black band below | |
+| `warframe` | Thermalright Frozen Warframe 240 / 360 | Armoured block with cut corners and side grip panels, screen in a gold rounded frame with a gold tab above, THERMALRIGHT on a black band below. White version: black frame and tab, dark slate grips, white band | |
 | `warframe-pro` | Thermalright Frozen Warframe Pro 360 | Same block, bigger squarer screen in a cyan (white) or dark inner frame, cyan grips on white | Screen size (2.8" 480 × 480) read off photos: Thermalright doesn't print it |
-| `grand-vision` | Thermalright Grand Vision 240 / 360 | Tall square block, black glass over the whole front, rainbow strip round the edge between glass and body | |
+| `grand-vision` | Thermalright Grand Vision 240 / 360 | Tall square block, black glass (white on the white version) over the whole front, rainbow strip round the edge between glass and body | |
 | `hyper-vision` | Thermalright Hyper Vision 360 | Screen slab on top of an open U-frame with perforated sides, lit strip between them | |
 | `trofeo` | Thermalright Trofeo Vision 360 | 187 mm wide 6.86" screen panel with a thin bezel and a THERMALRIGHT chin, on a small pump under its middle | |
 | `wonder-vision` | Thermalright Wonder Vision 360 | Curved screen wrapping front to side in a black frame | |
-| `core-matrix` | Thermalright Core Matrix 240 / 360 Vision | Small block, 2" screen in the top half, gold plate in one corner | |
+| `core-matrix` | Thermalright Core Matrix 240 / 360 Vision | Small block, 2" screen in the top half, gold plate in one corner (silver on white) | |
 | `galahad-lcd` | Lian Li Galahad II LCD 280 / 360 / 360 SL-INF | Soft-edged near-cube, brushed silver face on white, inset 2.88" screen, ARGB strips down the left and right front corners | |
 | `hs2-lcd-c` | Lian Li HydroShift II LCD-C 360TL / CL | Round cap: screen, black mask, rainbow ring, polished turning dial (silver on white, gunmetal on black) | |
 | `hs2-lcd-s` | Lian Li HydroShift II LCD-S 360TL / CL | Square slab screen with a thin rainbow-lit frame on a low skirted block | |
@@ -48,8 +48,8 @@ Each look lists the colours its maker sells (black and white; Thermaltake calls 
 and Warframe Pro also come in Red/Black, drawn as black with red grip panels). Each colour is its own catalogue item
 (for example HOLO ARGB 360 Black and HOLO ARGB 360 White), listed in `COLOUR_ITEMS`
 (`packages/shared/src/colourItems.ts`), and the 3D view draws the item's colour. Builds saved with the old colour
-choice (`lcd.finish`) open on the matching colour item. White versions that ship
-with white tube sleeves (TRYX HOLO, PANORAMA SE, STAGE, Lian Li, Frozen Warframe Pro) get white tubes too.
+choice (`lcd.finish`) open on the matching colour item. Every white (Snow) version listed ships with white tube
+sleeves (checked on each maker's own photos, Dec 2026), so they get white tubes too.
 
 ## Fit
 
