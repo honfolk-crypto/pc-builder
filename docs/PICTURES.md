@@ -70,6 +70,16 @@ what to look for and `commons-picks.json` which file goes with which parts. Chan
 `tools/pictures/commons-request.txt` to `search` or `apply` on a `claude/*` branch and the "Commons pictures" workflow
 runs it (`node tools/pictures/commons.mjs search|apply`). Credits are saved in `apps/web/public/parts/commons/credits.json`.
 
+## Hand-picked maker photos (cases, coolers, fans)
+
+Many maker pages refuse robots, advertise no share picture, or use one page for every colour, so the automatic lookup
+above can't do them. For those, `tools/pictures/maker-picks.json` lists one picture per part, picked by hand from the
+maker's own site or the maker's own image store (for example Corsair's and be quiet!'s own Shopify stores), always
+showing that item in its own colour. Never use a shop's or a review site's picture. Items with no official photo in
+their colour are listed under `skipped` instead. Write `maker-picks.mjs apply` into `tools/pictures/request.txt` on a
+`claude/*` branch and the "Picture tools" workflow downloads them to `apps/web/public/parts/maker/` (600 px WebP) and
+sets each part's `image`. They are credited like the other maker pictures.
+
 ## CPU retail box pictures
 
 To match what shops show, CPUs use the maker's retail box picture, one per family and tier (the box is the same for
