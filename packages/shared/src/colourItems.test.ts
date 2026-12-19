@@ -25,13 +25,19 @@ describe('colour items', () => {
           continue;
         }
         if (!p.name.includes(colour)) bad.push(`${slug}: name "${p.name}" doesn't say ${colour}`);
+        if (p.category === 'case' && (p.specs.look.col.length !== 1 || p.specs.look.col[0][0] !== colour)) bad.push(`${slug}: look.col should be just ${colour}`);
         if (p.category === 'fan') {
           if (JSON.stringify(p.specs.col) !== JSON.stringify([colour])) bad.push(`${slug}: col should be ["${colour}"]`);
           if (p.specs.size !== size) bad.push(`${slug}: size ${p.specs.size}, COLOUR_ITEMS says ${size}`);
         }
         // Every colour of a line is the same product apart from the colour.
-        const { col: _a, notes: _b, ...specs } = p.specs;
-        const { col: _c, notes: _d, ...baseSpecs } = bySlug.get(base)?.specs ?? {};
+        const same = (sp: any) => {
+          const { col: _a, notes: _b, look, ...rest } = sp ?? {};
+          const { col: _c, pic: _d, ...lk } = look ?? {};
+          return { ...rest, lk };
+        };
+        const specs = same(p.specs);
+        const baseSpecs = same(bySlug.get(base)?.specs);
         if (JSON.stringify(specs) !== JSON.stringify(baseSpecs)) bad.push(`${slug}: specs differ from ${base}`);
       }
     }

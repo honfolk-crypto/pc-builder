@@ -31,7 +31,7 @@ describe('case template from facts', () => {
   });
 
   it('places the positions exactly where the hand-made dual-chamber cases have them', () => {
-    const p = parts.find((x) => x.category === 'case' && x.name === 'O11 Dynamic EVO') as Part<CaseSpecs>;
+    const p = parts.find((x) => x.slug === 'case-lian-li-o11-dynamic-evo') as Part<CaseSpecs>;
     const t = buildCaseTemplate(factsOf(p));
     expect(byId(t)).toEqual(byId(p.specs));
     expect(t.bd).toEqual(p.specs.bd);
